@@ -1,168 +1,28 @@
-export default function EpisodeCreate() {
-  return (
-    <>
+import { useState } from "react";
+import Episodes from "./EpisodesPage.jsx";
 
-      <div className={"workspace"}>
-        <main className={"main"}>
-          <div className={"row spread"}>
-            <header className={"head"}>
-              <h1>{"회차 관리"}</h1>
-              <p>{"작업 단계와 마감일을 관리하세요."}</p>
-            </header>
-            <button className={"primary"}>{"＋ 회차 등록"}</button>
-          </div>
-          <div className={"row "}>
-            <input style={{"maxWidth":"250px"}} placeholder={"회차명 검색"} />
-            <button className={"soft"}>{"전체"}</button>
-            <button className={""}>{"콘티"}</button>
-            <button className={""}>{"선화"}</button>
-            <button className={""}>{"채색"}</button>
-            <button className={""}>{"후보정"}</button>
-            <button className={""}>{"편집"}</button>
-          </div>
-          <br />
-          <div className={"card table"}>
-            <table>
-              <thead>
-                <tr>
-                  <th>{"회차명"}</th>
-                  <th>{"작업 단계"}</th>
-                  <th>{"마감일"}</th>
-                  <th>{"남은 기간"}</th>
-                  <th>{"진행률"}</th>
-                  <th>{"상태"}</th>
-                  <th>{"관리"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{"11화 · 약속"}</td>
-                  <td>{"채색"}</td>
-                  <td>{"11.17"}</td>
-                  <td>{"D+2"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"40%"}}></i>
-                    </span>
-                    {"40%"}
-                  </td>
-                  <td>
-                    <span className={"badge late"}>{"지연"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"12화 · 비 오는 오후"}</td>
-                  <td>{"선화"}</td>
-                  <td>{"11.19"}</td>
-                  <td>{"D-day"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"20%"}}></i>
-                    </span>
-                    {"20%"}
-                  </td>
-                  <td>
-                    <span className={"badge soon"}>{"마감 임박"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"13화 · 새로운 장면"}</td>
-                  <td>{"콘티"}</td>
-                  <td>{"11.25"}</td>
-                  <td>{"D-6"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"0%"}}></i>
-                    </span>
-                    {"0%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"14화 · 편지"}</td>
-                  <td>{"후보정"}</td>
-                  <td>{"11.27"}</td>
-                  <td>{"D-8"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"60%"}}></i>
-                    </span>
-                    {"60%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"15화 · 다시 만난 날"}</td>
-                  <td>{"편집"}</td>
-                  <td>{"11.29"}</td>
-                  <td>{"D-10"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"80%"}}></i>
-                    </span>
-                    {"80%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"10화 · 첫 만남"}</td>
-                  <td>{"편집"}</td>
-                  <td>{"미정"}</td>
-                  <td>{"—"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"100%"}}></i>
-                    </span>
-                    {"100%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"완료"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </main>
-      </div>
-      <div className={"modalshade"}>
-        <div className={"card modal "}>
-          <h2>{"회차 등록"}</h2>
-          <div className={"stack"}>
-            <label className={"field"}>
-              {"회차명"}
-              <input placeholder={"예: 16화 · 새로운 시작"} />
-            </label>
-            <b>{"작업 단계"}</b>
-            <div className={"row "}>
-              <button className={"soft"}>{"콘티"}</button>
-              <button className={""}>{"선화"}</button>
-              <button className={""}>{"채색"}</button>
-              <button className={""}>{"후보정"}</button>
-              <button className={""}>{"편집"}</button>
-            </div>
-            <label className={"field"}>
-              {"마감일 (선택)"}
-              <input placeholder={"YYYY.MM.DD"} />
-            </label>
-          </div>
-          <div className={"actions"}>
-            <button className={""}>{"취소"}</button>
-            <button className={"primary"}>{"등록"}</button>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+// AI작성: 등록과 수정에 동일한 입력 모달을 사용한다.
+export default function EpisodeCreate({ episode, onSave, onClose, saving }) {
+  if (!onSave) return <Episodes initialMode="create" />;
+  return <EpisodeForm episode={episode} onSave={onSave} onClose={onClose} saving={saving} />;
+}
+
+// AI작성: 회차명·단계·선택 마감일을 검증하고 저장한다.
+function EpisodeForm({ episode, onSave, onClose, saving }) {
+  const [label, setLabel] = useState(episode?.episodeLabel || "");
+  const [stage, setStage] = useState(episode?.stage || "콘티");
+  const [date, setDate] = useState(episode?.dueDate || "");
+  const [error, setError] = useState("");
+  async function submit(event) {
+    event.preventDefault(); setError("");
+    if (!label.trim() || label.length > 50) { setError("회차명은 1~50자로 입력해 주세요."); return; }
+    try { await onSave({ episodeLabel: label.trim(), stage, dueDate: date || null }); }
+    catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "저장하지 못했습니다. 다시 시도해 주세요."); }
+  }
+  return <div className="modalshade"><form className="card modal" onSubmit={submit}><h2>{episode ? "회차 수정" : "회차 등록"}</h2><div className="stack">
+    <label className="field">회차명<input value={label} maxLength={50} onChange={e => setLabel(e.target.value)} required /></label>
+    {error && <p role="alert">{error}</p>}
+    <label className="field">작업 단계<select value={stage} onChange={e => setStage(e.target.value)}>{["콘티", "선화", "채색", "후보정", "편집"].map(s => <option key={s}>{s}</option>)}</select></label>
+    <label className="field">마감일(선택)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
+  </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }

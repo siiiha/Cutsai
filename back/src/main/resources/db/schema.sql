@@ -20,14 +20,16 @@ CREATE TABLE IF NOT EXISTS member (
 CREATE TABLE IF NOT EXISTS episode_schedule (
                                                 episode_id BIGINT NOT NULL AUTO_INCREMENT,
                                                 member_id BIGINT NOT NULL,
-                                                episode_label VARCHAR(100) NOT NULL,
-    stage VARCHAR(30) NOT NULL,
-    due_date DATE NOT NULL,
+                                                episode_label VARCHAR(50) NOT NULL,
+    stage VARCHAR(20) NOT NULL,
+    due_date DATE NULL,
     completed_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (episode_id),
+    UNIQUE KEY uk_episode_member_label (member_id, episode_label),
+    KEY idx_episode_member_completion_due (member_id, completed_at, due_date),
     KEY idx_episode_schedule_member_id (member_id),
     CONSTRAINT fk_episode_schedule_member_cascade
     /* AI작성: 회원 탈퇴 시 소유한 회차 일정도 함께 삭제한다. */

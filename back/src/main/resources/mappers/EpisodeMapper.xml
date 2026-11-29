@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.siha.cutsai.episode.mapper.EpisodeMapper">
+    <!-- AI작성: 모든 조회와 변경에 인증된 회원 번호를 포함한다. -->
+    <sql id="columns">episode_id AS episodeId, member_id AS memberId, episode_label AS episodeLabel, stage, due_date AS dueDate, (completed_at IS NOT NULL) AS completed</sql>
+    <select id="findAll" resultType="com.siha.cutsai.episode.mapper.EpisodeMapper$EpisodeRow">
+        SELECT <include refid="columns"/> FROM episode_schedule WHERE member_id = #{memberId} ORDER BY episode_id DESC
+    </select>
+    <select id="find" resultType="com.siha.cutsai.episode.mapper.EpisodeMapper$EpisodeRow">
+        SELECT <include refid="columns"/> FROM episode_schedule WHERE member_id = #{memberId} AND episode_id = #{id}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="episodeId">
+        INSERT INTO episode_schedule (member_id, episode_label, stage, due_date, completed_at)
+        VALUES (#{memberId}, #{episodeLabel}, #{stage}, #{dueDate,jdbcType=DATE}, NULL)
+    </insert>
+    <update id="update">
+        UPDATE episode_schedule SET episode_label = #{label}, stage = #{stage}, due_date = #{dueDate,jdbcType=DATE}
+        WHERE member_id = #{memberId} AND episode_id = #{id}
+    </update>
+    <update id="complete">
+        UPDATE episode_schedule SET completed_at = CASE WHEN #{completed} THEN COALESCE(completed_at, UTC_TIMESTAMP()) ELSE NULL END WHERE member_id = #{memberId} AND episode_id = #{id}
+    </update>
+    <delete id="delete">DELETE FROM episode_schedule WHERE member_id = #{memberId} AND episode_id = #{id}</delete>
+</mapper>
