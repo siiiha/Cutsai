@@ -4,7 +4,10 @@ import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.EpisodeMapper;
 import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.time.format.DateTimeParseException;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import org.springframework.dao.DuplicateKeyException;
@@ -21,6 +24,18 @@ public class EpisodeServiceImpl implements EpisodeService {
 
     /** AI작성: 현재 회원의 목록만 반환한다. */
     public List<EpisodeResponse> list(long memberId) { return mapper.findAll(memberId).stream().map(this::response).toList(); }
+    /** AI작성: 완료 여부와 마감일을 이용해 집계하고 마감일 없는 회차는 뒤에 둔다. */
+    public DashboardResponse dashboard(long memberId) {
+        List<EpisodeResponse> items = list(memberId);
+        LocalDate today = LocalDate.now(ZoneId.of("Asia/Seoul"));
+        List<DashboardEpisode> upcoming = items.stream()
+                .sorted(Comparator.comparing(EpisodeResponse::dueDate, Comparator.nullsLast(Comparator.naturalOrder())))
+                .map(item -> new DashboardEpisode(item.episodeId(), item.episodeLabel(), item.dueDate(),
+                        item.dueDate() == null ? null : ChronoUnit.DAYS.between(today, item.dueDate()),
+                        item.stage(), item.progress(), item.isCompleted())).toList();
+        long completed = items.stream().filter(EpisodeResponse::isCompleted).count();
+        return new DashboardResponse(items.size(), items.size() - completed, completed, upcoming);
+    }
     /** AI작성: 기본 단계와 회원별 중복 제약을 적용한다. */
     @Transactional
     public EpisodeResponse create(long memberId, String label, String stage, LocalDate dueDate) {
