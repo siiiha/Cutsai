@@ -1,6 +1,8 @@
 @import url("https://jsdelivr.net");
 
 *{box-sizing:border-box}
+/* AI작성: 메뉴마다 세로 스크롤바 유무가 달라도 콘텐츠의 좌우 위치를 유지한다. */
+html{scrollbar-gutter:stable}
 body {
   margin: 0;
   background: #f5f6f2;
