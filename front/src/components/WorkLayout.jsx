@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { logout } from "../api/authApi.js";
+import { useAuthStore } from "../stores/useAuthStore.js";
 
 const navigation = [
   { to: "/dashboard", icon: "⌂", label: "대시보드" },
@@ -13,6 +14,7 @@ const navigation = [
 // AI작성: 보호 화면의 공통 상단 메뉴와 중첩 라우트 콘텐츠를 표시한다.
 export default function WorkLayout() {
   const navigate = useNavigate();
+  const accessToken = useAuthStore((state) => state.accessToken);
 
   // AI작성: 로그아웃 API를 호출한 뒤 랜딩 페이지로 이동한다.
   async function signOut() {
@@ -21,5 +23,5 @@ export default function WorkLayout() {
     navigate("/", { replace: true });
   }
 
-  return <><header className="side"><div className="brand"><span className="mark">✦</span>Cutsai</div><nav aria-label="작업실 메뉴">{navigation.map(({ to, icon, label }) => <NavLink key={to} to={to}><i aria-hidden="true">{icon}</i>{label}</NavLink>)}</nav><button type="button" className="logout" onClick={signOut}>로그아웃</button></header><Outlet /></>;
+  return <><header className="side"><div className="brand"><span className="mark">✦</span>Cutsai</div><nav aria-label="작업실 메뉴">{navigation.map(({ to, icon, label }) => <NavLink key={to} to={to}><i aria-hidden="true">{icon}</i>{label}</NavLink>)}</nav>{accessToken ? <button type="button" className="logout" onClick={signOut}>로그아웃</button> : <button type="button" className="logout" onClick={() => navigate("/login")}>로그인</button>}</header><Outlet /></>;
 }
