@@ -34,7 +34,8 @@ button{font-weight:bold;white-space:nowrap}
 .side{min-height:68px;background:#fff;border-bottom:1px solid #E0E7E2;display:flex;align-items:center;gap:24px;padding:10px max(24px,calc((100vw - 1400px)/2));color:#151A17}
 .side .brand{white-space:nowrap}.side nav{display:flex;align-items:center;gap:4px;flex:1;overflow-x:auto}.side nav a{padding:10px 12px;border-radius:8px;color:#58635D;text-decoration:none;white-space:nowrap;font-weight:700}.side nav a.active{background:#E8F9EF;color:#006B3A}.side i{font-style:normal;margin-right:8px}.side .logout{flex-shrink:0;color:#58635D}
 .workspace{min-height:calc(100vh - 68px);display:grid;place-items:start center;padding:28px 32px 40px}
-.main{width:min(100%,1400px)}
+/* AI작성: 작업 화면의 콘텐츠 너비를 회차 관리와 동일하게 유지한다. */
+.main{width:min(100%,1120px)}
 .head{margin-bottom:25px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
 .stat b{display:block;font-size:26px;margin-top:8px}
@@ -80,7 +81,7 @@ input{width:100%;min-width:0}
 .thumb b{font-size:49px;transform:rotate(var(--a));color:var(--c)}
 .gallery p{font-weight:bold;margin:6px 0}
 .gallery button{height:30px;padding:0 6px;font-size:11px}
-.setting{width:760px;max-width:100%;margin:auto}
+.setting{width:100%;max-width:100%;margin:auto}
 .setting h2{margin-bottom:8px}
 .setting .row+.row{border-top:1px solid #E0E7E2;margin-top:10px;padding-top:10px}
 .drop{border:1px dashed #9cb9a9;background:#f5faf5;text-align:center;padding:34px 12px;border-radius:10px}
