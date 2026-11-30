@@ -24,6 +24,8 @@ export default function Episodes({ initialMode }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  // AI작성: 입력 중인 검색어와 실제 적용된 검색어를 구분한다.
+  const [searchInput, setSearchInput] = useState("");
   const [filter, setFilter] = useState("전체");
   const [modal, setModal] = useState(initialMode || "");
   const [selected, setSelected] = useState(location.state?.episode || null);
@@ -67,11 +69,12 @@ export default function Episodes({ initialMode }) {
   const shown = items.filter(item => item.episodeLabel.includes(search) && (filter === "전체" || item.stage === filter));
   return <div className="workspace" onClick={event => event.stopPropagation()}><main className="main">
     <div className="row spread"><header className="head"><h1>회차 관리</h1><p>작업 단계와 마감일을 관리하세요.</p></header><button className="primary" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 등록</button></div>
-    <div className="row"><input style={{ maxWidth: 250 }} value={search} onChange={e => setSearch(e.target.value)} placeholder="회차명 검색" />{["전체", ...stages].map(stage => <button key={stage} className={stage === filter ? "soft" : ""} onClick={() => setFilter(stage)}>{stage}</button>)}</div><br />
+    <div className="row"><input style={{ maxWidth: 250 }} value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") setSearch(searchInput.trim()); }} placeholder="회차명 검색" /><button onClick={() => setSearch(searchInput.trim())}>검색</button>{["전체", ...stages].map(stage => <button key={stage} className={stage === filter ? "soft" : ""} onClick={() => setFilter(stage)}>{stage}</button>)}</div><br />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {loading ? <p>불러오는 중입니다.</p> : <div className="card table"><table><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>진행률</th><th>상태</th><th>관리</th></tr></thead><tbody>
       {shown.map(item => <tr key={item.episodeId}><td>{item.episodeLabel}</td><td>{item.stage}</td><td>{item.dueDate || "마감일 미설정"}</td><td>{deadline(item).remaining}</td><td>{item.progress}%</td><td>{deadline(item).status} <button onClick={() => toggle(item)}>{item.isCompleted ? "완료 취소" : "완료하기"}</button></td><td><button onClick={() => { setSelected(item); setModal("create"); }}>수정</button><button onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td></tr>)}
-    </tbody></table>{shown.length === 0 && <p>{items.length ? "검색 결과가 없습니다." : "등록된 회차가 없습니다. 회차를 등록해 주세요."}</p>}</div>}
+    </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
+    {shown.length === 0 && <div style={{ textAlign: "center", padding: "56px 20px", color: "#6b7280" }}><p style={{ margin: 0, fontWeight: 600, color: "#374151" }}>{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p style={{ margin: "8px 0 0", fontSize: 14 }}>{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
