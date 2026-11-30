@@ -1,143 +1,175 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import client from "../api/client.js";
+import EpisodeCreate from "./EpisodeCreatePage.jsx";
+import EpisodeDelete from "./EpisodeDeletePage.jsx";
 
-export default function Episodes() {
-  return (
-    <>
+const stages = ["콘티", "선화", "채색", "후보정", "편집"];
 
-      <div className={"workspace"}>
-        <main className={"main"}>
-          <div className={"row spread"}>
-            <header className={"head"}>
-              <h1>{"회차 관리"}</h1>
-              <p>{"작업 단계와 마감일을 관리하세요."}</p>
-            </header>
-            <button className={"primary"}>{"＋ 회차 등록"}</button>
-          </div>
-          <div className={"row "}>
-            <input style={{"maxWidth":"250px"}} placeholder={"회차명 검색"} />
-            <button className={"soft"}>{"전체"}</button>
-            <button className={""}>{"콘티"}</button>
-            <button className={""}>{"선화"}</button>
-            <button className={""}>{"채색"}</button>
-            <button className={""}>{"후보정"}</button>
-            <button className={""}>{"편집"}</button>
-          </div>
-          <br />
-          <div className={"card table"}>
-            <table>
-              <thead>
-                <tr>
-                  <th>{"회차명"}</th>
-                  <th>{"작업 단계"}</th>
-                  <th>{"마감일"}</th>
-                  <th>{"남은 기간"}</th>
-                  <th>{"진행률"}</th>
-                  <th>{"상태"}</th>
-                  <th>{"관리"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{"11화 · 약속"}</td>
-                  <td>{"채색"}</td>
-                  <td>{"11.17"}</td>
-                  <td>{"D+2"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"40%"}}></i>
-                    </span>
-                    {"40%"}
-                  </td>
-                  <td>
-                    <span className={"badge late"}>{"지연"}</span>
-                  </td>
-                  <td>{"수정　"}<Link to="/episodes/delete" aria-label="회차 삭제 확인" style={{color:"inherit",textDecoration:"none"}}>⋯</Link></td>
-                </tr>
-                <tr>
-                  <td>{"12화 · 비 오는 오후"}</td>
-                  <td>{"선화"}</td>
-                  <td>{"11.19"}</td>
-                  <td>{"D-day"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"20%"}}></i>
-                    </span>
-                    {"20%"}
-                  </td>
-                  <td>
-                    <span className={"badge soon"}>{"마감 임박"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"13화 · 새로운 장면"}</td>
-                  <td>{"콘티"}</td>
-                  <td>{"11.25"}</td>
-                  <td>{"D-6"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"0%"}}></i>
-                    </span>
-                    {"0%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"14화 · 편지"}</td>
-                  <td>{"후보정"}</td>
-                  <td>{"11.27"}</td>
-                  <td>{"D-8"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"60%"}}></i>
-                    </span>
-                    {"60%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"15화 · 다시 만난 날"}</td>
-                  <td>{"편집"}</td>
-                  <td>{"11.29"}</td>
-                  <td>{"D-10"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"80%"}}></i>
-                    </span>
-                    {"80%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"진행 중"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-                <tr>
-                  <td>{"10화 · 첫 만남"}</td>
-                  <td>{"편집"}</td>
-                  <td>{"미정"}</td>
-                  <td>{"—"}</td>
-                  <td>
-                    <span className={"meter"}>
-                      <i style={{"width":"100%"}}></i>
-                    </span>
-                    {"100%"}
-                  </td>
-                  <td>
-                    <span className={"badge "}>{"완료"}</span>
-                  </td>
-                  <td>{"수정　⋯"}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </main>
-      </div>
-    </>
-  );
+// AI작성: 선택한 단계까지 완료 표시하고 다음 작업 단계로 진행한다.
+function StageProgress({ item, onChange }) {
+  const current = stages.indexOf(item.stage);
+  return <div role="group" aria-label={`${item.episodeLabel} 작업 단계`} style={{ display: "flex", minWidth: 240, maxWidth: 360, margin: "0 auto" }}>{stages.map((stage, index) => {
+    const done = item.isCompleted || index < current;
+    const selected = !item.isCompleted && index === current;
+    return <div key={stage} style={{ position: "relative", flex: 1, textAlign: "center" }}>{index > 0 && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: "50%", width: "100%", height: 2, background: done || selected ? "#00DC64" : "#E0E7E2" }} />}<button type="button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)} style={{ position: "relative", display: "inline-grid", placeItems: "center", width: 16, height: 16, padding: 0, border: `1.5px solid ${done || selected ? "#00B858" : "#B8C4BC"}`, borderRadius: "50%", background: done ? "#00B858" : "#fff", color: "white", fontSize: 10, lineHeight: 1, cursor: "pointer" }}>{done ? "✓" : ""}</button><span style={{ display: "block", marginTop: 3, color: selected ? "#006B3A" : "#58635D", fontSize: 11, fontWeight: selected ? 700 : 400, whiteSpace: "nowrap" }}>{stage}</span></div>;
+  })}</div>;
+}
+
+// AI작성: 마감일을 사용자의 현재 날짜와 비교해 남은 기간을 표시한다.
+function deadline(item) {
+  if (!item.dueDate) return { remaining: "—", status: item.isCompleted ? "완료" : "진행 중" };
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((Date.parse(`${item.dueDate}T00:00:00Z`) - today) / 86400000);
+  const remaining = diff === 0 ? "D-day" : diff > 0 ? `D-${diff}` : `D+${-diff}`;
+  return { remaining, status: item.isCompleted ? "완료" : diff < 0 ? "지연" : diff <= 2 ? "마감 임박" : "진행 중" };
+}
+
+// AI작성: 회원의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
+export default function Episodes({ initialMode }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  // AI작성: 입력 중인 검색어와 실제 적용된 검색어를 구분한다.
+  const [searchInput, setSearchInput] = useState("");
+  const [filter, setFilter] = useState("전체");
+  // AI작성: 완료 여부별 회차 목록을 선택한다.
+  const [statusFilter, setStatusFilter] = useState("전체");
+  // AI작성: 회차 목록을 한 페이지에 10개씩 표시한다.
+  const [page, setPage] = useState(1);
+  useEffect(() => { setPage(1); }, [search, filter, statusFilter]);
+  const [modal, setModal] = useState(initialMode || "");
+  const [selected, setSelected] = useState(location.state?.episode || null);
+  const [saving, setSaving] = useState(false);
+  // AI작성: 전체 완료 및 일괄 삭제 요청 중 중복 실행을 막는다.
+  const [bulkSaving, setBulkSaving] = useState(false);
+  // AI작성: 목록에서 수정 중인 회차명과 저장 상태를 관리한다. 입력란 높이는 표 행이 늘어나지 않도록 제한한다.
+  const [editingId, setEditingId] = useState(null);
+  const [editingLabel, setEditingLabel] = useState("");
+  const [labelSaving, setLabelSaving] = useState(false);
+  // AI??: ???? ?? ?? ???? ????.
+  const [editingDateId, setEditingDateId] = useState(null);
+  const [editingDate, setEditingDate] = useState("");
+  const [dateSaving, setDateSaving] = useState(false);
+
+  // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
+  async function load() {
+    setLoading(true); setError("");
+    try { setItems((await client.get("/episodes")).data.data.items); }
+    catch { setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); }
+    finally { setLoading(false); }
+  }
+  useEffect(() => { load(); }, []);
+
+  // AI작성: 저장 성공 후 목록을 새로 조회한다.
+  async function save(values) {
+    setSaving(true); setError("");
+    try {
+      if (selected) await client.patch(`/episodes/${selected.episodeId}`, values);
+      else await client.post("/episodes", values);
+      setModal(""); setSelected(null); await load();
+      if (initialMode) navigate("/episodes", { replace: true });
+    } catch (e) { throw e; }
+    finally { setSaving(false); }
+  }
+  // AI작성: 필터와 관계없이 전체 회차의 완료 상태를 일괄 변경한다.
+  async function toggleAll() {
+    const target = !items.every(item => item.isCompleted);
+    const targets = items.filter(item => !!item.isCompleted !== target);
+    setBulkSaving(true); setError("");
+    let failed = 0;
+    for (const item of targets) {
+      try { await client.patch(`/episodes/${item.episodeId}/completion`, { isCompleted: target }); }
+      catch { failed += 1; }
+    }
+    await load();
+    if (failed) setError(`${failed}개 회차의 완료 상태를 변경하지 못했습니다. 다시 시도해 주세요.`);
+    setBulkSaving(false);
+  }
+  // AI작성: 사용자가 확인한 완료 회차만 일괄 삭제한다.
+  async function removeCompleted() {
+    const targets = items.filter(item => item.isCompleted);
+    if (!targets.length || !window.confirm(`완료된 회차 ${targets.length}개를 모두 삭제하시겠습니까?`)) return;
+    setBulkSaving(true); setError("");
+    let failed = 0;
+    for (const item of targets) {
+      try { await client.delete(`/episodes/${item.episodeId}`); }
+      catch { failed += 1; }
+    }
+    await load();
+    if (failed) setError(`${failed}개 회차를 삭제하지 못했습니다. 다시 시도해 주세요.`);
+    setBulkSaving(false);
+  }
+  // AI작성: 선택한 단계 다음을 현재 작업으로 저장하고 편집 완료 시 회차를 완료한다.
+  async function changeStage(item, index) {
+    const finished = index === stages.length - 1;
+    const stage = finished ? stages[index] : stages[index + 1];
+    if (stage === item.stage && !!item.isCompleted === finished) return;
+    try {
+      if (stage !== item.stage) await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
+      if (!!item.isCompleted !== finished) await client.patch(`/episodes/${item.episodeId}/completion`, { isCompleted: finished });
+      await load();
+    } catch { await load(); setError("작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
+  }
+  // AI작성: 회차명을 검증한 뒤 기존 수정 API로 저장한다.
+  async function saveLabel(item) {
+    const label = editingLabel.trim();
+    if (!label || label.length > 30) { setError("회차명은 1~30자로 입력해 주세요."); return; }
+    if (label === item.episodeLabel) { setEditingId(null); return; }
+    setLabelSaving(true); setError("");
+    try { await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
+    catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
+    finally { setLabelSaving(false); }
+  }
+  // AI작성: 선택한 마감일을 저장하고 목록을 갱신한다.
+  async function saveDate(item, date) {
+    setDateSaving(true); setError("");
+    try { await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
+    catch { setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
+    finally { setDateSaving(false); }
+  }
+  // AI작성: 사용자가 확인한 회차만 삭제한다.
+  async function remove() {
+    if (!selected) return;
+    setSaving(true);
+    try { await client.delete(`/episodes/${selected.episodeId}`); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
+    catch { setError("회차를 삭제하지 못했습니다. 다시 시도해 주세요."); }
+    finally { setSaving(false); }
+  }
+  // AI작성: 등록 또는 삭제 모달을 닫는다.
+  function close() { setModal(""); setSelected(null); if (initialMode) navigate("/episodes"); }
+  // AI작성: 미완료 회차를 먼저 표시하고 각 그룹을 등록 순서대로 정렬한다.
+  const shown = items.filter(item => item.episodeLabel.includes(search) && (filter === "전체" || item.stage === filter) && (statusFilter === "전체" || (statusFilter === "완료" ? item.isCompleted : !item.isCompleted)))
+    .sort((a, b) => Number(!!a.isCompleted) - Number(!!b.isCompleted) || Number(a.episodeId) - Number(b.episodeId));
+  const totalPages = Math.max(1, Math.ceil(shown.length / 10));
+  const currentPage = Math.min(page, totalPages);
+  const pageItems = shown.slice((currentPage - 1) * 10, currentPage * 10);
+  const completedCount = items.filter(item => item.isCompleted).length;
+  // AI작성: 페이지 번호를 다섯 개씩 묶어 이전·다음 묶음으로 이동한다.
+  const firstPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
+  useEffect(() => { setPage(currentPage); }, [currentPage]);
+  // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
+  return <div className="workspace" onClick={event => event.stopPropagation()}><main className="main" style={{ maxWidth: 1120 }}>
+    <div className="row spread" style={{ alignItems: "center", marginBottom: 24, gap: 16 }}><header className="head" style={{ marginBottom: 0 }}><h1>회차 관리</h1><p>작업 단계와 마감일을 관리하세요.</p></header><button className="primary" style={{ height: 44, padding: "0 20px" }} onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
+    {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
+    <div className="row" style={{ flexWrap: "wrap", marginBottom: 20, gap: 10 }}><div role="group" aria-label="완료 상태 필터" style={{ display: "flex", padding: 3, border: "1px solid #E0E7E2", borderRadius: 10, background: "#F5F7F5" }}>{["전체", "작업 중", "완료"].map(status => <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)} style={{ minWidth: 82, height: 34, border: 0, borderRadius: 7, background: statusFilter === status ? "#C8FAD8" : "transparent", color: statusFilter === status ? "#006B3A" : "#58635D" }}>{status}</button>)}</div><form onSubmit={e => { e.preventDefault(); setSearch(searchInput.trim()); }} className="row" style={{ gap: 6 }}><input aria-label="회차명 검색" style={{ width: 230, maxWidth: "100%", borderRadius: 20 }} value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="회차 검색" /><button type="submit">검색</button></form><select aria-label="작업 단계 필터" value={filter} onChange={e => setFilter(e.target.value)} style={{ height: 38, border: "1px solid #E0E7E2", borderRadius: 8, padding: "0 10px", background: "white", color: "#58635D", font: "inherit" }}><option value="전체">모든 단계</option>{stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}</select><div className="row" style={{ marginLeft: "auto", flexWrap: "wrap" }}><button type="button" onClick={toggleAll} disabled={bulkSaving || loading || !items.length}>{items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}</button><button type="button" onClick={removeCompleted} disabled={bulkSaving || loading || !items.some(item => item.isCompleted)} style={{ color: "#A6253B", borderColor: "#E0E7E2", background: "#FFE8EB" }}>완료 회차 삭제 ({completedCount})</button></div></div>
+    {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
+    {/* AI작성: 회차 목록 행의 상하 여백을 줄여 간결하게 표시한다. */}
+    <style>{`.episode-list-table tbody td { padding-top: 8px; padding-bottom: 8px; } .episode-list-table th:nth-child(4), .episode-list-table td:nth-child(4), .episode-list-table th:nth-child(5), .episode-list-table td:nth-child(5), .episode-list-table th:nth-child(7), .episode-list-table td:nth-child(7), .episode-list-table th:nth-child(8), .episode-list-table td:nth-child(8) { text-align: center; vertical-align: middle; } .episode-editable { cursor: pointer; position: relative; } .episode-editable::after { content: "✎"; position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); color: #006B3A; opacity: 0; transition: opacity 0.15s; } .episode-editable:hover::after { opacity: 1; } .episode-scroll-hint { display: none; } @media (max-width: 1100px) { .episode-scroll-hint { display: block; } }`}</style>
+    {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
+    <p className="episode-scroll-hint" style={{ fontSize: 12, textAlign: "right", margin: "0 0 8px" }}>표를 좌우로 스크롤해 더 보기 ↔</p>
+    {loading ? <p>불러오는 중입니다.</p> : <div className="card table" style={{ overflowX: "auto" }}><table className="episode-list-table" style={{ textAlign: "center", tableLayout: "fixed", minWidth: 1000 }}><colgroup><col style={{ width: "25%" }} /><col style={{ width: "37%" }} /><col style={{ width: "14%" }} /><col style={{ width: "12%" }} /><col style={{ width: "12%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>관리</th></tr></thead><tbody>
+      {/* AI작성: 진행률과 상태를 시각적으로 구분하고 관리 동작을 메뉴에 모은다. */}
+      {pageItems.map(item => { return <tr key={item.episodeId} style={item.isCompleted ? { background: "#f1f3f1", color: "#849088" } : undefined}><td><div style={{ display: "flex", alignItems: "center", justifyContent: "center", minWidth: 0, whiteSpace: "nowrap" }}>{editingId === item.episodeId ? <input autoFocus style={{ width: "100%", height: 30, padding: "0 4px", textAlign: "center" }} aria-label="회차명 수정" value={editingLabel} maxLength={30} disabled={labelSaving} onChange={e => setEditingLabel(e.target.value)} onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter") saveLabel(item); if (e.key === "Escape") { setEditingId(null); setError(""); } }} onBlur={() => { if (!labelSaving) saveLabel(item); }} /> : <span className="episode-editable" style={{ display: "inline-block", maxWidth: "calc(100% - 20px)", whiteSpace: "nowrap", textDecoration: item.isCompleted ? "line-through" : "none", textDecorationColor: "#a8b2ab" }} title={`${item.episodeLabel} - 더블클릭하여 수정`} onDoubleClick={() => { setEditingId(item.episodeId); setEditingLabel(item.episodeLabel); setError(""); }}><span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis" }}>{item.episodeLabel}</span></span>}</div></td><td><StageProgress item={item} onChange={changeStage} /></td><td>{editingDateId === item.episodeId ? <input autoFocus type="date" aria-label="마감일 수정" value={editingDate} disabled={dateSaving} onChange={e => { setEditingDate(e.target.value); saveDate(item, e.target.value); }} onBlur={() => { if (!dateSaving) setEditingDateId(null); }} onKeyDown={e => { if (e.key === "Escape") setEditingDateId(null); }} style={{ width: "100%", minWidth: 0, padding: 2, height: 30, fontSize: 12 }} /> : <span className="episode-editable" title="더블클릭하여 마감일 수정" onDoubleClick={() => { setEditingDate(item.dueDate || ""); setEditingDateId(item.episodeId); }} style={{ cursor: "pointer" }}>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</span>}</td><td>{deadline(item).remaining}</td><td><button type="button" style={{ height: 30, padding: "0 12px", border: "1px solid #E0E7E2", borderRadius: 16, background: "#FFE8EB", color: "#A6253B", fontSize: 12, fontWeight: 600, cursor: "pointer" }} onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td></tr>; })}
+    </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
+    {shown.length === 0 && <div style={{ textAlign: "center", padding: "56px 20px", color: "#58635D" }}><p style={{ margin: 0, fontWeight: 600, color: "#151A17" }}>{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p style={{ margin: "8px 0 0", fontSize: 14 }}>{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
+    {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
+    {!loading && totalPages > 1 && <nav aria-label="회차 목록 페이지" className="row" style={{ justifyContent: "center", marginTop: 20, gap: 4, flexWrap: "wrap" }}><button type="button" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => setPage(firstPage - 5)} style={{ border: 0, background: "transparent", color: firstPage === 1 ? "#bbc5bd" : "#58635D", cursor: firstPage === 1 ? "not-allowed" : "pointer", marginRight: 8 }}>‹ 이전</button>{Array.from({ length: Math.min(5, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={number === currentPage ? "primary" : ""} aria-current={number === currentPage ? "page" : undefined} onClick={() => setPage(number)} style={{ minWidth: 38, padding: "0 10px" }}>{number}</button>)}<button type="button" aria-label="다음 페이지 묶음" disabled={firstPage + 5 > totalPages} onClick={() => setPage(firstPage + 5)} style={{ border: 0, background: "transparent", color: firstPage + 5 > totalPages ? "#bbc5bd" : "#58635D", cursor: firstPage + 5 > totalPages ? "not-allowed" : "pointer", marginLeft: 8 }}>다음 ›</button></nav>}
+    {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
+    {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
+  </main></div>;
 }

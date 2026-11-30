@@ -89,17 +89,18 @@ class AccountServiceImplTest {
         verifyNoInteractions(tokens, verifications);
     }
 
-    /** AI작성: 탈퇴가 승인되면 인증 기록과 관련 데이터를 회원보다 먼저 삭제한다. */
+    /** AI작성: 탈퇴 요청은 유예 상태로 전환하고 토큰을 폐기하며 관련 데이터는 보존한다. */
     @Test
-    void deletesRelatedRecordsBeforeMember() {
+    void marksWithdrawalAndRevokesTokens() {
         when(encoder.matches("current-password", "stored-hash")).thenReturn(true);
-        when(members.deleteMember(1L)).thenReturn(1);
+        when(members.markWithdrawn(eq(1L), any())).thenReturn(1);
         service.withdraw(1L, "current-password");
-        var order = inOrder(verifications, members, tokens);
+        var order = inOrder(members, tokens);
         order.verify(members).findAccountForUpdate(1L);
-        order.verify(verifications).deleteByEmail("writer@example.com");
-        order.verify(members).deleteEpisodeSchedules(1L);
-        order.verify(tokens).deleteByMemberId(1L);
-        order.verify(members).deleteMember(1L);
+        order.verify(members).markWithdrawn(eq(1L), any());
+        order.verify(tokens).revokeAllForMember(eq(1L), any());
+        verify(members, never()).deleteEpisodeSchedules(anyLong());
+        verify(members, never()).deleteMember(anyLong());
+        verifyNoInteractions(verifications);
     }
 }

@@ -10,7 +10,7 @@ const navigation = [
   { to: "/settings", icon: "⚙", label: "설정" },
 ];
 
-// AI작성: 보호 화면의 공통 사이드바와 중첩 라우트 콘텐츠를 표시한다.
+// AI작성: 보호 화면의 공통 상단 메뉴와 중첩 라우트 콘텐츠를 표시한다.
 export default function WorkLayout() {
   const navigate = useNavigate();
 
@@ -21,5 +21,5 @@ export default function WorkLayout() {
     navigate("/", { replace: true });
   }
 
-  return <><aside className="side"><div className="brand"><span className="mark">✦</span>Cutsai</div><nav>{navigation.map(({ to, icon, label }) => <NavLink key={to} to={to}><i>{icon}</i>{label}</NavLink>)}</nav><button type="button" className="logout" onClick={signOut}>로그아웃</button></aside><Outlet /></>;
+  return <><header className="side"><div className="brand"><span className="mark">✦</span>Cutsai</div><nav aria-label="작업실 메뉴">{navigation.map(({ to, icon, label }) => <NavLink key={to} to={to}><i aria-hidden="true">{icon}</i>{label}</NavLink>)}</nav><button type="button" className="logout" onClick={signOut}>로그아웃</button></header><Outlet /></>;
 }
