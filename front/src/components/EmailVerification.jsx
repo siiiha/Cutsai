@@ -139,7 +139,7 @@ export default function EmailVerification({ purpose, onChange }) {
       </div>
       {/* AI작성: 회원가입에서는 안내와 오류를 같은 위치에 표시하고 발송 중에도 유지한다. */}
       {purpose === "SIGNUP" ? (
-        <small role="status" style={{ color: messageKind === "error" ? "#a53437" : "#215840" }}>
+        <small role="status" style={{ color: messageKind === "error" ? "#A6253B" : "#006B3A" }}>
           {message}{sent && !verified && remaining > 0 ? ` (남은 시간 ${minutes}:${seconds})` : ""}
         </small>
       ) : (

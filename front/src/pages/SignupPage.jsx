@@ -123,7 +123,7 @@ export default function Signup() {
               onBlur={() => setNicknameTouched(true)} aria-invalid={Boolean(nicknameError)} required />
           </label>
           {/* AI작성: 안내문은 이메일 안내와 같은 작은 글자 크기로 표시한다. */}
-          {nicknameError && <small role="alert" style={{ color: "#a53437" }}>{nicknameError}</small>}
+          {nicknameError && <small role="alert" style={{ color: "#A6253B" }}>{nicknameError}</small>}
           <label className="field">
             비밀번호
             <PasswordInput placeholder="영문, 숫자, 특수문자 각각 포함하여 8~16자로 입력"
@@ -131,7 +131,7 @@ export default function Signup() {
               aria-invalid={Boolean(passwordError)} autoComplete="new-password" required />
           </label>
           {/* AI작성: 비밀번호 검증과 가입 오류를 주의 색상으로 표시한다. */}
-          {passwordError && <small role="alert" style={{ color: "#a53437" }}>{passwordError}</small>}
+          {passwordError && <small role="alert" style={{ color: "#A6253B" }}>{passwordError}</small>}
           <label className="field">
             비밀번호 확인
             <PasswordInput placeholder="비밀번호 다시 입력" value={passwordConfirm}
@@ -139,8 +139,8 @@ export default function Signup() {
               aria-invalid={Boolean(passwordConfirmError)} autoComplete="new-password" required />
           </label>
           {/* AI작성: 확인 비밀번호가 다르면 입력란 아래에 오류를 표시한다. */}
-          {passwordConfirmError && <small role="alert" style={{ color: "#a53437" }}>{passwordConfirmError}</small>}
-          {error && <small role="alert" style={{ color: "#a53437" }}>{error}</small>}
+          {passwordConfirmError && <small role="alert" style={{ color: "#A6253B" }}>{passwordConfirmError}</small>}
+          {error && <small role="alert" style={{ color: "#A6253B" }}>{error}</small>}
           {/* AI작성: 시안의 공통 클릭 전환을 막아 요청 성공 전에는 완료 화면으로 이동하지 않는다. */}
           <button className="primary" type="submit" disabled={!verification.verified || submitting}
             onClick={(event) => event.stopPropagation()}>
