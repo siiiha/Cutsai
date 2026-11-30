@@ -166,8 +166,8 @@ export default function Episodes({ initialMode }) {
   // AI작성: 페이지 번호를 다섯 개씩 묶어 이전·다음 묶음으로 이동한다.
   const firstPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
-  // AI작성: 10개 행을 기준으로 화면 높이를 확보해 회차 수가 달라져도 제목 위치를 유지한다.
-  return <div className="workspace" style={{ paddingTop: 64 }} onClick={event => event.stopPropagation()}><main className="main" style={{ minHeight: 760, position: "relative", top: 20 }}>
+  // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
+  return <div className="workspace" onClick={event => event.stopPropagation()}><main className="main">
     <div className="row spread"><header className="head"><h1>회차 관리</h1><p>작업 단계와 마감일을 관리하세요.</p></header><button className="primary" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 등록</button></div>
     {/* AI작성: 검색, 단계 필터와 전체 회차 관리 버튼을 한 줄에 배치한다. */}
     <div className="row" style={{ flexWrap: "wrap", marginBottom: 20 }}><input style={{ maxWidth: 250 }} value={searchInput} onChange={e => setSearchInput(e.target.value)} onKeyDown={e => { if (e.key === "Enter") setSearch(searchInput.trim()); }} placeholder="회차명 검색" /><button className="primary" onClick={() => setSearch(searchInput.trim())}>검색</button><span aria-hidden="true" style={{ alignSelf: "center", width: 1, height: 24, backgroundColor: "#d5dfd8", margin: "0 6px" }} />{["전체", ...stages].map(stage => <button key={stage} className={stage === filter ? "soft" : ""} onClick={() => setFilter(stage)}>{stage}</button>)}<span aria-hidden="true" style={{ alignSelf: "center", width: 1, height: 24, backgroundColor: "#d5dfd8", margin: "0 6px 0 auto" }} /><button type="button" onClick={toggleAll} disabled={bulkSaving || loading || !items.length}>{items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}</button><button type="button" onClick={removeCompleted} disabled={bulkSaving || loading || !items.some(item => item.isCompleted)} style={{ color: "#ad5a56", borderColor: "#efd9d7", background: "#fff8f7" }}>완료 회차 삭제 ({completedCount})</button></div>
