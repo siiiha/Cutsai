@@ -6,6 +6,7 @@ import NotFound from "./pages/NotFoundPage.jsx";
 import { screens } from "./screens.js";
 import { restoreSession } from "./api/authApi.js";
 import { useAuthStore } from "./stores/useAuthStore.js";
+import { ManuscriptProvider } from "./pages/ManuscriptUploadPage.jsx";
 import "./styles/styles.css";
 
 const workScreenIds = new Set([
@@ -18,8 +19,6 @@ const workScreenIds = new Set([
   "EpisodeDelete",
   "Dialogue",
   "DialogueConsent",
-  "ManuscriptUpload",
-  "ManuscriptPreview",
   "DialogueResults",
   "SoundEffects",
 ]);
@@ -39,8 +38,6 @@ const transitions = {
   14: { "로그인": 4, "회원가입": 2, "시작하기 →": 2 },
   15: { "점검하기": 16 },
   16: { "취소": 15, "점검 시작": 19 },
-  17: { "모바일로 미리보기 →": 18 },
-  18: { "← 파일과 순서 수정": 17 },
   19: { "다시 점검": 15 }
 };
 
@@ -103,12 +100,17 @@ createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <Routes>
       <Route path="/" element={<HomeRoute />} />
+      <Route element={<ManuscriptProvider><WorkLayout /></ManuscriptProvider>}>
+        {screens.filter((screen) => ["ManuscriptUpload", "ManuscriptPreview"].includes(screen.id)).map((screen) => (
+          <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+        ))}
+      </Route>
       <Route element={<ProtectedRoute />}>
         {screens.filter((screen) => workScreenIds.has(screen.id)).map((screen) => (
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
         ))}
       </Route>
-      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id)).map((screen) => (
+      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview"].includes(screen.id)).map((screen) => (
         <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
       ))}
       <Route path="*" element={<NotFound />} />
