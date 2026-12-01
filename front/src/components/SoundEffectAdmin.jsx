@@ -3,7 +3,7 @@ import client from "../api/client.js";
 import { restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
-// AI작성: 관리자 확인과 소재 등록·수정·공개·삭제 상태를 공유한다.
+// AI작성: 관리자 확인과 소재 등록·수정·삭제 상태를 공유한다.
 export function useSoundEffectAdmin(onChanged) {
   const token = useAuthStore(state => state.accessToken);
   const initialized = useAuthStore(state => state.initialized);
@@ -35,7 +35,7 @@ export function useSoundEffectAdmin(onChanged) {
 
   // AI작성: 공개 화면에서도 기존 세션 복원을 한 번 시도한다.
   useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
-  // AI작성: 관리자 권한이 확인되면 비공개 소재와 분류를 조회한다.
+  // AI작성: 관리자 권한이 확인되면 소재와 분류를 조회한다.
   useEffect(() => {
     setCategories(null); setItems([]); setAuthorizedToken(null); setOpen(false); setEditing(null); setError("");
     if (!token) return;
@@ -48,7 +48,7 @@ export function useSoundEffectAdmin(onChanged) {
     return () => controller.abort();
   }, [token]);
 
-  // AI작성: 등록과 공개 상태 변경 후 관리자 목록과 공개 목록을 갱신한다.
+  // AI작성: 소재 변경 후 관리자 목록과 검색 목록을 갱신한다.
   async function refresh() { const response = await client.get("/admin/sound-effects"); setItems(response.data.map(({ item, tags }) => ({ ...item, tags }))); onChanged(); }
   // AI작성: PNG 소재를 등록 즉시 공개한다.
   async function create(event) {
@@ -66,13 +66,6 @@ export function useSoundEffectAdmin(onChanged) {
     catch { setError("등록하지 못했습니다. 파일과 입력 정보를 확인해 주세요."); }
     finally { setBusy(false); }
   }
-  // AI작성: 관리자가 선택한 소재의 공개 여부를 변경한다.
-  async function toggle(item) {
-    setBusy(true); setError("");
-    try { await client.patch(`/admin/sound-effects/${item.id}/visibility`, { isPublic: !item.isPublic }); try { await refresh(); } catch { setError("공개 상태는 변경됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
-    catch { setError("공개 상태를 변경하지 못했습니다."); }
-    finally { setBusy(false); }
-  }
   // AI작성: 사용자 확인 후 관리자 삭제 API를 호출한다.
   async function remove(item) {
     if (!window.confirm(`'${item.name}' 소재를 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
@@ -81,7 +74,7 @@ export function useSoundEffectAdmin(onChanged) {
     catch { setError("소재를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
-  // AI작성: 소재 정보를 수정하면 다시 비공개로 전환한다.
+  // AI작성: 소재 정보를 수정하고 검색 목록을 갱신한다.
   async function saveEdit(event) {
     event.preventDefault(); setBusy(true); setError("");
     const form = new FormData(event.currentTarget);
@@ -91,7 +84,7 @@ export function useSoundEffectAdmin(onChanged) {
     catch { setError("수정하지 못했습니다. 입력 정보를 확인해 주세요."); }
     finally { setBusy(false); }
   }
-  return { categories: authorizedToken === token ? categories : null, items: authorizedToken === token ? items : [], open, setOpen, error, setError, busy, editing, setEditing, registrationDialog, editingDialog, create, saveEdit, toggle, remove };
+  return { categories: authorizedToken === token ? categories : null, items: authorizedToken === token ? items : [], open, setOpen, error, setError, busy, editing, setEditing, registrationDialog, editingDialog, create, saveEdit, remove };
 }
 
 // AI작성: 관리자에게 등록 버튼과 등록·수정 모달을 제공한다.
@@ -116,7 +109,7 @@ export default function SoundEffectAdmin({ admin }) {
     </dialog>
     <dialog ref={editingDialog} aria-labelledby="sound-effect-edit-title" onClose={() => setEditing(null)} onCancel={event => { if (busy) event.preventDefault(); }} style={{ border: 0, padding: 0, background: "transparent", maxWidth: "calc(100vw - 32px)", maxHeight: "calc(100vh - 32px)" }}>
     {editing && <form key={editing.id} onSubmit={saveEdit} className="card modal stack" style={{ width: "min(430px, calc(100vw - 32px))" }}>
-      <h2 id="sound-effect-edit-title">소재 정보 수정</h2>{error && <p role="alert">{error}</p>}<p>수정 후에는 비공개로 바뀌며 다시 공개할 수 있습니다.</p>
+      <h2 id="sound-effect-edit-title">소재 정보 수정</h2>{error && <p role="alert">{error}</p>}
       <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={100} required /></label>
       <label>카테고리<select name="categoryId" defaultValue={editing.categoryId}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
       <label>태그 (쉼표로 구분)<input name="tags" defaultValue={editing.tags.join(", ")} /></label>
@@ -125,20 +118,4 @@ export default function SoundEffectAdmin({ admin }) {
     </form>}
     </dialog>
   </section>;
-}
-
-// AI작성: 관리자 권한으로 비공개 이미지를 불러오고 화면에서 제거하면 임시 URL을 해제한다.
-export function PrivateSoundEffectThumb({ item, onPreview }) {
-  const [url, setUrl] = useState(null);
-  const [error, setError] = useState(false);
-  useEffect(() => {
-    const controller = new AbortController();
-    let objectUrl;
-    client.get(`/admin/sound-effects/${item.id}/file`, { responseType: "blob", signal: controller.signal })
-      .then(response => { if (!controller.signal.aborted) { objectUrl = URL.createObjectURL(response.data); setUrl(objectUrl); } })
-      .catch(() => { if (!controller.signal.aborted) setError(true); });
-    return () => { controller.abort(); if (objectUrl) URL.revokeObjectURL(objectUrl); };
-  }, [item.id]);
-  if (!url) return <div className="sound-thumb">{error ? "이미지를 불러오지 못했습니다." : "이미지를 불러오는 중입니다."}</div>;
-  return <button type="button" className="sound-thumb-button" aria-label={`${item.name} 미리보기`} onClick={() => onPreview({ ...item, previewUrl: url })}><img className="sound-thumb" src={url} alt="" /></button>;
 }

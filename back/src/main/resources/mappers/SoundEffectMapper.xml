@@ -21,7 +21,6 @@
     </select>
     <select id="tags" resultType="string">SELECT tag FROM sound_effect_tag WHERE sound_effect_id = #{id} ORDER BY tag</select>
     <select id="publicStorageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} AND is_public = TRUE</select>
-    <select id="storageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id}</select>
     <!-- AI작성: 삭제와 동시에 다른 관리 작업이 일어나지 않도록 대상 행을 잠근다. -->
     <select id="storageKeyForUpdate" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} FOR UPDATE</select>
     <delete id="delete">DELETE FROM sound_effect WHERE sound_effect_id = #{id}</delete>
@@ -35,12 +34,11 @@
     <insert id="insertTag">INSERT INTO sound_effect_tag (sound_effect_id, tag) VALUES (#{id}, #{tag})</insert>
     <update id="update">
         UPDATE sound_effect SET category_id = #{categoryId}, name = #{name},
-        usage_terms = #{terms}, is_public = FALSE WHERE sound_effect_id = #{id}
+        usage_terms = #{terms} WHERE sound_effect_id = #{id}
     </update>
     <delete id="deleteTags">DELETE FROM sound_effect_tag WHERE sound_effect_id = #{id}</delete>
-    <update id="setPublic">UPDATE sound_effect SET is_public = #{isPublic} WHERE sound_effect_id = #{id}</update>
     <select id="adminList" resultType="com.siha.cutsai.soundeffect.SoundEffectMapper$AdminRow">
         SELECT s.sound_effect_id AS id, s.name, c.category_id, c.name AS category, s.is_public, s.creator, s.created_on, s.source, s.permission_basis, s.usage_terms
-        FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id ORDER BY s.sound_effect_id DESC
+        FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE s.is_public = TRUE ORDER BY s.sound_effect_id DESC
     </select>
 </mapper>

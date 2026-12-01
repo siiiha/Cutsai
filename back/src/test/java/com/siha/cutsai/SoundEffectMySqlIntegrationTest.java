@@ -137,6 +137,12 @@ class SoundEffectMySqlIntegrationTest {
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].item.name").value("테스트 충돌"))
                 .andExpect(jsonPath("$[0].item.isPublic").value(true))
                 .andExpect(jsonPath("$[0].tags[0]").value("강함"));
+        // AI작성: 다른 환경에 남아 있을 수 있는 기존 비공개 소재는 자동 공개하지 않는다.
+        jdbc.update("UPDATE sound_effect SET is_public = FALSE WHERE sound_effect_id = ?", id);
+        mvc.perform(get("/api/sound-effects")).andExpect(status().isOk()).andExpect(jsonPath("$.total").value(0));
+        mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        jdbc.update("UPDATE sound_effect SET is_public = TRUE WHERE sound_effect_id = ?", id);
         jdbc.update("UPDATE sound_effect SET creator = ?, source = ?, permission_basis = ? WHERE sound_effect_id = ?", "보존 제작자", "보존 출처", "보존 근거", id);
         mvc.perform(get("/api/sound-effects").param("q", "강함").param("category", "충격"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1));
@@ -146,15 +152,15 @@ class SoundEffectMySqlIntegrationTest {
         mvc.perform(patch("/api/admin/sound-effects/" + id).contentType("application/json")
                         .content("{\"categoryId\":2,\"name\":\"수정 충돌\",\"tags\":\"강함,전투\"}")
                         .header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
-        mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isNotFound());
-        mvc.perform(get("/api/admin/sound-effects/" + id + "/file")).andExpect(status().isUnauthorized());
-        mvc.perform(get("/api/admin/sound-effects/" + id + "/file").header("Authorization", "Bearer " + memberToken)).andExpect(status().isForbidden());
-        byte[] privateImage = mvc.perform(get("/api/admin/sound-effects/" + id + "/file").header("Authorization", "Bearer " + adminToken))
-                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
-        assertArrayEquals(bytes.toByteArray(), privateImage);
+        // AI작성: 수정 후에도 공개 목록과 원본 파일을 비회원이 사용할 수 있다.
+        mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isOk());
+        mvc.perform(get("/api/sound-effects").param("q", "수정 충돌"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1));
+        mvc.perform(patch("/api/admin/sound-effects/" + id + "/visibility").contentType("application/json")
+                .content("{\"isPublic\":false}").header("Authorization", "Bearer " + adminToken)).andExpect(status().isNotFound());
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].item.name").value("수정 충돌"))
-                .andExpect(jsonPath("$[0].item.isPublic").value(false));
+                .andExpect(jsonPath("$[0].item.isPublic").value(true));
         assertEquals("보존 제작자", jdbc.queryForObject("SELECT creator FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         assertEquals("보존 근거", jdbc.queryForObject("SELECT permission_basis FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         String storageKey = jdbc.queryForObject("SELECT storage_key FROM sound_effect WHERE sound_effect_id = ?", String.class, id);

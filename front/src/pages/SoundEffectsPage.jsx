@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import client from "../api/client.js";
-import SoundEffectAdmin, { useSoundEffectAdmin, PrivateSoundEffectThumb } from "../components/SoundEffectAdmin.jsx";
+import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 
 // AI작성: 비회원이 효과음 목록을 검색하고 파일을 미리보거나 다운로드한다.
 export default function SoundEffects() {
@@ -10,11 +10,6 @@ export default function SoundEffects() {
   const [status, setStatus] = useState("loading");
   const [preview, setPreview] = useState(null);
   const admin = useSoundEffectAdmin(() => { setPreview(null); setCriteria(current => ({ ...current })); });
-  const privateItems = admin.categories ? admin.items.filter(item => {
-    const keyword = criteria.q.trim().toLowerCase();
-    return !item.isPublic && (!criteria.category || item.category === criteria.category)
-      && (!keyword || item.name.toLowerCase().includes(keyword) || item.tags.some(tag => tag.toLowerCase().includes(keyword)));
-  }) : [];
 
   // AI작성: 조건이 바뀌면 공개 API를 호출하고 이전 요청의 늦은 응답은 무시한다.
   useEffect(() => {
@@ -55,16 +50,12 @@ export default function SoundEffects() {
     <nav className="row sound-search" aria-label="소재 분류">{["전체", "움직임", "충격", "감정", "일상"].map(category => <button key={category} type="button" className={(criteria.category || "전체") === category ? "primary" : ""} aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav><br />
     {status === "loading" && <p role="status">소재를 불러오는 중입니다.</p>}
     {status === "error" && <p role="alert">소재를 불러오지 못했습니다. <button onClick={() => setCriteria({ ...criteria })}>다시 시도</button></p>}
-    {status === "ready" && <><h2>{admin.categories ? "공개 검색 결과" : "검색 결과"} {result.total}개</h2>
-      {!result.items.length ? <p>{privateItems.length ? "공개 소재 검색 결과가 없습니다." : "검색 결과가 없습니다. 검색어나 분류를 바꾸거나 초기화해 보세요."}</p> : <div className="sound-grid">{result.items.map(item => { const managed = admin.categories && admin.items.find(entry => entry.id === item.id); return <article className="card sound-card" key={item.id}>
+    {status === "ready" && <><h2>검색 결과 {result.total}개</h2>
+      {!result.items.length ? <p>검색 결과가 없습니다. 검색어나 분류를 바꾸거나 초기화해 보세요.</p> : <div className="sound-grid">{result.items.map(item => { const managed = admin.categories && admin.items.find(entry => entry.id === item.id); return <article className="card sound-card" key={item.id}>
         <button type="button" className="sound-thumb-button" aria-label={`${item.name} 미리보기`} onClick={() => setPreview(item)}><img className="sound-thumb" src={item.previewUrl} alt="" /></button><p>{item.name}</p><p>{item.tags.join(", ")}</p>{item.usageTerms && <p>이용 조건: {item.usageTerms}</p>}
-        <div className="sound-actions"><button type="button" className="soft" onClick={() => download(item)}>다운로드</button>{managed && <><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(managed); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => admin.toggle(managed)}>비공개 전환</button><button type="button" disabled={admin.busy} onClick={() => admin.remove(managed)}>삭제</button></>}</div>
+        <div className="sound-actions"><button type="button" className="soft" onClick={() => download(item)}>다운로드</button>{managed && <><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(managed); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => admin.remove(managed)}>삭제</button></>}</div>
       </article>; })}</div>}
       <div className="row"><button disabled={criteria.page <= 1} onClick={() => setCriteria({ ...criteria, page: criteria.page - 1 })}>이전</button><span>{criteria.page} 페이지</span><button disabled={criteria.page * result.size >= result.total} onClick={() => setCriteria({ ...criteria, page: criteria.page + 1 })}>다음</button></div>
-      {privateItems.length > 0 && <><h2>비공개 소재 {privateItems.length}개</h2><div className="sound-grid">{privateItems.map(item => <article className="card sound-card" key={item.id}>
-        <PrivateSoundEffectThumb item={item} onPreview={setPreview} /><p>{item.name} · 비공개</p><p>{item.tags.join(", ")}</p>{item.usageTerms && <p>이용 조건: {item.usageTerms}</p>}
-        <div className="sound-actions"><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(item); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => admin.toggle(item)}>공개하기</button><button type="button" disabled={admin.busy} onClick={() => admin.remove(item)}>삭제</button></div>
-      </article>)}</div></>}
     </>}
     {preview && <div className="sound-dialog" role="dialog" aria-modal="true" aria-label={`${preview.name} 미리보기`}><div className="card"><h2>{preview.name}</h2><div className="sound-preview-image" tabIndex={0} aria-label="원본 크기 미리보기"><img src={preview.previewUrl} alt={preview.name} /></div><button onClick={() => setPreview(null)}>닫기</button></div></div>}
   </main></div>;

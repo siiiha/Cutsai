@@ -16,7 +16,6 @@ import java.nio.file.Path;
 import java.nio.file.Files;
 import org.junit.jupiter.api.io.TempDir;
 import tools.jackson.databind.ObjectMapper;
-import com.siha.cutsai.soundeffect.SoundEffectAdminController;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
@@ -66,8 +65,6 @@ class SoundEffectServiceTest {
     /** AI작성: 공개 상태 필드가 화면의 JSON 계약과 일치하는지 확인한다. */
     @Test void visibilityJsonUsesIsPublic() {
         var mapper = new ObjectMapper();
-        var value = mapper.readValue("{\"isPublic\":true}", SoundEffectAdminController.Visibility.class);
-        assertEquals(Boolean.TRUE, value.isPublic());
         var row = new SoundEffectMapper.AdminRow(1, "이름", 2, "충격", true, "제작자", LocalDate.of(2026, 12, 1), "출처", "근거", "조건");
         assertTrue(mapper.readTree(mapper.writeValueAsString(row)).get("isPublic").asBoolean());
     }

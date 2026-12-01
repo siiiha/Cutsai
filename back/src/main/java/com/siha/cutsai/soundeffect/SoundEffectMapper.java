@@ -17,8 +17,6 @@ public interface SoundEffectMapper {
     List<String> tags(@Param("id") long id);
     /** AI작성: 공개 소재의 저장 식별자를 조회한다. */
     String publicStorageKey(@Param("id") long id);
-    /** AI작성: 관리자 미리보기에 사용할 공개 또는 비공개 소재의 저장 키를 조회한다. */
-    String storageKey(@Param("id") long id);
     /** AI작성: 공개 여부와 관계없이 삭제 대상의 저장 키를 잠금 조회한다. */
     String storageKeyForUpdate(@Param("id") long id);
     /** AI작성: 잠금 조회한 소재를 삭제한다. */
@@ -34,14 +32,12 @@ public interface SoundEffectMapper {
     long lastId();
     /** AI작성: 소재에 태그를 추가한다. */
     int insertTag(@Param("id") long id, @Param("tag") String tag);
-    /** AI작성: 기존 소재 정보를 변경하고 다시 비공개 검토 상태로 돌린다. */
+    /** AI작성: 기존 소재 정보를 변경하되 공개 상태는 유지한다. */
     int update(@Param("id") long id, @Param("categoryId") long categoryId, @Param("name") String name,
                @Param("terms") String terms);
     /** AI작성: 소재 태그를 교체하기 전에 기존 태그를 삭제한다. */
     int deleteTags(@Param("id") long id);
-    /** AI작성: 관리자가 확인한 소재의 공개 상태를 바꾼다. */
-    int setPublic(@Param("id") long id, @Param("isPublic") boolean isPublic);
-    /** AI작성: 관리자가 비공개 항목을 포함한 소재를 확인한다. */
+    /** AI작성: 관리자가 공개된 소재를 확인한다. */
     List<AdminRow> adminList();
 
     record Row(long id, String name, String usageTerms) {}
