@@ -2,6 +2,7 @@ package com.siha.cutsai.soundeffect;
 
 import java.util.List;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.core.io.Resource;
 
 /** AI작성: 관리자의 소재 등록과 공개 상태 변경 계약이다. */
 public interface SoundEffectAdminService {
@@ -18,6 +19,8 @@ public interface SoundEffectAdminService {
     List<AdminItem> list();
     /** AI작성: 소재 등록에 사용할 분류를 조회한다. */
     List<SoundEffectMapper.Category> categories();
+    /** AI작성: 관리자가 비공개 소재를 포함해 이미지 파일을 확인한다. */
+    Resource file(long id);
     /** AI작성: 관리자 화면의 소재 정보와 태그를 함께 전달한다. */
     record AdminItem(SoundEffectMapper.AdminRow item, List<String> tags) {}
 }

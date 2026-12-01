@@ -7,6 +7,7 @@ import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import javax.imageio.ImageIO;
 import org.springframework.http.HttpStatus;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -122,4 +123,17 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
 
     /** AI작성: 등록 가능한 분류 목록을 반환한다. */
     @Override public List<SoundEffectMapper.Category> categories() { return mapper.categories(); }
+
+    /** AI작성: 관리자에게만 공개 여부와 관계없이 소재 이미지를 제공한다. */
+    @Override public Resource file(long id) {
+        String key = mapper.storageKey(id);
+        if (key == null) throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+        try {
+            Resource resource = storage.load(key);
+            if (!resource.exists() || !resource.isReadable()) throw new IOException("Missing file");
+            return resource;
+        } catch (IOException ex) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재 파일을 찾을 수 없습니다.");
+        }
+    }
 }

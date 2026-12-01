@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.http.HttpHeaders;
+import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +37,12 @@ public class SoundEffectAdminController {
     /** AI작성: 등록 화면에 사용할 분류 목록을 제공한다. */
     @GetMapping("/categories")
     public List<SoundEffectMapper.Category> categories() { return service.categories(); }
+
+    /** AI작성: 관리자만 비공개 소재의 원본 파일을 볼 수 있다. */
+    @GetMapping("/{id}/file")
+    public ResponseEntity<Resource> file(@PathVariable long id) {
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").contentType(MediaType.IMAGE_PNG).body(service.file(id));
+    }
 
     /** AI작성: PNG 소재를 등록 즉시 공개한다. */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

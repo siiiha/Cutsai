@@ -147,6 +147,11 @@ class SoundEffectMySqlIntegrationTest {
                         .content("{\"categoryId\":2,\"name\":\"수정 충돌\",\"tags\":\"강함,전투\"}")
                         .header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
         mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/admin/sound-effects/" + id + "/file")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/admin/sound-effects/" + id + "/file").header("Authorization", "Bearer " + memberToken)).andExpect(status().isForbidden());
+        byte[] privateImage = mvc.perform(get("/api/admin/sound-effects/" + id + "/file").header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
+        assertArrayEquals(bytes.toByteArray(), privateImage);
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].item.name").value("수정 충돌"))
                 .andExpect(jsonPath("$[0].item.isPublic").value(false));

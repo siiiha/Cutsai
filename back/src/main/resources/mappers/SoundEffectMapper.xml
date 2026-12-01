@@ -21,6 +21,7 @@
     </select>
     <select id="tags" resultType="string">SELECT tag FROM sound_effect_tag WHERE sound_effect_id = #{id} ORDER BY tag</select>
     <select id="publicStorageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} AND is_public = TRUE</select>
+    <select id="storageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id}</select>
     <!-- AI작성: 삭제와 동시에 다른 관리 작업이 일어나지 않도록 대상 행을 잠근다. -->
     <select id="storageKeyForUpdate" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} FOR UPDATE</select>
     <delete id="delete">DELETE FROM sound_effect WHERE sound_effect_id = #{id}</delete>
