@@ -28,9 +28,16 @@ export default function DictionaryPage() {
   // AI작성: 유형 필터와 표현·뜻·태그 검색을 현재 브라우저에서 함께 적용한다.
   const results = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
-    return entries.filter((entry) => {
+    return entries.flatMap((entry) => (entry.senses ?? []).map((sense) => ({
+      ...sense,
+      id: `${entry.id}-${sense.senseId}`,
+      expression: entry.rootExpression ?? entry.expression,
+      derivedForms: entry.derivedForms ?? [],
+      meaning: sense.description ?? sense.coreMeaning ?? entry.meaning ?? "",
+      tags: entry.tags ?? [],
+    }))).filter((entry) => {
       const typeMatches = type === "전체" || entry.type === type;
-      const searchable = [entry.expression, entry.meaning, ...(entry.tags ?? [])].join(" ").toLocaleLowerCase();
+      const searchable = [entry.expression, ...entry.derivedForms, entry.coreMeaning, entry.meaning, ...(entry.semanticPath ?? []), ...entry.tags].join(" ").toLocaleLowerCase();
       return typeMatches && (!normalized || searchable.includes(normalized));
     });
   }, [entries, query, type]);
@@ -49,6 +56,9 @@ export default function DictionaryPage() {
     {status === "ready" && results.length > 0 && <section className="stack" aria-live="polite">{results.map((entry) => <article className="card" key={entry.id}>
       <div className="row spread"><h2>{entry.expression}</h2><span className="badge">{entry.type}</span></div>
       <p>{entry.meaning}</p>
+      {entry.coreMeaning && <p><strong>핵심 뜻</strong> · {entry.coreMeaning}</p>}
+      {entry.derivedForms.length > 0 && <p><strong>활용형</strong> · {entry.derivedForms.join(", ")}</p>}
+      {entry.semanticPath?.length > 0 && <p><strong>분류</strong> · {entry.semanticPath.join(" › ")}</p>}
       {entry.example && <p><strong>예문</strong> · {entry.example}</p>}
       {entry.tags?.length > 0 && <p aria-label="태그">{entry.tags.map((tag) => <span className="bubble" key={tag} style={{ marginRight: 6 }}>#{tag}</span>)}</p>}
     </article>)}</section>}
