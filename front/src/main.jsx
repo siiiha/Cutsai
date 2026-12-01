@@ -100,7 +100,7 @@ createRoot(document.getElementById("root")).render(
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       <Route element={<ManuscriptProvider><WorkLayout /></ManuscriptProvider>}>
-        {screens.filter((screen) => ["ManuscriptUpload", "ManuscriptPreview", "SoundEffects"].includes(screen.id)).map((screen) => (
+        {screens.filter((screen) => ["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary"].includes(screen.id)).map((screen) => (
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
         ))}
       </Route>
@@ -109,7 +109,7 @@ createRoot(document.getElementById("root")).render(
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
         ))}
       </Route>
-      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview", "SoundEffects"].includes(screen.id)).map((screen) => (
+      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary"].includes(screen.id)).map((screen) => (
         <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
       ))}
       <Route path="*" element={<NotFound />} />
