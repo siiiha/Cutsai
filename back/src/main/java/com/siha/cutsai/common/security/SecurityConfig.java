@@ -35,7 +35,8 @@ public class SecurityConfig {
                                 "/api/auth/register", "/api/auth/account-recoveries", "/api/auth/email-verifications",
                                 "/api/auth/email-verifications/verify", "/api/auth/email-verifications/resend",
                                 "/api/auth/password-resets", "/api/dialogues/check", "/api/dialogues/split").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects").permitAll()
+                        // AI작성: 공개 카탈로그의 이미지도 로그인 없이 미리보고 내려받는다.
+                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects", "/api/sound-effect-assets/**").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider, memberMapper), UsernamePasswordAuthenticationFilter.class)

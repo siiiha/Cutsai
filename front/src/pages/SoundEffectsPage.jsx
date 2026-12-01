@@ -1,73 +1,59 @@
-export default function SoundEffects() {
-  return (
-    <>
+import { useEffect, useState } from "react";
+import client from "../api/client.js";
 
-      <div className={"workspace"}>
-        <main className={"main"}>
-          <header className={"head"}>
-            <h1>{"효과음 소재 검색"}</h1>
-            <p>{"웹툰에 사용할 효과음 이미지를 찾아보세요."}</p>
-          </header>
-          <div className={"row "}>
-            <input defaultValue={"쾅"} />
-            <button className={"primary"}>{"검색"}</button>
-          </div>
-          <br />
-          <h2>{"검색 결과 5개"}</h2>
-          <div className={"gallery"}>
-            <div className={"card "}>
-              <div className={"thumb"}>
-                <b style={{"--c":"#1d2924","--a":"-8deg"}}>{"쾅!"}</b>
-              </div>
-              <p>{"묵직한 충격"}</p>
-              <div className={"row "}>
-                <button className={""}>{"미리보기"}</button>
-                <button className={"soft"}>{"다운로드"}</button>
-              </div>
-            </div>
-            <div className={"card "}>
-              <div className={"thumb"}>
-                <b style={{"--c":"#533d34","--a":"-16deg"}}>{"쾅!"}</b>
-              </div>
-              <p>{"먹선"}</p>
-              <div className={"row "}>
-                <button className={""}>{"미리보기"}</button>
-                <button className={"soft"}>{"다운로드"}</button>
-              </div>
-            </div>
-            <div className={"card "}>
-              <div className={"thumb"}>
-                <b style={{"--c":"#a13234","--a":"9deg"}}>{"쾅!"}</b>
-              </div>
-              <p>{"붉은 충돌"}</p>
-              <div className={"row "}>
-                <button className={""}>{"미리보기"}</button>
-                <button className={"soft"}>{"다운로드"}</button>
-              </div>
-            </div>
-            <div className={"card "}>
-              <div className={"thumb"}>
-                <b style={{"--c":"#513f76","--a":"-10deg"}}>{"쾅!"}</b>
-              </div>
-              <p>{"속도선"}</p>
-              <div className={"row "}>
-                <button className={""}>{"미리보기"}</button>
-                <button className={"soft"}>{"다운로드"}</button>
-              </div>
-            </div>
-            <div className={"card "}>
-              <div className={"thumb"}>
-                <b style={{"--c":"#315398","--a":"12deg"}}>{"쾅!"}</b>
-              </div>
-              <p>{"푸른 섬광"}</p>
-              <div className={"row "}>
-                <button className={""}>{"미리보기"}</button>
-                <button className={"soft"}>{"다운로드"}</button>
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
-    </>
-  );
+// AI작성: 비회원이 효과음 목록을 검색하고 파일을 미리보거나 다운로드한다.
+export default function SoundEffects() {
+  const [query, setQuery] = useState("");
+  const [criteria, setCriteria] = useState({ q: "", tags: "", page: 1 });
+  const [result, setResult] = useState({ items: [], total: 0, page: 1, size: 20 });
+  const [status, setStatus] = useState("loading");
+  const [preview, setPreview] = useState(null);
+
+  // AI작성: 조건이 바뀌면 공개 API를 호출하고 이전 요청의 늦은 응답은 무시한다.
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus("loading");
+    client.get("/sound-effects", { params: criteria, signal: controller.signal }).then(({ data }) => {
+      setResult(data); setStatus("ready");
+    }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
+    return () => controller.abort();
+  }, [criteria]);
+
+  // AI작성: 입력한 검색어를 소재 이름과 태그에 적용한다.
+  function search(event) { event.preventDefault(); setCriteria({ ...criteria, q: query.trim(), page: 1 }); }
+  // AI작성: 검색 조건을 지우고 전체 목록을 다시 조회한다.
+  function reset() { setQuery(""); setCriteria({ q: "", tags: "", page: 1 }); }
+  // AI작성: 선택한 분류의 태그로 첫 페이지부터 검색한다.
+  function selectCategory(category) { setCriteria({ ...criteria, tags: category === "전체" ? "" : category, page: 1 }); }
+  // AI작성: 파일 응답을 받아 브라우저에서 실제 다운로드를 시작한다.
+  async function download(item) {
+    try {
+      const response = await fetch(item.downloadUrl);
+      if (!response.ok) throw new Error("download failed");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a"); link.href = url;
+      link.download = item.downloadUrl.split("/").pop().split("?")[0] || item.name;
+      document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch { window.alert("다운로드하지 못했습니다. 다시 시도해 주세요."); }
+  }
+  return <div className="workspace"><main className="main">
+    <style>{`.sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.sound-card{padding:14px;min-width:0}.sound-thumb{width:100%;height:150px;object-fit:contain}.sound-actions{display:flex;flex-wrap:wrap;gap:6px}.sound-actions button{padding:0 8px}.sound-dialog{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:20px}.sound-dialog .card{max-width:90vw;max-height:90vh;overflow:auto}.sound-dialog img{display:block;max-width:100%;max-height:65vh;object-fit:contain}@media(max-width:1000px){.sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-search{flex-wrap:wrap}}`}</style>
+    <header className="head"><h1>효과음 소재 검색</h1><p>웹툰에 사용할 효과음 이미지를 찾아보세요.</p></header>
+    <form className="row sound-search" onSubmit={search}>
+      <input aria-label="검색어" placeholder="소재 이름 또는 태그 검색" value={query} onChange={e => setQuery(e.target.value)} />
+      <button className="primary" type="submit">검색</button><button type="button" onClick={reset}>초기화</button>
+    </form><br />
+    <nav className="row sound-search" aria-label="소재 분류">{["전체", "움직임", "충격", "감정", "일상"].map(category => <button key={category} type="button" className={(criteria.tags || "전체") === category ? "primary" : ""} aria-pressed={(criteria.tags || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav><br />
+    {status === "loading" && <p role="status">소재를 불러오는 중입니다.</p>}
+    {status === "error" && <p role="alert">소재를 불러오지 못했습니다. <button onClick={() => setCriteria({ ...criteria })}>다시 시도</button></p>}
+    {status === "ready" && <><h2>검색 결과 {result.total}개</h2>
+      {!result.items.length ? <p>검색 결과가 없습니다. 검색어나 분류를 바꾸거나 초기화해 보세요.</p> : <div className="sound-grid">{result.items.map(item => <article className="card sound-card" key={item.id}>
+        <img className="sound-thumb" src={item.previewUrl} alt={item.name} /><p>{item.name}</p><p>{item.tags.join(", ")}</p>
+        <div className="sound-actions"><button type="button" onClick={() => setPreview(item)}>미리보기</button><button type="button" className="soft" onClick={() => download(item)}>다운로드</button></div>
+      </article>)}</div>}
+      <div className="row"><button disabled={criteria.page <= 1} onClick={() => setCriteria({ ...criteria, page: criteria.page - 1 })}>이전</button><span>{criteria.page} 페이지</span><button disabled={criteria.page * result.size >= result.total} onClick={() => setCriteria({ ...criteria, page: criteria.page + 1 })}>다음</button></div>
+    </>}
+    {preview && <div className="sound-dialog" role="dialog" aria-modal="true" aria-label={`${preview.name} 미리보기`}><div className="card"><h2>{preview.name}</h2><img src={preview.previewUrl} alt={preview.name} /><button onClick={() => setPreview(null)}>닫기</button></div></div>}
+  </main></div>;
 }

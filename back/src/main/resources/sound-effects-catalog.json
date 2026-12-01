@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "쾅 - 충돌",
+    "tags": ["충격", "충돌", "강함", "전투"],
+    "previewUrl": "/api/sound-effect-assets/bang.svg",
+    "downloadUrl": "/api/sound-effect-assets/bang.svg"
+  }
+]
