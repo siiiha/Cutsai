@@ -31,11 +31,14 @@ public class SecurityConfig {
                 .logout(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // AI작성: 소재 관리 API는 서버에서 관리자 권한을 강제한다.
+                        .requestMatchers("/api/admin/sound-effects/**", "/api/admin/sound-effects").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/refresh",
                                 "/api/auth/register", "/api/auth/account-recoveries", "/api/auth/email-verifications",
                                 "/api/auth/email-verifications/verify", "/api/auth/email-verifications/resend",
                                 "/api/auth/password-resets", "/api/dialogues/check", "/api/dialogues/split").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects").permitAll()
+                        // AI작성: 공개 카탈로그의 이미지도 로그인 없이 미리보고 내려받는다.
+                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects", "/api/sound-effects/*/file").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider, memberMapper), UsernamePasswordAuthenticationFilter.class)
