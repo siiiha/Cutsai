@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import client from "../api/client.js";
 import { restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
@@ -13,6 +13,15 @@ export default function SoundEffectAdmin({ onChanged }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState(null);
+  const registrationDialog = useRef(null);
+
+  // AI작성: 등록 상태에 맞춰 브라우저의 모달 대화상자를 열고 닫는다.
+  useEffect(() => {
+    const dialog = registrationDialog.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open, categories]);
 
   // AI작성: 공개 화면에서도 기존 세션 복원을 한 번 시도한다.
   useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
@@ -33,11 +42,16 @@ export default function SoundEffectAdmin({ onChanged }) {
   // AI작성: PNG 소재를 등록 즉시 공개한다.
   async function create(event) {
     event.preventDefault(); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const file = form.get("file");
     if (!file || file.size > 10 * 1024 * 1024 || !file.name.toLowerCase().endsWith(".png")) { setError("10MB 이하 PNG 파일을 선택해 주세요."); return; }
     setBusy(true);
-    try { await client.post("/admin/sound-effects", form); event.target.reset(); await refresh(); }
+    try {
+      await client.post("/admin/sound-effects", form);
+      formElement.reset(); setOpen(false);
+      try { await refresh(); } catch { setError("등록은 완료됐지만 목록을 불러오지 못했습니다. 새로고침해 주세요."); }
+    }
     catch { setError("등록하지 못했습니다. 파일과 입력 정보를 확인해 주세요."); }
     finally { setBusy(false); }
   }
@@ -60,17 +74,21 @@ export default function SoundEffectAdmin({ onChanged }) {
   }
   if (!categories) return error ? <p role="alert">{error}</p> : null;
   return <section className="card" style={{ marginBottom: 20 }}>
-    <div className="row"><h2>소재 관리</h2><button type="button" onClick={() => setOpen(!open)}>{open ? "닫기" : "소재 등록"}</button></div>
-    {error && <p role="alert">{error}</p>}
-    {open && <form onSubmit={create} className="stack">
+    <div className="row"><h2>소재 관리</h2><button type="button" onClick={() => { setError(""); setOpen(true); }}>소재 등록</button></div>
+    {!open && error && <p role="alert">{error}</p>}
+    <dialog ref={registrationDialog} aria-labelledby="sound-effect-registration-title" onClose={() => setOpen(false)} onCancel={event => { if (busy) event.preventDefault(); }} style={{ border: 0, padding: 0, background: "transparent", maxWidth: "calc(100vw - 32px)", maxHeight: "calc(100vh - 32px)" }}>
+    <form onSubmit={create} className="card modal stack" style={{ width: "min(430px, calc(100vw - 32px))" }}>
+      <h2 id="sound-effect-registration-title">효과음 소재 등록</h2>
+      {open && error && <p role="alert">{error}</p>}
       <label>PNG 파일 (최대 10MB)<input type="file" name="file" accept="image/png,.png" required /></label>
       <label>소재 이름<input name="name" maxLength={100} required /></label>
       <label>카테고리<select name="categoryId" required>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
       <label>태그 (쉼표로 구분)<input name="tags" /></label>
       <label>소재 이용 조건 (선택)<input name="usageTerms" maxLength={4000} /></label>
       <p>등록한 소재는 바로 공개됩니다.</p>
-      <button className="primary" disabled={busy}>등록</button>
-    </form>}
+      <div className="actions"><button type="button" disabled={busy} onClick={() => { setOpen(false); setError(""); }}>취소</button><button className="primary" disabled={busy}>등록</button></div>
+    </form>
+    </dialog>
     {items.map(item => <div key={item.id} style={{ marginTop: 14 }}><strong>{item.name} · {item.category} · {item.isPublic ? "공개" : "비공개"}</strong>
       {item.usageTerms && <p>이용 조건: {item.usageTerms}</p>}
       <button type="button" disabled={busy} onClick={() => setEditing(item)}>수정</button>{" "}
