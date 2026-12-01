@@ -6,6 +6,7 @@ import NotFound from "./pages/NotFoundPage.jsx";
 import { screens } from "./screens.js";
 import { restoreSession } from "./api/authApi.js";
 import { useAuthStore } from "./stores/useAuthStore.js";
+import { DialogueProvider } from "./pages/DialoguePage.jsx";
 import { ManuscriptProvider } from "./pages/ManuscriptUploadPage.jsx";
 import "./styles/styles.css";
 
@@ -17,9 +18,6 @@ const workScreenIds = new Set([
   "Episodes",
   "EpisodeCreate",
   "EpisodeDelete",
-  "Dialogue",
-  "DialogueConsent",
-  "DialogueResults",
 ]);
 
 const transitions = {
@@ -35,9 +33,6 @@ const transitions = {
   12: { "취소": 11, "등록": 11 },
   13: { "취소": 11, "삭제": 11 },
   14: { "로그인": 4, "회원가입": 2, "시작하기 →": 2 },
-  15: { "점검하기": 16 },
-  16: { "취소": 15, "점검 시작": 19 },
-  19: { "다시 점검": 15 }
 };
 
 // AI작성: 화면 메타데이터를 사용해 공통 클릭 전환과 문서 제목을 적용한다.
@@ -104,12 +99,17 @@ createRoot(document.getElementById("root")).render(
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
         ))}
       </Route>
+      <Route element={<DialogueProvider><WorkLayout /></DialogueProvider>}>
+        {screens.filter((screen) => ["Dialogue", "DialogueConsent", "DialogueResults"].includes(screen.id)).map((screen) => (
+          <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+        ))}
+      </Route>
       <Route element={<ProtectedRoute />}>
         {screens.filter((screen) => workScreenIds.has(screen.id)).map((screen) => (
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
         ))}
       </Route>
-      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary"].includes(screen.id)).map((screen) => (
+      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary", "Dialogue", "DialogueConsent", "DialogueResults"].includes(screen.id)).map((screen) => (
         <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
       ))}
       <Route path="*" element={<NotFound />} />
