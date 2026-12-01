@@ -9,6 +9,10 @@ export default defineConfig({
         target: "http://localhost:8080",
         changeOrigin: true,
       },
+      "/dictionary.json": {
+        target: "http://localhost:8080",
+        changeOrigin: true,
+      },
     },
   },
 });

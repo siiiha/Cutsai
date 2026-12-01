@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import client from "../api/client.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 
@@ -41,7 +42,7 @@ export default function SoundEffects() {
   }
   return <div className="workspace"><main className="main">
     <style>{`.sound-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.sound-card{padding:14px;min-width:0}.sound-thumb-button{display:block;width:100%;height:auto;padding:0;border:0;cursor:pointer}.sound-thumb{display:block;width:100%;height:150px;object-fit:contain}.sound-actions{display:flex;flex-wrap:wrap;gap:6px}.sound-actions button{padding:0 8px}.sound-dialog{position:fixed;inset:0;z-index:100;background:#0009;display:grid;place-items:center;padding:20px}.sound-dialog .card{max-width:90vw;max-height:90vh;overflow:auto}.sound-preview-image{max-width:80vw;max-height:65vh;overflow:auto}.sound-preview-image img{display:block;width:auto;height:auto;max-width:none;max-height:none}@media(max-width:1000px){.sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-search{flex-wrap:wrap}}`}</style>
-    <header className="head"><h1>효과음 소재 검색</h1><p>웹툰에 사용할 효과음 이미지를 찾아보세요.</p></header>
+    <header className="head"><h1>효과음 소재 검색</h1><p>웹툰에 사용할 효과음 이미지를 찾아보세요.</p><p><Link to="/dictionary">의성어·의태어 사전에서 텍스트 표현 찾기</Link></p></header>
     <SoundEffectAdmin admin={admin} />
     <form className="row sound-search" onSubmit={search}>
       <input aria-label="검색어" placeholder="소재 이름 또는 태그 검색" value={query} onChange={e => setQuery(e.target.value)} />

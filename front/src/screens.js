@@ -18,6 +18,7 @@ import ManuscriptUpload from "./pages/ManuscriptUploadPage.jsx";
 import ManuscriptPreview from "./pages/ManuscriptPreviewPage.jsx";
 import DialogueResults from "./pages/DialogueResultsPage.jsx";
 import SoundEffects from "./pages/SoundEffectsPage.jsx";
+import Dictionary from "./pages/DictionaryPage.jsx";
 
 export const screens = [
   { id: "Landing", path: "/", label: "랜딩", Component: Landing },
@@ -40,4 +41,5 @@ export const screens = [
   { id: "ManuscriptPreview", path: "/manuscript/preview", label: "모바일 원고 미리보기", Component: ManuscriptPreview },
   { id: "DialogueResults", path: "/dialogue/results", label: "대사 점검 결과", Component: DialogueResults },
   { id: "SoundEffects", path: "/sound-effects", label: "효과음 소재 검색", Component: SoundEffects },
+  { id: "Dictionary", path: "/dictionary", label: "의성어·의태어 사전", Component: Dictionary },
 ];
