@@ -2,7 +2,6 @@ package com.siha.cutsai.soundeffect;
 
 import com.siha.cutsai.common.exception.ApiException;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
@@ -14,7 +13,7 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
-/** AI작성: 소재의 PNG 검증과 비공개 등록을 처리한다. */
+/** AI작성: 소재의 PNG 검증과 등록을 처리한다. */
 @Service
 @Slf4j
 public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
@@ -28,15 +27,14 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         this.storage = storage;
     }
 
-    /** AI작성: 파일과 필수 권리 정보를 검증하고 트랜잭션 실패 시 파일을 정리한다. */
+    /** AI작성: PNG와 선택 이용 조건을 검증하고 등록한 소재를 공개한다. */
     @Override
     @Transactional
     public long create(long memberId, MultipartFile file, long categoryId, String name, String tags,
-                       String creator, LocalDate createdOn, String source, String basis, String terms) {
+                       String terms) {
         if (file == null || file.isEmpty() || file.getSize() > MAX_BYTES || !mapper.categoryExists(categoryId)
-                || invalid(name, 100) || invalid(creator, 100) || createdOn == null || invalid(source, 500)
-                || invalid(basis, 4000) || invalid(terms, 4000)) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재·권리 정보를 확인해 주세요.");
+                || invalid(name, 100) || (terms != null && terms.trim().length() > 4000)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재 정보를 확인해 주세요.");
         }
         List<String> tagList = parseTags(tags);
         try (var input = ImageIO.createImageInputStream(file.getInputStream())) {
@@ -64,7 +62,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
                 }
             }
         });
-        mapper.insert(categoryId, name.trim(), key, creator.trim(), createdOn, source.trim(), basis.trim(), terms.trim(), memberId);
+        mapper.insert(categoryId, name.trim(), key, normalizeTerms(terms), memberId);
         long id = mapper.lastId();
         tagList.forEach(tag -> mapper.insertTag(id, tag));
         return id;
@@ -72,6 +70,9 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
 
     /** AI작성: 필수 문자열의 길이를 검증한다. */
     private boolean invalid(String value, int max) { return value == null || value.isBlank() || value.trim().length() > max; }
+
+    /** AI작성: 비어 있는 선택 이용 조건은 NULL로 저장한다. */
+    private String normalizeTerms(String value) { return value == null || value.isBlank() ? null : value.trim(); }
 
     /** AI작성: 쉼표로 구분된 태그의 개수와 길이를 검증한다. */
     private List<String> parseTags(String tags) {
@@ -84,13 +85,11 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
 
     /** AI작성: 수정된 권리 정보를 다시 검토할 수 있도록 소재를 비공개로 전환한다. */
     @Override @Transactional
-    public void update(long id, long categoryId, String name, String tags, String creator,
-                       LocalDate createdOn, String source, String basis, String terms) {
-        if (!mapper.categoryExists(categoryId) || invalid(name, 100) || invalid(creator, 100) || createdOn == null
-                || invalid(source, 500) || invalid(basis, 4000) || invalid(terms, 4000))
-            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "소재와 권리 정보를 확인해 주세요.");
+    public void update(long id, long categoryId, String name, String tags, String terms) {
+        if (!mapper.categoryExists(categoryId) || invalid(name, 100) || (terms != null && terms.trim().length() > 4000))
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "소재 정보를 확인해 주세요.");
         List<String> tagList = parseTags(tags);
-        if (mapper.update(id, categoryId, name.trim(), creator.trim(), createdOn, source.trim(), basis.trim(), terms.trim()) == 0)
+        if (mapper.update(id, categoryId, name.trim(), normalizeTerms(terms)) == 0)
             throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
         mapper.deleteTags(id);
         tagList.forEach(tag -> mapper.insertTag(id, tag));

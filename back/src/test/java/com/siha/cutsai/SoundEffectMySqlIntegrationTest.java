@@ -76,6 +76,8 @@ class SoundEffectMySqlIntegrationTest {
             statement.execute(originalMember);
             String migration = Files.readString(Path.of("src/main/resources/db/sound-effect-management-migration.sql"), StandardCharsets.UTF_8);
             for (String command : migration.split(";")) if (!command.isBlank()) statement.execute(command);
+            String optional = Files.readString(Path.of("src/main/resources/db/sound-effect-optional-metadata-migration.sql"), StandardCharsets.UTF_8);
+            for (String command : optional.split(";")) if (!command.isBlank()) statement.execute(command);
         }
         storageDir = Files.createTempDirectory("cutsai-sfx-test-");
         byte[] key = new byte[32]; new SecureRandom().nextBytes(key);
@@ -128,30 +130,28 @@ class SoundEffectMySqlIntegrationTest {
         var file = new MockMultipartFile("file", "sample.png", "image/png", bytes.toByteArray());
         var response = mvc.perform(multipart("/api/admin/sound-effects").file(file)
                         .param("categoryId", "2").param("name", "테스트 충돌").param("tags", "강함")
-                        .param("creator", "테스트").param("createdOn", "2026-12-01").param("source", "직접 제작")
-                        .param("permissionBasis", "직접 제작").param("usageTerms", "테스트 사용")
                         .header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isCreated()).andReturn().getResponse();
         long id = new ObjectMapper().readTree(response.getContentAsString()).get("id").asLong();
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].item.name").value("테스트 충돌"))
-                .andExpect(jsonPath("$[0].item.isPublic").value(false))
+                .andExpect(jsonPath("$[0].item.isPublic").value(true))
                 .andExpect(jsonPath("$[0].tags[0]").value("강함"));
-        mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isNotFound());
-        mvc.perform(patch("/api/admin/sound-effects/" + id + "/visibility").contentType("application/json")
-                        .content("{\"isPublic\":true}").header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
+        jdbc.update("UPDATE sound_effect SET creator = ?, source = ?, permission_basis = ? WHERE sound_effect_id = ?", "보존 제작자", "보존 출처", "보존 근거", id);
         mvc.perform(get("/api/sound-effects").param("q", "강함").param("category", "충격"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.total").value(1));
         byte[] actual = mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsByteArray();
         assertArrayEquals(bytes.toByteArray(), actual);
         mvc.perform(patch("/api/admin/sound-effects/" + id).contentType("application/json")
-                        .content("{\"categoryId\":2,\"name\":\"수정 충돌\",\"tags\":\"강함,전투\",\"creator\":\"테스트\",\"createdOn\":\"2026-12-01\",\"source\":\"직접 제작\",\"permissionBasis\":\"직접 제작\",\"usageTerms\":\"테스트 사용\"}")
+                        .content("{\"categoryId\":2,\"name\":\"수정 충돌\",\"tags\":\"강함,전투\"}")
                         .header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
         mvc.perform(get("/api/sound-effects/" + id + "/file")).andExpect(status().isNotFound());
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].item.name").value("수정 충돌"))
                 .andExpect(jsonPath("$[0].item.isPublic").value(false));
+        assertEquals("보존 제작자", jdbc.queryForObject("SELECT creator FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
+        assertEquals("보존 근거", jdbc.queryForObject("SELECT permission_basis FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         jdbc.update("UPDATE member SET is_admin = FALSE WHERE member_id = ?", admin);
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken)).andExpect(status().isForbidden());
     }

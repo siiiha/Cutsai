@@ -24,14 +24,14 @@
     <select id="categoryExists" resultType="boolean">SELECT EXISTS(SELECT 1 FROM sound_effect_category WHERE category_id = #{id})</select>
     <select id="categories" resultType="com.siha.cutsai.soundeffect.SoundEffectMapper$Category">SELECT category_id AS id, name FROM sound_effect_category ORDER BY category_id</select>
     <insert id="insert">
-        INSERT INTO sound_effect (category_id, name, storage_key, creator, created_on, source, permission_basis, usage_terms, created_by)
-        VALUES (#{categoryId}, #{name}, #{key}, #{creator}, #{createdOn}, #{source}, #{basis}, #{terms}, #{memberId})
+        INSERT INTO sound_effect (category_id, name, storage_key, usage_terms, created_by, is_public)
+        VALUES (#{categoryId}, #{name}, #{key}, #{terms}, #{memberId}, TRUE)
     </insert>
     <select id="lastId" resultType="long">SELECT LAST_INSERT_ID()</select>
     <insert id="insertTag">INSERT INTO sound_effect_tag (sound_effect_id, tag) VALUES (#{id}, #{tag})</insert>
     <update id="update">
-        UPDATE sound_effect SET category_id = #{categoryId}, name = #{name}, creator = #{creator}, created_on = #{createdOn},
-        source = #{source}, permission_basis = #{basis}, usage_terms = #{terms}, is_public = FALSE WHERE sound_effect_id = #{id}
+        UPDATE sound_effect SET category_id = #{categoryId}, name = #{name},
+        usage_terms = #{terms}, is_public = FALSE WHERE sound_effect_id = #{id}
     </update>
     <delete id="deleteTags">DELETE FROM sound_effect_tag WHERE sound_effect_id = #{id}</delete>
     <update id="setPublic">UPDATE sound_effect SET is_public = #{isPublic} WHERE sound_effect_id = #{id}</update>

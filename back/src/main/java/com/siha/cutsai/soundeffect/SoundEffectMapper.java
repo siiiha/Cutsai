@@ -21,19 +21,16 @@ public interface SoundEffectMapper {
     boolean categoryExists(@Param("id") long id);
     /** AI작성: 관리 화면에 선택 가능한 소재 분류를 제공한다. */
     List<Category> categories();
-    /** AI작성: 비공개 소재를 등록한다. */
+    /** AI작성: 새 소재를 공개 상태로 등록한다. */
     int insert(@Param("categoryId") long categoryId, @Param("name") String name,
-               @Param("key") String key, @Param("creator") String creator, @Param("createdOn") LocalDate createdOn,
-               @Param("source") String source, @Param("basis") String basis,
-               @Param("terms") String terms, @Param("memberId") long memberId);
+               @Param("key") String key, @Param("terms") String terms, @Param("memberId") long memberId);
     /** AI작성: 동일 트랜잭션에서 방금 생성한 소재 번호를 조회한다. */
     long lastId();
     /** AI작성: 소재에 태그를 추가한다. */
     int insertTag(@Param("id") long id, @Param("tag") String tag);
     /** AI작성: 기존 소재 정보를 변경하고 다시 비공개 검토 상태로 돌린다. */
     int update(@Param("id") long id, @Param("categoryId") long categoryId, @Param("name") String name,
-               @Param("creator") String creator, @Param("createdOn") LocalDate createdOn,
-               @Param("source") String source, @Param("basis") String basis, @Param("terms") String terms);
+               @Param("terms") String terms);
     /** AI작성: 소재 태그를 교체하기 전에 기존 태그를 삭제한다. */
     int deleteTags(@Param("id") long id);
     /** AI작성: 관리자가 확인한 소재의 공개 상태를 바꾼다. */

@@ -3,7 +3,6 @@ package com.siha.cutsai.soundeffect;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
-import java.time.LocalDate;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -36,13 +35,12 @@ public class SoundEffectAdminController {
     @GetMapping("/categories")
     public List<SoundEffectMapper.Category> categories() { return service.categories(); }
 
-    /** AI작성: PNG 소재를 비공개 상태로 등록한다. */
+    /** AI작성: PNG 소재를 등록 즉시 공개한다. */
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Map<String, Long>> create(@AuthenticationPrincipal Long memberId,
             @RequestParam MultipartFile file, @RequestParam long categoryId, @RequestParam String name,
-            @RequestParam(defaultValue = "") String tags, @RequestParam String creator,
-            @RequestParam LocalDate createdOn, @RequestParam String source, @RequestParam String permissionBasis, @RequestParam String usageTerms) {
-        long id = service.create(memberId, file, categoryId, name, tags, creator, createdOn, source, permissionBasis, usageTerms);
+            @RequestParam(defaultValue = "") String tags, @RequestParam(required = false) String usageTerms) {
+        long id = service.create(memberId, file, categoryId, name, tags, usageTerms);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id));
     }
 
@@ -56,14 +54,12 @@ public class SoundEffectAdminController {
     /** AI작성: 관리자만 소재 정보를 수정하며 수정한 소재는 재검토를 위해 비공개로 바뀐다. */
     @PatchMapping("/{id}")
     public ResponseEntity<Void> update(@PathVariable long id, @RequestBody Edit request) {
-        service.update(id, request.categoryId(), request.name(), request.tags(), request.creator(),
-                request.createdOn(), request.source(), request.permissionBasis(), request.usageTerms());
+        service.update(id, request.categoryId(), request.name(), request.tags(), request.usageTerms());
         return ResponseEntity.noContent().build();
     }
 
     /** AI작성: 변경할 공개 상태다. */
     public record Visibility(@NotNull Boolean isPublic) {}
     /** AI작성: 변경할 소재와 권리 정보다. */
-    public record Edit(long categoryId, String name, String tags, String creator, LocalDate createdOn,
-                       String source, String permissionBasis, String usageTerms) {}
+    public record Edit(long categoryId, String name, String tags, String usageTerms) {}
 }

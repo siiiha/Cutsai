@@ -51,7 +51,7 @@ export default function SoundEffects() {
     {status === "error" && <p role="alert">소재를 불러오지 못했습니다. <button onClick={() => setCriteria({ ...criteria })}>다시 시도</button></p>}
     {status === "ready" && <><h2>검색 결과 {result.total}개</h2>
       {!result.items.length ? <p>검색 결과가 없습니다. 검색어나 분류를 바꾸거나 초기화해 보세요.</p> : <div className="sound-grid">{result.items.map(item => <article className="card sound-card" key={item.id}>
-        <img className="sound-thumb" src={item.previewUrl} alt={item.name} /><p>{item.name}</p><p>{item.tags.join(", ")}</p><p>이용 조건: {item.usageTerms}</p>
+        <img className="sound-thumb" src={item.previewUrl} alt={item.name} /><p>{item.name}</p><p>{item.tags.join(", ")}</p>{item.usageTerms && <p>이용 조건: {item.usageTerms}</p>}
         <div className="sound-actions"><button type="button" onClick={() => setPreview(item)}>미리보기</button><button type="button" className="soft" onClick={() => download(item)}>다운로드</button></div>
       </article>)}</div>}
       <div className="row"><button disabled={criteria.page <= 1} onClick={() => setCriteria({ ...criteria, page: criteria.page - 1 })}>이전</button><span>{criteria.page} 페이지</span><button disabled={criteria.page * result.size >= result.total} onClick={() => setCriteria({ ...criteria, page: criteria.page + 1 })}>다음</button></div>

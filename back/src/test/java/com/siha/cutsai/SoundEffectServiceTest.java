@@ -49,7 +49,7 @@ class SoundEffectServiceTest {
         when(mapper.categoryExists(1)).thenReturn(true);
         var file = new MockMultipartFile("file", "fake.png", "image/png", new byte[] {1, 2, 3});
         var service = new SoundEffectAdminServiceImpl(mapper, storage);
-        ApiException ex = assertThrows(ApiException.class, () -> service.create(1, file, 1, "소재", "태그", "제작자", LocalDate.of(2026, 12, 1), "직접 제작", "직접 제작", "웹툰 사용"));
+        ApiException ex = assertThrows(ApiException.class, () -> service.create(1, file, 1, "소재", "태그", null));
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
         verify(storage, never()).save(any());
     }
@@ -58,7 +58,7 @@ class SoundEffectServiceTest {
     @Test void rejectsOversizedPng() throws Exception {
         var file = new MockMultipartFile("file", "large.png", "image/png", new byte[10 * 1024 * 1024 + 1]);
         var service = new SoundEffectAdminServiceImpl(mapper, storage);
-        ApiException ex = assertThrows(ApiException.class, () -> service.create(1, file, 1, "소재", "", "제작자", LocalDate.of(2026, 12, 1), "직접 제작", "직접 제작", "웹툰 사용"));
+        ApiException ex = assertThrows(ApiException.class, () -> service.create(1, file, 1, "소재", "", null));
         assertEquals(HttpStatus.BAD_REQUEST, ex.getStatus());
         verify(storage, never()).save(any());
     }
