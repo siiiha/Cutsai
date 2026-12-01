@@ -12,9 +12,9 @@ export function DialogueProvider({ children }) {
   return <DialogueContext.Provider value={{ text, setText, stage, setStage, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
-// AI작성: 문장 끝과 쉼표에서 분할할 수 있는 경계를 찾는다.
+// AI작성: 원문 공백을 보존하면서 문장 끝과 쉼표 뒤의 분할 경계를 찾는다.
 function splitBubbles(value) {
-  const parts = value.split(/(?<=[.!?。！？,，])(?=\s+|$)\s*/u).filter((part) => part.trim());
+  const parts = value.split(/(?<=[.!?。！？,，])(?=\s+\S)/u);
   return parts.length > 1 ? parts : [];
 }
 
@@ -28,7 +28,7 @@ function wrapLines(value) {
       if (!candidates.length) break;
       const punctuation = candidates.filter((m) => /[.!?。！？,，]$/.test(remaining.slice(0, m.index)));
       const boundary = (punctuation.length ? punctuation : candidates).at(-1);
-      output += remaining.slice(0, boundary.index) + "\n";
+      output += remaining.slice(0, boundary.index + boundary[0].length) + "\n";
       remaining = remaining.slice(boundary.index + boundary[0].length);
     }
     return output + remaining;
