@@ -152,6 +152,15 @@ class SoundEffectMySqlIntegrationTest {
                 .andExpect(jsonPath("$[0].item.isPublic").value(false));
         assertEquals("보존 제작자", jdbc.queryForObject("SELECT creator FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         assertEquals("보존 근거", jdbc.queryForObject("SELECT permission_basis FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
+        String storageKey = jdbc.queryForObject("SELECT storage_key FROM sound_effect WHERE sound_effect_id = ?", String.class, id);
+        assertTrue(Files.exists(storageDir.resolve(storageKey)));
+        mvc.perform(delete("/api/admin/sound-effects/" + id)).andExpect(status().isUnauthorized());
+        mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + memberToken)).andExpect(status().isForbidden());
+        mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sound_effect WHERE sound_effect_id = ?", Integer.class, id));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sound_effect_tag WHERE sound_effect_id = ?", Integer.class, id));
+        assertFalse(Files.exists(storageDir.resolve(storageKey)));
+        mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + adminToken)).andExpect(status().isNotFound());
         jdbc.update("UPDATE member SET is_admin = FALSE WHERE member_id = ?", admin);
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken)).andExpect(status().isForbidden());
     }

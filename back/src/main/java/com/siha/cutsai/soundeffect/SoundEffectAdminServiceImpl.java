@@ -100,6 +100,21 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         if (mapper.setPublic(id, isPublic) == 0) throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
     }
 
+    /** AI작성: 소재 삭제가 확정된 뒤 파일을 정리하고 실패 시 운영 로그를 남긴다. */
+    @Override @Transactional
+    public void delete(long id) {
+        String key = mapper.storageKeyForUpdate(id);
+        if (key == null || mapper.delete(id) != 1)
+            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            /** AI작성: DB 롤백 시 원본 파일을 보존하고 커밋 후에만 삭제한다. */
+            @Override public void afterCommit() {
+                try { storage.delete(key); }
+                catch (IOException ex) { log.error("삭제된 소재의 파일 정리에 실패했습니다. 소재 ID={}, 저장 키={}", id, key, ex); }
+            }
+        });
+    }
+
     /** AI작성: 관리자의 전체 소재 목록을 반환한다. */
     @Override public List<AdminItem> list() {
         return mapper.adminList().stream().map(item -> new AdminItem(item, mapper.tags(item.id()))).toList();

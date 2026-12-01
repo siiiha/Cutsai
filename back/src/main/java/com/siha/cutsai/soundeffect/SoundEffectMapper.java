@@ -17,6 +17,10 @@ public interface SoundEffectMapper {
     List<String> tags(@Param("id") long id);
     /** AI작성: 공개 소재의 저장 식별자를 조회한다. */
     String publicStorageKey(@Param("id") long id);
+    /** AI작성: 공개 여부와 관계없이 삭제 대상의 저장 키를 잠금 조회한다. */
+    String storageKeyForUpdate(@Param("id") long id);
+    /** AI작성: 잠금 조회한 소재를 삭제한다. */
+    int delete(@Param("id") long id);
     /** AI작성: 분류가 존재하는지 확인한다. */
     boolean categoryExists(@Param("id") long id);
     /** AI작성: 관리 화면에 선택 가능한 소재 분류를 제공한다. */

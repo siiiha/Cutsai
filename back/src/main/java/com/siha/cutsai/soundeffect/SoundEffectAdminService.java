@@ -10,6 +10,8 @@ public interface SoundEffectAdminService {
                 String terms);
     /** AI작성: 관리자가 소재의 공개 상태를 바꾼다. */
     void setPublic(long id, boolean isPublic);
+    /** AI작성: 관리자가 소재와 저장 파일을 삭제한다. */
+    void delete(long id);
     /** AI작성: 소재 정보를 수정하고 공개 전 재검토하도록 비공개로 전환한다. */
     void update(long id, long categoryId, String name, String tags, String terms);
     /** AI작성: 관리자가 비공개 항목을 포함한 목록을 조회한다. */
