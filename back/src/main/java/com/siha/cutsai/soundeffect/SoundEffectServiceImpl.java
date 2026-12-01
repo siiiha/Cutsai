@@ -4,36 +4,52 @@ import com.siha.cutsai.common.exception.ApiException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.io.IOException;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 /** AI작성: 배포 승인된 소재만 카탈로그에 포함한다. */
 @Service
 public class SoundEffectServiceImpl implements SoundEffectService {
-    private final SoundEffectCatalog catalog;
+    private final SoundEffectMapper mapper;
+    private final SoundEffectStorage storage;
 
     /** AI작성: 배포 카탈로그를 검색 서비스에 연결한다. */
-    public SoundEffectServiceImpl(SoundEffectCatalog catalog) {
-        this.catalog = catalog;
+    public SoundEffectServiceImpl(SoundEffectMapper mapper, SoundEffectStorage storage) {
+        this.mapper = mapper;
+        this.storage = storage;
+    }
+
+    /** AI작성: 비공개이거나 파일이 없는 소재는 비회원에게 제공하지 않는다. */
+    @Override
+    public Resource file(long id) {
+        String key = mapper.publicStorageKey(id);
+        if (key == null) throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+        try {
+            Resource resource = storage.load(key);
+            if (!resource.exists() || !resource.isReadable()) throw new IOException("Missing file");
+            return resource;
+        } catch (IOException ex) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재 파일을 찾을 수 없습니다.");
+        }
     }
 
     /** AI작성: 이름과 태그를 검색하고 전체 개수와 요청 페이지를 반환한다. */
     @Override
-    public Result search(String query, String tags, int page, int size) {
+    public Result search(String query, String tags, String category, int page, int size) {
         if (page < 1 || size < 1) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "페이지와 조회 개수는 1 이상이어야 합니다.");
         }
         String keyword = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         List<String> filters = tags == null ? List.of() : Arrays.stream(tags.split(","))
                 .map(String::trim).filter(tag -> !tag.isEmpty()).map(tag -> tag.toLowerCase(Locale.ROOT)).toList();
-        List<Item> matches = catalog.items().stream().filter(item ->
-                (item.name().toLowerCase(Locale.ROOT).contains(keyword)
-                        || item.tags().stream().anyMatch(tag -> tag.toLowerCase(Locale.ROOT).contains(keyword)))
-                && filters.stream().allMatch(filter -> item.tags().stream().anyMatch(tag -> tag.toLowerCase(Locale.ROOT).equals(filter))))
-                .toList();
         long start = (long) (page - 1) * size;
-        int from = (int) Math.min(start, matches.size());
-        int to = (int) Math.min(start + size, matches.size());
-        return new Result(matches.subList(from, to), page, size, matches.size());
+        String selectedCategory = category == null ? "" : category.trim();
+        List<Item> items = mapper.search(keyword, filters, selectedCategory, start, size).stream().map(row -> {
+            String url = "/api/sound-effects/" + row.id() + "/file";
+            return new Item(row.id(), row.name(), mapper.tags(row.id()), url, url, row.usageTerms());
+        }).toList();
+        return new Result(items, page, size, mapper.count(keyword, filters, selectedCategory));
     }
 }

@@ -12,6 +12,7 @@ import java.util.List;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -41,7 +42,10 @@ final class JwtAuthenticationFilter extends OncePerRequestFilter {
                     throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH_REQUIRED", "로그인이 필요합니다.");
                 }
                 var context = SecurityContextHolder.createEmptyContext();
-                context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(memberId, null, List.of()));
+                // AI작성: 관리자 권한은 토큰의 오래된 값이 아니라 현재 DB 상태로 판단한다.
+                List<SimpleGrantedAuthority> authorities = memberMapper.isAdmin(memberId)
+                        ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN")) : List.of();
+                context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(memberId, null, authorities));
                 SecurityContextHolder.setContext(context);
             } catch (ApiException e) {
                 request.setAttribute(AUTH_ERROR, e);

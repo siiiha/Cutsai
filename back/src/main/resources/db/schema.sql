@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS member (
                                       email VARCHAR(254) NOT NULL,
     nickname VARCHAR(50) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
+    -- AI작성: 관리자는 운영자가 DB에서 직접 지정하며 기본 회원은 관리자가 아니다.
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     -- AI작성: 탈퇴 요청 시각을 UTC로 보관하며 NULL은 활성 계정이다.
     withdrawn_at DATETIME NULL,
     -- AI작성: 탈퇴 전 발급된 액세스 토큰을 복구 후에도 구분하기 위한 버전이다.
@@ -16,6 +18,49 @@ CREATE TABLE IF NOT EXISTS member (
     UNIQUE KEY uk_member_email (email),
     UNIQUE KEY uk_member_nickname (nickname)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 소재 분류는 데이터로 관리하고 승인된 소재만 공개한다.
+CREATE TABLE IF NOT EXISTS sound_effect_category (
+    category_id BIGINT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(30) NOT NULL,
+    PRIMARY KEY (category_id),
+    UNIQUE KEY uk_sound_effect_category_name (name)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 파일 자체는 비공개 저장소에 두고 검색과 권리 확인에 필요한 정보만 DB에 저장한다.
+CREATE TABLE IF NOT EXISTS sound_effect (
+    sound_effect_id BIGINT NOT NULL AUTO_INCREMENT,
+    category_id BIGINT NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    storage_key VARCHAR(255) NOT NULL,
+    creator VARCHAR(100) NOT NULL,
+    created_on DATE NOT NULL,
+    source VARCHAR(500) NOT NULL,
+    permission_basis TEXT NOT NULL,
+    usage_terms TEXT NOT NULL,
+    is_public BOOLEAN NOT NULL DEFAULT FALSE,
+    created_by BIGINT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (sound_effect_id),
+    UNIQUE KEY uk_sound_effect_storage_key (storage_key),
+    KEY idx_sound_effect_public_category (is_public, category_id),
+    CONSTRAINT fk_sound_effect_category FOREIGN KEY (category_id) REFERENCES sound_effect_category (category_id),
+    CONSTRAINT fk_sound_effect_creator FOREIGN KEY (created_by) REFERENCES member (member_id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 소재별 검색 태그는 중복 없이 별도 행으로 관리한다.
+CREATE TABLE IF NOT EXISTS sound_effect_tag (
+    sound_effect_id BIGINT NOT NULL,
+    tag VARCHAR(50) NOT NULL,
+    PRIMARY KEY (sound_effect_id, tag),
+    KEY idx_sound_effect_tag (tag),
+    CONSTRAINT fk_sound_effect_tag_item FOREIGN KEY (sound_effect_id) REFERENCES sound_effect (sound_effect_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 현재 화면에서 사용하는 기본 분류를 중복 없이 등록한다.
+INSERT INTO sound_effect_category (name) VALUES ('움직임'), ('충격'), ('감정'), ('일상')
+ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 CREATE TABLE IF NOT EXISTS episode_schedule (
                                                 episode_id BIGINT NOT NULL AUTO_INCREMENT,

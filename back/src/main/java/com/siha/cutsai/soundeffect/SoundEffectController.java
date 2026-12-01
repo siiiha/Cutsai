@@ -1,8 +1,13 @@
 package com.siha.cutsai.soundeffect;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -16,14 +21,22 @@ public class SoundEffectController {
     private final SoundEffectService service;
 
     /** AI작성: 효과음 검색 서비스를 주입한다. */
-    public SoundEffectController(SoundEffectService service) { this.service = service; }
+    public SoundEffectController(SoundEffectService service) {
+        this.service = service;
+    }
 
     /** AI작성: 검색 조건에 따른 소재 목록을 명세의 응답 형태로 반환한다. */
     @GetMapping
     public SoundEffectService.Result search(@RequestParam(required = false) String q,
-            @RequestParam(required = false) String tags, @RequestParam(defaultValue = "1") int page,
+            @RequestParam(required = false) String tags, @RequestParam(required = false) String category, @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "20") int size) {
-        return service.search(q, tags, page, size);
+        return service.search(q, tags, category, page, size);
+    }
+
+    /** AI작성: 현재 공개된 소재만 비회원에게 이미지로 제공한다. */
+    @GetMapping("/{id}/file")
+    public ResponseEntity<Resource> file(@PathVariable long id) {
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").contentType(MediaType.IMAGE_PNG).body(service.file(id));
     }
 
     /** AI작성: 페이지 번호와 조회 개수의 타입 오류를 공통 오류 형식으로 반환한다. */

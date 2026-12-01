@@ -1,0 +1,48 @@
+package com.siha.cutsai.soundeffect;
+
+import java.util.List;
+import java.time.LocalDate;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+
+/** AI작성: 효과음 소재와 태그에 대한 DB 접근을 담당한다. */
+@Mapper
+public interface SoundEffectMapper {
+    /** AI작성: 공개된 소재 중 검색 조건에 맞는 페이지를 조회한다. */
+    List<Row> search(@Param("q") String q, @Param("tags") List<String> tags, @Param("category") String category,
+                     @Param("offset") long offset, @Param("size") int size);
+    /** AI작성: 페이지와 무관한 전체 검색 결과 수를 조회한다. */
+    long count(@Param("q") String q, @Param("tags") List<String> tags, @Param("category") String category);
+    /** AI작성: 소재의 검색 태그를 조회한다. */
+    List<String> tags(@Param("id") long id);
+    /** AI작성: 공개 소재의 저장 식별자를 조회한다. */
+    String publicStorageKey(@Param("id") long id);
+    /** AI작성: 분류가 존재하는지 확인한다. */
+    boolean categoryExists(@Param("id") long id);
+    /** AI작성: 관리 화면에 선택 가능한 소재 분류를 제공한다. */
+    List<Category> categories();
+    /** AI작성: 비공개 소재를 등록한다. */
+    int insert(@Param("categoryId") long categoryId, @Param("name") String name,
+               @Param("key") String key, @Param("creator") String creator, @Param("createdOn") LocalDate createdOn,
+               @Param("source") String source, @Param("basis") String basis,
+               @Param("terms") String terms, @Param("memberId") long memberId);
+    /** AI작성: 동일 트랜잭션에서 방금 생성한 소재 번호를 조회한다. */
+    long lastId();
+    /** AI작성: 소재에 태그를 추가한다. */
+    int insertTag(@Param("id") long id, @Param("tag") String tag);
+    /** AI작성: 기존 소재 정보를 변경하고 다시 비공개 검토 상태로 돌린다. */
+    int update(@Param("id") long id, @Param("categoryId") long categoryId, @Param("name") String name,
+               @Param("creator") String creator, @Param("createdOn") LocalDate createdOn,
+               @Param("source") String source, @Param("basis") String basis, @Param("terms") String terms);
+    /** AI작성: 소재 태그를 교체하기 전에 기존 태그를 삭제한다. */
+    int deleteTags(@Param("id") long id);
+    /** AI작성: 관리자가 확인한 소재의 공개 상태를 바꾼다. */
+    int setPublic(@Param("id") long id, @Param("isPublic") boolean isPublic);
+    /** AI작성: 관리자가 비공개 항목을 포함한 소재를 확인한다. */
+    List<AdminRow> adminList();
+
+    record Row(long id, String name, String usageTerms) {}
+    record Category(long id, String name) {}
+    record AdminRow(long id, String name, long categoryId, String category, boolean isPublic, String creator, LocalDate createdOn,
+                    String source, String permissionBasis, String usageTerms) {}
+}
