@@ -6,6 +6,7 @@ import client from "../api/client.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages } from "./episodeConstants.js";
+import { daysUntil, formatDDay } from "./dashboardModel.js";
 
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
 const EPISODES_PER_PAGE = 10;
@@ -21,14 +22,10 @@ function StageProgress({ item, onChange }) {
   })}</div>;
 }
 
-// AI작성: 마감일을 사용자의 현재 날짜와 비교해 남은 기간을 표시한다.
+// AI작성: 작업실과 같은 서울 날짜 기준으로 남은 기간을 표시한다.
 function deadline(item) {
-  if (!item.dueDate) return { remaining: "—", status: item.isCompleted ? "완료" : "진행 중" };
-  const now = new Date();
-  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-  const diff = Math.round((Date.parse(`${item.dueDate}T00:00:00Z`) - today) / 86400000);
-  const remaining = diff === 0 ? "D-day" : diff > 0 ? `D-${diff}` : `D+${-diff}`;
-  return { remaining, status: item.isCompleted ? "완료" : diff < 0 ? "지연" : diff <= 2 ? "마감 임박" : "진행 중" };
+  const dDay = daysUntil(item.dueDate);
+  return { remaining: dDay === null ? "—" : formatDDay(dDay) };
 }
 
 // AI작성: 회원의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
