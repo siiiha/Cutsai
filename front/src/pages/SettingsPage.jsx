@@ -152,6 +152,8 @@ export default function Settings() {
     <div className="workspace page-workspace">
       <main className="main">
         <div className="setting stack">
+          {/* AI작성: 카드 사이의 공통 간격을 포함해 제목 아래 여백을 25px로 맞춘다. */}
+          <style>{`.setting.stack > .page-title{margin-bottom:11px}`}</style>
           <PageTitle icon={UserRound} title="프로필 편집" description="내 프로필과 작업실 캐릭터 정보를 설정하세요." />
           {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
           {error && <p role="alert">{error}</p>}
