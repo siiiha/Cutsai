@@ -96,8 +96,7 @@ export default function DialoguePage() {
   return <div className="workspace"><main className="main">
     <header className="head"><h1>대사 점검</h1><p>한 말풍선 분량의 대사를 확인하세요.</p></header>
     <div className="pair"><section className="card"><h2>대사 입력</h2>
-      <label htmlFor="dialogue-text">말풍선 하나에 들어갈 대사</label>
-      <textarea id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
+      <textarea aria-label="대사 입력" id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
       <div className="row spread"><small>입력한 대사는 저장되지 않습니다.</small><button type="button" className="primary" disabled={!text.trim()} onClick={requestCheck}>{result ? "다시 확인하기" : "안내 보기"}</button></div>
       {original !== null && <><h3>처음 입력한 원문</h3><p style={{whiteSpace:"pre-wrap"}}>{original}</p></>}
     </section><section className="card"><h2>점검 결과</h2>
