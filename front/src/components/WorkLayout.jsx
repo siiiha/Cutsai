@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { AudioLines, ChevronDown, House, Layers, LogOut, MessageCircleMore, MonitorPlay, Settings, UserRound } from "lucide-react";
 import { logout } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import Brand from "./Brand.jsx";
@@ -12,25 +13,13 @@ const navigation = [
   { to: "/sound-effects", icon: "audio", label: "효과음 사전", activePrefix: "/dictionary" },
 ];
 
-/* AI작성: Lucide 아이콘과 시안에 맞춰 조정한 경로를 공통 선 스타일로 표시한다.
- * Lucide Icons, Copyright (c) 2026 Lucide Icons and Contributors.
- * ISC License: Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
- * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
- */
-const iconShapes = {
-    home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /><path d="M9 20v-6h6v6" /></>,
-    layers: <><path d="m12 2 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5" /><path d="m3 17 9 5 9-5" /></>,
-    monitor: <><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></>,
-    message: <><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.5 8.5 0 1 1 21 11.5Z" /><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" /></>,
-    audio: <><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3" /></>,
-    user: <><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
-    settings: <><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.86 3.22-.09-.03a1.7 1.7 0 0 0-1.8.63l-.05.08h-3.72l-.05-.08a1.7 1.7 0 0 0-1.8-.63l-.09.03-1.86-3.22.06-.06A1.7 1.7 0 0 0 8.6 15l-.09-.02v-3.72l.09-.02a1.7 1.7 0 0 0 .34-1.88l-.06-.06 1.86-3.22.09.03a1.7 1.7 0 0 0 1.8-.63l.05-.08h3.72l.05.08a1.7 1.7 0 0 0 1.8.63l.09-.03 1.86 3.22-.06.06a1.7 1.7 0 0 0-.34 1.88l.09.02v3.72L19.4 15Z" transform="translate(-2 -1)" /></>,
-    logout: <><path d="M10 17v3H4V4h6v3M14 8l4 4-4 4M8 12h10" /></>,
-};
+// AI작성: 메뉴 이름에 해당하는 Lucide 아이콘을 공통으로 선택한다.
+const icons = { home: House, layers: Layers, monitor: MonitorPlay, message: MessageCircleMore, audio: AudioLines, user: UserRound, settings: Settings, logout: LogOut };
 
 // AI작성: 메뉴와 계정 영역에서 동일한 크기의 아이콘을 사용한다.
 function MenuIcon({ name }) {
-  return <svg aria-hidden="true" className="work-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{iconShapes[name]}</svg>;
+  const Icon = icons[name];
+  return <Icon aria-hidden="true" className="work-nav-icon" strokeWidth={1.8} />;
 }
 
 // AI작성: 로그인 상태에 맞는 공통 메뉴와 계정 진입점을 표시한다.
@@ -67,6 +56,6 @@ export default function WorkLayout() {
     {/* AI작성: 메뉴별 하위 경로를 설정에서 함께 관리한다. */}
     <nav aria-label="주 메뉴">{navigation.filter(item => accessToken || !item.member).map(({ to, icon, label, activePrefix }) => <div className="work-nav-item" key={to}><NavLink to={to} className={({ isActive }) => isActive || (activePrefix && (pathname === activePrefix || pathname.startsWith(`${activePrefix}/`))) ? "active" : undefined}><MenuIcon name={icon} />{label}</NavLink></div>)}</nav>
     {/* AI작성: 마우스를 프로필이나 메뉴 위에 두는 동안 계정 메뉴를 표시한다. */}
-    {accessToken ? <div className="work-account" ref={accountRef} onMouseEnter={() => setAccountOpen(true)} onMouseLeave={() => setAccountOpen(false)}><button ref={accountButtonRef} className="account-trigger" type="button" aria-label="계정 메뉴" aria-expanded={accountOpen} aria-controls="account-menu" onClick={() => setAccountOpen(open => !open)}><span className="account-avatar"><MenuIcon name="user" /></span><svg className="account-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg></button><div className="account-menu" id="account-menu" data-open={accountOpen} inert={!accountOpen}><div className="account-profile"><span className="account-profile-text"><strong>{nickname || "계정"}</strong><small>내 작업실</small></span></div><Link to="/settings" onClick={() => setAccountOpen(false)}><MenuIcon name="settings" />계정 설정</Link><button type="button" onClick={signOut}><MenuIcon name="logout" />로그아웃</button></div></div> : <div className="work-account"><Link to="/login">로그인</Link><Link to="/signup">회원가입</Link></div>}
+    {accessToken ? <div className="work-account" ref={accountRef} onMouseEnter={() => setAccountOpen(true)} onMouseLeave={() => setAccountOpen(false)}><button ref={accountButtonRef} className="account-trigger" type="button" aria-label="계정 메뉴" aria-expanded={accountOpen} aria-controls="account-menu" onClick={() => setAccountOpen(open => !open)}><span className="account-avatar"><MenuIcon name="user" /></span><ChevronDown className="account-chevron" aria-hidden="true" /></button><div className="account-menu" id="account-menu" data-open={accountOpen} inert={!accountOpen}><div className="account-profile"><span className="account-profile-text"><strong>{nickname || "계정"}</strong><small>내 작업실</small></span></div><Link to="/settings" onClick={() => setAccountOpen(false)}><MenuIcon name="settings" />계정 설정</Link><button type="button" onClick={signOut}><MenuIcon name="logout" />로그아웃</button></div></div> : <div className="work-account"><Link to="/login">로그인</Link><Link to="/signup">회원가입</Link></div>}
   </header><Outlet /></>;
 }
