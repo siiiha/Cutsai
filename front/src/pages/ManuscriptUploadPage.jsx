@@ -98,8 +98,8 @@ export default function ManuscriptUpload() {
     <style>{`
       .manuscript-editor{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);align-items:start;gap:16px}
       .manuscript-editor-files,.manuscript-editor-preview{min-width:0;border-color:var(--studio-border);padding:20px}
-      .manuscript-add{display:flex;width:100%;height:42px;align-items:center;justify-content:center;gap:7px;border-radius:9px;cursor:pointer}
-      .manuscript-editor .drop{margin-top:14px;padding:25px 12px;background:#f8fbf9}.manuscript-editor .drop h2{margin:0;font-size:14px}.manuscript-editor .drop p{font-size:12px}
+      .manuscript-add{display:flex;width:100%;height:42px;align-items:center;justify-content:center;gap:7px;margin-top:14px;border-radius:9px;cursor:pointer}
+      .manuscript-editor .drop{padding:25px 12px;background:#f8fbf9}.manuscript-editor .drop h2{margin:0;font-size:14px}.manuscript-editor .drop p{font-size:12px}
       .manuscript-list-heading{margin:20px 0 4px;gap:10px}.manuscript-list-heading h2{margin:0;font-size:15px}.manuscript-list-heading button{height:34px;font-size:12px}
       .manuscript-editor .manuscript-file{gap:7px;padding:8px}.manuscript-file-thumb{width:46px;height:55px;flex:none;border-radius:6px;object-fit:cover;background:#edf3ef}.manuscript-file-number{flex:none;min-width:17px;text-align:center;color:#087744;font-size:12px}.manuscript-editor .manuscript-file span{font-size:12px}.manuscript-editor .manuscript-file button{height:32px;padding:0 8px}
       .manuscript-preview-heading{margin:0 0 14px;font-size:15px}.manuscript-preview-area{display:flex;justify-content:center;align-items:flex-start;min-height:557px;padding:16px;background:#f2f7f4;border:1px solid #e0ebe4;border-radius:10px}
@@ -111,14 +111,14 @@ export default function ManuscriptUpload() {
     <div className="manuscript-editor">
       <section className="card manuscript-editor-files" aria-label="원고 파일 관리">
         <input ref={input} type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden onChange={(event) => { addFiles(event.target.files); event.target.value = ""; }} />
-        <button type="button" className="primary manuscript-add" disabled={loading} onClick={() => input.current.click()}><ImagePlus aria-hidden="true" size={18} /> 파일 추가</button>
         <div className="drop" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); addFiles(event.dataTransfer.files); }}>
           <h2>이미지 파일을 끌어다 놓으세요</h2><p>PNG, JPG 여러 장을 선택할 수 있습니다.</p>
         </div>
+        {/* AI작성: 드롭 영역 아래에서 파일 선택 창을 열 수 있다. */}
+        <button type="button" className="primary manuscript-add" disabled={loading} onClick={() => input.current.click()}><ImagePlus aria-hidden="true" size={18} /> 파일 추가</button>
         {loading && <p role="status">이미지를 확인하고 있습니다.</p>}
         {errors.length > 0 && <div className="manuscript-errors" role="alert"><b>건너뛴 파일</b><ul>{errors.map((error, index) => <li key={index}>{error.name}: {error.reason}</li>)}</ul></div>}
         <div className="row spread manuscript-list-heading"><h2>업로드한 파일 ({files.length})</h2><button type="button" disabled={!files.length && !errors.length && !loading} onClick={clearFiles}>모두 비우기</button></div>
-        <small>파일명 순으로 정렬됩니다. 끌어서 이동하거나 화살표로 순서를 바꾸세요.</small>
         {files.length === 0 && <p>추가된 이미지가 없습니다.</p>}
         {files.map((item, index) => <div className="row file manuscript-file" key={item.id} draggable onDragStart={() => { dragged.current = index; }} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); event.stopPropagation(); if (dragged.current !== null) moveFile(dragged.current, index); dragged.current = null; }} onDragEnd={() => { dragged.current = null; }}>
           <b className="manuscript-file-number" aria-label={`${index + 1}번째`}>{index + 1}</b><img className="manuscript-file-thumb" src={item.url} alt="" /><span title={item.file.name}>{item.file.name}</span>
