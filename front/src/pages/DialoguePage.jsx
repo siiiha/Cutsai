@@ -79,16 +79,14 @@ export default function DialoguePage() {
   const { text, setText, original, setOriginal, checked, setChecked } = state;
   const consent = pathname.endsWith("/consent");
   const result = pathname.endsWith("/results");
-  if ((consent && !text.trim()) || (result && checked === null)) return <Navigate to="/dialogue" replace />;
+  if (consent || (result && checked === null)) return <Navigate to="/dialogue" replace />;
   const stale = result && text !== checked;
   const sentences = (checked || "").match(/[^.!?。！？\n]+[.!?。！？]*/gu) || [];
   const longSentences = sentences.map((sentence) => sentence.trim()).filter((sentence) => [...sentence].length >= 28);
   const bubbles = splitBubbles(checked || "");
   const wrapped = wrapLines(checked || "");
 
-  // AI작성: 빈 입력은 실행하지 않고 이용 안내를 먼저 표시한다.
-  function requestCheck() { if (text.trim()) navigate("/dialogue/consent"); }
-  // AI작성: 현재 대사를 점검 기준으로 고정하고 통합 결과로 이동한다.
+  // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
   function runCheck() { if (!text.trim()) return; if (original === null) setOriginal(text); setChecked(text); navigate("/dialogue/results"); }
   // AI작성: 선택한 제안만 현재 입력에 반영하고 이전 결과를 재적용하지 못하게 한다.
   function apply(value) { setText(value); }
@@ -97,7 +95,7 @@ export default function DialoguePage() {
     <header className="head"><h1>대사 점검</h1><p>한 말풍선 분량의 대사를 확인하세요.</p></header>
     <div className="pair"><section className="card"><h2>대사 입력</h2>
       <textarea aria-label="대사 입력" id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
-      <div className="row spread"><small>입력한 대사는 저장되지 않습니다.</small><button type="button" className="primary" disabled={!text.trim()} onClick={requestCheck}>{result ? "다시 확인하기" : "안내 보기"}</button></div>
+      <div className="row spread"><small>입력한 대사는 저장되지 않습니다.</small><button type="button" className="primary" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "점검하기"}</button></div>
       {original !== null && <><h3>처음 입력한 원문</h3><p style={{whiteSpace:"pre-wrap"}}>{original}</p></>}
     </section><section className="card"><h2>점검 결과</h2>
       {!result ? <p>대사를 입력하고 점검을 시작하면 제안이 표시됩니다.</p> : <>
@@ -108,5 +106,5 @@ export default function DialoguePage() {
         <div className="result"><b>말풍선 안 줄바꿈</b>{wrapped !== checked ? <><p>문장부호와 어절 경계에서 줄을 나눌 수 있어요.</p><p className="bubble" style={{whiteSpace:"pre-wrap"}}>{wrapped}</p><p><button type="button" disabled={stale} onClick={() => apply(wrapped)}>줄바꿈 적용</button></p></> : <p>제안 없음</p>}</div>
       </>}
     </section></div>
-  </main>{consent && <div className="modalshade"><div className="card modal" role="dialog" aria-modal="true" aria-labelledby="dialogue-guide"><h2 id="dialogue-guide">대사 점검 이용 안내</h2><div className="notice">입력한 대사를 브라우저에서 점검합니다. 결과는 참고용이며 선택한 제안만 적용됩니다. 맞춤법 검사는 준비 중입니다.</div><div className="actions"><button type="button" onClick={() => navigate("/dialogue")}>닫기</button><button type="button" className="primary" onClick={runCheck}>확인하고 점검</button></div></div></div>}</div>;
+  </main></div>;
 }
