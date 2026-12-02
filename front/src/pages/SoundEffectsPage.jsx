@@ -33,8 +33,6 @@ export default function SoundEffects() {
 
   // AI작성: 입력한 검색어를 소재 이름과 태그에 적용한다.
   function search(event) { event.preventDefault(); setCriteria({ ...criteria, q: query.trim(), page: 1 }); }
-  // AI작성: 검색 조건을 지우고 전체 목록을 다시 조회한다.
-  function reset() { setQuery(""); setCriteria({ q: "", category: "", page: 1 }); }
   // AI작성: 선택한 카테고리에서 첫 페이지부터 검색한다.
   function selectCategory(category) { setCriteria({ ...criteria, category: category === "전체" ? "" : category, page: 1 }); }
   // AI작성: 파일 응답을 받아 브라우저에서 실제 다운로드를 시작한다.
@@ -63,14 +61,14 @@ export default function SoundEffects() {
     <section className="card sound-search-panel" aria-label="소재 검색과 분류">
       <form className="sound-search" onSubmit={search}>
         <div className="sound-search-field"><Search aria-hidden="true" size={18} /><input aria-label="검색어" placeholder="소재 이름 또는 태그 검색" value={query} onChange={e => setQuery(e.target.value)} /></div>
-        <button className="primary" type="submit">검색</button><button type="button" onClick={reset}>초기화</button><Link className="sound-dictionary-link" to="/dictionary">표현 사전 ›</Link>
+        <button className="primary" type="submit">검색</button><Link className="sound-dictionary-link" to="/dictionary">표현 사전 ›</Link>
       </form>
       <nav className="sound-categories" aria-label="소재 분류">{["전체", "움직임", "충격", "감정", "일상"].map(category => <button key={category} type="button" aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
     </section>
     {status === "loading" && <p role="status">소재를 불러오는 중입니다.</p>}
     {status === "error" && <p role="alert">소재를 불러오지 못했습니다. <button onClick={() => setCriteria({ ...criteria })}>다시 시도</button></p>}
     {status === "ready" && <><h2 className="sound-result-heading">검색 결과 {result.total}개</h2>
-      {!result.items.length ? <div className="sound-state"><p>검색 결과가 없습니다. 검색어나 분류를 바꾸거나 초기화해 보세요.</p></div> : <div className="sound-grid">{result.items.map(item => { const managed = admin.categories && admin.items.find(entry => entry.id === item.id); return <article className="card sound-card" key={item.id}>
+      {!result.items.length ? <div className="sound-state"><p>검색 결과가 없습니다. 검색어나 분류를 바꿔 보세요.</p></div> : <div className="sound-grid">{result.items.map(item => { const managed = admin.categories && admin.items.find(entry => entry.id === item.id); return <article className="card sound-card" key={item.id}>
         <button type="button" className="sound-thumb-button" aria-label={`${item.name} 미리보기 및 다운로드`} onClick={() => setPreview(item)}><SoundImage key={item.previewUrl || "missing"} className="sound-thumb" src={item.previewUrl} alt="" /></button><p className="sound-name">{item.name}</p><div className="sound-tags">{(item.tags || []).map((tag, index) => <span className="sound-tag" key={`${tag}-${index}`}>#{tag}</span>)}</div>
         {managed && <div className="sound-actions"><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(managed); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => admin.remove(managed)}>삭제</button></div>}
       </article>; })}</div>}
