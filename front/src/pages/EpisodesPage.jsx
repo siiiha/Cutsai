@@ -28,6 +28,11 @@ function deadline(item) {
   return { remaining: dDay === null ? "—" : formatDDay(dDay) };
 }
 
+// AI작성: 회차 목록의 페이지 번호와 이전·다음 묶음을 표시한다.
+function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange }) {
+  return <nav aria-label="회차 목록 페이지" className="episode-pagination"><button type="button" className="episode-page-group" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => onPageChange(firstPage - PAGE_GROUP_SIZE)}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={`episode-page-number${number === currentPage ? " primary" : ""}`} aria-current={number === currentPage ? "page" : undefined} onClick={() => onPageChange(number)}>{number}</button>)}<button type="button" className="episode-page-group" aria-label="다음 페이지 묶음" disabled={firstPage + PAGE_GROUP_SIZE > totalPages} onClick={() => onPageChange(firstPage + PAGE_GROUP_SIZE)}>다음 ›</button></nav>;
+}
+
 // AI작성: 회원의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
 export default function Episodes({ initialMode }) {
   const navigate = useNavigate();
@@ -170,7 +175,7 @@ export default function Episodes({ initialMode }) {
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
-    {!loading && !loadError && totalPages > 1 && <nav aria-label="회차 목록 페이지" className="episode-pagination"><button type="button" className="episode-page-group" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => setPage(firstPage - PAGE_GROUP_SIZE)}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={`episode-page-number${number === currentPage ? " primary" : ""}`} aria-current={number === currentPage ? "page" : undefined} onClick={() => setPage(number)}>{number}</button>)}<button type="button" className="episode-page-group" aria-label="다음 페이지 묶음" disabled={firstPage + PAGE_GROUP_SIZE > totalPages} onClick={() => setPage(firstPage + PAGE_GROUP_SIZE)}>다음 ›</button></nav>}
+    {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
