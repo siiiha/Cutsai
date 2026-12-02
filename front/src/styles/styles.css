@@ -136,14 +136,14 @@ input{width:100%;min-width:0}
     .cutsai-brand .brand-symbol{display:block;flex:none;width:38px;height:38px;margin-right:8px;color:var(--studio-mint)}
     .cutsai-brand>span:last-child{display:inline-flex;align-items:flex-start;line-height:1}
     .cutsai-brand small{font-size:9px;font-weight:800;font-style:normal;letter-spacing:2px;margin:1px 0 0 6px}
-    .side .work-brand{flex:none;padding-right:18px;border-right:1px solid #bdccc5}
-    .side nav{align-self:center;align-items:center;gap:0;flex:1;min-width:0;overflow-x:auto}
-    .side .work-nav-item{flex:1 0 145px;display:flex;justify-content:center;align-items:center;position:relative;padding:0 8px}
+    .side .work-brand{flex:.5 0 auto;padding-right:18px;border-right:1px solid #bdccc5}
+    .side nav{align-self:center;align-items:center;gap:0;flex:5 0 auto;min-width:0;overflow-x:auto}
+    .side .work-nav-item{flex:1 0 auto;display:flex;justify-content:center;align-items:center;position:relative;padding:0 8px}
     .side .work-nav-item:not(:last-child)::after{content:"";position:absolute;right:0;height:18px;width:1px;background:#bdccc5}
     .side nav a{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 10px;color:#171b19;font-size:14px;font-weight:700;line-height:1;border-radius:9px}
     .side nav a.active{background:#c1f9d3;color:#102118}
     .side .work-nav-icon{flex:none;width:19px;height:19px}
-    .side .work-account{position:relative;flex:none;align-self:center;padding-left:18px;border-left:1px solid #bdccc5;font-size:15px}
+    .side .work-account{position:relative;flex:.5 0 auto;justify-content:flex-end;align-self:center;padding-left:18px;border-left:1px solid #bdccc5;font-size:15px}
     .side .work-account a{display:inline-flex;align-items:center;gap:5px}
     .side .work-account button{font-size:14px}
     /* AI작성: 프로필 버튼과 계정 메뉴를 헤더 위에 겹치지 않게 표시한다. */
@@ -163,5 +163,5 @@ input{width:100%;min-width:0}
     .side .account-menu .work-nav-icon{width:16px;height:16px;color:#73867a}
     .side .account-menu a:hover,.side .account-menu button:hover{background:#e8f9ef}
     /* AI작성: 좁은 화면에서는 메뉴를 균등한 카드 형태로 배치한다. */
-    @media(max-width:1100px){.side{flex-wrap:wrap;gap:14px;padding:14px 20px 16px}.side nav{order:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));flex:0 0 100%;gap:6px;overflow:visible}.side .work-nav-item{min-width:0;padding:0}.side .work-nav-item::after{display:none}.side nav a{justify-content:center;width:100%;min-height:42px;padding:10px 6px;border-radius:10px;background:#f5f8f6;font-size:13px}.side nav a.active{background:#c8f5d8;color:#075a32}.side .work-brand{border:0;padding:0}.side .work-account{margin-left:auto;border:0}}
+    @media(max-width:1100px){.side{flex-wrap:wrap;gap:14px;padding:14px 20px 16px}.side nav{order:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));flex:0 0 100%;gap:6px;overflow:visible}.side .work-nav-item{min-width:0;padding:0}.side .work-nav-item::after{display:none}.side nav a{justify-content:center;width:100%;min-height:42px;padding:10px 6px;border-radius:10px;background:#f5f8f6;font-size:13px}.side nav a.active{background:#c8f5d8;color:#075a32}.side .work-brand{flex:none;border:0;padding:0}.side .work-account{flex:none;margin-left:auto;border:0}}
     @media(max-width:360px){.side{padding:12px}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side .work-brand{font-size:25px}.side .work-brand .brand-symbol{width:34px;height:34px}}
