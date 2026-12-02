@@ -15,10 +15,10 @@ const PAGE_GROUP_SIZE = 5;
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 function StageProgress({ item, onChange }) {
   const current = stages.indexOf(item.stage);
-  return <div role="group" aria-label={`${item.episodeLabel} 작업 단계`} style={{ display: "flex", minWidth: 240, maxWidth: 360, margin: "0 auto" }}>{stages.map((stage, index) => {
+  return <div role="group" aria-label={`${item.episodeLabel} 작업 단계`} className="episode-stages">{stages.map((stage, index) => {
     const done = item.isCompleted || index < current;
     const selected = !item.isCompleted && index === current;
-    return <div key={stage} style={{ position: "relative", flex: 1, textAlign: "center" }}>{index > 0 && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: "50%", width: "100%", height: 2, background: done || selected ? "#00DC64" : "#E0E7E2" }} />}<button type="button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)} style={{ position: "relative", zIndex: 1, display: "inline-grid", placeItems: "center", width: 16, height: 16, padding: 0, border: `1.5px solid ${done || selected ? "#00B858" : "#B8C4BC"}`, borderRadius: "50%", background: done ? "#00B858" : "#fff", color: "white", fontSize: 10, lineHeight: 1, cursor: "pointer" }}>{done ? "✓" : ""}</button><span style={{ display: "block", marginTop: 3, color: selected ? "#006B3A" : "#58635D", fontSize: 11, fontWeight: selected ? 700 : 400, whiteSpace: "nowrap" }}>{stage}</span></div>;
+    return <div key={stage} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`}>{index > 0 && <span aria-hidden="true" className="episode-stage-line" />}<button type="button" className="episode-stage-button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)}>{done ? "✓" : ""}</button><span className="episode-stage-label">{stage}</span></div>;
   })}</div>;
 }
 
@@ -174,6 +174,7 @@ export default function Episodes({ initialMode }) {
       .episode-list-table th{background:#e9f8ee;color:#52705d;font-size:13px}
       .episode-list-table tbody td{padding-top:12px;padding-bottom:12px;border-color:#edf3ef;font-size:13px}
       .episode-list-table td:first-child{font-weight:700}
+      .episode-stages{display:flex;min-width:240px;max-width:360px;margin:0 auto}.episode-stage{position:relative;flex:1;text-align:center}.episode-stage-line{position:absolute;top:7px;right:50%;width:100%;height:2px;background:#e0e7e2}.episode-stage.is-done .episode-stage-line,.episode-stage.is-current .episode-stage-line{background:var(--studio-mint)}.episode-stage-button{position:relative;z-index:1;display:inline-grid;place-items:center;width:16px;height:16px;padding:0;border:1.5px solid #b8c4bc;border-radius:50%;background:#fff;color:#fff;font-size:10px;line-height:1;cursor:pointer}.episode-stage.is-done .episode-stage-button,.episode-stage.is-current .episode-stage-button{border-color:#00b858}.episode-stage.is-done .episode-stage-button{background:#00b858}.episode-stage-label{display:block;margin-top:3px;color:#58635d;font-size:11px;font-weight:400;white-space:nowrap}.episode-stage.is-current .episode-stage-label{color:#006b3a;font-weight:700}
       .episode-list-table tbody tr:hover{box-shadow:inset 0 0 0 9999px #3abf6509}
       .episode-list-table th:nth-child(4),.episode-list-table td:nth-child(4),.episode-list-table th:nth-child(5),.episode-list-table td:nth-child(5){text-align:center;vertical-align:middle}
       .episode-editable{cursor:pointer;position:relative}.episode-editable::after{content:"✎";position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);color:#006b3a;opacity:0;transition:opacity .15s}.episode-editable:hover::after{opacity:1}
