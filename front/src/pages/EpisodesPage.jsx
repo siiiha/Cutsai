@@ -165,7 +165,7 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 기존 조작을 유지하면서 작업실과 같은 민트색 카드와 간격을 적용한다. */}
     <style>{`
       .episode-workspace{background:var(--studio-bg)}
-      .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
+      .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
       .episode-workspace .primary{border-radius:10px}
       .episode-toolbar,.episode-filters,.episode-bulk{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.episode-toolbar{justify-content:space-between;gap:12px;margin-bottom:18px}.episode-filters{flex:1 1 auto}.episode-tabs{display:flex;padding:3px;border:1px solid var(--studio-border);border-radius:10px;background:#fff}.episode-tabs button{min-width:66px;height:32px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#607167;font-size:13px}.episode-tabs button[aria-pressed="true"]{background:#c8f5d8;color:#075a32}
       .episode-search{display:flex;gap:6px}.episode-search input{width:165px;max-width:100%;border-color:var(--studio-border);border-radius:8px}.episode-search button,.episode-bulk button,.episode-filters select{height:38px;border:1px solid var(--studio-border);border-radius:8px;background:#fff;color:#405448;font:inherit;font-size:13px}.episode-filters select{padding:0 10px}.episode-bulk .episode-bulk-delete{background:#fff5f7;color:#a93852}
