@@ -162,8 +162,6 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
     <div className="episode-toolbar"><div className="episode-filters"><div role="group" aria-label="완료 상태 필터" className="episode-tabs">{["전체", "작업 중", "완료"].map(status => <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)}>{status}</button>)}</div><form onSubmit={e => { e.preventDefault(); setSearch(searchInput.trim()); }} className="episode-search"><input aria-label="회차명 검색" value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="회차 검색" /><button type="submit">검색</button></form><select aria-label="작업 단계 필터" value={filter} onChange={e => setFilter(e.target.value)}><option value="전체">모든 단계</option>{stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}</select></div><div className="episode-bulk"><button type="button" onClick={toggleAll} disabled={bulkSaving || loading || loadError || !items.length}>{items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}</button><button type="button" className="episode-bulk-delete" onClick={removeCompleted} disabled={bulkSaving || loading || loadError || !items.some(item => item.isCompleted)}>완료 회차 삭제 ({completedCount})</button></div></div>
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
-    {/* AI작성: 회차 목록 행의 상하 여백을 줄여 간결하게 표시한다. */}
-    <style>{`.episode-list-table tbody td { padding-top: 8px; padding-bottom: 8px; } .episode-list-table th:nth-child(4), .episode-list-table td:nth-child(4), .episode-list-table th:nth-child(5), .episode-list-table td:nth-child(5), .episode-list-table th:nth-child(7), .episode-list-table td:nth-child(7), .episode-list-table th:nth-child(8), .episode-list-table td:nth-child(8) { text-align: center; vertical-align: middle; } .episode-editable { cursor: pointer; position: relative; } .episode-editable::after { content: "✎"; position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); color: #006B3A; opacity: 0; transition: opacity 0.15s; } .episode-editable:hover::after { opacity: 1; } .episode-scroll-hint { display: none; } @media (max-width: 1100px) { .episode-scroll-hint { display: block; } }`}</style>
     {/* AI작성: 기존 조작을 유지하면서 작업실과 같은 민트색 카드와 간격을 적용한다. */}
     <style>{`
       .episode-workspace{background:var(--studio-bg)}
@@ -177,6 +175,9 @@ export default function Episodes({ initialMode }) {
       .episode-list-table tbody td{padding-top:12px;padding-bottom:12px;border-color:#edf3ef;font-size:13px}
       .episode-list-table td:first-child{font-weight:700}
       .episode-list-table tbody tr:hover{box-shadow:inset 0 0 0 9999px #3abf6509}
+      .episode-list-table th:nth-child(4),.episode-list-table td:nth-child(4),.episode-list-table th:nth-child(5),.episode-list-table td:nth-child(5){text-align:center;vertical-align:middle}
+      .episode-editable{cursor:pointer;position:relative}.episode-editable::after{content:"✎";position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);color:#006b3a;opacity:0;transition:opacity .15s}.episode-editable:hover::after{opacity:1}
+      .episode-scroll-hint{display:none}@media(max-width:1100px){.episode-scroll-hint{display:block}}
       @media(max-width:700px){.episode-workspace{padding-bottom:36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
     `}</style>
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
