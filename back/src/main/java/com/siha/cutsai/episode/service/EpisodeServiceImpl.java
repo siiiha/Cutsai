@@ -103,10 +103,10 @@ public class EpisodeServiceImpl implements EpisodeService {
     private EpisodeRow find(long memberId, long id) {
         return mapper.find(memberId, id).orElseThrow(this::missing);
     }
-    /** AI작성: 저장하지 않는 진행률을 산출한다. */
+    /** AI작성: 전체 단계를 균등하게 나누며 완료된 회차는 100%로 표시한다. */
     private EpisodeResponse response(EpisodeRow row) {
         return new EpisodeResponse(row.episodeId, row.episodeLabel, row.stage, row.dueDate,
-                row.completed, row.completed ? 100 : STAGES.indexOf(row.stage) * 20);
+                row.completed, row.completed ? 100 : STAGES.indexOf(row.stage) * 100 / STAGES.size());
     }
     /** AI작성: 회차명 길이와 공백을 검증한다. */
     private String validLabel(String value) {
