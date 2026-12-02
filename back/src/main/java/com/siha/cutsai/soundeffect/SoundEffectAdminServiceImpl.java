@@ -21,6 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     private static final long MAX_BYTES = 10L * 1024 * 1024;
+    private static final int MAX_NAME_LENGTH = 100;
+    private static final int MAX_TERMS_LENGTH = 4000;
     private final SoundEffectMapper mapper;
     private final SoundEffectStorage storage;
 
@@ -36,7 +38,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     public long create(long memberId, MultipartFile file, long categoryId, String name, String tags,
                        String terms) {
         if (file == null || file.isEmpty() || file.getSize() > MAX_BYTES || !mapper.categoryExists(categoryId)
-                || invalid(name, 100) || (terms != null && terms.trim().length() > 4000)) {
+                || invalidMetadata(name, terms)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재 정보를 확인해 주세요.");
         }
         List<String> tagList = parseTags(tags);
@@ -74,6 +76,11 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     /** AI작성: 필수 문자열의 길이를 검증한다. */
     private boolean invalid(String value, int max) { return value == null || value.isBlank() || value.trim().length() > max; }
 
+    /** AI작성: 등록과 수정에 공통인 이름과 이용 조건 길이를 검증한다. */
+    private boolean invalidMetadata(String name, String terms) {
+        return invalid(name, MAX_NAME_LENGTH) || (terms != null && terms.trim().length() > MAX_TERMS_LENGTH);
+    }
+
     /** AI작성: 비어 있는 선택 이용 조건은 NULL로 저장한다. */
     private String normalizeTerms(String value) { return value == null || value.isBlank() ? null : value.trim(); }
 
@@ -89,7 +96,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     /** AI작성: 소재 정보를 수정하고 공개 상태는 변경하지 않는다. */
     @Override @Transactional
     public void update(long id, long categoryId, String name, String tags, String terms) {
-        if (!mapper.categoryExists(categoryId) || invalid(name, 100) || (terms != null && terms.trim().length() > 4000))
+        if (!mapper.categoryExists(categoryId) || invalidMetadata(name, terms))
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "소재 정보를 확인해 주세요.");
         List<String> tagList = parseTags(tags);
         if (mapper.update(id, categoryId, name.trim(), normalizeTerms(terms)) == 0)

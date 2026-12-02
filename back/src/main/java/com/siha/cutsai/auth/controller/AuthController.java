@@ -8,6 +8,7 @@ import com.siha.cutsai.auth.dto.RegisterResponse;
 import com.siha.cutsai.auth.dto.TokenResponse;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.common.exception.ApiException;
+import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import com.siha.cutsai.common.jwt.JwtProvider;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -104,7 +105,7 @@ public class AuthController {
     /** AI작성: 검증 오류를 공통 실패 봉투로 반환한다. */
     @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
+        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: refresh 쿠키 전송 방식에 맞춰 토큰 응답과 쿠키를 만든다. */

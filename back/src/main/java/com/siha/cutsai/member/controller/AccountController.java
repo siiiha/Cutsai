@@ -1,6 +1,7 @@
 package com.siha.cutsai.member.controller;
 
 import com.siha.cutsai.common.dto.ApiResponse;
+import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import com.siha.cutsai.member.dto.MemberResponse;
 import com.siha.cutsai.member.service.MemberService;
 import com.siha.cutsai.member.service.AccountService;
@@ -65,7 +66,7 @@ public class AccountController {
     /** AI작성: 필수값 누락과 잘못된 요청 형식을 공통 오류로 반환한다. */
     @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
+        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: 설정 화면에 표시할 현재 회원 정보다. */
