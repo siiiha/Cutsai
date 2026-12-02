@@ -89,6 +89,8 @@ input{width:100%;min-width:0}
 .reader{width:390px;height:557px;overflow:hidden;margin:auto;position:relative;border:1px solid #b9c8be;border-radius:12px;background:white}
 /* AI작성: 원고 목록과 모바일 미리보기를 좁은 화면에서도 사용할 수 있게 한다. */
 .manuscript-reader{width:min(390px,100%);overflow-y:auto;overscroll-behavior:contain}
+/* AI작성: 원고 미리보기 제목과 버튼 아래에 본문 카드와의 여백을 둔다. */
+.manuscript-preview-head{margin-bottom:20px}
 .manuscript-reader img{display:block;width:100%;height:auto}
 .manuscript-file span{flex:1;min-width:0;overflow-wrap:anywhere}
 .manuscript-file button{padding:0 10px}
