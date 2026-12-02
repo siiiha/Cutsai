@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { logout, restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
+import Brand from "./Brand.jsx";
 
 const navigation = [
   { to: "/dashboard", icon: "home", label: "내 작업실", member: true },
@@ -66,7 +67,7 @@ export default function WorkLayout() {
   }
 
   return <><header className="side">
-    <Link className="brand work-brand" to={accessToken ? "/dashboard" : "/"} aria-label="컷사이 홈"><svg className="brand-symbol" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M9 3h17a3 3 0 0 1 3 3l-2 15a4 4 0 0 1-4 3H12l-6 5 1-6a3 3 0 0 1-3-3L6 7a4 4 0 0 1 3-4Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/><path d="m17 8 1.2 3.8L22 13l-3.8 1.2L17 18l-1.2-3.8L12 13l3.8-1.2L17 8Z" fill="currentColor"/></svg><span>컷사이 <small>CUTSAI</small></span></Link>
+    <Brand className="work-brand" to={accessToken ? "/dashboard" : "/"} />
     {/* AI작성: 메뉴별 하위 경로를 설정에서 함께 관리한다. */}
     <nav aria-label="주 메뉴">{navigation.filter(item => accessToken || !item.member).map(({ to, icon, label, activePrefix }) => <div className="work-nav-item" key={to}><NavLink to={to} className={({ isActive }) => isActive || (activePrefix && (pathname === activePrefix || pathname.startsWith(`${activePrefix}/`))) ? "active" : undefined}><MenuIcon name={icon} />{label}</NavLink></div>)}</nav>
     {/* AI작성: 마우스를 프로필이나 메뉴 위에 두는 동안 계정 메뉴를 표시한다. */}
