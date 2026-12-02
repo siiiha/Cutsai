@@ -109,6 +109,18 @@ class AuthServiceRegisterTest {
         verifyNoInteractions(verification);
     }
 
+    /** AI작성: 가입 시 밑줄과 특수문자가 포함된 닉네임은 저장하지 않는다. */
+    @Test
+    void rejectsNicknameWithDisallowedCharacters() {
+        for (String nickname : new String[] {"작가_1", "작가!"}) {
+            ApiException error = assertThrows(ApiException.class,
+                    () -> service.register(new RegisterRequest("writer@example.com", "password123", nickname, "123456")));
+            assertEquals("VALIDATION-001", error.getCode());
+        }
+        verify(members, never()).insert(anyString(), anyString(), anyString(), any());
+        verifyNoInteractions(verification);
+    }
+
     /** AI작성: 사전 검사 후 발생한 DB 중복 오류도 가입 중복 응답으로 변환한다. */
     @Test
     void rejectsDuplicateRaisedDuringInsert() {

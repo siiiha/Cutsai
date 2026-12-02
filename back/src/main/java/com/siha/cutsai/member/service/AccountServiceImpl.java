@@ -2,6 +2,7 @@ package com.siha.cutsai.member.service;
 
 import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.member.WithdrawalPolicy;
+import com.siha.cutsai.member.NicknamePolicy;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
@@ -41,7 +42,9 @@ public class AccountServiceImpl implements AccountService {
     public String changeNickname(long memberId, String nickname) {
         if (nickname == null || nickname.isBlank()) throw invalid("닉네임을 입력해 주세요.");
         String normalized = nickname.strip();
-        if (normalized.length() < 2 || normalized.length() > 12) throw invalid("닉네임은 2~12자로 입력해 주세요.");
+        if (!NicknamePolicy.isValid(normalized)) {
+            throw invalid("닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
+        }
         AccountCredentials member = lockMember(memberId);
         if (member.nickname().equals(normalized)) return normalized;
         if (members.existsByNickname(normalized)) throw duplicateNickname();

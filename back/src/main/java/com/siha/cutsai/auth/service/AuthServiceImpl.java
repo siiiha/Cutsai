@@ -3,6 +3,7 @@ package com.siha.cutsai.auth.service;
 import com.siha.cutsai.auth.AuthHash;
 import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.member.WithdrawalPolicy;
+import com.siha.cutsai.member.NicknamePolicy;
 import com.siha.cutsai.auth.dto.RegisterRequest;
 import com.siha.cutsai.auth.dto.RegisterResponse;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
@@ -99,10 +100,10 @@ public class AuthServiceImpl implements AuthService {
     public RegisterResponse register(RegisterRequest request) {
         String email = request.email().strip().toLowerCase(Locale.ROOT);
         String nickname = request.nickname().strip();
-        // AI작성: 앞뒤 공백을 제거한 닉네임은 한글·영문·숫자·밑줄만 2~12자로 허용한다.
-        if (!nickname.matches("[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{2,12}")) {
+        // AI작성: 앞뒤 공백을 제거한 닉네임에 공통 규칙을 적용한다.
+        if (!NicknamePolicy.isValid(nickname)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001",
-                    "닉네임은 한글, 영문, 숫자, 밑줄만 사용하여 2~12자로 입력해 주세요.");
+                    "닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
         }
         if (request.password().getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "비밀번호 형식을 확인해 주세요.");
