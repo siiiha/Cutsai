@@ -30,10 +30,7 @@ public class DatabaseSoundEffectStorage implements SoundEffectStorage {
     /** AI작성: 저장 키에 해당하는 파일을 읽고 없으면 오류로 처리한다. */
     @Override
     public Resource load(String key) throws IOException {
-        byte[] content = mapper.findFile(key);
-        if (content == null) {
-            throw new IOException("Missing file");
-        }
+        byte[] content = mapper.findFile(key).orElseThrow(() -> new IOException("Missing file"));
         return new ByteArrayResource(content);
     }
 

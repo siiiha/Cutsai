@@ -1,6 +1,7 @@
 package com.siha.cutsai.soundeffect;
 
 import java.util.List;
+import java.util.Optional;
 import java.time.LocalDate;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -11,7 +12,7 @@ public interface SoundEffectMapper {
     /** AI작성: 개발 환경의 파일 내용을 저장한다. */
     int insertFile(@Param("key") String key, @Param("content") byte[] content);
     /** AI작성: 저장 키에 해당하는 파일 내용을 조회한다. */
-    byte[] findFile(@Param("key") String key);
+    Optional<byte[]> findFile(@Param("key") String key);
     /** AI작성: 저장 키에 해당하는 파일 내용을 삭제한다. */
     int deleteFile(@Param("key") String key);
     /** AI작성: 공개된 소재 중 검색 조건에 맞는 페이지를 조회한다. */

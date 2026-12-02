@@ -14,6 +14,7 @@ import com.siha.cutsai.soundeffect.LocalSoundEffectStorage;
 import com.siha.cutsai.soundeffect.DatabaseSoundEffectStorage;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import org.junit.jupiter.api.io.TempDir;
@@ -88,7 +89,7 @@ class SoundEffectServiceTest {
         byte[] content = {1, 2, 3, 4};
         String key = database.save(new MockMultipartFile("file", "input.png", "image/png", content));
         verify(mapper).insertFile(eq(key), aryEq(content));
-        when(mapper.findFile(key)).thenReturn(content);
+        when(mapper.findFile(key)).thenReturn(Optional.of(content));
         assertArrayEquals(content, database.load(key).getContentAsByteArray());
         database.delete(key);
         verify(mapper).deleteFile(key);
