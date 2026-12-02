@@ -6,10 +6,9 @@ const DialogueContext = createContext(null);
 // AI작성: 대사와 점검 결과를 화면 전환 동안 메모리에만 보관한다.
 export function DialogueProvider({ children }) {
   const [text, setText] = useState("");
-  const [stage, setStage] = useState("콘티");
   const [original, setOriginal] = useState(null);
   const [checked, setChecked] = useState(null);
-  return <DialogueContext.Provider value={{ text, setText, stage, setStage, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
+  return <DialogueContext.Provider value={{ text, setText, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
 // AI작성: 문장 끝을 우선 분리하고 긴 말풍선은 쉼표 또는 어절 경계에서 나눈다.
@@ -77,7 +76,7 @@ export default function DialoguePage() {
   const state = useContext(DialogueContext);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { text, setText, stage, setStage, original, setOriginal, checked, setChecked } = state;
+  const { text, setText, original, setOriginal, checked, setChecked } = state;
   const consent = pathname.endsWith("/consent");
   const result = pathname.endsWith("/results");
   if ((consent && !text.trim()) || (result && checked === null)) return <Navigate to="/dialogue" replace />;
@@ -96,7 +95,6 @@ export default function DialoguePage() {
 
   return <div className="workspace"><main className="main">
     <header className="head"><h1>대사 점검</h1><p>한 말풍선 분량의 대사를 확인하세요.</p></header>
-    <div className="row">{["콘티", "완성"].map((item) => <button type="button" key={item} className={stage === item ? "soft" : ""} aria-pressed={stage === item} onClick={() => setStage(item)}>{item}</button>)}</div><br />
     <div className="pair"><section className="card"><h2>대사 입력</h2>
       <label htmlFor="dialogue-text">말풍선 하나에 들어갈 대사</label>
       <textarea id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
