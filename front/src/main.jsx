@@ -80,18 +80,22 @@ function ProtectedRoute() {
   const initialized = useAuthStore((state) => state.initialized);
   const location = useLocation();
 
-  // AI작성: 최초 진입에는 세션을 복원하고, 재발급 실패 이벤트에는 로그인 화면으로 전환한다.
-  useEffect(() => {
-    if (!initialized) restoreSession();
-  }, [initialized]);
-
   if (!initialized) return <div className="auth">Loading...</div>;
   if (!accessToken) return <Navigate to="/login" replace state={{ from: location }} />;
   return <WorkLayout />;
 }
 
+// AI작성: 앱이 시작될 때 세션 복원을 한 번 완료한 뒤 라우트를 표시한다.
+function SessionInitializer({ children }) {
+  const initialized = useAuthStore((state) => state.initialized);
+  useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
+  if (!initialized) return <div className="auth" role="status">세션을 확인하는 중입니다.</div>;
+  return children;
+}
+
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
+    <SessionInitializer>
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       <Route element={<ManuscriptProvider><WorkLayout /></ManuscriptProvider>}>
@@ -114,5 +118,6 @@ createRoot(document.getElementById("root")).render(
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </SessionInitializer>
   </BrowserRouter>
 );

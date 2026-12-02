@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { logout, restoreSession } from "../api/authApi.js";
+import { logout } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import Brand from "./Brand.jsx";
 
@@ -38,14 +38,10 @@ export default function WorkLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const accessToken = useAuthStore((state) => state.accessToken);
-  const initialized = useAuthStore((state) => state.initialized);
   const nickname = useAuthStore((state) => state.member?.nickname);
   const [accountOpen, setAccountOpen] = useState(false);
   const accountRef = useRef(null);
   const accountButtonRef = useRef(null);
-  // AI작성: 비회원 도구에서 새로고침해도 기존 로그인 세션을 복원한다.
-  useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
-
   // AI작성: 메뉴 바깥을 누르거나 Escape를 누르면 계정 메뉴를 닫는다.
   useEffect(() => {
     if (!accountOpen) return;
