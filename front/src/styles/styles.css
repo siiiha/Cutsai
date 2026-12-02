@@ -98,7 +98,9 @@ input{width:100%;min-width:0}
 .manuscript-errors{margin-top:18px;color:#A6253B;overflow-wrap:anywhere}
 .manuscript-errors ul{padding-left:20px}
 .manuscript-empty{text-align:center}.manuscript-empty button,.drop button{margin-top:14px}
-@media(max-width:700px){.manuscript-pair{grid-template-columns:1fr}.manuscript-preview-head{align-items:flex-start;flex-direction:column}.manuscript-preview-head .row{flex-wrap:wrap}.manuscript-file{gap:5px}}
+/* AI작성: 제목과 버튼이 좁은 화면에서 서로 밀리지 않도록 먼저 줄을 나눈다. */
+@media(max-width:900px){.manuscript-preview-head{align-items:flex-start;flex-direction:column}.manuscript-preview-head .row{flex-wrap:wrap}}
+@media(max-width:700px){.manuscript-pair{grid-template-columns:1fr}.manuscript-file{gap:5px}}
 .reader .panel{height:225px;display:grid;place-items:center;color:#203c34;background:linear-gradient(155deg,#dce8e2,#a0b5ac);border-bottom:2px solid white;font:70px Georgia}
 .reader .panel:nth-child(2){background:linear-gradient(145deg,#546d63,#e0e8df);color:#ecf2ee}
 .scrollbar{position:absolute;right:3px;top:8px;width:4px;height:110px;background:#55796b;border-radius:4px}
