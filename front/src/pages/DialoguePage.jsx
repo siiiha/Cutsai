@@ -95,7 +95,9 @@ export default function DialoguePage() {
 
   return <div className="workspace page-workspace"><main className="main">
     <PageTitle icon={MessageCircleMore} title="대사 점검" description="한 말풍선 분량의 대사를 확인하세요." />
-    <div className="pair"><section className="card"><h2>대사 입력</h2>
+    {/* AI작성: 좁은 화면에서는 입력과 결과를 세로로 배치한다. */}
+    <style>{`@media(max-width:700px){.dialogue-pair{grid-template-columns:1fr}}`}</style>
+    <div className="pair dialogue-pair"><section className="card"><h2>대사 입력</h2>
       <textarea aria-label="대사 입력" id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
       <div className="row spread"><small>입력한 대사는 저장되지 않습니다.</small><button type="button" className="primary" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "점검하기"}</button></div>
       {original !== null && <><h3>처음 입력한 원문</h3><p style={{whiteSpace:"pre-wrap"}}>{original}</p></>}
