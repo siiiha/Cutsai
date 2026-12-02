@@ -7,6 +7,9 @@ import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 
 const stages = ["콘티", "선화", "채색", "후보정", "편집"];
+// AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
+const EPISODES_PER_PAGE = 10;
+const PAGE_GROUP_SIZE = 5;
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 function StageProgress({ item, onChange }) {
@@ -148,12 +151,12 @@ export default function Episodes({ initialMode }) {
   // AI작성: 미완료 회차를 먼저 표시하고 각 그룹을 등록 순서대로 정렬한다.
   const shown = items.filter(item => item.episodeLabel.includes(search) && (filter === "전체" || item.stage === filter) && (statusFilter === "전체" || (statusFilter === "완료" ? item.isCompleted : !item.isCompleted)))
     .sort((a, b) => Number(!!a.isCompleted) - Number(!!b.isCompleted) || Number(a.episodeId) - Number(b.episodeId));
-  const totalPages = Math.max(1, Math.ceil(shown.length / 10));
+  const totalPages = Math.max(1, Math.ceil(shown.length / EPISODES_PER_PAGE));
   const currentPage = Math.min(page, totalPages);
-  const pageItems = shown.slice((currentPage - 1) * 10, currentPage * 10);
+  const pageItems = shown.slice((currentPage - 1) * EPISODES_PER_PAGE, currentPage * EPISODES_PER_PAGE);
   const completedCount = items.filter(item => item.isCompleted).length;
   // AI작성: 페이지 번호를 다섯 개씩 묶어 이전·다음 묶음으로 이동한다.
-  const firstPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
+  const firstPage = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
@@ -188,7 +191,7 @@ export default function Episodes({ initialMode }) {
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div style={{ textAlign: "center", padding: "56px 20px", color: "#58635D" }}><p style={{ margin: 0, fontWeight: 600, color: "#151A17" }}>{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p style={{ margin: "8px 0 0", fontSize: 14 }}>{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
-    {!loading && !loadError && totalPages > 1 && <nav aria-label="회차 목록 페이지" className="row" style={{ justifyContent: "center", marginTop: 20, gap: 4, flexWrap: "wrap" }}><button type="button" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => setPage(firstPage - 5)} style={{ border: 0, background: "transparent", color: firstPage === 1 ? "#bbc5bd" : "#58635D", cursor: firstPage === 1 ? "not-allowed" : "pointer", marginRight: 8 }}>‹ 이전</button>{Array.from({ length: Math.min(5, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={number === currentPage ? "primary" : ""} aria-current={number === currentPage ? "page" : undefined} onClick={() => setPage(number)} style={{ minWidth: 38, padding: "0 10px" }}>{number}</button>)}<button type="button" aria-label="다음 페이지 묶음" disabled={firstPage + 5 > totalPages} onClick={() => setPage(firstPage + 5)} style={{ border: 0, background: "transparent", color: firstPage + 5 > totalPages ? "#bbc5bd" : "#58635D", cursor: firstPage + 5 > totalPages ? "not-allowed" : "pointer", marginLeft: 8 }}>다음 ›</button></nav>}
+    {!loading && !loadError && totalPages > 1 && <nav aria-label="회차 목록 페이지" className="row" style={{ justifyContent: "center", marginTop: 20, gap: 4, flexWrap: "wrap" }}><button type="button" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => setPage(firstPage - PAGE_GROUP_SIZE)} style={{ border: 0, background: "transparent", color: firstPage === 1 ? "#bbc5bd" : "#58635D", cursor: firstPage === 1 ? "not-allowed" : "pointer", marginRight: 8 }}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={number === currentPage ? "primary" : ""} aria-current={number === currentPage ? "page" : undefined} onClick={() => setPage(number)} style={{ minWidth: 38, padding: "0 10px" }}>{number}</button>)}<button type="button" aria-label="다음 페이지 묶음" disabled={firstPage + PAGE_GROUP_SIZE > totalPages} onClick={() => setPage(firstPage + PAGE_GROUP_SIZE)} style={{ border: 0, background: "transparent", color: firstPage + PAGE_GROUP_SIZE > totalPages ? "#bbc5bd" : "#58635D", cursor: firstPage + PAGE_GROUP_SIZE > totalPages ? "not-allowed" : "pointer", marginLeft: 8 }}>다음 ›</button></nav>}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
