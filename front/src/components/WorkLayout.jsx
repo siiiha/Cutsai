@@ -8,7 +8,8 @@ import Brand from "./Brand.jsx";
 const navigation = [
   { to: "/dashboard", icon: "home", label: "내 작업실", member: true },
   { to: "/episodes", icon: "layers", label: "회차 관리", member: true },
-  { to: "/manuscript/preview", icon: "monitor", label: "원고 미리보기", activePrefix: "/manuscript" },
+  // AI작성: 원고 메뉴에서 파일 선택 화면을 먼저 열고 미리보기까지 같은 메뉴로 강조한다.
+  { to: "/manuscript/upload", icon: "monitor", label: "원고 미리보기", activePrefix: "/manuscript" },
   { to: "/dialogue", icon: "message", label: "대사 점검" },
   { to: "/sound-effects", icon: "audio", label: "효과음 사전", activePrefix: "/dictionary" },
 ];
