@@ -1,5 +1,6 @@
 package com.siha.cutsai.auth.controller;
 
+import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.auth.service.PasswordResetService;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.common.exception.GlobalExceptionHandler;
@@ -44,7 +45,7 @@ public class PasswordResetController {
     public record PasswordResetRequest(@NotBlank @Email @Size(max = 254) String email,
                                        @NotBlank @Pattern(regexp = "[0-9]{6}") String code,
                                        /* AI작성: 재설정 비밀번호도 영문·숫자·특수문자를 각각 포함한다. */
-                                       @NotBlank @Size(min = 8, max = 16)
-                                       @Pattern(regexp = "(?s)^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[\\p{P}\\p{S}]).*$")
+                                       @NotBlank @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH)
+                                       @Pattern(regexp = PasswordPolicy.FORMAT)
                                        String newPassword) {}
 }

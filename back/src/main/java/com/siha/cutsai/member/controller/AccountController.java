@@ -1,5 +1,6 @@
 package com.siha.cutsai.member.controller;
 
+import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import com.siha.cutsai.member.dto.MemberResponse;
@@ -77,8 +78,8 @@ public class AccountController {
 
     /** AI작성: 현재 비밀번호와 새 비밀번호 입력이다. */
     public record PasswordRequest(@NotBlank String currentPassword,
-                                  @NotBlank @Size(min = 8, max = 16)
-                                  @Pattern(regexp = "(?s)^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[\\p{P}\\p{S}]).*$")
+                                  @NotBlank @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH)
+                                  @Pattern(regexp = PasswordPolicy.FORMAT)
                                   String newPassword) {}
 
     /** AI작성: 탈퇴 확인을 위한 현재 비밀번호 입력이다. */

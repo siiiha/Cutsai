@@ -1,5 +1,6 @@
 package com.siha.cutsai.auth.service;
 
+import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.member.mapper.MemberMapper;
@@ -32,8 +33,9 @@ public class PasswordResetServiceImpl implements PasswordResetService {
     @Override
     @Transactional
     public void resetPassword(String email, String code, String newPassword) {
-        if (email == null || email.isBlank() || newPassword == null || newPassword.length() < 8
-                || newPassword.length() > 16 || newPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
+        if (email == null || email.isBlank() || newPassword == null || newPassword.length() < PasswordPolicy.MIN_LENGTH
+                || newPassword.length() > PasswordPolicy.MAX_LENGTH
+                || newPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "요청 필수값과 형식을 확인해 주세요.");
         }
         String normalizedEmail = email.strip().toLowerCase(Locale.ROOT);
