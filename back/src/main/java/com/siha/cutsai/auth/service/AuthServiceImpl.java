@@ -1,6 +1,7 @@
 package com.siha.cutsai.auth.service;
 
 import com.siha.cutsai.auth.AuthHash;
+import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.member.WithdrawalPolicy;
 import com.siha.cutsai.member.NicknamePolicy;
@@ -15,7 +16,6 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
-import java.util.Locale;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -98,7 +98,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
-        String email = request.email().strip().toLowerCase(Locale.ROOT);
+        String email = EmailNormalizer.normalize(request.email());
         String nickname = request.nickname().strip();
         // AI작성: 앞뒤 공백을 제거한 닉네임에 공통 규칙을 적용한다.
         if (!NicknamePolicy.isValid(nickname)) {

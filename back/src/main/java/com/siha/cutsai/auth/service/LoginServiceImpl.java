@@ -1,6 +1,7 @@
 package com.siha.cutsai.auth.service;
 
 import com.siha.cutsai.auth.AuthHash;
+import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.auth.mapper.LoginRateLimitMapper;
 import com.siha.cutsai.common.exception.ApiException;
@@ -8,7 +9,6 @@ import com.siha.cutsai.member.mapper.MemberMapper;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Locale;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -36,7 +36,7 @@ public class LoginServiceImpl implements LoginService {
     @Override
     @Transactional(noRollbackFor = ApiException.class)
     public long authenticate(String email, String password, String remoteAddress) {
-        String normalizedEmail = email.strip().toLowerCase(Locale.ROOT);
+        String normalizedEmail = EmailNormalizer.normalize(email);
         LimitKey accountKey = new LimitKey("ACCOUNT", AuthHash.sha256(normalizedEmail));
         LimitKey ipKey = new LimitKey("IP", AuthHash.sha256(remoteAddress));
         LoginRateLimitMapper.Limit account = lockLimit(accountKey);

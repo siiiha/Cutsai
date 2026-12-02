@@ -1,5 +1,6 @@
 package com.siha.cutsai.auth.service;
 
+import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper.Verification;
 import com.siha.cutsai.common.exception.ApiException;
@@ -121,7 +122,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         if (email == null || email.isBlank() || purpose == null) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "이메일과 인증 목적을 확인해 주세요.");
         }
-        return email.strip().toLowerCase(Locale.ROOT);
+        return EmailNormalizer.normalize(email);
     }
 
     /** AI작성: 추측하기 어려운 난수로 앞자리 0을 포함한 인증 코드를 만든다. */
