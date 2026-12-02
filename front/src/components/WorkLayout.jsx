@@ -76,11 +76,10 @@ export default function WorkLayout() {
     .side nav a{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 10px;color:#171b19;font-size:14px;font-weight:700;line-height:1;border-radius:9px}
     .side nav a.active{background:#c1f9d3;color:#102118}
     .side .work-nav-icon{flex:none;width:19px;height:19px}
-    .side .work-account{align-self:center;padding-left:18px;border-left:1px solid #bdccc5;font-size:15px}
+    .side .work-account{position:relative;flex:none;align-self:center;padding-left:18px;border-left:1px solid #bdccc5;font-size:15px}
     .side .work-account a{display:inline-flex;align-items:center;gap:5px}
     .side .work-account button{font-size:14px}
     /* AI작성: 프로필 버튼과 계정 메뉴를 헤더 위에 겹치지 않게 표시한다. */
-    .side .work-account{position:relative;flex:none}
     .side .account-trigger{display:flex;align-items:center;gap:7px;height:auto;padding:0;border:0;background:transparent;cursor:pointer}
     .side .account-avatar{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid #af9bcc;border-radius:50%;background:#eee8fa;color:#6c538e}
     .side .account-chevron{width:15px;height:15px;color:#202723;transition:transform .15s}
