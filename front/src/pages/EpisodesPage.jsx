@@ -5,8 +5,8 @@ import PageTitle from "../components/PageTitle.jsx";
 import client from "../api/client.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
+import { EPISODE_STAGES as stages } from "./episodeConstants.js";
 
-const stages = ["콘티", "선화", "채색", "후보정", "편집"];
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
 const EPISODES_PER_PAGE = 10;
 const PAGE_GROUP_SIZE = 5;

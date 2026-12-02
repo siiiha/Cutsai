@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Episodes from "./EpisodesPage.jsx";
+import { EPISODE_STAGES } from "./episodeConstants.js";
 
 // AI작성: 등록과 수정에 동일한 입력 모달을 사용한다.
 export default function EpisodeCreate({ episode, onSave, onClose, saving }) {
@@ -10,7 +11,7 @@ export default function EpisodeCreate({ episode, onSave, onClose, saving }) {
 // AI작성: 회차명·단계·선택 마감일을 검증하고 저장한다.
 function EpisodeForm({ episode, onSave, onClose, saving }) {
   const [label, setLabel] = useState(episode?.episodeLabel || "");
-  const [stage, setStage] = useState(episode?.stage || "콘티");
+  const [stage, setStage] = useState(episode?.stage || EPISODE_STAGES[0]);
   const [date, setDate] = useState(episode?.dueDate || "");
   const [error, setError] = useState("");
   async function submit(event) {
@@ -25,7 +26,7 @@ function EpisodeForm({ episode, onSave, onClose, saving }) {
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" style={{ color: "#A6253B" }}>{error}</small>}
     {/* AI작성: 작업 단계를 한눈에 선택할 수 있도록 버튼으로 표시한다. */}
-    <div className="field" style={{ display: "grid", gap: 5, fontWeight: "bold", fontSize: 13 }}>작업 단계<div role="group" aria-label="작업 단계" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{["콘티", "선화", "채색", "후보정", "편집"].map(s => <button key={s} type="button" className={stage === s ? "soft" : ""} aria-pressed={stage === s} onClick={() => setStage(s)} style={{ flex: "1 1 55px", height: 32, padding: "0 6px" }}>{s}</button>)}</div></div>
+    <div className="field" style={{ display: "grid", gap: 5, fontWeight: "bold", fontSize: 13 }}>작업 단계<div role="group" aria-label="작업 단계" style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>{EPISODE_STAGES.map(s => <button key={s} type="button" className={stage === s ? "soft" : ""} aria-pressed={stage === s} onClick={() => setStage(s)} style={{ flex: "1 1 55px", height: 32, padding: "0 6px" }}>{s}</button>)}</div></div>
     <label className="field">마감일(선택)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }
