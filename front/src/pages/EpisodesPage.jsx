@@ -8,13 +8,13 @@ import EpisodeDelete from "./EpisodeDeletePage.jsx";
 
 const stages = ["콘티", "선화", "채색", "후보정", "편집"];
 
-// AI작성: 선택한 단계까지 완료 표시하고 다음 작업 단계로 진행한다.
+// AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 function StageProgress({ item, onChange }) {
   const current = stages.indexOf(item.stage);
   return <div role="group" aria-label={`${item.episodeLabel} 작업 단계`} style={{ display: "flex", minWidth: 240, maxWidth: 360, margin: "0 auto" }}>{stages.map((stage, index) => {
     const done = item.isCompleted || index < current;
     const selected = !item.isCompleted && index === current;
-    return <div key={stage} style={{ position: "relative", flex: 1, textAlign: "center" }}>{index > 0 && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: "50%", width: "100%", height: 2, background: done || selected ? "#00DC64" : "#E0E7E2" }} />}<button type="button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)} style={{ position: "relative", display: "inline-grid", placeItems: "center", width: 16, height: 16, padding: 0, border: `1.5px solid ${done || selected ? "#00B858" : "#B8C4BC"}`, borderRadius: "50%", background: done ? "#00B858" : "#fff", color: "white", fontSize: 10, lineHeight: 1, cursor: "pointer" }}>{done ? "✓" : ""}</button><span style={{ display: "block", marginTop: 3, color: selected ? "#006B3A" : "#58635D", fontSize: 11, fontWeight: selected ? 700 : 400, whiteSpace: "nowrap" }}>{stage}</span></div>;
+    return <div key={stage} style={{ position: "relative", flex: 1, textAlign: "center" }}>{index > 0 && <span aria-hidden="true" style={{ position: "absolute", top: 7, right: "50%", width: "100%", height: 2, background: done || selected ? "#00DC64" : "#E0E7E2" }} />}<button type="button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)} style={{ position: "relative", zIndex: 1, display: "inline-grid", placeItems: "center", width: 16, height: 16, padding: 0, border: `1.5px solid ${done || selected ? "#00B858" : "#B8C4BC"}`, borderRadius: "50%", background: done ? "#00B858" : "#fff", color: "white", fontSize: 10, lineHeight: 1, cursor: "pointer" }}>{done ? "✓" : ""}</button><span style={{ display: "block", marginTop: 3, color: selected ? "#006B3A" : "#58635D", fontSize: 11, fontWeight: selected ? 700 : 400, whiteSpace: "nowrap" }}>{stage}</span></div>;
   })}</div>;
 }
 
