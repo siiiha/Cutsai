@@ -54,7 +54,7 @@ export default function Episodes({ initialMode }) {
   const [editingId, setEditingId] = useState(null);
   const [editingLabel, setEditingLabel] = useState("");
   const [labelSaving, setLabelSaving] = useState(false);
-  // AI??: ???? ?? ?? ???? ????.
+  // AI작성: 목록에서 수정 중인 마감일과 저장 상태를 관리한다.
   const [editingDateId, setEditingDateId] = useState(null);
   const [editingDate, setEditingDate] = useState("");
   const [dateSaving, setDateSaving] = useState(false);
