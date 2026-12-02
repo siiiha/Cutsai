@@ -156,7 +156,7 @@ export default function Episodes({ initialMode }) {
   const firstPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
-  return <div className="workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main" style={{ maxWidth: 1120 }}>
+  return <div className="workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
