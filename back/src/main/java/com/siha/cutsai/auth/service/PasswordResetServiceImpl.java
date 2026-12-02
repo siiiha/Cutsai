@@ -1,12 +1,13 @@
 package com.siha.cutsai.auth.service;
 
+import com.siha.cutsai.auth.PasswordPolicy;
+import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.member.mapper.MemberMapper;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.util.Locale;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,11 +33,12 @@ public class PasswordResetServiceImpl implements PasswordResetService {
     @Override
     @Transactional
     public void resetPassword(String email, String code, String newPassword) {
-        if (email == null || email.isBlank() || newPassword == null || newPassword.length() < 8
-                || newPassword.length() > 16 || newPassword.getBytes(StandardCharsets.UTF_8).length > 72) {
+        if (email == null || email.isBlank() || newPassword == null || newPassword.length() < PasswordPolicy.MIN_LENGTH
+                || newPassword.length() > PasswordPolicy.MAX_LENGTH
+                || newPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "요청 필수값과 형식을 확인해 주세요.");
         }
-        String normalizedEmail = email.strip().toLowerCase(Locale.ROOT);
+        String normalizedEmail = EmailNormalizer.normalize(email);
         verificationService.consumeVerified(normalizedEmail, EmailVerificationService.Purpose.PASSWORD_RESET, code);
         MemberMapper.MemberCredentials member = memberMapper.findCredentialsByEmail(normalizedEmail)
                 .orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요."));

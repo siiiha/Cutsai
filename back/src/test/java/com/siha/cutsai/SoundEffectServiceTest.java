@@ -2,6 +2,7 @@ package com.siha.cutsai;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.AdditionalMatchers.aryEq;
 import static org.mockito.Mockito.*;
 
 import com.siha.cutsai.common.exception.ApiException;
@@ -10,8 +11,10 @@ import com.siha.cutsai.soundeffect.SoundEffectMapper;
 import com.siha.cutsai.soundeffect.SoundEffectServiceImpl;
 import com.siha.cutsai.soundeffect.SoundEffectStorage;
 import com.siha.cutsai.soundeffect.LocalSoundEffectStorage;
+import com.siha.cutsai.soundeffect.DatabaseSoundEffectStorage;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.nio.file.Path;
 import java.nio.file.Files;
 import org.junit.jupiter.api.io.TempDir;
@@ -78,5 +81,19 @@ class SoundEffectServiceTest {
         assertThrows(java.io.IOException.class, () -> local.load("../outside.png"));
         local.delete(key);
         assertFalse(local.load(key).exists());
+    }
+
+    /** AI작성: DB 저장소가 같은 바이트를 저장·조회하고 없는 파일을 거부하는지 확인한다. */
+    @Test void databaseStorageRoundTrip() throws Exception {
+        DatabaseSoundEffectStorage database = new DatabaseSoundEffectStorage(mapper);
+        byte[] content = {1, 2, 3, 4};
+        String key = database.save(new MockMultipartFile("file", "input.png", "image/png", content));
+        verify(mapper).insertFile(eq(key), aryEq(content));
+        when(mapper.findFile(key)).thenReturn(Optional.of(content));
+        assertArrayEquals(content, database.load(key).getContentAsByteArray());
+        database.delete(key);
+        verify(mapper).deleteFile(key);
+        assertThrows(java.io.IOException.class, () -> database.load("missing"));
+        assertTrue(database.transactional());
     }
 }

@@ -12,4 +12,7 @@ public interface SoundEffectStorage {
     Resource load(String key) throws IOException;
     /** AI작성: DB 저장 실패 시 업로드한 파일을 정리한다. */
     void delete(String key) throws IOException;
+
+    /** AI작성: 저장과 삭제가 소재 정보와 같은 DB 트랜잭션에 참여하는지 나타낸다. */
+    default boolean transactional() { return false; }
 }

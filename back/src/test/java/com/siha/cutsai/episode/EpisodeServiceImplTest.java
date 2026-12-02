@@ -3,8 +3,12 @@ package com.siha.cutsai.episode;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.siha.cutsai.common.exception.ApiException;
+import com.siha.cutsai.common.exception.GlobalExceptionHandler;
+import com.siha.cutsai.episode.controller.EpisodeController;
 import com.siha.cutsai.episode.mapper.EpisodeMapper;
 import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import com.siha.cutsai.episode.service.EpisodeServiceImpl;
@@ -14,6 +18,10 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.web.method.annotation.AuthenticationPrincipalArgumentResolver;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 /** AI작성: 회차 소유권과 진행률의 핵심 규칙을 검증한다. */
 class EpisodeServiceImplTest {
@@ -39,5 +47,38 @@ class EpisodeServiceImplTest {
     @Test void rejectsDuplicateLabel() {
         when(mapper.insert(any())).thenThrow(new DuplicateKeyException("duplicate"));
         assertEquals(HttpStatus.CONFLICT, assertThrows(ApiException.class, () -> service.create(1, "1화", null, null)).getStatus());
+    }
+
+    /** AI작성: 알 수 없는 단계는 완료 여부와 관계없이 진행률 계산을 중단한다. */
+    @Test void rejectsUnknownStoredStage() {
+        EpisodeRow row = new EpisodeRow();
+        row.episodeId = 1L;
+        row.stage = "알 수 없는 단계";
+        when(mapper.findAll(7)).thenReturn(List.of(row));
+        assertThrows(IllegalStateException.class, () -> service.list(7));
+        row.completed = true;
+        assertThrows(IllegalStateException.class, () -> service.list(7));
+    }
+
+    /** AI작성: 잘못된 저장 단계는 공통 500 응답으로 변환하고 상세 원인을 노출하지 않는다. */
+    @Test void unknownStoredStageReturnsCommonServerError() throws Exception {
+        EpisodeRow row = new EpisodeRow();
+        row.episodeId = 1L;
+        row.stage = "알 수 없는 단계";
+        when(mapper.findAll(7)).thenReturn(List.of(row));
+        SecurityContextHolder.getContext().setAuthentication(
+                UsernamePasswordAuthenticationToken.authenticated(7L, null, List.of()));
+        try {
+            MockMvcBuilders.standaloneSetup(new EpisodeController(service))
+                    .setControllerAdvice(new GlobalExceptionHandler())
+                    .setCustomArgumentResolvers(new AuthenticationPrincipalArgumentResolver())
+                    .build().perform(get("/api/episodes"))
+                    .andExpect(status().isInternalServerError())
+                    .andExpect(jsonPath("$.success").value(false))
+                    .andExpect(jsonPath("$.error.code").value("INTERNAL_ERROR"))
+                    .andExpect(jsonPath("$.error.message").value("서버 오류가 발생했습니다."));
+        } finally {
+            SecurityContextHolder.clearContext();
+        }
     }
 }

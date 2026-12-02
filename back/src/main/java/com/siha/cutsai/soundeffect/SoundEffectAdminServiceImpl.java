@@ -3,9 +3,12 @@ package com.siha.cutsai.soundeffect;
 import com.siha.cutsai.common.exception.ApiException;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     private static final long MAX_BYTES = 10L * 1024 * 1024;
+    private static final int MAX_NAME_LENGTH = 100;
+    private static final int MAX_TERMS_LENGTH = 4000;
     private final SoundEffectMapper mapper;
     private final SoundEffectStorage storage;
 
@@ -33,14 +38,14 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     public long create(long memberId, MultipartFile file, long categoryId, String name, String tags,
                        String terms) {
         if (file == null || file.isEmpty() || file.getSize() > MAX_BYTES || !mapper.categoryExists(categoryId)
-                || invalid(name, 100) || (terms != null && terms.trim().length() > 4000)) {
+                || invalidMetadata(name, terms)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재 정보를 확인해 주세요.");
         }
         List<String> tagList = parseTags(tags);
-        try (var input = ImageIO.createImageInputStream(file.getInputStream())) {
-            var readers = ImageIO.getImageReaders(input);
+        try (ImageInputStream input = ImageIO.createImageInputStream(file.getInputStream())) {
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
             if (!readers.hasNext()) throw new IOException("Unrecognized image");
-            var reader = readers.next();
+            ImageReader reader = readers.next();
             try {
                 if (!"png".equalsIgnoreCase(reader.getFormatName())) throw new IOException("Not PNG");
                 reader.setInput(input, true, true);
@@ -54,7 +59,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         final String key;
         try { key = storage.save(file); }
         catch (IOException ex) { throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "STORAGE-001", "파일을 저장하지 못했습니다."); }
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        if (!storage.transactional()) TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             /** AI작성: DB 등록이 완료되지 않았다면 남은 파일을 제거한다. */
             @Override public void afterCompletion(int status) {
                 if (status != STATUS_COMMITTED) {
@@ -71,6 +76,11 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     /** AI작성: 필수 문자열의 길이를 검증한다. */
     private boolean invalid(String value, int max) { return value == null || value.isBlank() || value.trim().length() > max; }
 
+    /** AI작성: 등록과 수정에 공통인 이름과 이용 조건 길이를 검증한다. */
+    private boolean invalidMetadata(String name, String terms) {
+        return invalid(name, MAX_NAME_LENGTH) || (terms != null && terms.trim().length() > MAX_TERMS_LENGTH);
+    }
+
     /** AI작성: 비어 있는 선택 이용 조건은 NULL로 저장한다. */
     private String normalizeTerms(String value) { return value == null || value.isBlank() ? null : value.trim(); }
 
@@ -86,7 +96,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     /** AI작성: 소재 정보를 수정하고 공개 상태는 변경하지 않는다. */
     @Override @Transactional
     public void update(long id, long categoryId, String name, String tags, String terms) {
-        if (!mapper.categoryExists(categoryId) || invalid(name, 100) || (terms != null && terms.trim().length() > 4000))
+        if (!mapper.categoryExists(categoryId) || invalidMetadata(name, terms))
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "소재 정보를 확인해 주세요.");
         List<String> tagList = parseTags(tags);
         if (mapper.update(id, categoryId, name.trim(), normalizeTerms(terms)) == 0)
@@ -99,9 +109,16 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     @Override @Transactional
     public void delete(long id) {
         String key = mapper.storageKeyForUpdate(id);
-        if (key == null || mapper.delete(id) != 1)
+        if (key == null)
             throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        // AI작성: DB 파일은 소재와 함께 롤백되도록 커밋 전에 삭제한다.
+        if (storage.transactional()) {
+            try { storage.delete(key); }
+            catch (IOException ex) { throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "STORAGE-001", "파일을 삭제하지 못했습니다."); }
+        }
+        if (mapper.delete(id) != 1)
+            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+        if (!storage.transactional()) TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             /** AI작성: DB 롤백 시 원본 파일을 보존하고 커밋 후에만 삭제한다. */
             @Override public void afterCommit() {
                 try { storage.delete(key); }

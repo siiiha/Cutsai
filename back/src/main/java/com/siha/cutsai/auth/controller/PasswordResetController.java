@@ -1,7 +1,9 @@
 package com.siha.cutsai.auth.controller;
 
+import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.auth.service.PasswordResetService;
 import com.siha.cutsai.common.dto.ApiResponse;
+import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -36,14 +38,14 @@ public class PasswordResetController {
     /** AI작성: 요청 본문이 없거나 입력 형식이 잘못된 경우 공통 오류를 반환한다. */
     @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
+        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: 비밀번호 재설정에 필요한 이메일, 인증번호, 새 비밀번호다. */
     public record PasswordResetRequest(@NotBlank @Email @Size(max = 254) String email,
                                        @NotBlank @Pattern(regexp = "[0-9]{6}") String code,
                                        /* AI작성: 재설정 비밀번호도 영문·숫자·특수문자를 각각 포함한다. */
-                                       @NotBlank @Size(min = 8, max = 16)
-                                       @Pattern(regexp = "(?s)^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[\\p{P}\\p{S}]).*$")
+                                       @NotBlank @Size(min = PasswordPolicy.MIN_LENGTH, max = PasswordPolicy.MAX_LENGTH)
+                                       @Pattern(regexp = PasswordPolicy.FORMAT)
                                        String newPassword) {}
 }

@@ -3,6 +3,7 @@ package com.siha.cutsai.auth.controller;
 import com.siha.cutsai.auth.service.EmailVerificationService;
 import com.siha.cutsai.auth.service.EmailVerificationService.Purpose;
 import com.siha.cutsai.common.dto.ApiResponse;
+import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -53,7 +54,7 @@ public class EmailVerificationController {
     /** AI작성: 요청 본문이나 입력 형식이 올바르지 않을 때 공통 오류를 반환한다. */
     @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
+        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: 발송과 재발송에 필요한 이메일 및 인증 목적이다. */

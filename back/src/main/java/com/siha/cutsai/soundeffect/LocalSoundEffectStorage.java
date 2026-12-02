@@ -1,10 +1,12 @@
 package com.siha.cutsai.soundeffect;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
@@ -12,6 +14,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 /** AI작성: 개발 환경의 소재 파일을 배포물 밖의 지정된 경로에 보관한다. */
 @Component
+@ConditionalOnProperty(name = "cutsai.sound-effects.storage", havingValue = "local")
 public class LocalSoundEffectStorage implements SoundEffectStorage {
     private final Path root;
 
@@ -25,7 +28,7 @@ public class LocalSoundEffectStorage implements SoundEffectStorage {
         Files.createDirectories(root);
         String key = UUID.randomUUID() + ".png";
         Path target = root.resolve(key);
-        try (var input = file.getInputStream()) { Files.copy(input, target); }
+        try (InputStream input = file.getInputStream()) { Files.copy(input, target); }
         catch (IOException ex) {
             try { Files.deleteIfExists(target); } catch (IOException cleanup) { ex.addSuppressed(cleanup); }
             throw ex;

@@ -1,5 +1,8 @@
 package com.siha.cutsai.member.service;
 
+import com.siha.cutsai.auth.PasswordPolicy;
+import com.siha.cutsai.member.WithdrawalPolicy;
+import com.siha.cutsai.member.NicknamePolicy;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
@@ -19,7 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 로그인한 회원의 계정 설정과 탈퇴를 처리한다. */
 @Service
 public class AccountServiceImpl implements AccountService {
-    private static final Pattern PASSWORD_FORMAT = Pattern.compile("(?s)^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[\\p{P}\\p{S}]).*$");
+    private static final Pattern PASSWORD_FORMAT = Pattern.compile(PasswordPolicy.FORMAT);
     private final MemberMapper members;
     private final RefreshTokenMapper tokens;
     private final EmailVerificationMapper verifications;
@@ -39,7 +42,9 @@ public class AccountServiceImpl implements AccountService {
     public String changeNickname(long memberId, String nickname) {
         if (nickname == null || nickname.isBlank()) throw invalid("닉네임을 입력해 주세요.");
         String normalized = nickname.strip();
-        if (normalized.length() < 2 || normalized.length() > 12) throw invalid("닉네임은 2~12자로 입력해 주세요.");
+        if (!NicknamePolicy.isValid(normalized)) {
+            throw invalid("닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
+        }
         AccountCredentials member = lockMember(memberId);
         if (member.nickname().equals(normalized)) return normalized;
         if (members.existsByNickname(normalized)) throw duplicateNickname();
@@ -56,8 +61,8 @@ public class AccountServiceImpl implements AccountService {
     @Override
     @Transactional
     public void changePassword(long memberId, String currentPassword, String newPassword) {
-        if (newPassword == null || newPassword.length() < 8 || newPassword.length() > 16
-                || newPassword.getBytes(StandardCharsets.UTF_8).length > 72
+        if (newPassword == null || newPassword.length() < PasswordPolicy.MIN_LENGTH || newPassword.length() > PasswordPolicy.MAX_LENGTH
+                || newPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES
                 || !PASSWORD_FORMAT.matcher(newPassword).matches()) {
             throw invalid("새 비밀번호 형식을 확인해 주세요.");
         }
@@ -84,7 +89,7 @@ public class AccountServiceImpl implements AccountService {
     @Scheduled(cron = "0 */15 * * * *", zone = "UTC")
     @Transactional
     public void purgeExpiredWithdrawals() {
-        LocalDateTime cutoff = now().minusDays(30);
+        LocalDateTime cutoff = now().minusDays(WithdrawalPolicy.GRACE_DAYS);
         for (MemberMapper.WithdrawalState withdrawal : members.findExpiredWithdrawalsForUpdate(cutoff, 100)) {
             verifications.deleteByEmail(withdrawal.email());
             members.deleteEpisodeSchedules(withdrawal.memberId());
@@ -103,7 +108,7 @@ public class AccountServiceImpl implements AccountService {
     /** AI작성: 현재 비밀번호가 실제 저장된 해시와 일치하는지 확인한다. */
     private void requireCurrentPassword(String currentPassword, String passwordHash) {
         if (currentPassword == null || currentPassword.isBlank()
-                || currentPassword.getBytes(StandardCharsets.UTF_8).length > 72
+                || currentPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES
                 || !encoder.matches(currentPassword, passwordHash)) {
             throw invalid("현재 비밀번호를 확인해 주세요.");
         }

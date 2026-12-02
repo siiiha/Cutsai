@@ -1,5 +1,6 @@
 package com.siha.cutsai.auth.service;
 
+import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper;
 import com.siha.cutsai.auth.mapper.EmailVerificationMapper.Verification;
 import com.siha.cutsai.common.exception.ApiException;
@@ -18,6 +19,11 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private static final SecureRandom RANDOM = new SecureRandom();
+    // AI작성: 인증 유효기간과 실패·재발송 제한을 각각 구분한다.
+    private static final int CODE_VALID_MINUTES = 5;
+    private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final int RESEND_WINDOW_MINUTES = 10;
+    private static final int MAX_SENDS_PER_WINDOW = 5;
     private final EmailVerificationMapper mapper;
     private final MemberMapper memberMapper;
     private final PasswordEncoder encoder;
@@ -52,7 +58,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         String normalized = normalize(email, purpose);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
-        if (code == null || !code.matches("[0-9]{6}") || state.failedAttempts() >= 5
+        if (code == null || !code.matches("[0-9]{6}") || state.failedAttempts() >= MAX_FAILED_ATTEMPTS
                 || !state.expiresAt().isAfter(now)) {
             throw invalidCode();
         }
@@ -71,7 +77,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
         if (code == null || !code.matches("[0-9]{6}") || state.verifiedAt() == null
-                || state.failedAttempts() >= 5 || !state.expiresAt().isAfter(now)
+                || state.failedAttempts() >= MAX_FAILED_ATTEMPTS || !state.expiresAt().isAfter(now)
                 || !encoder.matches(code, state.codeHash())
                 || mapper.consume(normalized, purpose.name(), now) != 1) {
             throw invalidCode();
@@ -91,22 +97,22 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         LocalDateTime now = now();
         String code = newCode();
         String hash = encoder.encode(code);
-        mapper.insertIfAbsent(normalized, purpose.name(), hash, now.plusMinutes(5), now);
+        mapper.insertIfAbsent(normalized, purpose.name(), hash, now.plusMinutes(CODE_VALID_MINUTES), now);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow();
         if (!hash.equals(state.codeHash())) {
             LocalDateTime window = state.resendWindowStartedAt();
             int count = state.resendCount();
-            if (window == null || !window.plusMinutes(10).isAfter(now)) {
+            if (window == null || !window.plusMinutes(RESEND_WINDOW_MINUTES).isAfter(now)) {
                 window = now;
                 count = 0;
             }
-            if (count >= 5) {
+            if (count >= MAX_SENDS_PER_WINDOW) {
                 throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "AUTH-006", "재발송 제한을 초과했습니다.");
             }
             while (encoder.matches(code, state.codeHash())) {
                 code = newCode();
             }
-            mapper.updateCode(normalized, purpose.name(), encoder.encode(code), now.plusMinutes(5), window, count + 1);
+            mapper.updateCode(normalized, purpose.name(), encoder.encode(code), now.plusMinutes(CODE_VALID_MINUTES), window, count + 1);
         }
         sender.send(normalized, purpose, code);
     }
@@ -116,7 +122,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         if (email == null || email.isBlank() || purpose == null) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "이메일과 인증 목적을 확인해 주세요.");
         }
-        return email.strip().toLowerCase(Locale.ROOT);
+        return EmailNormalizer.normalize(email);
     }
 
     /** AI작성: 추측하기 어려운 난수로 앞자리 0을 포함한 인증 코드를 만든다. */

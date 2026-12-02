@@ -57,6 +57,23 @@ class AccountServiceImplTest {
         verify(members).updateNickname(eq(1L), eq("새작가"), any());
     }
 
+    /** AI작성: 닉네임 변경 시 허용하지 않는 문자와 길이를 거부한다. */
+    @Test
+    void rejectsInvalidNickname() {
+        for (String nickname : new String[] {"작가_1", "작가!", "가", "가나다라마바사아자차카타파"}) {
+            ApiException error = assertThrows(ApiException.class, () -> service.changeNickname(1L, nickname));
+            assertEquals("VALIDATION-001", error.getCode());
+        }
+        verify(members, never()).updateNickname(anyLong(), anyString(), any());
+    }
+
+    /** AI작성: 한글과 영문, 숫자를 섞은 닉네임을 저장한다. */
+    @Test
+    void acceptsKoreanEnglishAndDigits() {
+        when(members.updateNickname(eq(1L), eq("작가A1"), any())).thenReturn(1);
+        assertEquals("작가A1", service.changeNickname(1L, "작가A1"));
+    }
+
     /** AI작성: 현재 비밀번호가 틀리면 새 비밀번호를 저장하거나 토큰을 폐기하지 않는다. */
     @Test
     void rejectsPasswordChangeWithWrongCurrentPassword() {

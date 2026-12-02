@@ -1,6 +1,10 @@
 package com.siha.cutsai.auth.service;
 
 import com.siha.cutsai.auth.AuthHash;
+import com.siha.cutsai.auth.EmailNormalizer;
+import com.siha.cutsai.auth.PasswordPolicy;
+import com.siha.cutsai.member.WithdrawalPolicy;
+import com.siha.cutsai.member.NicknamePolicy;
 import com.siha.cutsai.auth.dto.RegisterRequest;
 import com.siha.cutsai.auth.dto.RegisterResponse;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
@@ -12,7 +16,6 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
-import java.util.Locale;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -55,7 +58,7 @@ public class AuthServiceImpl implements AuthService {
         MemberMapper.WithdrawalState withdrawal = memberMapper.findWithdrawalForUpdate(memberId)
                 .orElseThrow(JwtProvider::invalidRefresh);
         if (withdrawal.withdrawnAt() != null) {
-            if (withdrawal.withdrawnAt().isAfter(LocalDateTime.now(ZoneOffset.UTC).minusDays(30))) {
+            if (withdrawal.withdrawnAt().isAfter(LocalDateTime.now(ZoneOffset.UTC).minusDays(WithdrawalPolicy.GRACE_DAYS))) {
                 throw new ApiException(HttpStatus.CONFLICT, "AUTH-ACCOUNT-RECOVERY-AVAILABLE",
                         "탈퇴 유예 중인 계정입니다. 계정 복구를 확인해 주세요.");
             }
@@ -74,7 +77,7 @@ public class AuthServiceImpl implements AuthService {
         long memberId = loginService.authenticate(email, password, remoteAddress);
         MemberMapper.WithdrawalState withdrawal = memberMapper.findWithdrawalForUpdate(memberId)
                 .orElseThrow(JwtProvider::invalidRefresh);
-        LocalDateTime cutoff = LocalDateTime.now(ZoneOffset.UTC).minusDays(30);
+        LocalDateTime cutoff = LocalDateTime.now(ZoneOffset.UTC).minusDays(WithdrawalPolicy.GRACE_DAYS);
         if (withdrawal.withdrawnAt() == null || !withdrawal.withdrawnAt().isAfter(cutoff)
                 || memberMapper.restoreWithinGrace(memberId, cutoff) != 1) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH-LOGIN-INVALID", "이메일 또는 비밀번호를 확인해 주세요.");
@@ -95,14 +98,14 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
-        String email = request.email().strip().toLowerCase(Locale.ROOT);
+        String email = EmailNormalizer.normalize(request.email());
         String nickname = request.nickname().strip();
-        // AI작성: 앞뒤 공백을 제거한 닉네임은 한글·영문·숫자·밑줄만 2~12자로 허용한다.
-        if (!nickname.matches("[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9_]{2,12}")) {
+        // AI작성: 앞뒤 공백을 제거한 닉네임에 공통 규칙을 적용한다.
+        if (!NicknamePolicy.isValid(nickname)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001",
-                    "닉네임은 한글, 영문, 숫자, 밑줄만 사용하여 2~12자로 입력해 주세요.");
+                    "닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
         }
-        if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
+        if (request.password().getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "비밀번호 형식을 확인해 주세요.");
         }
         if (memberMapper.existsByEmail(email)) {

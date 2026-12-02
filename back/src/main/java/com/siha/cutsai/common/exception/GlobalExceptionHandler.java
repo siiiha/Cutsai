@@ -21,6 +21,11 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /** AI작성: 인증과 계정 API에서 사용하는 입력 오류 응답을 생성한다. */
+    public static ResponseEntity<ApiResponse<Void>> invalidRequestResponse() {
+        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
+    }
+
     // Service 에서 직접 던진 예외 (예: 없는 종목코드 → 404)
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ApiResponse<Void>> handleApi(ApiException e) {
