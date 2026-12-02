@@ -35,7 +35,31 @@ function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange })
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
 function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, items, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted, completedCount }) {
-  return <div className="episode-toolbar"><div className="episode-filters"><div role="group" aria-label="완료 상태 필터" className="episode-tabs">{["전체", "작업 중", "완료"].map(status => <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => onStatusChange(status)}>{status}</button>)}</div><form onSubmit={event => { event.preventDefault(); onSearch(searchInput.trim()); }} className="episode-search"><input aria-label="회차명 검색" value={searchInput} onChange={event => onSearchInputChange(event.target.value)} placeholder="회차 검색" /><button type="submit">검색</button></form><select aria-label="작업 단계 필터" value={filter} onChange={event => onFilterChange(event.target.value)}><option value="전체">모든 단계</option>{stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}</select></div><div className="episode-bulk"><button type="button" onClick={onToggleAll} disabled={bulkSaving || loading || loadError || !items.length}>{items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}</button><button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !items.some(item => item.isCompleted)}>완료 회차 삭제 ({completedCount})</button></div></div>;
+  return <div className="episode-toolbar">
+    <div className="episode-filters">
+      <div role="group" aria-label="완료 상태 필터" className="episode-tabs">
+        {["전체", "작업 중", "완료"].map(status => (
+          <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => onStatusChange(status)}>{status}</button>
+        ))}
+      </div>
+      <form onSubmit={event => { event.preventDefault(); onSearch(searchInput.trim()); }} className="episode-search">
+        <input aria-label="회차명 검색" value={searchInput} onChange={event => onSearchInputChange(event.target.value)} placeholder="회차 검색" />
+        <button type="submit">검색</button>
+      </form>
+      <select aria-label="작업 단계 필터" value={filter} onChange={event => onFilterChange(event.target.value)}>
+        <option value="전체">모든 단계</option>
+        {stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}
+      </select>
+    </div>
+    <div className="episode-bulk">
+      <button type="button" onClick={onToggleAll} disabled={bulkSaving || loading || loadError || !items.length}>
+        {items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}
+      </button>
+      <button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !items.some(item => item.isCompleted)}>
+        완료 회차 삭제 ({completedCount})
+      </button>
+    </div>
+  </div>;
 }
 
 // AI작성: 회원의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
