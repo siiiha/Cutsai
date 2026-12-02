@@ -128,7 +128,7 @@ input{width:100%;min-width:0}
 /* AI작성: 좁은 화면에서 메뉴와 대화 버튼이 겹치지 않도록 줄바꿈한다. */
 @media(max-width:800px){.workspace.dashboard-workspace{padding:16px}.dashboard-hero{min-height:290px;gap:70px}.hero-dialogue{width:100%}.hero-dialogue-content{align-items:flex-start;flex-direction:column}.hero-action{align-self:flex-end}.dashboard-profile{padding:14px}.dashboard-avatar{width:54px;height:54px}.dashboard-profile h1{font-size:19px}.dashboard-summary{padding:12px 4px}.dashboard-summary div{gap:4px;font-size:12px}.dashboard-summary div>span{font-size:16px}.dashboard-summary b{padding:4px 7px}}
 /* AI작성: 작업 화면의 헤더 구조와 좁은 화면 배치를 공통으로 적용한다. */
-.side{display:flex;align-items:center;border-bottom:1px solid var(--studio-border);color:#151a17}.side .work-brand{display:flex;align-items:center;color:var(--studio-ink);text-decoration:none;white-space:nowrap}.side nav{display:flex}.side nav a{text-decoration:none;white-space:nowrap}.work-account{display:flex;align-items:center;gap:12px;white-space:nowrap}.work-account a{color:#24533b;text-decoration:none;font-weight:700}@media(max-width:800px){.side{flex-wrap:wrap}.side nav{order:3;flex-basis:100%}.work-account{margin-left:auto}}
+.side{display:flex;align-items:center;border-bottom:1px solid var(--studio-border);color:#151a17}.side .work-brand{display:flex;align-items:center;color:var(--studio-ink);text-decoration:none;white-space:nowrap}.side nav{display:flex}.side nav a{text-decoration:none;white-space:nowrap}.work-account{display:flex;align-items:center;gap:12px;white-space:nowrap}.work-account a{color:#24533b;text-decoration:none;font-weight:700}
 /* AI작성: 시안에 맞춰 상단바의 높이, 글자, 구분선과 아이콘을 통일한다. */
     .side{min-height:62px;align-items:center;gap:0;padding:5px max(32px,calc((100% - var(--content-width))/2));background:#fff}
     /* AI작성: 랜딩과 헤더가 동일한 로고 형태와 크기를 사용한다. */
@@ -162,4 +162,6 @@ input{width:100%;min-width:0}
     .side .account-menu a,.side .account-menu button{display:flex;align-items:center;gap:9px;width:100%;height:auto;padding:10px;border:0;border-radius:6px;background:transparent;color:#34463a;text-align:left;text-decoration:none;font-size:13px;font-weight:600;cursor:pointer}
     .side .account-menu .work-nav-icon{width:16px;height:16px;color:#73867a}
     .side .account-menu a:hover,.side .account-menu button:hover{background:#e8f9ef}
-    @media(max-width:800px){.side{gap:8px;padding:8px 14px}.side nav{justify-content:flex-start}.side .work-nav-item{flex:0 0 auto;padding:0 5px}.side nav a{padding:8px 10px}.side .work-brand{border:0;padding:0}.side .work-account{border:0}}
+    /* AI작성: 좁은 화면에서는 메뉴를 균등한 카드 형태로 배치한다. */
+    @media(max-width:1100px){.side{flex-wrap:wrap;gap:14px;padding:14px 20px 16px}.side nav{order:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));flex:0 0 100%;gap:6px;overflow:visible}.side .work-nav-item{min-width:0;padding:0}.side .work-nav-item::after{display:none}.side nav a{justify-content:center;width:100%;min-height:42px;padding:10px 6px;border-radius:10px;background:#f5f8f6;font-size:13px}.side nav a.active{background:#c8f5d8;color:#075a32}.side .work-brand{border:0;padding:0}.side .work-account{margin-left:auto;border:0}}
+    @media(max-width:360px){.side{padding:12px}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side .work-brand{font-size:25px}.side .work-brand .brand-symbol{width:34px;height:34px}}
