@@ -63,40 +63,7 @@ export default function WorkLayout() {
     navigate("/", { replace: true });
   }
 
-  return <><style>{`
-    /* AI작성: 시안에 맞춰 상단바의 높이, 글자, 구분선과 아이콘을 통일한다. */
-    .side{min-height:62px;align-items:center;gap:0;padding:5px max(32px,calc((100% - 1120px)/2));background:#fff}
-    .side .work-brand{flex:none;align-items:center;padding-right:18px;border-right:1px solid #bdccc5;font-size:29px;font-weight:800;font-style:italic;letter-spacing:-0.5px}
-    .side .work-brand .brand-symbol{display:block;flex:none;width:38px;height:38px;margin-right:8px;color:#00dc64}
-    .side .work-brand>span:last-child{display:inline-flex;align-items:flex-start;line-height:1}
-    .side .work-brand small{font-size:9px;font-weight:800;font-style:normal;letter-spacing:2px;margin:1px 0 0 6px}
-    .side nav{align-self:center;align-items:center;gap:0;flex:1;min-width:0;overflow-x:auto}
-    .side .work-nav-item{flex:1 0 145px;display:flex;justify-content:center;align-items:center;position:relative;padding:0 8px}
-    .side .work-nav-item:not(:last-child)::after{content:"";position:absolute;right:0;height:18px;width:1px;background:#bdccc5}
-    .side nav a{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 10px;color:#171b19;font-size:14px;font-weight:700;line-height:1;border-radius:9px}
-    .side nav a.active{background:#c1f9d3;color:#102118}
-    .side .work-nav-icon{flex:none;width:19px;height:19px}
-    .side .work-account{position:relative;flex:none;align-self:center;padding-left:18px;border-left:1px solid #bdccc5;font-size:15px}
-    .side .work-account a{display:inline-flex;align-items:center;gap:5px}
-    .side .work-account button{font-size:14px}
-    /* AI작성: 프로필 버튼과 계정 메뉴를 헤더 위에 겹치지 않게 표시한다. */
-    .side .account-trigger{display:flex;align-items:center;gap:7px;height:auto;padding:0;border:0;background:transparent;cursor:pointer}
-    .side .account-avatar{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid #af9bcc;border-radius:50%;background:#eee8fa;color:#6c538e}
-    .side .account-chevron{width:15px;height:15px;color:#202723;transition:transform .15s}
-    .side .account-trigger[aria-expanded="true"] .account-chevron{transform:rotate(180deg)}
-    .side .account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:170px;padding:8px;border:1px solid #d9e6df;border-radius:10px;background:#fff;box-shadow:0 8px 24px #14271b24;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
-    .side .account-menu[data-open="true"]{opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}
-    @media(prefers-reduced-motion:reduce){.side .account-menu{transition:none}}
-    .side .account-menu::before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px}
-    .side .account-profile{display:flex;align-items:center;gap:10px;padding:9px 8px 13px;margin-bottom:5px;border-bottom:1px solid #edf2ef}
-    .side .account-profile-text{display:grid!important;gap:3px;min-width:0}
-    .side .account-profile-text strong{color:#26362d;font-size:14px;overflow-wrap:anywhere}
-    .side .account-profile-text small{color:#89988e;font-size:11px;line-height:1.2}
-    .side .account-menu a,.side .account-menu button{display:flex;align-items:center;gap:9px;width:100%;height:auto;padding:10px;border:0;border-radius:6px;background:transparent;color:#34463a;text-align:left;text-decoration:none;font-size:13px;font-weight:600;cursor:pointer}
-    .side .account-menu .work-nav-icon{width:16px;height:16px;color:#73867a}
-    .side .account-menu a:hover,.side .account-menu button:hover{background:#e8f9ef}
-    @media(max-width:800px){.side{gap:8px;padding:8px 14px}.side nav{justify-content:flex-start}.side .work-nav-item{flex:0 0 auto;padding:0 5px}.side nav a{padding:8px 10px}.side .work-brand{border:0;padding:0}.side .work-account{border:0}}
-  `}</style><header className="side">
+  return <><header className="side">
     <Link className="brand work-brand" to={accessToken ? "/dashboard" : "/"} aria-label="컷사이 홈"><svg className="brand-symbol" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M9 3h17a3 3 0 0 1 3 3l-2 15a4 4 0 0 1-4 3H12l-6 5 1-6a3 3 0 0 1-3-3L6 7a4 4 0 0 1 3-4Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round"/><path d="m17 8 1.2 3.8L22 13l-3.8 1.2L17 18l-1.2-3.8L12 13l3.8-1.2L17 8Z" fill="currentColor"/></svg><span>컷사이 <small>CUTSAI</small></span></Link>
     <nav aria-label="주 메뉴">{navigation.filter(item => accessToken || !item.member).map(({ to, icon, label }) => <div className="work-nav-item" key={to}><NavLink to={to} className={({ isActive }) => isActive || (to === "/manuscript/preview" && pathname.startsWith("/manuscript")) || (to === "/sound-effects" && pathname.startsWith("/dictionary")) ? "active" : undefined}><MenuIcon name={icon} />{label}</NavLink></div>)}</nav>
     {/* AI작성: 마우스를 프로필이나 메뉴 위에 두는 동안 계정 메뉴를 표시한다. */}
