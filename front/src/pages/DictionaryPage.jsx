@@ -4,8 +4,25 @@ import PageTitle from "../components/PageTitle.jsx";
 
 const DICTIONARY_URL = "/dictionary.json";
 
-// AI작성: 공개 JSON을 화면 진입 시 다시 검증해 서버 파일 교체 내용이 새로고침에 반영되게 한다.
-export default function DictionaryPage() {
+// AI작성: 표현과 뜻, 태그에 검색어와 유형 필터를 함께 적용한다.
+export function filterDictionary(entries, query, type) {
+  const normalized = query.trim().toLocaleLowerCase();
+  return entries.flatMap((entry) => (entry.senses ?? []).map((sense) => ({
+    ...sense,
+    id: `${entry.id}-${sense.senseId}`,
+    expression: entry.rootExpression ?? entry.expression,
+    derivedForms: entry.derivedForms ?? [],
+    meaning: sense.description ?? sense.coreMeaning ?? entry.meaning ?? "",
+    tags: entry.tags ?? [],
+  }))).filter((entry) => {
+    const typeMatches = type === "전체" || entry.type === type;
+    const searchable = [entry.expression, ...entry.derivedForms, entry.coreMeaning, entry.meaning, ...(entry.semanticPath ?? []), ...entry.tags].join(" ").toLocaleLowerCase();
+    return typeMatches && (!normalized || searchable.includes(normalized));
+  });
+}
+
+// AI작성: 공개 JSON과 유형·검색어 필터를 사전 화면과 표현 사전 창에서 공유한다.
+export function useDictionary() {
   const [entries, setEntries] = useState([]);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("전체");
@@ -28,21 +45,14 @@ export default function DictionaryPage() {
   }, []);
 
   // AI작성: 유형 필터와 표현·뜻·태그 검색을 현재 브라우저에서 함께 적용한다.
-  const results = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    return entries.flatMap((entry) => (entry.senses ?? []).map((sense) => ({
-      ...sense,
-      id: `${entry.id}-${sense.senseId}`,
-      expression: entry.rootExpression ?? entry.expression,
-      derivedForms: entry.derivedForms ?? [],
-      meaning: sense.description ?? sense.coreMeaning ?? entry.meaning ?? "",
-      tags: entry.tags ?? [],
-    }))).filter((entry) => {
-      const typeMatches = type === "전체" || entry.type === type;
-      const searchable = [entry.expression, ...entry.derivedForms, entry.coreMeaning, entry.meaning, ...(entry.semanticPath ?? []), ...entry.tags].join(" ").toLocaleLowerCase();
-      return typeMatches && (!normalized || searchable.includes(normalized));
-    });
-  }, [entries, query, type]);
+  const results = useMemo(() => filterDictionary(entries, query, type), [entries, query, type]);
+
+  return { entries, query, setQuery, type, setType, status, results };
+}
+
+// AI작성: 독립 사전 경로에서 기존 검색과 결과를 표시한다.
+export default function DictionaryPage() {
+  const { entries, query, setQuery, type, setType, status, results } = useDictionary();
 
   return <div className="workspace page-workspace"><main className="main">
     <PageTitle icon={BookOpenText} title="의성어·의태어 사전" description="장면에 어울리는 소리와 움직임의 표현을 찾아보세요." />
