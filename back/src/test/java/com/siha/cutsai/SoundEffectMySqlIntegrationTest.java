@@ -94,7 +94,7 @@ class SoundEffectMySqlIntegrationTest {
         registry.add("spring.datasource.password", () -> password);
         registry.add("jwt.secret", () -> Base64.getEncoder().encodeToString(key));
         registry.add("cutsai.sound-effects.storage-dir", () -> storageDir.toString());
-        registry.add("cutsai.sound-effects.storage", () -> "local");
+        registry.add("cutsai.sound-effects.storage", () -> "database");
     }
 
     /** AI작성: 테스트가 만든 이름의 스키마와 임시 저장 파일만 정리한다. */
@@ -193,13 +193,15 @@ class SoundEffectMySqlIntegrationTest {
         assertEquals("보존 제작자", jdbc.queryForObject("SELECT creator FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         assertEquals("보존 근거", jdbc.queryForObject("SELECT permission_basis FROM sound_effect WHERE sound_effect_id = ?", String.class, id));
         String storageKey = jdbc.queryForObject("SELECT storage_key FROM sound_effect WHERE sound_effect_id = ?", String.class, id);
-        assertTrue(Files.exists(storageDir.resolve(storageKey)));
+        // AI작성: 개발 환경에서는 실제 PNG 바이트가 DB 파일 테이블에 저장된다.
+        assertArrayEquals(bytes.toByteArray(), jdbc.queryForObject(
+                "SELECT content FROM sound_effect_file WHERE storage_key = ?", byte[].class, storageKey));
         mvc.perform(delete("/api/admin/sound-effects/" + id)).andExpect(status().isUnauthorized());
         mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + memberToken)).andExpect(status().isForbidden());
         mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + adminToken)).andExpect(status().isNoContent());
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sound_effect WHERE sound_effect_id = ?", Integer.class, id));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sound_effect_tag WHERE sound_effect_id = ?", Integer.class, id));
-        assertFalse(Files.exists(storageDir.resolve(storageKey)));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM sound_effect_file WHERE storage_key = ?", Integer.class, storageKey));
         mvc.perform(delete("/api/admin/sound-effects/" + id).header("Authorization", "Bearer " + adminToken)).andExpect(status().isNotFound());
         jdbc.update("UPDATE member SET is_admin = FALSE WHERE member_id = ?", admin);
         mvc.perform(get("/api/admin/sound-effects").header("Authorization", "Bearer " + adminToken)).andExpect(status().isForbidden());
