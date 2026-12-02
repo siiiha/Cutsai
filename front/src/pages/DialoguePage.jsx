@@ -1,5 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { MessageCircleMore } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 
 const DialogueContext = createContext(null);
 
@@ -91,8 +93,8 @@ export default function DialoguePage() {
   // AI작성: 선택한 제안만 현재 입력에 반영하고 이전 결과를 재적용하지 못하게 한다.
   function apply(value) { setText(value); }
 
-  return <div className="workspace"><main className="main">
-    <header className="head"><h1>대사 점검</h1><p>한 말풍선 분량의 대사를 확인하세요.</p></header>
+  return <div className="workspace page-workspace"><main className="main">
+    <PageTitle icon={MessageCircleMore} title="대사 점검" description="한 말풍선 분량의 대사를 확인하세요." />
     <div className="pair"><section className="card"><h2>대사 입력</h2>
       <textarea aria-label="대사 입력" id="dialogue-text" className="textarea" style={{display:"block", width:"100%", boxSizing:"border-box"}} value={text} onChange={(event) => setText(event.target.value)} placeholder="점검할 대사를 입력하세요." />
       <div className="row spread"><small>입력한 대사는 저장되지 않습니다.</small><button type="button" className="primary" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "점검하기"}</button></div>

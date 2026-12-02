@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { MonitorPlay } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 
 const ManuscriptContext = createContext(null);
 const naturalOrder = new Intl.Collator("ko", { numeric: true, sensitivity: "base" });
@@ -93,8 +95,8 @@ export default function ManuscriptUpload() {
   const dragged = useRef(null);
   const navigate = useNavigate();
 
-  return <div className="workspace"><main className="main">
-    <header className="head"><h1>원고 미리보기</h1><p>여러 원고 이미지를 추가한 뒤 읽는 순서대로 정리하세요. 파일은 브라우저에서만 처리됩니다.</p></header>
+  return <div className="workspace page-workspace"><main className="main">
+    <PageTitle icon={MonitorPlay} title="원고 미리보기" description="여러 원고 이미지를 추가한 뒤 읽는 순서대로 정리하세요. 파일은 브라우저에서만 처리됩니다." />
     <div className="pair manuscript-pair">
       <div className="card"><h2>원고 이미지 추가</h2>
         <div className="drop" onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); addFiles(event.dataTransfer.files); }}>

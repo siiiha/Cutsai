@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 import client from "../api/client.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
@@ -157,7 +158,7 @@ export default function Episodes({ initialMode }) {
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main" style={{ maxWidth: 1120 }}>
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
-    <div className="episode-heading"><header className="head"><h1 className="episode-title"><Clapperboard aria-hidden="true" className="episode-title-icon" strokeWidth={1.8} /><span>회차 관리</span></h1><p>작업 단계와 마감일을 관리하세요.</p></header><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
+    <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
     <div className="episode-toolbar"><div className="episode-filters"><div role="group" aria-label="완료 상태 필터" className="episode-tabs">{["전체", "작업 중", "완료"].map(status => <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => setStatusFilter(status)}>{status}</button>)}</div><form onSubmit={e => { e.preventDefault(); setSearch(searchInput.trim()); }} className="episode-search"><input aria-label="회차명 검색" value={searchInput} onChange={e => setSearchInput(e.target.value)} placeholder="회차 검색" /><button type="submit">검색</button></form><select aria-label="작업 단계 필터" value={filter} onChange={e => setFilter(e.target.value)}><option value="전체">모든 단계</option>{stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}</select></div><div className="episode-bulk"><button type="button" onClick={toggleAll} disabled={bulkSaving || loading || loadError || !items.length}>{items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}</button><button type="button" className="episode-bulk-delete" onClick={removeCompleted} disabled={bulkSaving || loading || loadError || !items.some(item => item.isCompleted)}>완료 회차 삭제 ({completedCount})</button></div></div>
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
@@ -167,9 +168,6 @@ export default function Episodes({ initialMode }) {
     <style>{`
       .episode-workspace{padding-top:36px;background:var(--studio-bg)}
       .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
-      .episode-workspace .head h1{font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.15}
-      .episode-title{display:flex;align-items:center;gap:12px}.episode-title-icon{width:42px;height:42px;flex:none;color:#18372a}.episode-title span{position:relative}.episode-title span::after{content:"";position:absolute;left:1px;bottom:-6px;width:65%;height:3px;border-radius:3px;background:var(--studio-mint);transform:rotate(-2deg)}
-      .episode-workspace .head p{font-size:13px;color:#718379}
       .episode-workspace .primary{border-radius:10px}
       .episode-toolbar,.episode-filters,.episode-bulk{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.episode-toolbar{justify-content:space-between;gap:12px;margin-bottom:18px}.episode-filters{flex:1 1 auto}.episode-tabs{display:flex;padding:3px;border:1px solid var(--studio-border);border-radius:10px;background:#fff}.episode-tabs button{min-width:66px;height:32px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#607167;font-size:13px}.episode-tabs button[aria-pressed="true"]{background:#c8f5d8;color:#075a32}
       .episode-search{display:flex;gap:6px}.episode-search input{width:165px;max-width:100%;border-color:var(--studio-border);border-radius:8px}.episode-search button,.episode-bulk button,.episode-filters select{height:38px;border:1px solid var(--studio-border);border-radius:8px;background:#fff;color:#405448;font:inherit;font-size:13px}.episode-filters select{padding:0 10px}.episode-bulk .episode-bulk-delete{background:#fff5f7;color:#a93852}
@@ -179,7 +177,7 @@ export default function Episodes({ initialMode }) {
       .episode-list-table tbody td{padding-top:12px;padding-bottom:12px;border-color:#edf3ef;font-size:13px}
       .episode-list-table td:first-child{font-weight:700}
       .episode-list-table tbody tr:hover{box-shadow:inset 0 0 0 9999px #3abf6509}
-      @media(max-width:700px){.episode-workspace{padding:26px 16px 36px}.episode-workspace .head h1{font-size:30px}.episode-title-icon{width:34px;height:34px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
+      @media(max-width:700px){.episode-workspace{padding:26px 16px 36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
     `}</style>
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint" style={{ fontSize: 12, textAlign: "right", margin: "0 0 8px" }}>표를 좌우로 스크롤해 더 보기 ↔</p>

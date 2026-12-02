@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { UserRound } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 import { logout } from "../api/authApi.js";
 import { getAccount, updateNickname, updatePassword } from "../api/accountApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
@@ -147,10 +149,10 @@ export default function Settings() {
   }
 
   return (
-    <div className="workspace">
+    <div className="workspace page-workspace">
       <main className="main">
         <div className="setting stack">
-          <header className="head"><h1>프로필 편집</h1><p>내 프로필과 작업실 캐릭터 정보를 설정하세요.</p></header>
+          <PageTitle icon={UserRound} title="프로필 편집" description="내 프로필과 작업실 캐릭터 정보를 설정하세요." />
           {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
           {error && <p role="alert">{error}</p>}
           {notice && <p role="status">{notice}</p>}

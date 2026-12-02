@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { BookOpenText } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 
 const DICTIONARY_URL = "/dictionary.json";
 
@@ -42,8 +44,8 @@ export default function DictionaryPage() {
     });
   }, [entries, query, type]);
 
-  return <div className="workspace"><main className="main">
-    <header className="head"><h1>의성어·의태어 사전</h1><p>장면에 어울리는 소리와 움직임의 표현을 찾아보세요.</p></header>
+  return <div className="workspace page-workspace"><main className="main">
+    <PageTitle icon={BookOpenText} title="의성어·의태어 사전" description="장면에 어울리는 소리와 움직임의 표현을 찾아보세요." />
     <label htmlFor="dictionary-search">표현·뜻·태그 검색</label>
     <input id="dictionary-search" type="search" placeholder="예: 두근, 설렘, 긴장" value={query} onChange={(event) => setQuery(event.target.value)} />
     <nav className="row" aria-label="유형 필터" style={{ margin: "14px 0 22px" }}>
