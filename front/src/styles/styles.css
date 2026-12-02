@@ -165,3 +165,23 @@ input{width:100%;min-width:0}
     /* AI작성: 좁은 화면에서는 메뉴를 균등한 카드 형태로 배치한다. */
     @media(max-width:1100px){.side{flex-wrap:wrap;gap:14px;padding:14px 20px 16px}.side nav{order:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));flex:0 0 100%;gap:6px;overflow:visible}.side .work-nav-item{min-width:0;padding:0}.side .work-nav-item::after{display:none}.side nav a{justify-content:center;width:100%;min-height:42px;padding:10px 6px;border-radius:10px;background:#f5f8f6;font-size:13px}.side nav a.active{background:#c8f5d8;color:#075a32}.side .work-brand{flex:none;border:0;padding:0}.side .work-account{flex:none;margin-left:auto;border:0}}
     @media(max-width:360px){.side{padding:12px}.side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.side .work-brand{font-size:25px}.side .work-brand .brand-symbol{width:34px;height:34px}}
+
+/* AI작성: 회차 현황을 둥근 제목과 부드러운 상태 배지로 표현한다. */
+.dashboard-list{padding:24px;border-color:#d5e9df;box-shadow:0 4px 18px #315c4010}
+.dashboard-list-heading{margin-bottom:18px}
+.dashboard-list-heading h2{display:flex;align-items:center;gap:10px;font-size:0}
+.dashboard-list-heading h2::before{content:"✦";display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e5f9ec;color:#00a953;font-size:19px}
+.dashboard-list-heading h2 span{font-size:19px;letter-spacing:-.4px}
+.dashboard-list-heading a{padding:8px 11px;border-radius:10px;background:#f1faf4;font-size:13px}
+.dashboard-list-heading a:hover{background:#dcf6e5}
+.dashboard-table-wrap{border:1px solid #e1eee6;border-radius:12px}
+.dashboard-list th{padding:13px 17px;background:#e9f8ee;color:#52705d;font-size:15px}
+.dashboard-list td{padding:15px 17px;border-color:#edf3ef;color:#4b5a51;font-size:16px}
+.dashboard-list tbody tr:nth-child(even){background:#fbfdfb}
+.dashboard-list tbody tr:hover{background:#f4fbf6}
+.dashboard-list td:first-child{color:#263d2e;font-weight:700}
+.dashboard-list .badge{min-width:76px;padding:6px 12px;border-radius:999px;font-size:14px}
+.dashboard-list .badge:not(.late):not(.soon){background:#def8e8;color:#16804a}
+.dashboard-list .badge.soon{background:#fff1ce;color:#99650b}
+.dashboard-list .badge.late{background:#ffe5eb;color:#b13958}
+@media(max-width:700px){.dashboard-list{padding:18px 14px}.dashboard-list-heading h2 span{font-size:17px}.dashboard-list-heading h2::before{width:32px;height:32px;border-radius:10px}}
