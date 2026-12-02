@@ -59,7 +59,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         final String key;
         try { key = storage.save(file); }
         catch (IOException ex) { throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "STORAGE-001", "파일을 저장하지 못했습니다."); }
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        if (!storage.transactional()) TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             /** AI작성: DB 등록이 완료되지 않았다면 남은 파일을 제거한다. */
             @Override public void afterCompletion(int status) {
                 if (status != STATUS_COMMITTED) {
@@ -109,9 +109,16 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     @Override @Transactional
     public void delete(long id) {
         String key = mapper.storageKeyForUpdate(id);
-        if (key == null || mapper.delete(id) != 1)
+        if (key == null)
             throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
-        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+        // AI작성: DB 파일은 소재와 함께 롤백되도록 커밋 전에 삭제한다.
+        if (storage.transactional()) {
+            try { storage.delete(key); }
+            catch (IOException ex) { throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "STORAGE-001", "파일을 삭제하지 못했습니다."); }
+        }
+        if (mapper.delete(id) != 1)
+            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+        if (!storage.transactional()) TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             /** AI작성: DB 롤백 시 원본 파일을 보존하고 커밋 후에만 삭제한다. */
             @Override public void afterCommit() {
                 try { storage.delete(key); }

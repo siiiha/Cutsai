@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS sound_effect_category (
     UNIQUE KEY uk_sound_effect_category_name (name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- AI작성: 파일 자체는 비공개 저장소에 두고 검색과 권리 확인에 필요한 정보만 DB에 저장한다.
+-- AI작성: 검색과 권리 정보, 저장소의 파일 식별자를 관리한다.
 CREATE TABLE IF NOT EXISTS sound_effect (
     sound_effect_id BIGINT NOT NULL AUTO_INCREMENT,
     category_id BIGINT NOT NULL,
@@ -47,6 +47,13 @@ CREATE TABLE IF NOT EXISTS sound_effect (
     KEY idx_sound_effect_public_category (is_public, category_id),
     CONSTRAINT fk_sound_effect_category FOREIGN KEY (category_id) REFERENCES sound_effect_category (category_id),
     CONSTRAINT fk_sound_effect_creator FOREIGN KEY (created_by) REFERENCES member (member_id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 개발 환경의 PNG 파일을 소재 메타데이터와 별도로 저장한다.
+CREATE TABLE IF NOT EXISTS sound_effect_file (
+    storage_key VARCHAR(255) NOT NULL,
+    content MEDIUMBLOB NOT NULL,
+    PRIMARY KEY (storage_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- AI작성: 소재별 검색 태그는 중복 없이 별도 행으로 관리한다.

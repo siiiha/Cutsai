@@ -6,6 +6,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 import com.siha.cutsai.common.jwt.JwtProvider;
+import com.siha.cutsai.soundeffect.DatabaseSoundEffectStorage;
+import com.siha.cutsai.soundeffect.SoundEffectMapper;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -29,6 +31,8 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.context.WebApplicationContext;
 import tools.jackson.databind.ObjectMapper;
 
@@ -46,6 +50,8 @@ class SoundEffectMySqlIntegrationTest {
     @Autowired private WebApplicationContext context;
     @Autowired private JdbcTemplate jdbc;
     @Autowired private JwtProvider jwt;
+    @Autowired private SoundEffectMapper soundEffectMapper;
+    @Autowired private PlatformTransactionManager transactionManager;
 
     /** AI작성: 이름이 무작위인 격리 스키마와 임시 저장소를 테스트 실행 때만 만든다. */
     @DynamicPropertySource
@@ -78,6 +84,8 @@ class SoundEffectMySqlIntegrationTest {
             for (String command : migration.split(";")) if (!command.isBlank()) statement.execute(command);
             String optional = Files.readString(Path.of("src/main/resources/db/sound-effect-optional-metadata-migration.sql"), StandardCharsets.UTF_8);
             for (String command : optional.split(";")) if (!command.isBlank()) statement.execute(command);
+            String fileMigration = Files.readString(Path.of("src/main/resources/db/sound-effect-file-storage-migration.sql"), StandardCharsets.UTF_8);
+            for (String command : fileMigration.split(";")) if (!command.isBlank()) statement.execute(command);
         }
         storageDir = Files.createTempDirectory("cutsai-sfx-test-");
         byte[] key = new byte[32]; new SecureRandom().nextBytes(key);
@@ -86,6 +94,7 @@ class SoundEffectMySqlIntegrationTest {
         registry.add("spring.datasource.password", () -> password);
         registry.add("jwt.secret", () -> Base64.getEncoder().encodeToString(key));
         registry.add("cutsai.sound-effects.storage-dir", () -> storageDir.toString());
+        registry.add("cutsai.sound-effects.storage", () -> "local");
     }
 
     /** AI작성: 테스트가 만든 이름의 스키마와 임시 저장 파일만 정리한다. */
@@ -101,7 +110,7 @@ class SoundEffectMySqlIntegrationTest {
                     statement.execute("DROP DATABASE IF EXISTS `" + SCHEMA + "`");
                 } else {
                     statement.execute("USE `" + SCHEMA + "`");
-                    for (String table : new String[] {"sound_effect_tag", "sound_effect", "sound_effect_category", "episode_schedule", "refresh_token", "email_verification", "login_rate_limit", "member"})
+                    for (String table : new String[] {"sound_effect_file", "sound_effect_tag", "sound_effect", "sound_effect_category", "episode_schedule", "refresh_token", "email_verification", "login_rate_limit", "member"})
                         statement.execute("DROP TABLE IF EXISTS `" + table + "`");
                 }
             }
@@ -110,6 +119,26 @@ class SoundEffectMySqlIntegrationTest {
             try (var files = Files.list(storageDir)) { for (Path file : files.toList()) Files.deleteIfExists(file); }
             Files.deleteIfExists(storageDir);
         }
+    }
+
+    /** AI작성: DB 파일은 같은 트랜잭션에서 저장과 롤백 및 삭제가 적용된다. */
+    @Test
+    void databaseStorageSupportsTransactions() throws Exception {
+        DatabaseSoundEffectStorage database = new DatabaseSoundEffectStorage(soundEffectMapper);
+        MockMultipartFile file = new MockMultipartFile("file", "input.png", "image/png", new byte[] {1, 2, 3});
+        TransactionTemplate transaction = new TransactionTemplate(transactionManager);
+        String key = transaction.execute(status -> {
+            try { return database.save(file); }
+            catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
+        });
+        assertArrayEquals(file.getBytes(), database.load(key).getContentAsByteArray());
+        transaction.executeWithoutResult(status -> {
+            database.delete(key);
+            status.setRollbackOnly();
+        });
+        assertArrayEquals(file.getBytes(), database.load(key).getContentAsByteArray());
+        transaction.executeWithoutResult(status -> database.delete(key));
+        assertThrows(java.io.IOException.class, () -> database.load(key));
     }
 
     /** AI작성: 회원 권한, PNG 등록, 공개 전후 조회와 파일 접근을 실제 HTTP 필터와 DB에서 확인한다. */
