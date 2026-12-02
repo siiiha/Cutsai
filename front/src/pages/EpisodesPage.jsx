@@ -34,7 +34,7 @@ function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange })
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
-function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, items, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted, completedCount }) {
+function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
   return <div className="episode-toolbar">
     <div className="episode-filters">
       <div role="group" aria-label="완료 상태 필터" className="episode-tabs">
@@ -52,10 +52,10 @@ function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInp
       </select>
     </div>
     <div className="episode-bulk">
-      <button type="button" onClick={onToggleAll} disabled={bulkSaving || loading || loadError || !items.length}>
-        {items.length > 0 && items.every(item => item.isCompleted) ? "전체 완료 해제" : "전체 완료"}
+      <button type="button" onClick={onToggleAll} disabled={bulkSaving || loading || loadError || !episodeCount}>
+        {episodeCount > 0 && completedCount === episodeCount ? "전체 완료 해제" : "전체 완료"}
       </button>
-      <button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !items.some(item => item.isCompleted)}>
+      <button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !completedCount}>
         완료 회차 삭제 ({completedCount})
       </button>
     </div>
@@ -194,7 +194,7 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} items={items} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={removeCompleted} completedCount={completedCount} />
+    <EpisodeToolbar statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={removeCompleted} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
