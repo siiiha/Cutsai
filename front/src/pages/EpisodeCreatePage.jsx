@@ -21,8 +21,6 @@ function EpisodeForm({ episode, onSave, onClose, saving }) {
     catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "저장하지 못했습니다. 다시 시도해 주세요."); }
   }
   return <div className="modalshade"><form className="card modal episode-form" onSubmit={submit}><h2>{episode ? "회차 수정" : "회차 등록"}</h2><div className="stack">
-    {/* AI작성: 등록 창의 입력란과 단계 버튼 스타일을 한곳에서 관리한다. */}
-    <style>{`.episode-form-label-field{position:relative;display:block}.episode-form-label-field input{padding-right:64px}.episode-form-label-count{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#58635d;font-weight:normal;pointer-events:none}.episode-form-error{color:#a6253b}.episode-form-stage-field{display:grid;gap:5px;font-weight:bold;font-size:13px}.episode-form-stages{display:flex;gap:6px;flex-wrap:wrap}.episode-form-stages button{flex:1 1 55px;height:32px;padding:0 6px}`}</style>
     {/* AI작성: 입력란 안에 현재 글자 수와 최대 글자 수를 표시한다. */}
     <label className="field">회차명<span className="episode-form-label-field"><input value={label} maxLength={MAX_EPISODE_LABEL_LENGTH} onChange={e => setLabel(e.target.value)} placeholder="예: 14화 - 돌아온 편지" aria-describedby="episode-label-count" required /><small id="episode-label-count" className="episode-form-label-count">{label.length} / {MAX_EPISODE_LABEL_LENGTH}</small></span></label>
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}

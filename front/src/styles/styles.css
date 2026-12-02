@@ -66,6 +66,8 @@ input{width:100%;min-width:0}
 .modalshade{position:fixed;inset:0;background:#15261d69;display:grid;place-items:center}
 .modal{width:430px;box-shadow:0 18px 55px #12271e3a}
 .modal .actions{margin-top:19px;display:flex;justify-content:flex-end;gap:8px}
+/* AI작성: 회차 등록 창의 글자 수와 단계 선택 스타일을 관리한다. */
+.episode-form-label-field{position:relative;display:block}.episode-form-label-field input{padding-right:64px}.episode-form-label-count{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#58635d;font-weight:normal;pointer-events:none}.episode-form-error{color:#a6253b}.episode-form-stage-field{display:grid;gap:5px;font-weight:bold;font-size:13px}.episode-form-stages{display:flex;gap:6px;flex-wrap:wrap}.episode-form-stages button{flex:1 1 55px;height:32px;padding:0 6px}
 .success{text-align:center}
 .check{margin:auto auto 12px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#E8F9EF;color:#006B3A;font-size:22px}
 .notice{background:#E8F9EF;padding:12px 15px;border-radius:9px;line-height:1.65}
