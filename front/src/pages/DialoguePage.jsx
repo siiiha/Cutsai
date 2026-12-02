@@ -101,7 +101,7 @@ export default function DialoguePage() {
   }
 
   return <div className="workspace page-workspace"><main className="main">
-    <PageTitle icon={MessageCircleMore} title="대사 점검" description="한 말풍선 분량의 대사를 확인하세요." />
+    <PageTitle icon={MessageCircleMore} title="대사 점검" description="웹툰 대사를 맞춤법·가독성·줄바꿈까지 한번에 점검하는 대사 리뷰 도구예요." />
     {/* AI작성: 실제 점검 결과와 미연동 상태를 구분하고 좁은 화면에서는 세로로 배치한다. */}
     <style>{`
       .dialogue-pair{grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);align-items:start}.dialogue-card{min-width:0;border-color:var(--studio-border);padding:24px}.dialogue-card-title{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-size:18px}.dialogue-card-title svg{color:#087744}.dialogue-help{margin:0 0 10px;font-size:13px}.dialogue-input{display:block;width:100%;min-height:220px;resize:vertical;border-color:#cbded3;background:#fcfefd;font:inherit}.dialogue-input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.dialogue-check{width:100%;height:44px;margin-top:18px;border-radius:9px;cursor:pointer}.dialogue-check:disabled{opacity:.5;cursor:not-allowed}.dialogue-original{margin-top:20px;padding:14px;border-radius:10px;background:#f5f9f6}.dialogue-original h3{margin:0;font-size:13px}.dialogue-original p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
