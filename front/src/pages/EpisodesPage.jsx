@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
-import client from "../api/client.js";
+import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages } from "./episodeConstants.js";
@@ -62,7 +62,7 @@ export default function Episodes({ initialMode }) {
   // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
   async function load() {
     setLoading(true); setError(""); setLoadError(false);
-    try { setItems((await client.get("/episodes")).data.data.items); }
+    try { setItems((await getEpisodes()).data.data.items); }
     catch { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); }
     finally { setLoading(false); }
   }
@@ -72,8 +72,8 @@ export default function Episodes({ initialMode }) {
   async function save(values) {
     setSaving(true); setError("");
     try {
-      if (selected) await client.patch(`/episodes/${selected.episodeId}`, values);
-      else await client.post("/episodes", values);
+      if (selected) await updateEpisode(selected.episodeId, values);
+      else await createEpisode(values);
       setModal(""); setSelected(null); await load();
       if (initialMode) navigate("/episodes", { replace: true });
     } catch (e) { throw e; }
@@ -86,7 +86,7 @@ export default function Episodes({ initialMode }) {
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
-      try { await client.patch(`/episodes/${item.episodeId}/completion`, { isCompleted: target }); }
+      try { await updateEpisodeCompletion(item.episodeId, target); }
       catch { failed += 1; }
     }
     await load();
@@ -100,7 +100,7 @@ export default function Episodes({ initialMode }) {
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
-      try { await client.delete(`/episodes/${item.episodeId}`); }
+      try { await deleteEpisode(item.episodeId); }
       catch { failed += 1; }
     }
     await load();
@@ -113,8 +113,8 @@ export default function Episodes({ initialMode }) {
     const stage = finished ? stages[index] : stages[index + 1];
     if (stage === item.stage && !!item.isCompleted === finished) return;
     try {
-      if (stage !== item.stage) await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
-      if (!!item.isCompleted !== finished) await client.patch(`/episodes/${item.episodeId}/completion`, { isCompleted: finished });
+      if (stage !== item.stage) await updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
+      if (!!item.isCompleted !== finished) await updateEpisodeCompletion(item.episodeId, finished);
       await load();
     } catch { await load(); setError("작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
   }
@@ -124,14 +124,14 @@ export default function Episodes({ initialMode }) {
     if (!label || label.length > 30) { setError("회차명은 1~30자로 입력해 주세요."); return; }
     if (label === item.episodeLabel) { setEditingId(null); return; }
     setLabelSaving(true); setError("");
-    try { await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
+    try { await updateEpisode(item.episodeId, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
     catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setLabelSaving(false); }
   }
   // AI작성: 선택한 마감일을 저장하고 목록을 갱신한다.
   async function saveDate(item, date) {
     setDateSaving(true); setError("");
-    try { await client.patch(`/episodes/${item.episodeId}`, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
+    try { await updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
     catch { setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setDateSaving(false); }
   }
@@ -139,7 +139,7 @@ export default function Episodes({ initialMode }) {
   async function remove() {
     if (!selected) return;
     setSaving(true);
-    try { await client.delete(`/episodes/${selected.episodeId}`); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
+    try { await deleteEpisode(selected.episodeId); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
     catch { setError("회차를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setSaving(false); }
   }
