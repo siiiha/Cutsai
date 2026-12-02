@@ -175,8 +175,40 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
     {loading ? <p role="status">회차 목록을 불러오는 중입니다.</p> : !loadError && <div className="card table episode-table-card"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "37%" }} /><col style={{ width: "14%" }} /><col style={{ width: "12%" }} /><col style={{ width: "12%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>관리</th></tr></thead><tbody>
-      {/* AI작성: 진행률과 상태를 시각적으로 구분하고 관리 동작을 메뉴에 모은다. */}
-      {pageItems.map(item => { return <tr key={item.episodeId} className={item.isCompleted ? "episode-completed" : undefined}><td><div className="episode-label-cell">{editingId === item.episodeId ? <input autoFocus className="episode-label-input" aria-label="회차명 수정" value={editingLabel} maxLength={MAX_EPISODE_LABEL_LENGTH} disabled={labelSaving} onChange={e => setEditingLabel(e.target.value)} onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter") saveLabel(item); if (e.key === "Escape") { setEditingId(null); setError(""); } }} onBlur={() => { if (!labelSaving) saveLabel(item); }} /> : <span className="episode-editable episode-label" title={`${item.episodeLabel} - 더블클릭하여 수정`} onDoubleClick={() => { setEditingId(item.episodeId); setEditingLabel(item.episodeLabel); setError(""); }}><span className="episode-label-text">{item.episodeLabel}</span></span>}</div></td><td><StageProgress item={item} onChange={changeStage} /></td><td>{editingDateId === item.episodeId ? <input autoFocus type="date" className="episode-date-input" aria-label="마감일 수정" value={editingDate} disabled={dateSaving} onChange={e => { setEditingDate(e.target.value); saveDate(item, e.target.value); }} onBlur={() => { if (!dateSaving) setEditingDateId(null); }} onKeyDown={e => { if (e.key === "Escape") setEditingDateId(null); }} /> : <span className="episode-editable" title="더블클릭하여 마감일 수정" onDoubleClick={() => { setEditingDate(item.dueDate || ""); setEditingDateId(item.episodeId); }}>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</span>}</td><td>{deadline(item).remaining}</td><td><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td></tr>; })}
+      {/* AI작성: 회차명·작업 단계·마감일 편집과 삭제 동작을 각 행에 연결한다. */}
+      {pageItems.map(item => (
+        <tr key={item.episodeId} className={item.isCompleted ? "episode-completed" : undefined}>
+          <td><div className="episode-label-cell">
+            {editingId === item.episodeId ? (
+              <input autoFocus className="episode-label-input" aria-label="회차명 수정"
+                value={editingLabel} maxLength={MAX_EPISODE_LABEL_LENGTH} disabled={labelSaving}
+                onChange={e => setEditingLabel(e.target.value)}
+                onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter") saveLabel(item); if (e.key === "Escape") { setEditingId(null); setError(""); } }}
+                onBlur={() => { if (!labelSaving) saveLabel(item); }} />
+            ) : (
+              <span className="episode-editable episode-label" title={`${item.episodeLabel} - 더블클릭하여 수정`}
+                onDoubleClick={() => { setEditingId(item.episodeId); setEditingLabel(item.episodeLabel); setError(""); }}>
+                <span className="episode-label-text">{item.episodeLabel}</span>
+              </span>
+            )}
+          </div></td>
+          <td><StageProgress item={item} onChange={changeStage} /></td>
+          <td>{editingDateId === item.episodeId ? (
+            <input autoFocus type="date" className="episode-date-input" aria-label="마감일 수정"
+              value={editingDate} disabled={dateSaving}
+              onChange={e => { setEditingDate(e.target.value); saveDate(item, e.target.value); }}
+              onBlur={() => { if (!dateSaving) setEditingDateId(null); }}
+              onKeyDown={e => { if (e.key === "Escape") setEditingDateId(null); }} />
+          ) : (
+            <span className="episode-editable" title="더블클릭하여 마감일 수정"
+              onDoubleClick={() => { setEditingDate(item.dueDate || ""); setEditingDateId(item.episodeId); }}>
+              {item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}
+            </span>
+          )}</td>
+          <td>{deadline(item).remaining}</td>
+          <td><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td>
+        </tr>
+      ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
