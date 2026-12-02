@@ -1,6 +1,7 @@
 package com.siha.cutsai.soundeffect;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
@@ -25,7 +26,7 @@ public class LocalSoundEffectStorage implements SoundEffectStorage {
         Files.createDirectories(root);
         String key = UUID.randomUUID() + ".png";
         Path target = root.resolve(key);
-        try (var input = file.getInputStream()) { Files.copy(input, target); }
+        try (InputStream input = file.getInputStream()) { Files.copy(input, target); }
         catch (IOException ex) {
             try { Files.deleteIfExists(target); } catch (IOException cleanup) { ex.addSuppressed(cleanup); }
             throw ex;

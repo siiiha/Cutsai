@@ -3,9 +3,12 @@ package com.siha.cutsai.soundeffect;
 import com.siha.cutsai.common.exception.ApiException;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,10 +40,10 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재 정보를 확인해 주세요.");
         }
         List<String> tagList = parseTags(tags);
-        try (var input = ImageIO.createImageInputStream(file.getInputStream())) {
-            var readers = ImageIO.getImageReaders(input);
+        try (ImageInputStream input = ImageIO.createImageInputStream(file.getInputStream())) {
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
             if (!readers.hasNext()) throw new IOException("Unrecognized image");
-            var reader = readers.next();
+            ImageReader reader = readers.next();
             try {
                 if (!"png".equalsIgnoreCase(reader.getFormatName())) throw new IOException("Not PNG");
                 reader.setInput(input, true, true);

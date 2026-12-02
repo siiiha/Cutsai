@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.JwtParser;
+import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import com.siha.cutsai.common.exception.ApiException;
 import io.jsonwebtoken.io.Decoders;
@@ -102,7 +103,7 @@ public class JwtProvider {
 
     /** AI작성: 토큰 종류에 맞는 공통 클레임과 선택적인 액세스 토큰 버전을 서명한다. */
     private String createToken(long memberId, String type, Instant issuedAt, Instant expiresAt, Long tokenVersion) {
-        var builder = Jwts.builder()
+        JwtBuilder builder = Jwts.builder()
                 .subject(Long.toString(memberId))
                 .id(UUID.randomUUID().toString())
                 .claim("type", type)
