@@ -156,7 +156,7 @@ export default function Episodes({ initialMode }) {
   const firstPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
-  return <div className="workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
+  return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
@@ -166,7 +166,7 @@ export default function Episodes({ initialMode }) {
     <style>{`.episode-list-table tbody td { padding-top: 8px; padding-bottom: 8px; } .episode-list-table th:nth-child(4), .episode-list-table td:nth-child(4), .episode-list-table th:nth-child(5), .episode-list-table td:nth-child(5), .episode-list-table th:nth-child(7), .episode-list-table td:nth-child(7), .episode-list-table th:nth-child(8), .episode-list-table td:nth-child(8) { text-align: center; vertical-align: middle; } .episode-editable { cursor: pointer; position: relative; } .episode-editable::after { content: "✎"; position: absolute; left: calc(100% + 5px); top: 50%; transform: translateY(-50%); color: #006B3A; opacity: 0; transition: opacity 0.15s; } .episode-editable:hover::after { opacity: 1; } .episode-scroll-hint { display: none; } @media (max-width: 1100px) { .episode-scroll-hint { display: block; } }`}</style>
     {/* AI작성: 기존 조작을 유지하면서 작업실과 같은 민트색 카드와 간격을 적용한다. */}
     <style>{`
-      .episode-workspace{padding-top:36px;background:var(--studio-bg)}
+      .episode-workspace{background:var(--studio-bg)}
       .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
       .episode-workspace .primary{border-radius:10px}
       .episode-toolbar,.episode-filters,.episode-bulk{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.episode-toolbar{justify-content:space-between;gap:12px;margin-bottom:18px}.episode-filters{flex:1 1 auto}.episode-tabs{display:flex;padding:3px;border:1px solid var(--studio-border);border-radius:10px;background:#fff}.episode-tabs button{min-width:66px;height:32px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#607167;font-size:13px}.episode-tabs button[aria-pressed="true"]{background:#c8f5d8;color:#075a32}
@@ -177,7 +177,7 @@ export default function Episodes({ initialMode }) {
       .episode-list-table tbody td{padding-top:12px;padding-bottom:12px;border-color:#edf3ef;font-size:13px}
       .episode-list-table td:first-child{font-weight:700}
       .episode-list-table tbody tr:hover{box-shadow:inset 0 0 0 9999px #3abf6509}
-      @media(max-width:700px){.episode-workspace{padding:26px 16px 36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
+      @media(max-width:700px){.episode-workspace{padding-bottom:36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
     `}</style>
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint" style={{ fontSize: 12, textAlign: "right", margin: "0 0 8px" }}>표를 좌우로 스크롤해 더 보기 ↔</p>
