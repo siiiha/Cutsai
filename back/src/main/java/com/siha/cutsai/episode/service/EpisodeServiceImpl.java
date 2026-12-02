@@ -105,8 +105,13 @@ public class EpisodeServiceImpl implements EpisodeService {
     }
     /** AI작성: 전체 단계를 균등하게 나누며 완료된 회차는 100%로 표시한다. */
     private EpisodeResponse response(EpisodeRow row) {
+        // AI작성: 저장된 단계가 허용 목록에 없으면 잘못된 진행률을 반환하지 않는다.
+        int stageIndex = STAGES.indexOf(row.stage);
+        if (stageIndex < 0) {
+            throw new IllegalStateException("저장된 회차 단계가 올바르지 않습니다. 회차 ID: " + row.episodeId);
+        }
         return new EpisodeResponse(row.episodeId, row.episodeLabel, row.stage, row.dueDate,
-                row.completed, row.completed ? 100 : STAGES.indexOf(row.stage) * 100 / STAGES.size());
+                row.completed, row.completed ? 100 : stageIndex * 100 / STAGES.size());
     }
     /** AI작성: 회차명 길이와 공백을 검증한다. */
     private String validLabel(String value) {
