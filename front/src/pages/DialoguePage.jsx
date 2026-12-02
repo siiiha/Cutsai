@@ -12,10 +12,47 @@ export function DialogueProvider({ children }) {
   return <DialogueContext.Provider value={{ text, setText, stage, setStage, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
-// AI작성: 분할된 말풍선의 앞뒤 공백을 제거하고 내부 대사는 유지한다.
+// AI작성: 문장 끝을 우선 분리하고 긴 말풍선은 쉼표 또는 어절 경계에서 나눈다.
 function splitBubbles(value) {
-  const parts = value.split(/(?<=[.!?。！？,，])(?=\s+\S)/u).map((part) => part.trim());
-  return parts.length > 1 ? parts : [];
+  const sentences = [];
+  const ends = /[.!?。！？]+["'”’」』]*/gu;
+  let start = 0;
+  for (const match of value.matchAll(ends)) {
+    const end = match.index + match[0].length;
+    if (value.slice(end).trim()) {
+      const sentence = value.slice(start, end).trim();
+      if (sentence) sentences.push(sentence);
+      start = end;
+    }
+  }
+  const last = value.slice(start).trim();
+  if (last) sentences.push(last);
+
+  const bubbles = [];
+  for (const sentence of sentences) {
+    let remaining = sentence;
+    while ([...remaining].length >= 28) {
+      const chars = [...remaining];
+      const min = Math.ceil(chars.length / 3);
+      const max = Math.floor(chars.length * 2 / 3);
+      const commas = [];
+      const spaces = [];
+      for (let i = min; i <= max; i++) {
+        if (/[，,]/u.test(chars[i - 1]) && chars.slice(i).join("").trim()) commas.push(i);
+        if (/\s/u.test(chars[i]) && !/[.!?。！？,，]/u.test(chars.slice(i).join("").trimStart()[0] || "")) spaces.push(i);
+      }
+      const candidates = commas.length ? commas : spaces;
+      if (!candidates.length) break;
+      const boundary = candidates.reduce((best, point) => Math.abs(point - chars.length / 2) < Math.abs(best - chars.length / 2) ? point : best);
+      const head = chars.slice(0, boundary).join("").trim();
+      const tail = chars.slice(boundary).join("").trim();
+      if (!head || !tail) break;
+      bubbles.push(head);
+      remaining = tail;
+    }
+    if (remaining) bubbles.push(remaining);
+  }
+  return bubbles.length > 1 ? bubbles : [];
 }
 
 // AI작성: 기존 줄바꿈을 보존하며 문장부호와 어절 사이 공백만 줄바꿈으로 바꾼다.
@@ -70,7 +107,7 @@ export default function DialoguePage() {
         {stale && <p role="status">대사가 변경되었습니다. 현재 대사에 대한 제안을 보려면 다시 점검해 주세요.</p>}
         <div className="result"><b>맞춤법·띄어쓰기</b><p>맞춤법 검사 준비 중</p></div>
         <div className="result"><b>가독성 점검</b>{longSentences.length ? longSentences.map((sentence, index) => <p key={index} style={{whiteSpace:"pre-wrap"}}>{sentence}<br /><small>28자 이상으로 한 호흡에 읽기 길 수 있어요.</small></p>) : <p>제안 없음</p>}</div>
-        <div className="result"><b>말풍선 분할</b>{bubbles.length ? <><p>문장부호 뒤에서 호흡을 나눌 수 있어요.</p>{bubbles.map((bubble, index) => <p key={index}><strong>말풍선 {index + 1}</strong> <span className="bubble" style={{whiteSpace:"pre-wrap"}}>{bubble}</span></p>)}<button type="button" disabled={stale} onClick={() => apply(bubbles.join("\n\n"))}>분할 적용</button></> : <p>제안 없음</p>}</div>
+        <div className="result"><b>말풍선 분할</b>{bubbles.length ? <><p>문장 끝이나 쉼표, 어절 사이에서 호흡을 나눌 수 있어요.</p>{bubbles.map((bubble, index) => <p key={index}><strong>말풍선 {index + 1}</strong> <span className="bubble" style={{whiteSpace:"pre-wrap"}}>{bubble}</span></p>)}<button type="button" disabled={stale} onClick={() => apply(bubbles.join("\n\n"))}>분할 적용</button></> : <p>제안 없음</p>}</div>
         <div className="result"><b>말풍선 안 줄바꿈</b>{wrapped !== checked ? <><p>문장부호와 어절 경계에서 줄을 나눌 수 있어요.</p><p className="bubble" style={{whiteSpace:"pre-wrap"}}>{wrapped}</p><p><button type="button" disabled={stale} onClick={() => apply(wrapped)}>줄바꿈 적용</button></p></> : <p>제안 없음</p>}</div>
       </>}
     </section></div>
