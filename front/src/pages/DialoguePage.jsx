@@ -12,9 +12,9 @@ export function DialogueProvider({ children }) {
   return <DialogueContext.Provider value={{ text, setText, stage, setStage, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
-// AI작성: 원문 공백을 보존하면서 문장 끝과 쉼표 뒤의 분할 경계를 찾는다.
+// AI작성: 분할된 말풍선의 앞뒤 공백을 제거하고 내부 대사는 유지한다.
 function splitBubbles(value) {
-  const parts = value.split(/(?<=[.!?。！？,，])(?=\s+\S)/u);
+  const parts = value.split(/(?<=[.!?。！？,，])(?=\s+\S)/u).map((part) => part.trim());
   return parts.length > 1 ? parts : [];
 }
 
