@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, Pencil } from "lucide-react";
 import client from "../api/client.js";
+import { getEpisodes } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
@@ -16,7 +17,7 @@ export default function Dashboard() {
   async function load() {
     setLoading(true); setError("");
     try {
-      const [summary, episodes] = await Promise.all([client.get("/dashboard"), client.get("/episodes")]);
+      const [summary, episodes] = await Promise.all([client.get("/dashboard"), getEpisodes()]);
       setView(buildDashboard(episodes.data.data.items, summary.data.data));
     } catch { setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
     finally { setLoading(false); }
