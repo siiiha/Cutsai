@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { UserRound } from "lucide-react";
+import { Bot, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import { getAccount, updatePassword } from "../api/accountApi.js";
 import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js";
@@ -77,7 +77,8 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   return <form onSubmit={save} className="settings-form">
     <fieldset disabled={busy} className="settings-fieldset">
       <section className="card settings-card">
-        <h2>프로필 및 계정</h2>
+        {/* AI작성: 카드의 목적을 공통 아이콘으로 구분한다. */}
+        <h2><UserRound aria-hidden="true" size={25} />프로필 및 계정</h2>
         <div className="settings-layout">
           <ImagePicker kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
           <div className="settings-fields">
@@ -91,7 +92,8 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
         </div>
       </section>
       <section className="card settings-card">
-        <h2>작업실 캐릭터</h2>
+        {/* AI작성: 작업실 캐릭터 카드에 구분 아이콘을 표시한다. */}
+        <h2><Bot aria-hidden="true" size={25} />작업실 캐릭터</h2>
         <div className="settings-layout">
           <ImagePicker kind="CHARACTER" label="캐릭터 이미지" exists={profile.hasCharacterImage} selection={characterFile} onChange={setCharacterFile} error={characterError} onError={setCharacterError} />
           <div className="settings-fields">
@@ -194,6 +196,8 @@ export default function Settings() {
   return <div className="workspace page-workspace"><main className="main"><div className="settings-page stack">
     {/* AI작성: 기존 공통 색상과 카드에 맞춰 단일 열 및 좁은 화면 배치를 적용한다. */}
     <style>{`
+      /* AI작성: 설정 카드 제목을 대사 점검 카드 제목과 같은 크기로 표시한다. */
+      .settings-card h2{display:flex;align-items:center;gap:9px;font-size:22px}.settings-card h2 svg{color:#087744;flex:none}
       .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:#087744;font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-login{border-top:1px solid #e0e7e2;margin-top:20px;padding-top:16px;display:grid;gap:12px}.settings-login h3{margin:0;color:#58635d;font-size:14px}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:right}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-withdrawal{display:block;margin:32px auto 0;width:max-content;color:#718177;font-size:12px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
       @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}.settings-character-image{width:150px;height:100px}}
     `}</style>
