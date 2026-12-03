@@ -8,9 +8,8 @@ const DialogueContext = createContext(null);
 // AI작성: 대사와 점검 결과를 화면 전환 동안 메모리에만 보관한다.
 export function DialogueProvider({ children }) {
   const [text, setText] = useState("");
-  const [original, setOriginal] = useState(null);
   const [checked, setChecked] = useState(null);
-  return <DialogueContext.Provider value={{ text, setText, original, setOriginal, checked, setChecked }}>{children}</DialogueContext.Provider>;
+  return <DialogueContext.Provider value={{ text, setText, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
 // AI작성: 문장 끝을 우선 분리하고 긴 말풍선은 쉼표 또는 어절 경계에서 나눈다.
@@ -78,7 +77,7 @@ export default function DialoguePage() {
   const state = useContext(DialogueContext);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { text, setText, original, setOriginal, checked, setChecked } = state;
+  const { text, setText, checked, setChecked } = state;
   const [copyNotice, setCopyNotice] = useState("");
   const consent = pathname.endsWith("/consent");
   const result = pathname.endsWith("/results");
@@ -90,7 +89,7 @@ export default function DialoguePage() {
   const wrapped = wrapLines(checked || "");
 
   // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
-  function runCheck() { if (!text.trim()) return; if (original === null) setOriginal(text); setChecked(text); setCopyNotice(""); navigate("/dialogue/results"); }
+  function runCheck() { if (!text.trim()) return; setChecked(text); setCopyNotice(""); navigate("/dialogue/results"); }
   // AI작성: 선택한 제안만 현재 입력에 반영하고 이전 결과를 재적용하지 못하게 한다.
   function apply(value) { setText(value); setCopyNotice(""); }
 
@@ -104,7 +103,7 @@ export default function DialoguePage() {
     <PageTitle icon={MessageCircleMore} title="대사 점검" description="웹툰 대사를 맞춤법·가독성·줄바꿈까지 한번에 점검하는 대사 리뷰 도구예요." />
     {/* AI작성: 실제 점검 결과와 미연동 상태를 구분하고 좁은 화면에서는 세로로 배치한다. */}
     <style>{`
-      .dialogue-pair{grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);align-items:start}.dialogue-card{min-width:0;border-color:var(--studio-border);padding:24px}.dialogue-card-title{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-size:18px}.dialogue-card-title svg{color:#087744}.dialogue-help{margin:0 0 10px;font-size:13px}.dialogue-input{display:block;width:100%;min-height:220px;resize:vertical;border-color:#cbded3;background:#fcfefd;font:inherit}.dialogue-input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.dialogue-check{width:100%;height:44px;margin-top:18px;border-radius:9px;cursor:pointer}.dialogue-check:disabled{opacity:.5;cursor:not-allowed}.dialogue-original{margin-top:20px;padding:14px;border-radius:10px;background:#f5f9f6}.dialogue-original h3{margin:0;font-size:13px}.dialogue-original p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+      .dialogue-pair{grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr);align-items:start}.dialogue-card{min-width:0;border-color:var(--studio-border);padding:24px}.dialogue-card-title{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-size:18px}.dialogue-card-title svg{color:#087744}.dialogue-help{margin:0 0 10px;font-size:13px}.dialogue-input{display:block;width:100%;min-height:220px;resize:vertical;border-color:#cbded3;background:#fcfefd;font:inherit}.dialogue-input-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.dialogue-check{width:100%;height:44px;margin-top:18px;border-radius:9px;cursor:pointer}.dialogue-check:disabled{opacity:.5;cursor:not-allowed}
       .dialogue-results{display:grid;gap:10px}.dialogue-result{padding:15px 16px;border:1px solid #dbeae1;border-radius:11px;background:#fff}.dialogue-result h3{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}.dialogue-result h3 svg{flex:none;color:#79609c}.dialogue-result p{margin:8px 0 0;font-size:13px;overflow-wrap:anywhere}.dialogue-result .dialogue-muted{color:#78897e}.dialogue-result .dialogue-prose{white-space:pre-wrap}.dialogue-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dialogue-result-actions button{height:34px;font-size:12px;cursor:pointer}.dialogue-bubble{position:relative;margin:12px 0 2px;padding:20px 24px;border:1px solid #d6c5ec;border-radius:22px;background:#faf6ff;color:#282033;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.dialogue-split-item{display:flex;align-items:flex-start;gap:10px;margin-top:10px}.dialogue-split-item strong{flex:none;padding:4px 8px;border-radius:8px;background:#e9f9ef;color:#087744;font-size:12px}.dialogue-split-item span{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.dialogue-notice{margin:0 0 12px;padding:12px;border-radius:9px;background:#fff3d6;color:#805100;font-size:13px}.dialogue-copy-icon{vertical-align:middle;margin-right:5px}
       @media(max-width:700px){.dialogue-pair{grid-template-columns:1fr}.dialogue-card{padding:18px}.dialogue-input{min-height:180px}}
     `}</style>
