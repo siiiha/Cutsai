@@ -7,6 +7,10 @@ import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js"
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
+// AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
+const IMAGE_TYPES = ["image/png", "image/jpeg"];
+const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+
 // AI작성: 이미지 선택과 제거를 구분하여 저장 전 미리보기를 표시한다.
 function ImagePicker({ kind, exists, selection, onChange, error, onError, label }) {
   const input = useRef(null);
@@ -18,7 +22,7 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!["image/png", "image/jpeg"].includes(file.type) || file.size > 5 * 1024 * 1024 || !file.size) {
+    if (!IMAGE_TYPES.includes(file.type) || file.size > IMAGE_MAX_BYTES || !file.size) {
       onError("PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
       return;
     }
@@ -31,7 +35,7 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
       <button type="button" className="settings-image-select" onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
         {image?.url ? <img src={image.url} alt="" /> : <span aria-hidden="true">{kind === "AVATAR" ? "✦" : "+"}</span>}
       </button>
-      <input ref={input} className="settings-file" type="file" accept="image/png,image/jpeg" onChange={choose} tabIndex={-1} />
+      <input ref={input} className="settings-file" type="file" accept={IMAGE_TYPES.join(",")} onChange={choose} tabIndex={-1} />
       {hasImage && <button type="button" className="settings-image-remove" aria-label={`${label} 제거`} onClick={() => { onChange(false); onError(""); }}>×</button>}
     </div>
     {(error || image?.error) && <small className="settings-error" role="alert">{error || "저장된 이미지를 불러오지 못했습니다."}</small>}
