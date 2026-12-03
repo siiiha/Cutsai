@@ -1,11 +1,11 @@
+import Brand from "../components/Brand.jsx";
+
 export default function Landing() {
   return (
     <>
       <div className={"row public spread"}>
-        <div className={"brand"}>
-          <span className={"mark"}>{"✎"}</span>
-          {"Cutsai"}
-        </div>
+        {/* AI작성: 작업 화면과 동일한 컷사이 로고를 사용한다. */}
+        <Brand />
         <div className={"row "}>
           <button className={""}>{"로그인"}</button>
           <button className={"primary"}>{"회원가입"}</button>

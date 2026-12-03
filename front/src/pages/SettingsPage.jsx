@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { UserRound } from "lucide-react";
+import PageTitle from "../components/PageTitle.jsx";
 import { logout } from "../api/authApi.js";
 import { getAccount, updateNickname, updatePassword } from "../api/accountApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
@@ -36,19 +38,24 @@ function ProfileEditor({ account }) {
   const [dialogue, setDialogue] = useState("");
   const [avatar, setAvatar] = useState(null);
   const [characterImage, setCharacterImage] = useState(null);
+  const [avatarName, setAvatarName] = useState("");
+  const [characterImageName, setCharacterImageName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [imageError, setImageError] = useState("");
   useEffect(() => { if (!avatar) return; return () => URL.revokeObjectURL(avatar); }, [avatar]);
   useEffect(() => { if (!characterImage) return; return () => URL.revokeObjectURL(characterImage); }, [characterImage]);
 
   // AI작성: 이미지 파일만 임시 미리보기에 표시하고 이전 선택은 교체한다.
-  function chooseImage(event, setter) {
+  function chooseImage(event, setter, setFileName) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) { setError("10MB 이하의 이미지 파일을 선택해 주세요."); return; }
-    setError(""); setter(URL.createObjectURL(file));
+    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) { setImageError("10MB 이하의 이미지 파일을 선택해 주세요."); return; }
+    setImageError(""); setter(URL.createObjectURL(file)); setFileName(file.name);
   }
+  // AI작성: 선택한 이미지만 기본 이미지로 되돌린다.
+  function resetImage(setter, setFileName) { setter(null); setFileName(""); setImageError(""); }
   // AI작성: 닉네임만 서버에 저장하며 실패 시 입력을 유지한다.
   async function save(event) {
     event.preventDefault();
@@ -63,14 +70,59 @@ function ProfileEditor({ account }) {
     } catch (requestError) { setError(requestError.response?.data?.error?.message || "닉네임을 저장하지 못했습니다. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
-  const imageStyle = { width: 88, height: 88, borderRadius: 12, objectFit: "cover", background: "#E8F9EF" };
   return <form onSubmit={save}>
-    {/* AI작성: 화면 너비가 좁으면 입력 폼 뒤에 미리보기를 표시한다. */}
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 16, alignItems: "stretch" }}>
-      <div className="stack"><section className="card"><h2>내 프로필</h2><p>작업실에 표시할 프로필을 설정하세요.</p><div style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 16 }}><div style={{ display: "grid", gap: 8, justifyItems: "center" }}>{avatar ? <img src={avatar} alt="선택한 프로필 미리보기" style={imageStyle} /> : <span role="img" aria-label="기본 프로필" style={{ ...imageStyle, display: "grid", placeItems: "center", color: "#006B3A", fontSize: 34 }}>♙</span>}<label style={{ display: "block", cursor: "pointer", color: "#006B3A" }}>사진 변경<input type="file" accept="image/*" onChange={event => chooseImage(event, setAvatar)} style={{ position: "absolute", width: 1, height: 1, opacity: 0 }} /></label><button type="button" onClick={() => setAvatar(null)}>기본 이미지</button></div><div className="stack" style={{ flex: "1 1 220px" }}><label>닉네임<input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label><label>한 줄 상태 메시지<input value={message} onChange={event => setMessage(event.target.value)} placeholder="상태 메시지를 입력하세요" /></label></div></div></section>
-        <section className="card"><h2>작업실 캐릭터</h2><p>작업실을 안내하는 캐릭터를 미리 꾸며보세요.</p><div className="stack" style={{ marginTop: 16 }}><label>캐릭터 이름<input value={character} onChange={event => setCharacter(event.target.value)} placeholder="캐릭터 이름" /></label><label>캐릭터 이미지 변경<input type="file" accept="image/*" onChange={event => chooseImage(event, setCharacterImage)} style={{ height: "auto", padding: 8 }} /></label><button type="button" onClick={() => setCharacterImage(null)} style={{ justifySelf: "start" }}>기본 이미지</button><label>한 줄 대사<input value={dialogue} onChange={event => setDialogue(event.target.value)} placeholder="캐릭터의 한 줄 대사" /></label></div></section></div>
-      <section className="card"><h2>작업실 미리보기</h2><p>입력한 내용이 미리보기에 바로 반영됩니다.</p><div style={{ border: "1px solid #E0E7E2", borderRadius: 12, padding: 14, display: "flex", gap: 14, alignItems: "center", marginTop: 16 }}>{avatar ? <img src={avatar} alt="" style={{ ...imageStyle, width: 64, height: 64 }} /> : <span aria-hidden="true" style={{ ...imageStyle, width: 64, height: 64, display: "grid", placeItems: "center", color: "#006B3A", fontSize: 26 }}>♙</span>}<div><h2 style={{ margin: 0 }}>{nickname.trim() ? `${nickname}의 작업실` : "내 작업실"}</h2><p style={{ marginTop: 4 }}>{message || "오늘도 나만의 작업을 이어가요."}</p></div></div><div style={{ minHeight: 260, marginTop: 14, padding: 16, borderRadius: 12, display: "flex", alignItems: "end", background: characterImage ? `linear-gradient(0deg, #14241c88, transparent), url("${characterImage}") center / cover` : "#E8F9EF" }}><div style={{ width: "100%", border: "1px solid #00DC64", borderRadius: 10, padding: 16, background: "#14241C" }}><b style={{ color: "#00DC64" }}>✦ {character || "작업 메이트"}</b><p style={{ color: "white", marginTop: 8 }}>{dialogue || "오늘도 한 장씩, 함께 작업해요!"}</p></div></div></section>
-    </div><p style={{ color: "#805100", fontSize: 13, marginTop: 14 }}>현재 닉네임만 저장됩니다. 사진과 상태 메시지, 캐릭터 정보는 미리보기에서만 확인할 수 있습니다.</p>{error && <p role="alert" style={{ color: "#A6253B" }}>{error}</p>}<div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}><button type="button" disabled={busy} onClick={() => navigate("/dashboard")}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "닉네임 저장"}</button></div>
+    {/* AI작성: 작업실의 기존 카드와 배너 스타일을 재사용하고 작은 화면에서 미리보기를 아래에 배치한다. */}
+    <style>{`
+      .profile-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+      .profile-edit-fields{display:grid;gap:14px}.profile-edit-card h2,.profile-preview h2{margin:0 0 6px}.profile-edit-card>p,.profile-preview>p{margin:0;color:#718177;font-size:13px}
+      .profile-edit-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:18px}.profile-photo{display:grid;align-content:start;justify-items:center;gap:8px;min-width:0}
+      .profile-photo .dashboard-avatar{width:88px;height:88px;object-fit:cover}.profile-edit-fields label{display:grid;gap:6px;font-size:13px;font-weight:700}.profile-edit-fields input:not([type=file]){width:100%}
+      .profile-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.profile-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid #e0e7e2;border-radius:8px;background:white;font-size:13px;font-weight:700;cursor:pointer}.profile-file-label:has(input:focus-visible){outline:2px solid #087744;outline-offset:2px}
+      .profile-file-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.profile-file-name{max-width:100%;overflow-wrap:anywhere;color:#718177;font-size:12px;font-weight:400}.profile-image-help{color:#718177;font-size:12px}.profile-field-error{color:#a6253b;font-size:12px}.profile-preview .dashboard-profile{margin-top:18px}.profile-preview .dashboard-profile h3{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-preview .dashboard-profile p:last-child{margin:5px 0 0;color:#718177;font-size:13px;overflow-wrap:anywhere}.profile-preview .dashboard-avatar{object-fit:cover}.profile-preview .dashboard-hero{min-height:260px;justify-content:flex-end}.profile-preview .hero-art{overflow:hidden}.profile-preview .hero-art img{width:100%;height:100%;object-fit:cover}.profile-preview .hero-dialogue p{overflow-wrap:anywhere}.profile-save-note{color:#805100;font-size:13px;margin-top:14px}
+      @media(max-width:850px){.profile-edit-grid{grid-template-columns:1fr}}@media(max-width:480px){.profile-edit-layout{grid-template-columns:1fr}.profile-photo{justify-items:start}}
+    `}</style>
+    <div className="profile-edit-grid">
+      <div className="stack">
+        <section className="card profile-edit-card">
+          <h2>내 프로필</h2><p>작업실에 표시할 프로필을 설정하세요.</p>
+          <div className="profile-edit-layout">
+            <div className="profile-photo">
+              {avatar ? <img className="dashboard-avatar" src={avatar} alt="선택한 프로필" /> : <span className="dashboard-avatar" aria-label="기본 프로필">✦</span>}
+              <label className="profile-file-label">사진 변경<input className="profile-file-input" type="file" accept="image/*" onChange={event => chooseImage(event, setAvatar, setAvatarName)} /></label>
+              <button type="button" onClick={() => resetImage(setAvatar, setAvatarName)}>기본 이미지</button>
+              {avatarName && <span className="profile-file-name">{avatarName}</span>}
+              <small className="profile-image-help">이미지 파일 · 최대 10MB</small>
+            </div>
+            <div className="profile-edit-fields">
+              <label>닉네임<input value={nickname} maxLength={12} onChange={event => { setNickname(event.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "profile-nickname-error" : undefined} required /></label>
+              {error && <p id="profile-nickname-error" role="alert" className="profile-field-error">{error}</p>}
+              <label>한 줄 상태 메시지<input value={message} onChange={event => setMessage(event.target.value)} placeholder="상태 메시지를 입력하세요" /></label>
+            </div>
+          </div>
+        </section>
+        <section className="card profile-edit-card">
+          <h2>작업실 캐릭터</h2><p>작업실을 안내하는 캐릭터를 미리 꾸며보세요.</p>
+          <div className="profile-edit-fields" style={{ marginTop: 18 }}>
+            <label>캐릭터 이름<input value={character} onChange={event => setCharacter(event.target.value)} placeholder="캐릭터 이름" /></label>
+            <div><b>캐릭터 이미지</b><div className="profile-file-actions"><label className="profile-file-label">이미지 선택<input className="profile-file-input" type="file" accept="image/*" onChange={event => chooseImage(event, setCharacterImage, setCharacterImageName)} /></label><button type="button" onClick={() => resetImage(setCharacterImage, setCharacterImageName)}>기본 이미지</button><span className="profile-file-name">{characterImageName || "선택된 파일 없음"}</span></div><small className="profile-image-help">이미지 파일 · 최대 10MB</small></div>
+            <label>한 줄 대사<input value={dialogue} onChange={event => setDialogue(event.target.value)} placeholder="캐릭터의 한 줄 대사" /></label>
+          </div>
+        </section>
+        {imageError && <p role="alert" className="profile-field-error">{imageError}</p>}
+      </div>
+      <section className="card profile-preview">
+        <h2>작업실 미리보기</h2><p>입력한 내용이 미리보기에 바로 반영됩니다.</p>
+        <div className="card dashboard-profile"><div className="dashboard-profile-info">
+          {avatar ? <img className="dashboard-avatar" src={avatar} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">✦</span>}
+          <div><p className="dashboard-eyebrow">MY STUDIO</p><h3>{nickname.trim() ? `${nickname.trim()}의 작업실` : "내 작업실"}</h3><p>{message.trim() || "오늘도 나만의 작업을 이어가요."}</p></div>
+        </div></div>
+        <div className="dashboard-hero">
+          <div className="hero-art" aria-hidden="true">{characterImage ? <img src={characterImage} alt="" /> : <><span>✦</span><span>✧</span></>}</div>
+          <div className="hero-dialogue"><span className="hero-name">✦ {character.trim() || "루카"}</span><div className="hero-dialogue-content"><p>{dialogue.trim() || "작가님, 오늘도 함께 작업해요!"}</p></div></div>
+        </div>
+      </section>
+    </div>
+    <p className="profile-save-note">현재 닉네임만 저장됩니다. 사진과 상태 메시지, 캐릭터 정보는 미리보기에서만 확인할 수 있습니다.</p><div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}><button type="button" disabled={busy} onClick={() => navigate("/dashboard")}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "닉네임 저장"}</button></div>
   </form>;
 }
 
@@ -147,10 +199,12 @@ export default function Settings() {
   }
 
   return (
-    <div className="workspace">
+    <div className="workspace page-workspace">
       <main className="main">
         <div className="setting stack">
-          <header className="head"><h1>프로필 편집</h1><p>내 프로필과 작업실 캐릭터 정보를 설정하세요.</p></header>
+          {/* AI작성: 카드 사이의 공통 간격을 포함해 제목 아래 여백을 25px로 맞춘다. */}
+          <style>{`.setting.stack > .page-title{margin-bottom:11px}`}</style>
+          <PageTitle icon={UserRound} title="프로필 편집" description="내 프로필과 작업실 캐릭터 정보를 설정하세요." />
           {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
           {error && <p role="alert">{error}</p>}
           {notice && <p role="status">{notice}</p>}
