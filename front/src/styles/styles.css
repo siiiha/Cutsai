@@ -1,5 +1,10 @@
 @import url("https://jsdelivr.net");
 
+/* AI작성: 설명 문구의 줄바꿈을 화면에 반영한다. */
+.description-text {
+  white-space: pre-line;
+}
+
 /* AI??: ?? ??? ??? ???? ????. */
 *{box-sizing:border-box}
 /* AI작성: 메뉴마다 세로 스크롤바 유무가 달라도 콘텐츠의 좌우 위치를 유지한다. */
