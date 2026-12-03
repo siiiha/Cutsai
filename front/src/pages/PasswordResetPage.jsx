@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import EmailVerification from "../components/EmailVerification.jsx";
 import { resetPassword } from "../api/authApi.js";
+import { validatePassword } from "./passwordValidation.js";
 
 // AI작성: 비밀번호를 각 입력란에서 개별적으로 보이거나 숨긴다.
 function PasswordInput(props) {
@@ -43,13 +44,10 @@ export default function PasswordReset() {
       setError("이메일 인증을 완료해 주세요.");
       return;
     }
-    if (password.length < 8 || password.length > 16) {
-      setError("비밀번호는 8~16자로 입력해 주세요.");
-      return;
-    }
-    // AI작성: 서버와 동일하게 영문·숫자·특수문자를 각각 포함하는지 확인한다.
-    if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password) || !/[\p{P}\p{S}]/u.test(password)) {
-      setError("비밀번호에 영문, 숫자, 특수문자를 각각 하나 이상 포함해 주세요.");
+    // AI작성: 회원가입과 동일한 비밀번호 검증 규칙을 적용한다.
+    const passwordError = validatePassword(password);
+    if (passwordError) {
+      setError(passwordError);
       return;
     }
     if (password !== passwordConfirm) {

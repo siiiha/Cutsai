@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import EmailVerification from "../components/EmailVerification.jsx";
 import { register } from "../api/authApi.js";
+import { validatePassword } from "./passwordValidation.js";
 
 // AI작성: 비밀번호를 각 입력란에서 개별적으로 보이거나 숨긴다.
 function PasswordInput(props) {
@@ -30,15 +31,6 @@ function PasswordInput(props) {
 function validateNickname(value) {
   return /^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9_]{2,12}$/.test(value.trim())
     ? "" : "닉네임은 한글, 영문, 숫자, 밑줄만 사용하여 2~12자로 입력해 주세요.";
-}
-
-// AI작성: 비밀번호의 길이와 필수 문자 포함 여부를 확인한다.
-function validatePassword(value) {
-  if (value.length < 8 || value.length > 16) return "비밀번호는 8~16자로 입력해 주세요.";
-  if (!/[A-Za-z]/.test(value) || !/[0-9]/.test(value) || !/[\p{P}\p{S}]/u.test(value)) {
-    return "비밀번호에 영문, 숫자, 특수문자를 각각 하나 이상 포함해 주세요.";
-  }
-  return "";
 }
 
 // AI작성: 인증된 이메일과 계정 정보를 입력받아 회원가입을 요청한다.

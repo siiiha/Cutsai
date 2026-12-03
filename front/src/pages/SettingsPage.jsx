@@ -6,6 +6,7 @@ import { getAccount, updatePassword } from "../api/accountApi.js";
 import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
+import { validatePassword } from "./passwordValidation.js";
 
 // AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
 const IMAGE_TYPES = ["image/png", "image/jpeg"];
@@ -173,7 +174,8 @@ function PasswordModal({ onClose }) {
     event.preventDefault();
     if (busy) return;
     setError(""); setMismatch(false);
-    if (!current || password.length < 8 || password.length > 16 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password) || !/[\p{P}\p{S}]/u.test(password)) {
+    // AI작성: 다른 계정 화면과 같은 새 비밀번호 규칙을 적용한다.
+    if (!current || validatePassword(password)) {
       setError("현재 비밀번호와 영문·숫자·특수문자를 포함한 8~16자의 새 비밀번호를 확인해 주세요."); return;
     }
     if (password !== confirm) { setMismatch(true); return; }
