@@ -83,12 +83,11 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
           <ImagePicker kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
           <div className="settings-fields">
             <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
-            <label><span>한 줄 상태 메시지</span><input value={message} maxLength={100} onChange={event => setMessage(event.target.value)} /></label>
+            <label><span>한 줄 메시지</span><input value={message} maxLength={100} onChange={event => setMessage(event.target.value)} /></label>
+            {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
+            <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
+            <div className="settings-account-row"><b>비밀번호</b><div><button type="button" onClick={onPassword}>변경</button></div></div>
           </div>
-        </div>
-        <div className="settings-login"><h3>로그인 정보</h3>
-          <div className="settings-account-row"><label htmlFor="settings-email">이메일 아이디</label><input id="settings-email" value={account.email || ""} readOnly /></div>
-          <div className="settings-account-row"><b>비밀번호</b><div><button type="button" onClick={onPassword}>변경</button></div></div>
         </div>
       </section>
       <section className="card settings-card">
