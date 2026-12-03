@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bot, UserRound } from "lucide-react";
+import { Bot, Pencil, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import PasswordInput from "../components/PasswordInput.jsx";
 import { getAccount, updatePassword } from "../api/accountApi.js";
@@ -60,6 +60,8 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
       <button type="button" className="settings-image-select" onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
         {image?.url ? <img src={image.url} alt="" /> : <span aria-hidden="true">{kind === "AVATAR" ? "✦" : "+"}</span>}
       </button>
+      {/* AI작성: 썸네일을 눌러 이미지를 수정할 수 있음을 표시한다. */}
+      <span className="settings-image-edit" aria-hidden="true"><Pencil size={18} /></span>
       <input ref={input} className="settings-file" type="file" accept={IMAGE_TYPES.join(",")} onChange={choose} tabIndex={-1} />
       {hasImage && <button type="button" className="settings-image-remove" aria-label={`${label} 제거`} onClick={() => { selectionVersion.current++; onChange(false); onError(""); }}>×</button>}
     </div>
@@ -240,8 +242,11 @@ export default function Settings() {
       .settings-card h2{display:flex;align-items:center;gap:9px;font-size:22px}.settings-card h2 svg{color:var(--studio-green);flex:none}
       /* AI작성: 계정 항목의 글자 크기와 탈퇴 버튼을 기존 입력 행에 맞춘다. */
       .settings-fields label,.settings-account-row,.settings-account-row label{font-size:14px}.settings-withdrawal-button{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 13px;border:1px solid #a6253b;border-radius:8px;font-weight:700;text-decoration:none}
+      /* AI작성: 두 이미지의 너비를 맞추고 수정 아이콘을 오른쪽 아래에 표시한다. */
+      .settings-image-edit{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:32px;height:32px;border:2px solid white;border-radius:50%;background:#718177;color:white;pointer-events:none}
       .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:var(--studio-green);font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:left}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
-      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}.settings-character-image{width:150px;height:100px}}
+      .settings-character-image{width:120px}
+      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
     `}</style>
     <PageTitle icon={UserRound} title="설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
