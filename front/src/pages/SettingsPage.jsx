@@ -117,7 +117,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
-            <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>변경</button></div></div>
+            <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>비밀번호 변경</button></div></div>
             {/* AI작성: 탈퇴 진입을 계정 정보 아래에 배치한다. */}
             <div className="settings-account-row"><span>회원 탈퇴</span><div><Link className="settings-withdrawal-button" to="/withdrawal">탈퇴</Link></div></div>
           </div>
@@ -190,7 +190,8 @@ function PasswordModal({ onClose }) {
     finally { setBusy(false); }
   }
 
-  return <div className="settings-modal-backdrop"><div className="card settings-modal" role="dialog" aria-modal="true" aria-labelledby="password-title" ref={dialog} tabIndex={-1}>
+  // AI작성: 모달 버튼이 기존 화면 전환 처리로 전달되지 않도록 막는다.
+  return <div className="settings-modal-backdrop" onClick={event => event.stopPropagation()}><div className="card settings-modal" role="dialog" aria-modal="true" aria-labelledby="password-title" ref={dialog} tabIndex={-1}>
     <div className="row spread"><h2 id="password-title">비밀번호 변경</h2><button type="button" aria-label="닫기" disabled={busy} onClick={onClose}>×</button></div>
     <form className="form" onSubmit={submit}>
       <label className="field">현재 비밀번호<input type="password" autoComplete="current-password" value={current} onChange={event => setCurrent(event.target.value)} required /></label>
