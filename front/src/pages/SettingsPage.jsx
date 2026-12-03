@@ -1,270 +1,207 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
-import { logout } from "../api/authApi.js";
 import { getAccount, updatePassword } from "../api/accountApi.js";
 import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
-// AI작성: 비밀번호를 각 입력란에서 개별적으로 보이거나 숨긴다.
-function PasswordInput(props) {
-  const [visible, setVisible] = useState(false);
-  return (
-    <span style={{ position: "relative", display: "block" }}>
-      <input {...props} type={visible ? "text" : "password"} style={{ paddingRight: 44 }} />
-      <button type="button" aria-label={visible ? "비밀번호 숨기기" : "비밀번호 보기"}
-        aria-pressed={visible} onClick={() => setVisible((value) => !value)}
-        style={{ position: "absolute", right: 0, top: 0, width: 40, height: "100%", padding: 0, border: 0, background: "transparent", display: "grid", placeItems: "center", cursor: "pointer" }}>
-        {/* AI작성: 표시 상태에 따라 열린 눈과 감긴 눈을 구분한다. */}
-        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          {visible ? (
-            <><path d="M3 10c2.4 3 5.4 4.5 9 4.5s6.6-1.5 9-4.5" /><path d="m5 14-1.5 2M9 15.5l-.5 2M15 15.5l.5 2M19 14l1.5 2" /></>
-          ) : (
-            <><path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.5" /></>
-          )}
-        </svg>
-      </button>
-    </span>
-  );
-}
+// AI작성: 이미지 선택과 제거를 구분하여 저장 전 미리보기를 표시한다.
+function ImagePicker({ kind, exists, selection, onChange, error, onError, label }) {
+  const input = useRef(null);
+  const image = useStudioImage(kind, exists, selection);
+  const hasImage = selection !== false && (Boolean(selection) || exists);
 
-// AI작성: 저장된 프로필을 편집하고 한 번의 요청으로 변경 사항을 적용한다.
-function ProfileEditor({ profile }) {
-  const navigate = useNavigate();
-  const [nickname, setNickname] = useState(profile.nickname);
-  const [message, setMessage] = useState(profile.statusMessage ?? "");
-  const [character, setCharacter] = useState(profile.characterName ?? "");
-  const [dialogue, setDialogue] = useState(profile.characterDialogue ?? "");
-  const [avatarFile, setAvatarFile] = useState(null);
-  const [characterFile, setCharacterFile] = useState(null);
-  const avatar = useStudioImage("AVATAR", profile.hasAvatar, avatarFile);
-  const characterImage = useStudioImage("CHARACTER", profile.hasCharacterImage, characterFile);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [imageError, setImageError] = useState("");
-
-  // AI작성: 실제 파일과 원본 유지·기본 이미지 복원 상태를 구분한다.
-  function chooseImage(event, setter) {
+  // AI작성: 기존 이미지 형식과 용량 검증을 이미지별로 표시한다.
+  function choose(event) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
     if (!["image/png", "image/jpeg"].includes(file.type) || file.size > 5 * 1024 * 1024 || !file.size) {
-      setImageError("PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
+      onError("PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
       return;
     }
-    setter(file);
-    setImageError("");
+    onError("");
+    onChange(file);
   }
 
-  // AI작성: 복원은 미리보기에만 적용하고 저장 요청 시 확정한다.
-  function resetImage(setter) {
-    setter(false);
-    setImageError("");
+  return <div className="settings-image-column">
+    <div className={`settings-image ${kind === "CHARACTER" ? "settings-character-image" : ""}`}>
+      <button type="button" className="settings-image-select" onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
+        {image?.url ? <img src={image.url} alt="" /> : <span aria-hidden="true">{kind === "AVATAR" ? "✦" : "+"}</span>}
+      </button>
+      <input ref={input} className="settings-file" type="file" accept="image/png,image/jpeg" onChange={choose} tabIndex={-1} />
+      {hasImage && <button type="button" className="settings-image-remove" aria-label={`${label} 제거`} onClick={() => { onChange(false); onError(""); }}>×</button>}
+    </div>
+    {(error || image?.error) && <small className="settings-error" role="alert">{error || "저장된 이미지를 불러오지 못했습니다."}</small>}
+  </div>;
+}
+
+// AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
+function ProfileEditor({ profile, account, onSaved, onPassword }) {
+  const [nickname, setNickname] = useState(profile.nickname || "");
+  const [message, setMessage] = useState(profile.statusMessage || "");
+  const [character, setCharacter] = useState(profile.characterName || "");
+  const [dialogue, setDialogue] = useState(profile.characterDialogue || "");
+  const [avatarFile, setAvatarFile] = useState(null);
+  const [characterFile, setCharacterFile] = useState(null);
+  const [avatarError, setAvatarError] = useState("");
+  const [characterError, setCharacterError] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
+  function cancel() {
+    setNickname(profile.nickname || ""); setMessage(profile.statusMessage || "");
+    setCharacter(profile.characterName || ""); setDialogue(profile.characterDialogue || "");
+    setAvatarFile(null); setCharacterFile(null); setAvatarError(""); setCharacterError(""); setError("");
   }
 
-  // AI작성: 저장에 실패하면 선택한 파일과 입력을 유지한다.
+  // AI작성: 변경하지 않은 이미지는 생략하고 제거는 별도 플래그로 전송한다.
   async function save(event) {
     event.preventDefault();
-    if (busy) return;
-    setBusy(true);
-    setError("");
+    if (busy || avatarError || characterError) return;
+    setBusy(true); setError("");
     try {
-      const response = await saveStudioProfile({
-        nickname: nickname.trim(),
-        statusMessage: message.trim(),
-        characterName: character.trim(),
-        characterDialogue: dialogue.trim(),
-        resetAvatar: avatarFile === false,
-        resetCharacterImage: characterFile === false,
-      }, avatarFile, characterFile);
+      const response = await saveStudioProfile({ nickname: nickname.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
+      const saved = response.data.data;
       const auth = useAuthStore.getState();
-      if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: response.data.data.nickname } });
-      navigate("/dashboard");
+      if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
+      onSaved(saved);
     } catch (requestError) {
       setError(requestError.response?.data?.error?.message || "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
-    } finally {
-      setBusy(false);
-    }
+    } finally { setBusy(false); }
   }
-  return <form onSubmit={save}>
-    {/* AI작성: 작업실의 기존 카드와 배너 스타일을 재사용하고 작은 화면에서 미리보기를 아래에 배치한다. */}
-    <style>{`
-      .profile-edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-      .profile-edit-fields{display:grid;gap:14px}.profile-edit-card h2,.profile-preview h2{margin:0 0 6px}.profile-edit-card>p,.profile-preview>p{margin:0;color:#718177;font-size:13px}
-      .profile-edit-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:18px}.profile-photo{display:grid;align-content:start;justify-items:center;gap:8px;min-width:0}
-      .profile-photo .dashboard-avatar{width:88px;height:88px;object-fit:cover}.profile-edit-fields label{display:grid;gap:6px;font-size:13px;font-weight:700}.profile-edit-fields input:not([type=file]){width:100%}
-      .profile-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.profile-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid #e0e7e2;border-radius:8px;background:white;font-size:13px;font-weight:700;cursor:pointer}.profile-file-label:has(input:focus-visible){outline:2px solid #087744;outline-offset:2px}
-      .profile-file-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.profile-file-name{max-width:100%;overflow-wrap:anywhere;color:#718177;font-size:12px;font-weight:400}.profile-image-help{color:#718177;font-size:12px}.profile-field-error{color:#a6253b;font-size:12px}.profile-preview .dashboard-profile{margin-top:18px}.profile-preview .dashboard-profile h3{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-preview .dashboard-profile p:last-child{margin:5px 0 0;color:#718177;font-size:13px;overflow-wrap:anywhere}.profile-preview .dashboard-avatar{object-fit:cover}.profile-preview .dashboard-hero{min-height:260px;justify-content:flex-end}.profile-preview .hero-art{overflow:hidden}.profile-preview .hero-art img{width:100%;height:100%;object-fit:cover}.profile-preview .hero-dialogue p{overflow-wrap:anywhere}
-      @media(max-width:850px){.profile-edit-grid{grid-template-columns:1fr}}@media(max-width:480px){.profile-edit-layout{grid-template-columns:1fr}.profile-photo{justify-items:start}}
-    `}</style>
-    <fieldset disabled={busy} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}><div className="profile-edit-grid">
-      <div className="stack">
-        <section className="card profile-edit-card">
-          <h2>내 프로필</h2><p>작업실에 표시할 프로필을 설정하세요.</p>
-          <div className="profile-edit-layout">
-            <div className="profile-photo">
-              {avatar?.url ? <img className="dashboard-avatar" src={avatar.url} alt="선택한 프로필" /> : <span className="dashboard-avatar" aria-label="기본 프로필">✦</span>}
-              <label className="profile-file-label">사진 변경<input className="profile-file-input" type="file" accept="image/png,image/jpeg" onChange={event => chooseImage(event, setAvatarFile)} /></label>
-              <button type="button" onClick={() => resetImage(setAvatarFile)}>기본 이미지</button>
-              {avatarFile?.name && <span className="profile-file-name">{avatarFile?.name}</span>}
-              <small className="profile-image-help">PNG/JPEG · 최대 5MB · 1,600만 픽셀 이하</small>
-            </div>
-            <div className="profile-edit-fields">
-              <label>닉네임<input value={nickname} maxLength={12} onChange={event => { setNickname(event.target.value); setError(""); }} required /></label>
 
-              <label>한 줄 상태 메시지<input maxLength={100} value={message} onChange={event => setMessage(event.target.value)} placeholder="상태 메시지를 입력하세요" /></label>
-            </div>
+  return <form onSubmit={save} className="settings-form">
+    <fieldset disabled={busy} className="settings-fieldset">
+      <section className="card settings-card">
+        <h2>프로필 및 계정</h2>
+        <div className="settings-layout">
+          <ImagePicker kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
+          <div className="settings-fields">
+            <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
+            <label><span>한 줄 상태 메시지</span><input value={message} maxLength={100} onChange={event => setMessage(event.target.value)} /></label>
           </div>
-        </section>
-        <section className="card profile-edit-card">
-          <h2>작업실 캐릭터</h2><p>작업실을 안내하는 캐릭터를 미리 꾸며보세요.</p>
-          <div className="profile-edit-fields" style={{ marginTop: 18 }}>
-            <label>캐릭터 이름<input maxLength={30} value={character} onChange={event => setCharacter(event.target.value)} placeholder="캐릭터 이름" /></label>
-            <div><b>캐릭터 이미지</b><div className="profile-file-actions"><label className="profile-file-label">이미지 선택<input className="profile-file-input" type="file" accept="image/png,image/jpeg" onChange={event => chooseImage(event, setCharacterFile)} /></label><button type="button" onClick={() => resetImage(setCharacterFile)}>기본 이미지</button><span className="profile-file-name">{characterFile?.name || "선택된 파일 없음"}</span></div><small className="profile-image-help">PNG/JPEG · 최대 5MB · 1,600만 픽셀 이하</small></div>
-            <label>한 줄 대사<input maxLength={100} value={dialogue} onChange={event => setDialogue(event.target.value)} placeholder="캐릭터의 한 줄 대사" /></label>
-          </div>
-        </section>
-        {imageError && <p role="alert" className="profile-field-error">{imageError}</p>}
-      </div>
-      <section className="card profile-preview">
-        <h2>작업실 미리보기</h2><p>입력한 내용이 미리보기에 바로 반영됩니다.</p>
-        <div className="card dashboard-profile"><div className="dashboard-profile-info">
-          {avatar?.url ? <img className="dashboard-avatar" src={avatar.url} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">✦</span>}
-          <div><p className="dashboard-eyebrow">MY STUDIO</p><h3>{nickname.trim() ? `${nickname.trim()}의 작업실` : "내 작업실"}</h3><p>{message.trim() || "오늘도 나만의 작업을 이어가요."}</p></div>
-        </div></div>
-        <div className="dashboard-hero">
-          <div className="hero-art" aria-hidden="true">{characterImage?.url ? <img src={characterImage.url} alt="" /> : <><span>✦</span><span>✧</span></>}</div>
-          <div className="hero-dialogue"><span className="hero-name">✦ {character.trim() || "루카"}</span><div className="hero-dialogue-content"><p>{dialogue.trim() || "작가님, 오늘도 함께 작업해요!"}</p></div></div>
+        </div>
+        <div className="settings-login"><h3>로그인 정보</h3>
+          <div className="settings-account-row"><label htmlFor="settings-email">이메일 아이디</label><input id="settings-email" value={account.email || ""} readOnly /></div>
+          <div className="settings-account-row"><b>비밀번호</b><div><button type="button" onClick={onPassword}>변경</button></div></div>
         </div>
       </section>
-    </div>
-    </fieldset>{error && <p role="alert" className="profile-field-error">{error}</p>}{(avatar?.error || characterImage?.error) && <p role="alert">저장된 이미지를 불러오지 못했습니다.</p>}<div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}><button type="button" disabled={busy} onClick={() => navigate("/dashboard")}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "저장"}</button></div>
+      <section className="card settings-card">
+        <h2>작업실 캐릭터</h2>
+        <div className="settings-layout">
+          <ImagePicker kind="CHARACTER" label="캐릭터 이미지" exists={profile.hasCharacterImage} selection={characterFile} onChange={setCharacterFile} error={characterError} onError={setCharacterError} />
+          <div className="settings-fields">
+            <label><span>캐릭터 이름</span><input value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
+            <label><span>한 줄 대사</span><input value={dialogue} maxLength={100} onChange={event => setDialogue(event.target.value)} /></label>
+          </div>
+        </div>
+      </section>
+    </fieldset>
+    {error && <p role="alert" className="settings-error">{error}</p>}
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "저장"}</button></div>
   </form>;
 }
 
-// AI작성: 계정 정보를 조회하고 닉네임과 비밀번호 설정을 변경한다.
-export default function Settings() {
+// AI작성: 비밀번호만 별도로 검증하고 기존 변경 API에 제출한다.
+function PasswordModal({ onClose }) {
   const navigate = useNavigate();
+  const [current, setCurrent] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+  const [mismatch, setMismatch] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const dialog = useRef(null);
+
+  // AI작성: 모달을 열 때 포커스를 옮기고 Escape로 닫는다.
+  useEffect(() => {
+    const previous = document.activeElement;
+    dialog.current?.focus();
+    function keydown(event) {
+      if (event.key === "Escape" && !busy) onClose();
+      if (event.key === "Tab") {
+        const controls = dialog.current?.querySelectorAll('input:not(:disabled), button:not(:disabled)');
+        if (!controls?.length) return;
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    }
+    document.addEventListener("keydown", keydown);
+    return () => { document.removeEventListener("keydown", keydown); previous?.focus(); };
+  }, [busy, onClose]);
+
+  // AI작성: 기존 비밀번호 규칙과 응답 상태를 확인한 뒤 인증을 정리한다.
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    setError(""); setMismatch(false);
+    if (!current || password.length < 8 || password.length > 16 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password) || !/[\p{P}\p{S}]/u.test(password)) {
+      setError("현재 비밀번호와 영문·숫자·특수문자를 포함한 8~16자의 새 비밀번호를 확인해 주세요."); return;
+    }
+    if (password !== confirm) { setMismatch(true); return; }
+    setBusy(true);
+    try {
+      const response = await updatePassword(current, password);
+      if (response.status !== 204) throw new Error();
+      useAuthStore.getState().clearAuth();
+      window.alert("비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.");
+      navigate("/login", { replace: true });
+    } catch (requestError) { setError(requestError.response?.data?.error?.message || "비밀번호를 변경하지 못했습니다."); }
+    finally { setBusy(false); }
+  }
+
+  return <div className="settings-modal-backdrop"><div className="card settings-modal" role="dialog" aria-modal="true" aria-labelledby="password-title" ref={dialog} tabIndex={-1}>
+    <div className="row spread"><h2 id="password-title">비밀번호 변경</h2><button type="button" aria-label="닫기" disabled={busy} onClick={onClose}>×</button></div>
+    <form className="form" onSubmit={submit}>
+      <label className="field">현재 비밀번호<input type="password" autoComplete="current-password" value={current} onChange={event => setCurrent(event.target.value)} required /></label>
+      <label className="field">새 비밀번호<input type="password" autoComplete="new-password" value={password} onChange={event => { setPassword(event.target.value); setMismatch(false); }} required /></label>
+      <label className="field">새 비밀번호 확인<input type="password" autoComplete="new-password" value={confirm} onChange={event => { setConfirm(event.target.value); setMismatch(false); }} aria-invalid={mismatch} aria-describedby={mismatch ? "password-mismatch" : undefined} required />{mismatch && <small id="password-mismatch" className="settings-error" role="alert">새 비밀번호 확인이 일치하지 않습니다.</small>}</label>
+      <small>새 비밀번호는 8~16자이며 영문·숫자·특수문자를 각각 포함해야 합니다.</small>
+      {error && <p className="settings-error" role="alert">{error}</p>}
+      <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중..." : "변경"}</button></div>
+    </form>
+  </div></div>;
+}
+
+// AI작성: 계정과 작업실 설정을 조회하고 저장 결과를 편집 기준으로 갱신한다.
+export default function Settings() {
   const [account, setAccount] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [editingPassword, setEditingPassword] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(true);
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [reload, setReload] = useState(0);
+  const [revision, setRevision] = useState(0);
+  const [modal, setModal] = useState(false);
 
-  // AI작성: 화면에 표시할 현재 계정 정보를 불러온다.
+  // AI작성: 두 조회가 모두 성공한 경우에만 편집 화면을 표시한다.
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError("");
     const controller = new AbortController();
-    Promise.all([getAccount(), getStudioProfile(controller.signal)]).then(([response, savedProfile]) => {
-      if (!active) return;
-      setAccount(response.data.data);
-      setProfile(savedProfile);
-    }).catch((requestError) => {
-      if (active) setError(requestError.response?.data?.error?.message || "계정 정보를 불러오지 못했습니다.");
-    }).finally(() => { if (active) setLoading(false); });
+    setLoading(true); setError("");
+    Promise.all([getAccount(), getStudioProfile(controller.signal)]).then(([response, saved]) => {
+      if (active) { setAccount(response.data.data); setProfile(saved); }
+    }).catch(requestError => { if (active) setError(requestError.response?.data?.error?.message || "계정 정보를 불러오지 못했습니다."); })
+      .finally(() => { if (active) setLoading(false); });
     return () => { active = false; controller.abort(); };
   }, [reload]);
 
-  // AI작성: 현재 비밀번호와 새 비밀번호를 확인하고 변경 성공 후 다시 로그인하도록 한다.
-  async function savePassword(event) {
-    event.preventDefault();
-    if (busy) return;
-    if (!currentPassword || newPassword.length < 8 || newPassword.length > 16
-      || !/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword) || !/[\p{P}\p{S}]/u.test(newPassword)) {
-      setError("현재 비밀번호와 영문·숫자·특수문자를 포함한 8~16자의 새 비밀번호를 확인해 주세요.");
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError("새 비밀번호 확인이 일치하지 않습니다.");
-      return;
-    }
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      const response = await updatePassword(currentPassword, newPassword);
-      if (response.status !== 204) throw new Error("비밀번호 변경 결과를 확인하지 못했습니다.");
-      useAuthStore.getState().clearAuth();
-      navigate("/login", { replace: true });
-    } catch (requestError) {
-      setError(requestError.response?.data?.error?.message || "비밀번호를 변경하지 못했습니다.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  // AI작성: 로그아웃 요청이 성공하면 인증 상태를 정리하고 첫 화면으로 이동한다.
-  async function handleLogout(event) {
-    event.stopPropagation();
-    if (busy) return;
-    setBusy(true);
-    setError("");
-    try {
-      await logout();
-      navigate("/", { replace: true });
-    } catch (requestError) {
-      setError(requestError.response?.data?.error?.message || "로그아웃을 처리하지 못했습니다.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="workspace page-workspace">
-      <main className="main">
-        <div className="setting stack">
-          {/* AI작성: 카드 사이의 공통 간격을 포함해 제목 아래 여백을 25px로 맞춘다. */}
-          <style>{`.setting.stack > .page-title{margin-bottom:11px}`}</style>
-          <PageTitle icon={UserRound} title="프로필 편집" description="내 프로필과 작업실 캐릭터 정보를 설정하세요." />
-          {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
-          {error && <p role="alert">{error}</p>}
-          {notice && <p role="status">{notice}</p>}
-          {!loading && !account && <button type="button" onClick={() => setReload((value) => value + 1)}>다시 시도</button>}
-          {account && <>
-            <ProfileEditor profile={profile} />
-            <div className="card">
-              <h2>계정 설정</h2>
-              <div className="row spread"><b>이메일 아이디</b><span>{account.email}</span><span className="badge">변경 불가</span></div>
-              {!editingPassword ? (
-                <div className="row spread">
-                  <b>비밀번호</b>
-                  {/* AI작성: 시안의 공통 화면 전환을 막고 현재 비밀번호 입력란을 연다. */}
-                  <button type="button" onClick={(event) => { event.stopPropagation(); setError(""); setEditingPassword(true); }}>변경</button>
-                </div>
-              ) : (
-                <form className="form" onSubmit={savePassword}>
-                  <label className="field">현재 비밀번호<PasswordInput autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required /></label>
-                  <label className="field">새 비밀번호<PasswordInput autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required /></label>
-                  <label className="field">새 비밀번호 확인<PasswordInput autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required /></label>
-                  <small>새 비밀번호는 8~16자이며 영문·숫자·특수문자를 각각 포함해야 합니다.</small>
-                  <div className="actions">
-                    <button type="button" disabled={busy} onClick={() => { setEditingPassword(false); setCurrentPassword(""); setNewPassword(""); setConfirmPassword(""); setError(""); }}>취소</button>
-                    <button type="submit" disabled={busy}>비밀번호 저장</button>
-                  </div>
-                </form>
-              )}
-            </div>
-            <div className="card">
-              <h2>기타</h2>
-              <div className="row">
-                <button type="button" disabled={busy} onClick={handleLogout}>로그아웃</button>
-                <Link className="danger" to="/withdrawal">회원 탈퇴</Link>
-              </div>
-            </div>
-          </>}
-        </div>
-      </main>
-    </div>
-  );
+  return <div className="workspace page-workspace"><main className="main"><div className="settings-page stack">
+    {/* AI작성: 기존 공통 색상과 카드에 맞춰 단일 열 및 좁은 화면 배치를 적용한다. */}
+    <style>{`
+      .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:#087744;font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-login{border-top:1px solid #e0e7e2;margin-top:20px;padding-top:16px;display:grid;gap:12px}.settings-login h3{margin:0;color:#58635d;font-size:14px}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:right}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-withdrawal{display:block;margin:32px auto 0;width:max-content;color:#718177;font-size:12px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
+      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}.settings-character-image{width:150px;height:100px}}
+    `}</style>
+    <PageTitle icon={UserRound} title="설정" />
+    {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
+    {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
+    {notice && <p role="status">{notice}</p>}
+    {!loading && account && profile && <><ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setNotice("설정이 저장되었습니다."); }} /><Link className="settings-withdrawal" to="/withdrawal">회원 탈퇴</Link></>}
+    {modal && <PasswordModal onClose={() => setModal(false)} />}
+  </div></main></div>;
 }
