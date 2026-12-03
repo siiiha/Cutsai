@@ -112,7 +112,6 @@ export default function DialoguePage() {
       <textarea aria-label="대사 입력" id="dialogue-text" className="textarea dialogue-input" value={text} onChange={(event) => { setText(event.target.value); setCopyNotice(""); }} placeholder="점검할 대사를 입력하세요." />
       <div className="dialogue-input-meta"><small>입력한 대사는 저장되지 않습니다.</small><small>{text.length}자</small></div>
       <button type="button" className="primary dialogue-check" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "대사 점검"}</button>
-      {original !== null && <div className="dialogue-original"><h3>처음 입력한 원문</h3><p>{original}</p></div>}
     </section><section className="card dialogue-card"><h2 className="dialogue-card-title"><ClipboardCheck aria-hidden="true" size={25} />점검 결과</h2>
       {stale && <p role="status" className="dialogue-notice">대사가 변경되었습니다. 현재 대사에 대한 제안을 보려면 다시 점검해 주세요.</p>}
       {!result && <p className="dialogue-help">대사를 입력하고 점검을 시작하면 제안이 표시됩니다.</p>}
