@@ -114,7 +114,6 @@ export default function DialoguePage() {
       <button type="button" className="primary dialogue-check" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "대사 점검"}</button>
     </section><section className="card dialogue-card"><h2 className="dialogue-card-title"><ClipboardCheck aria-hidden="true" size={25} />점검 결과</h2>
       {stale && <p role="status" className="dialogue-notice">대사가 변경되었습니다. 현재 대사에 대한 제안을 보려면 다시 점검해 주세요.</p>}
-      {!result && <p className="dialogue-help">대사를 입력하고 점검을 시작하면 제안이 표시됩니다.</p>}
       <div className="dialogue-results">
         <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3><p className="dialogue-muted">맞춤법 검사는 아직 연동되지 않았어요.</p></div>
         <div className="dialogue-result"><h3><Eye aria-hidden="true" size={19} />가독성 점검</h3>{!result || stale ? <p className="dialogue-muted">{stale ? "다시 점검하면 결과가 표시돼요." : "점검 후 제안이 표시돼요."}</p> : longSentences.length ? longSentences.map((sentence, index) => <p key={index} className="dialogue-prose">{sentence}<br /><small>28자 이상으로 한 호흡에 읽기 길 수 있어요.</small></p>) : <p>제안 없음</p>}</div>
