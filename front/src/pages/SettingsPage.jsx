@@ -82,6 +82,13 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   const [imageRevision, setImageRevision] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
+  const hasChanges = nickname !== (profile.nickname || "")
+    || message !== (profile.statusMessage || "")
+    || character !== (profile.characterName || "")
+    || dialogue !== (profile.characterDialogue || "")
+    || Boolean(avatarFile) || (avatarFile === false && profile.hasAvatar)
+    || Boolean(characterFile) || (characterFile === false && profile.hasCharacterImage);
 
   // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
   function cancel() {
@@ -94,7 +101,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   // AI작성: 변경하지 않은 이미지는 생략하고 제거는 별도 플래그로 전송한다.
   async function save(event) {
     event.preventDefault();
-    if (busy || avatarError || characterError) return;
+    if (busy || !hasChanges || avatarError || characterError) return;
     setBusy(true); setError("");
     try {
       const response = await saveStudioProfile({ nickname: nickname.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
@@ -139,7 +146,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
       </section>
     </fieldset>
     {error && <p role="alert" className="settings-error">{error}</p>}
-    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "저장"}</button></div>
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중..." : "저장"}</button></div>
   </form>;
 }
 
@@ -212,13 +219,32 @@ function PasswordModal({ onClose }) {
   </div></div>;
 }
 
+// AI작성: 저장 성공을 모달로 알리고 닫으면 이전 위치로 포커스를 돌린다.
+function SavedModal({ onClose }) {
+  const dialog = useRef(null);
+
+  // AI작성: 브라우저 모달로 배경 조작을 막고 닫힐 때 포커스를 복원한다.
+  useEffect(() => {
+    const previous = document.activeElement;
+    const element = dialog.current;
+    element.showModal();
+    return () => { element.close(); previous?.focus(); };
+  }, []);
+
+  return <dialog ref={dialog} className="card settings-saved-modal" aria-labelledby="settings-saved-title" onCancel={onClose} onClick={event => event.stopPropagation()}>
+    <h2 id="settings-saved-title">저장 완료</h2>
+    <p>설정이 저장되었습니다.</p>
+    <div className="row settings-actions"><button className="primary" type="button" onClick={onClose}>확인</button></div>
+  </dialog>;
+}
+
 // AI작성: 계정과 작업실 설정을 조회하고 저장 결과를 편집 기준으로 갱신한다.
 export default function Settings() {
   const [account, setAccount] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
+  const [savedModal, setSavedModal] = useState(false);
   const [reload, setReload] = useState(0);
   const [revision, setRevision] = useState(0);
   const [modal, setModal] = useState(false);
@@ -244,6 +270,8 @@ export default function Settings() {
       .settings-fields label,.settings-account-row,.settings-account-row label{font-size:14px}.settings-withdrawal-button{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 13px;border:1px solid #a6253b;border-radius:8px;font-weight:700;text-decoration:none}
       /* AI작성: 두 이미지의 너비를 맞추고 수정 아이콘을 오른쪽 아래에 표시한다. */
       .settings-image-edit{position:absolute;right:-6px;bottom:-6px;display:grid;place-items:center;width:32px;height:32px;border:2px solid white;border-radius:50%;background:#718177;color:white;pointer-events:none}
+      /* AI작성: 저장 완료 모달에 기존 카드와 배경 스타일을 적용한다. */
+      .settings-saved-modal{width:min(100% - 40px,420px);margin:auto}.settings-saved-modal::backdrop{background:rgba(0,0,0,.45)}.settings-saved-modal h2{margin:0}
       .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:var(--studio-green);font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:left}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
       .settings-character-image{width:120px}
       @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
@@ -252,8 +280,8 @@ export default function Settings() {
     <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
-    {notice && <p role="status">{notice}</p>}
-    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setNotice("설정이 저장되었습니다."); }} />}
+    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}
+    {savedModal && <SavedModal onClose={() => setSavedModal(false)} />}
   </div></main></div>;
 }
