@@ -147,7 +147,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
       </section>
     </fieldset>
     {error && <p role="alert" className="settings-error">{error}</p>}
-    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중..." : "저장"}</button></div>
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중" : "저장"}</button></div>
   </form>;
 }
 
