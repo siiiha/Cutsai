@@ -1,100 +1,43 @@
+import { Link } from "react-router-dom";
+import { AudioLines, ArrowRight, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
 
+// AI작성: 실제 비회원 기능 경로와 카드에 표시할 내용을 함께 관리한다.
+const features = [
+  { title: "원고 미리보기", description: "여러 장의 원고를 모바일 화면에서 이어서 확인해요.", to: "/manuscript/upload", Icon: MonitorPlay },
+  { title: "대사 점검", description: "웹툰 대사의 맞춤법과 가독성, 말풍선 줄바꿈을 점검해요.", note: "맞춤법 검사는 준비 중이에요.", to: "/dialogue", Icon: MessageCircleMore },
+  { title: "효과음 사전", description: "원고에 쓸 효과음 소재와 장면에 어울리는 표현을 찾아요.", to: "/sound-effects", Icon: AudioLines },
+];
+
+// AI작성: 비회원에게 제공 중인 기능과 실제 진입 경로를 소개한다.
 export default function Landing() {
-  return (
-    <>
-      {/* AI작성: 로그인 상태에 맞는 공통 헤더를 메인 화면에서도 사용한다. */}
-      <WorkLayout />
-      <main className={"landing"}>
-        <div className={"hero"}>
-          <div>
-            <span className={"badge"}>{"웹툰 창작 도구"}</span>
-            <h1>{"웹툰 작업을 한곳에서"}</h1>
-            <p>
-              {"회차 마감과 대사를 점검하고"}
-              <br />
-              {"연재 전에 원고를 모바일 폭으로 확인하세요."}
-            </p>
-            <br />
-            <button className={"primary"}>{"시작하기 →"}</button>
-          </div>
-          <div className={"preview"}>
-            <div className={"card "}>
-              <h2>{"대시보드"}</h2>
-              <div className={"row spread"}>
-                {"12화 · 비 오는 오후 "}
-                <span className={"badge soon"}>{"마감 임박"}</span>
-              </div>
-              <hr style={{"borderRightWidth":"0px","borderBottomWidth":"0px","borderLeftWidth":"0px","borderRightStyle":"none","borderBottomStyle":"none","borderLeftStyle":"none","borderRightColor":"currentcolor","borderBottomColor":"currentcolor","borderLeftColor":"currentcolor","borderImageSource":"none","borderImageSlice":"100%","borderImageWidth":"1","borderImageOutset":"0","borderImageRepeat":"stretch","borderTopWidth":"1px","borderTopStyle":"solid","borderTopColor":"rgb(220, 229, 220)","marginTop":"18px","marginRight":"0px","marginBottom":"18px","marginLeft":"0px"}} />
-              <div className={"row spread"}>
-                {"13화 · 새로운 장면 "}
-                <span className={"badge "}>{"진행 중"}</span>
-              </div>
-              <br />
-              <span className={"meter"}>
-                <i style={{"width":"20%"}}></i>
-              </span>
-              {"20%"}
-            </div>
-            <div style={{"position":"absolute","right":"-18px","bottom":"-19px","width":"112px","height":"156px","borderTopWidth":"5px","borderRightWidth":"5px","borderBottomWidth":"5px","borderLeftWidth":"5px","borderTopStyle":"solid","borderRightStyle":"solid","borderBottomStyle":"solid","borderLeftStyle":"solid","borderTopColor":"rgb(40, 71, 59)","borderRightColor":"rgb(40, 71, 59)","borderBottomColor":"rgb(40, 71, 59)","borderLeftColor":"rgb(40, 71, 59)","borderImageSource":"none","borderImageSlice":"100%","borderImageWidth":"1","borderImageOutset":"0","borderImageRepeat":"stretch","borderTopLeftRadius":"14px","borderTopRightRadius":"14px","borderBottomRightRadius":"14px","borderBottomLeftRadius":"14px","overflowX":"hidden","overflowY":"hidden"}}>
-              <div style={{"height":"80px","position":"relative","overflowX":"hidden","overflowY":"hidden","backgroundImage":"linear-gradient(155deg, rgb(204, 219, 213), rgb(120, 146, 137))","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial","borderBottomWidth":"2px","borderBottomStyle":"solid","borderBottomColor":"white"}}>
-                <i style={{"position":"absolute","left":"0px","bottom":"55px","width":"17px","height":"37px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"29px","bottom":"55px","width":"23px","height":"50px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"58px","bottom":"55px","width":"29px","height":"63px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"87px","bottom":"55px","width":"35px","height":"76px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"116px","bottom":"55px","width":"17px","height":"89px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"145px","bottom":"55px","width":"23px","height":"102px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"174px","bottom":"55px","width":"29px","height":"115px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"203px","bottom":"55px","width":"35px","height":"39px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"232px","bottom":"55px","width":"17px","height":"52px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"261px","bottom":"55px","width":"23px","height":"65px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"290px","bottom":"55px","width":"29px","height":"78px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"319px","bottom":"55px","width":"35px","height":"91px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"348px","bottom":"55px","width":"17px","height":"104px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"377px","bottom":"55px","width":"23px","height":"117px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"6px","bottom":"55px","width":"29px","height":"41px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <div style={{"position":"absolute","top":"0px","right":"0px","bottom":"0px","left":"0px","backgroundImage":"repeating-linear-gradient(112deg, transparent 0px, transparent 19px, rgba(255, 255, 255, 0.533) 20px, transparent 21px, transparent 31px)","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial"}}></div>
-                <div style={{"position":"absolute","bottom":"0px","width":"100%","height":"55px","backgroundImage":"linear-gradient(rgb(88, 115, 107), rgb(184, 202, 194))","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial"}}></div>
-                <div style={{"position":"absolute","left":"53%","bottom":"39px","width":"73px","height":"35px","borderTopLeftRadius":"90px","borderTopRightRadius":"90px","borderBottomRightRadius":"9px","borderBottomLeftRadius":"9px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(41, 69, 62)","transform":"rotate(-8deg)"}}></div>
-              </div>
-              <div style={{"height":"72px","position":"relative","overflowX":"hidden","overflowY":"hidden","backgroundImage":"linear-gradient(155deg, rgb(168, 187, 180), rgb(120, 146, 137))","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial","borderBottomWidth":"2px","borderBottomStyle":"solid","borderBottomColor":"white"}}>
-                <i style={{"position":"absolute","left":"0px","bottom":"55px","width":"17px","height":"37px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"29px","bottom":"55px","width":"23px","height":"50px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"58px","bottom":"55px","width":"29px","height":"63px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"87px","bottom":"55px","width":"35px","height":"76px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"116px","bottom":"55px","width":"17px","height":"89px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"145px","bottom":"55px","width":"23px","height":"102px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"174px","bottom":"55px","width":"29px","height":"115px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"203px","bottom":"55px","width":"35px","height":"39px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"232px","bottom":"55px","width":"17px","height":"52px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"261px","bottom":"55px","width":"23px","height":"65px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"290px","bottom":"55px","width":"29px","height":"78px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"319px","bottom":"55px","width":"35px","height":"91px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.68","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"348px","bottom":"55px","width":"17px","height":"104px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.32","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"377px","bottom":"55px","width":"23px","height":"117px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.44","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <i style={{"position":"absolute","left":"6px","bottom":"55px","width":"29px","height":"41px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(32, 59, 55)","opacity":"0.56","clipPath":"polygon(40% 0px, 100% 26%, 85% 65%, 59% 65%, 59% 100%, 43% 100%, 43% 65%, 0px 55%)"}}></i>
-                <div style={{"position":"absolute","top":"0px","right":"0px","bottom":"0px","left":"0px","backgroundImage":"repeating-linear-gradient(112deg, transparent 0px, transparent 19px, rgba(255, 255, 255, 0.533) 20px, transparent 21px, transparent 31px)","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial"}}></div>
-                <div style={{"position":"absolute","bottom":"0px","width":"100%","height":"55px","backgroundImage":"linear-gradient(rgb(88, 115, 107), rgb(184, 202, 194))","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"initial"}}></div>
-                <div style={{"position":"absolute","left":"28%","bottom":"39px","width":"73px","height":"35px","borderTopLeftRadius":"90px","borderTopRightRadius":"90px","borderBottomRightRadius":"9px","borderBottomLeftRadius":"9px","backgroundImage":"initial","backgroundPositionX":"initial","backgroundPositionY":"initial","backgroundSize":"initial","backgroundRepeat":"initial","backgroundAttachment":"initial","backgroundOrigin":"initial","backgroundClip":"initial","backgroundColor":"rgb(41, 69, 62)","transform":"rotate(-8deg)"}}></div>
-              </div>
-            </div>
-          </div>
+  // AI작성: 추후 이미지가 제공되면 이 값에 연결해 2열 소개 영역을 사용할 수 있다.
+  const heroImage = null;
+
+  return <>
+    <WorkLayout />
+    {/* AI작성: 이미지가 없는 현재는 단일 열로 표시하고 작은 화면에서는 카드를 세로로 배치한다. */}
+    <style>{`
+      .landing-home{width:min(100% - 64px,var(--content-width));margin:0 auto;padding:46px 0 56px}.landing-intro{display:grid;place-items:center;gap:20px;min-height:290px;padding:30px 20px 38px;text-align:center}.landing-intro.has-image{grid-template-columns:1fr 1fr;text-align:left;gap:32px}.landing-intro-content{min-width:0}.landing-intro h1{font-size:clamp(32px,4vw,48px);line-height:1.2;letter-spacing:-1.5px;overflow-wrap:anywhere}.landing-intro p{margin:18px 0 24px;font-size:17px;color:#58635d}.landing-intro-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:9px;background:var(--studio-mint);color:#151a17;font-weight:700;font-size:16px;text-decoration:none}.landing-intro-image{width:100%;height:auto;max-height:300px;object-fit:contain}.landing-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.landing-feature{display:flex;flex-direction:column;min-width:0;min-height:220px;padding:24px;border-color:var(--studio-border)}.landing-feature-heading{display:flex;align-items:center;gap:10px}.landing-feature-heading svg{flex:none;color:var(--studio-green)}.landing-feature h2{margin:0;font-size:20px}.landing-feature p{margin:16px 0 0;font-size:15px;overflow-wrap:anywhere}.landing-feature-note{margin-top:8px;color:#718177;font-size:12px}.landing-feature-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:auto;padding-top:18px;color:var(--studio-green);font-weight:700;text-decoration:none}.landing-feature-link:hover{text-decoration:underline}.landing-intro-link:focus-visible,.landing-feature-link:focus-visible{outline:2px solid #087744;outline-offset:3px}
+      @media(max-width:700px){.landing-home{width:calc(100% - 32px);padding:24px 0 40px}.landing-intro,.landing-intro.has-image{grid-template-columns:1fr;min-height:0;padding:36px 4px;text-align:center}.landing-intro h1{font-size:32px}.landing-intro p{font-size:15px}.landing-features{grid-template-columns:1fr;gap:12px}.landing-feature{min-height:0;padding:20px}}
+    `}</style>
+    <main className="landing-home">
+      <section className={`landing-intro${heroImage ? " has-image" : ""}`}>
+        <div className="landing-intro-content">
+          <h1>웹툰을 만드는 사이마다</h1>
+          <p>원고를 확인하고, 대사를 다듬고, 회차 마감을 관리해요.</p>
+          <Link className="landing-intro-link" to="/manuscript/upload"><MonitorPlay aria-hidden="true" size={20} />원고 미리보기</Link>
         </div>
-        <div className={"feature"}>
-          <div className={"card "}>
-            <b>{"회차 일정"}</b>
-            <p>{"작업 단계와 마감일을 관리하세요."}</p>
-          </div>
-          <div className={"card "}>
-            <b>{"대사 점검"}</b>
-            <p>{"맞춤법과 말풍선 가독성을 확인하세요."}</p>
-          </div>
-          <div className={"card "}>
-            <b>{"원고 미리보기"}</b>
-            <p>{"모바일 폭에서 세로 스크롤을 확인하세요."}</p>
-          </div>
-        </div>
-      </main>
-    </>
-  );
+        {heroImage && <img className="landing-intro-image" src={heroImage} alt="" />}
+      </section>
+      <section className="landing-features" aria-label="비회원 이용 기능">
+        {features.map(({ title, description, note, to, Icon }) => <article className="card landing-feature" key={to}>
+          <div className="landing-feature-heading"><Icon aria-hidden="true" size={27} /><h2>{title}</h2></div>
+          <p>{description}</p>
+          {note && <small className="landing-feature-note">{note}</small>}
+          <Link className="landing-feature-link" to={to} aria-label={`${title} 이동`}>바로가기 <ArrowRight aria-hidden="true" size={16} /></Link>
+        </article>)}
+      </section>
+    </main>
+  </>;
 }
