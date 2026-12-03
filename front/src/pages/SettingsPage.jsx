@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bot, Pencil, UserRound } from "lucide-react";
+import { Heart, Pencil, Settings2, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import PasswordInput from "../components/PasswordInput.jsx";
 import { getAccount, updatePassword } from "../api/accountApi.js";
@@ -128,7 +128,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
       </section>
       <section className="card settings-card">
         {/* AI작성: 작업실 캐릭터 카드에 구분 아이콘을 표시한다. */}
-        <h2><Bot aria-hidden="true" size={25} />작업실 캐릭터</h2>
+        <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
         <div className="settings-layout">
           <ImagePicker key={`character-${imageRevision}`} kind="CHARACTER" label="캐릭터 이미지" exists={profile.hasCharacterImage} selection={characterFile} onChange={setCharacterFile} error={characterError} onError={setCharacterError} />
           <div className="settings-fields">
@@ -248,7 +248,8 @@ export default function Settings() {
       .settings-character-image{width:120px}
       @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
     `}</style>
-    <PageTitle icon={UserRound} title="설정" />
+    {/* AI작성: 페이지 설정과 프로필 카드를 서로 다른 아이콘으로 구분한다. */}
+    <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
     {notice && <p role="status">{notice}</p>}
