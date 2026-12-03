@@ -66,6 +66,8 @@ export default function Dashboard() {
       .dashboard-top .dashboard-profile h1{font-size:21px}.dashboard-top .dashboard-avatar{width:104px;height:104px}.dashboard-top .dashboard-profile .dashboard-profile-name{font-size:16px}.dashboard-top .dashboard-profile p{font-size:14px}
       /* AI작성: 사진이 없을 때 설정과 같은 보라색 사람 아이콘을 표시한다. */
       .dashboard-top .dashboard-avatar.dashboard-default-avatar{background:#eee8fa;color:#6c538e}
+      /* AI작성: 상단 프로필과 캐릭터 영역에 동일한 높이 여유를 준다. */
+      .dashboard-top .dashboard-profile,.dashboard-top .dashboard-hero{min-height:270px}@media(max-width:800px){.dashboard-top .dashboard-profile{min-height:250px}.dashboard-top .dashboard-hero{min-height:220px}}
     `}</style>
     <div className="dashboard-top">
       <header className="card dashboard-profile"><div className="dashboard-profile-info"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1>{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={56} strokeWidth={1.8} aria-hidden="true" /></span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p>{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
