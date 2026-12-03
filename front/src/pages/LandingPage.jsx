@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
 import heroImage from "./landing-hero.png";
+import titleBrush from "./landing-brush.png";
+import titleRays from "./landing-rays.png";
 
 // AI작성: 실제 비회원 기능 경로와 카드에 표시할 내용을 함께 관리한다.
 const features = [
@@ -25,15 +27,17 @@ export default function Landing() {
       /* AI작성: 기능 카드의 아이콘과 제목을 함께 강조한다. */
       .landing-feature-heading svg{width:34px;height:34px}.landing-feature h2{font-size:24px}
       /* AI작성: 제목의 첫 단어를 기준으로 붓선과 강조선을 배치한다. */
-      .landing-title-word{position:relative;display:inline-block}.landing-title-brush{position:absolute;left:-.08em;top:100%;width:2.9em;height:.46em;overflow:visible;pointer-events:none}.landing-title-rays{position:absolute;right:calc(100% + .12em);bottom:70%;width:.7em;height:.85em;overflow:visible;pointer-events:none}
+      .landing-title-word{position:relative;display:inline-block}.landing-title-brush{position:absolute;left:-.08em;top:95%;width:4.5em;height:auto;pointer-events:none}.landing-title-rays{position:absolute;right:calc(100% - .12em);bottom:70%;width:.7em;height:.85em;overflow:visible;pointer-events:none;z-index:-1}
+      /* AI작성: 제목 밑줄과 설명 문구 사이에 여유를 둔다. */
+      .landing-intro p{margin-top:28px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 24px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
-      @media(max-width:700px){.landing-intro h1{white-space:normal}.landing-title-rays{display:none}.landing-title-brush{width:2.2em;height:.32em}}
+      @media(max-width:700px){.landing-intro h1{white-space:normal}.landing-title-rays{display:none}.landing-title-brush{width:3.2em;height:auto}}
     `}</style>
     <main className="landing-home">
       <section className={`landing-intro${heroImage ? " has-image" : ""}`}>
         <div className="landing-intro-content">
           {/* AI작성: 시각 장식은 보조 기술에 읽히지 않도록 제목 텍스트와 분리한다. */}
-          <h1><span className="landing-title-word">웹툰을<svg className="landing-title-brush" aria-hidden="true" viewBox="0 0 200 28" preserveAspectRatio="none"><path d="M3 17 C31 8 70 2 101 4 C109 5 106 8 100 11 C95 14 86 18 85 20 C109 14 151 12 181 15 C189 16 195 17 198 19 C168 17 135 18 110 21 C93 23 80 26 77 23 C73 20 82 15 91 10 C66 9 31 15 6 21 C2 22 0 19 3 17Z" fill="#6af0a0" /></svg><svg className="landing-title-rays" aria-hidden="true" viewBox="0 0 30 36"><path d="M23 15 L20 3 M15 20 L6 11 M12 28 L1 25" fill="none" stroke="#8753b6" strokeWidth="4" strokeLinecap="round" /></svg></span> 만드는 사이마다</h1>
+          <h1><span className="landing-title-word">웹툰을<img className="landing-title-brush" src={titleBrush} alt="" aria-hidden="true" /><img className="landing-title-rays" src={titleRays} alt="" aria-hidden="true" /></span> 만드는 사이마다</h1>
           <p>원고를 확인하고, 대사를 다듬고, 회차 마감을 관리해요.</p>
           <Link className="landing-intro-link" to="/manuscript/upload"><MonitorPlay aria-hidden="true" size={20} />원고 미리보기</Link>
         </div>
