@@ -23,11 +23,11 @@ export default function Landing() {
       /* AI작성: 원본 비율의 일러스트와 소개 글을 정렬하고 카드 링크를 같은 높이에 둔다. */
       .landing-home{padding-top:24px}.landing-intro.has-image{grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;justify-items:stretch;min-height:0;padding:16px 40px 24px;text-align:left}.landing-intro-image{display:block;width:100%;max-width:620px;max-height:none;height:auto;justify-self:end;border-radius:14px}.landing-feature{min-height:180px}.landing-feature p{margin-top:12px}.landing-feature-link{padding-top:12px}
       /* AI작성: 넓은 화면에서는 제목을 한 줄로 유지하며 이미지보다 앞에 표시한다. */
-      .landing-intro-content{position:relative;z-index:1}.landing-intro h1{white-space:nowrap}
+      .landing-intro-content{position:relative;z-index:1}.landing-intro h1{white-space:nowrap;font-weight:800}
       /* AI작성: 기능 카드의 아이콘과 제목을 함께 강조한다. */
       .landing-feature-heading svg{width:34px;height:34px}.landing-feature h2{font-size:24px}
       /* AI작성: 제목의 첫 단어를 기준으로 붓선과 강조선을 배치한다. */
-      .landing-title-word{position:relative;display:inline-block}.landing-title-brush{position:absolute;left:-.08em;top:95%;width:4.5em;height:auto;pointer-events:none}.landing-title-rays{position:absolute;right:calc(100% - .12em);bottom:70%;width:.7em;height:.85em;overflow:visible;pointer-events:none;z-index:-1}
+      .landing-title-word{position:relative;display:inline-block}.landing-title-brush{position:absolute;left:-.08em;top:95%;width:4.5em;height:auto;pointer-events:none}.landing-title-rays{position:absolute;right:calc(100% - .60em);bottom:36%;width:1.5em;height:auto;pointer-events:none;z-index:-1}
       /* AI작성: 제목 밑줄과 설명 문구 사이에 여유를 둔다. */
       .landing-intro p{margin-top:28px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 24px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
