@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Bot, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
+import PasswordInput from "../components/PasswordInput.jsx";
 import { getAccount, updatePassword } from "../api/accountApi.js";
 import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -147,9 +148,13 @@ function PasswordModal({ onClose }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [error, setError] = useState("");
-  const [mismatch, setMismatch] = useState(false);
+  const [passwordTouched, setPasswordTouched] = useState(false);
+  const [confirmTouched, setConfirmTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const dialog = useRef(null);
+  // AI작성: 회원가입과 같이 입력란을 벗어난 뒤 수정에 따라 안내를 갱신한다.
+  const passwordError = passwordTouched && password ? validatePassword(password) : "";
+  const confirmError = confirmTouched && confirm && password !== confirm ? "비밀번호 확인이 일치하지 않습니다." : "";
 
   // AI작성: 모달을 열 때 포커스를 옮기고 Escape로 닫는다.
   useEffect(() => {
@@ -173,12 +178,11 @@ function PasswordModal({ onClose }) {
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
-    setError(""); setMismatch(false);
+    setError("");
     // AI작성: 다른 계정 화면과 같은 새 비밀번호 규칙을 적용한다.
-    if (!current || validatePassword(password)) {
-      setError("현재 비밀번호와 영문·숫자·특수문자를 포함한 8~16자의 새 비밀번호를 확인해 주세요."); return;
-    }
-    if (password !== confirm) { setMismatch(true); return; }
+    if (!current) { setError("현재 비밀번호를 입력해 주세요."); return; }
+    if (validatePassword(password)) { setPasswordTouched(true); return; }
+    if (password !== confirm) { setConfirmTouched(true); return; }
     setBusy(true);
     try {
       const response = await updatePassword(current, password);
@@ -194,9 +198,11 @@ function PasswordModal({ onClose }) {
   return <div className="settings-modal-backdrop" onClick={event => event.stopPropagation()}><div className="card settings-modal" role="dialog" aria-modal="true" aria-labelledby="password-title" ref={dialog} tabIndex={-1}>
     <div className="row spread"><h2 id="password-title">비밀번호 변경</h2><button type="button" aria-label="닫기" disabled={busy} onClick={onClose}>×</button></div>
     <form className="form" onSubmit={submit}>
-      <label className="field">현재 비밀번호<input type="password" autoComplete="current-password" value={current} onChange={event => setCurrent(event.target.value)} required /></label>
-      <label className="field">새 비밀번호<input type="password" autoComplete="new-password" value={password} onChange={event => { setPassword(event.target.value); setMismatch(false); }} required /></label>
-      <label className="field">새 비밀번호 확인<input type="password" autoComplete="new-password" value={confirm} onChange={event => { setConfirm(event.target.value); setMismatch(false); }} aria-invalid={mismatch} aria-describedby={mismatch ? "password-mismatch" : undefined} required />{mismatch && <small id="password-mismatch" className="settings-error" role="alert">새 비밀번호 확인이 일치하지 않습니다.</small>}</label>
+      <label className="field">현재 비밀번호<PasswordInput placeholder="현재 비밀번호 입력" autoComplete="current-password" value={current} onChange={event => setCurrent(event.target.value)} required /></label>
+      <label className="field">새 비밀번호<PasswordInput placeholder="영문, 숫자, 특수문자 각각 포함하여 8~16자로 입력" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} onBlur={() => setPasswordTouched(true)} aria-invalid={Boolean(passwordError)} aria-describedby={passwordError ? "password-error" : undefined} required /></label>
+      {passwordError && <small id="password-error" className="settings-error" role="alert">{passwordError}</small>}
+      <label className="field">새 비밀번호 확인<PasswordInput placeholder="비밀번호 다시 입력" autoComplete="new-password" value={confirm} onChange={event => setConfirm(event.target.value)} onBlur={() => setConfirmTouched(true)} aria-invalid={Boolean(confirmError)} aria-describedby={confirmError ? "password-mismatch" : undefined} required /></label>
+      {confirmError && <small id="password-mismatch" className="settings-error" role="alert">{confirmError}</small>}
       <small>새 비밀번호는 8~16자이며 영문·숫자·특수문자를 각각 포함해야 합니다.</small>
       {error && <p className="settings-error" role="alert">{error}</p>}
       <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중..." : "변경"}</button></div>
@@ -234,7 +240,7 @@ export default function Settings() {
       .settings-card h2{display:flex;align-items:center;gap:9px;font-size:22px}.settings-card h2 svg{color:var(--studio-green);flex:none}
       /* AI작성: 계정 항목의 글자 크기와 탈퇴 버튼을 기존 입력 행에 맞춘다. */
       .settings-fields label,.settings-account-row,.settings-account-row label{font-size:14px}.settings-withdrawal-button{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 13px;border:1px solid #e0e7e2;border-radius:8px;color:#a6253b;font-weight:700;text-decoration:none}
-      .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:var(--studio-green);font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:right}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
+      .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:var(--studio-green);font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:left}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
       @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}.settings-character-image{width:150px;height:100px}}
     `}</style>
     <PageTitle icon={UserRound} title="설정" />
