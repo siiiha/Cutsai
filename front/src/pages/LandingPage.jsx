@@ -1,16 +1,10 @@
-import Brand from "../components/Brand.jsx";
+import WorkLayout from "../components/WorkLayout.jsx";
 
 export default function Landing() {
   return (
     <>
-      <div className={"row public spread"}>
-        {/* AI작성: 작업 화면과 동일한 컷사이 로고를 사용한다. */}
-        <Brand />
-        <div className={"row "}>
-          <button className={""}>{"로그인"}</button>
-          <button className={"primary"}>{"회원가입"}</button>
-        </div>
-      </div>
+      {/* AI작성: 로그인 상태에 맞는 공통 헤더를 메인 화면에서도 사용한다. */}
+      <WorkLayout />
       <main className={"landing"}>
         <div className={"hero"}>
           <div>
