@@ -1,14 +1,12 @@
 package com.siha.cutsai.soundeffect;
 
 import com.siha.cutsai.common.exception.ApiException;
+import com.siha.cutsai.common.ImageValidator;
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
-import javax.imageio.ImageIO;
-import javax.imageio.ImageReader;
-import javax.imageio.stream.ImageInputStream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,17 +40,9 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "PNG 파일과 소재 정보를 확인해 주세요.");
         }
         List<String> tagList = parseTags(tags);
-        try (ImageInputStream input = ImageIO.createImageInputStream(file.getInputStream())) {
-            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
-            if (!readers.hasNext()) throw new IOException("Unrecognized image");
-            ImageReader reader = readers.next();
-            try {
-                if (!"png".equalsIgnoreCase(reader.getFormatName())) throw new IOException("Not PNG");
-                reader.setInput(input, true, true);
-                long pixels = (long) reader.getWidth(0) * reader.getHeight(0);
-                if (pixels < 1 || pixels > 40_000_000L) throw new IOException("Invalid image size");
-                if (reader.read(0) == null) throw new IOException("Unreadable PNG");
-            } finally { reader.dispose(); }
+        try {
+            // AI작성: 소재의 PNG 전용 제한을 공통 이미지 검증기에 전달한다.
+            ImageValidator.validate(file, MAX_BYTES, 40_000_000L, Set.of("png"), false);
         } catch (IOException | RuntimeException ex) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "올바른 PNG 파일을 선택해 주세요.");
         }

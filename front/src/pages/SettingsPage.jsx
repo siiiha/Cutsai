@@ -3,7 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import { logout } from "../api/authApi.js";
-import { getAccount, updateNickname, updatePassword } from "../api/accountApi.js";
+import { getAccount, updatePassword } from "../api/accountApi.js";
+import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js";
+import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
 // AI작성: 비밀번호를 각 입력란에서 개별적으로 보이거나 숨긴다.
@@ -29,46 +31,63 @@ function PasswordInput(props) {
   );
 }
 
-// AI작성: 서버 저장을 지원하는 닉네임과 임시 프로필 미리보기를 편집한다.
-function ProfileEditor({ account }) {
+// AI작성: 저장된 프로필을 편집하고 한 번의 요청으로 변경 사항을 적용한다.
+function ProfileEditor({ profile }) {
   const navigate = useNavigate();
-  const [nickname, setNickname] = useState(account.nickname);
-  const [message, setMessage] = useState("");
-  const [character, setCharacter] = useState("");
-  const [dialogue, setDialogue] = useState("");
-  const [avatar, setAvatar] = useState(null);
-  const [characterImage, setCharacterImage] = useState(null);
-  const [avatarName, setAvatarName] = useState("");
-  const [characterImageName, setCharacterImageName] = useState("");
+  const [nickname, setNickname] = useState(profile.nickname);
+  const [message, setMessage] = useState(profile.statusMessage ?? "");
+  const [character, setCharacter] = useState(profile.characterName ?? "");
+  const [dialogue, setDialogue] = useState(profile.characterDialogue ?? "");
+  const [avatarFile, setAvatarFile] = useState(null);
+  const [characterFile, setCharacterFile] = useState(null);
+  const avatar = useStudioImage("AVATAR", profile.hasAvatar, avatarFile);
+  const characterImage = useStudioImage("CHARACTER", profile.hasCharacterImage, characterFile);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState("");
-  useEffect(() => { if (!avatar) return; return () => URL.revokeObjectURL(avatar); }, [avatar]);
-  useEffect(() => { if (!characterImage) return; return () => URL.revokeObjectURL(characterImage); }, [characterImage]);
 
-  // AI작성: 이미지 파일만 임시 미리보기에 표시하고 이전 선택은 교체한다.
-  function chooseImage(event, setter, setFileName) {
+  // AI작성: 실제 파일과 원본 유지·기본 이미지 복원 상태를 구분한다.
+  function chooseImage(event, setter) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
-    if (!file.type.startsWith("image/") || file.size > 10 * 1024 * 1024) { setImageError("10MB 이하의 이미지 파일을 선택해 주세요."); return; }
-    setImageError(""); setter(URL.createObjectURL(file)); setFileName(file.name);
+    if (!["image/png", "image/jpeg"].includes(file.type) || file.size > 5 * 1024 * 1024 || !file.size) {
+      setImageError("PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
+      return;
+    }
+    setter(file);
+    setImageError("");
   }
-  // AI작성: 선택한 이미지만 기본 이미지로 되돌린다.
-  function resetImage(setter, setFileName) { setter(null); setFileName(""); setImageError(""); }
-  // AI작성: 닉네임만 서버에 저장하며 실패 시 입력을 유지한다.
+
+  // AI작성: 복원은 미리보기에만 적용하고 저장 요청 시 확정한다.
+  function resetImage(setter) {
+    setter(false);
+    setImageError("");
+  }
+
+  // AI작성: 저장에 실패하면 선택한 파일과 입력을 유지한다.
   async function save(event) {
     event.preventDefault();
-    const next = nickname.trim();
-    if (next.length < 2 || next.length > 12) { setError("닉네임은 2~12자로 입력해 주세요."); return; }
-    setBusy(true); setError("");
+    if (busy) return;
+    setBusy(true);
+    setError("");
     try {
-      const response = await updateNickname(next);
+      const response = await saveStudioProfile({
+        nickname: nickname.trim(),
+        statusMessage: message.trim(),
+        characterName: character.trim(),
+        characterDialogue: dialogue.trim(),
+        resetAvatar: avatarFile === false,
+        resetCharacterImage: characterFile === false,
+      }, avatarFile, characterFile);
       const auth = useAuthStore.getState();
       if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: response.data.data.nickname } });
       navigate("/dashboard");
-    } catch (requestError) { setError(requestError.response?.data?.error?.message || "닉네임을 저장하지 못했습니다. 다시 시도해 주세요."); }
-    finally { setBusy(false); }
+    } catch (requestError) {
+      setError(requestError.response?.data?.error?.message || "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
+    } finally {
+      setBusy(false);
+    }
   }
   return <form onSubmit={save}>
     {/* AI작성: 작업실의 기존 카드와 배너 스타일을 재사용하고 작은 화면에서 미리보기를 아래에 배치한다. */}
@@ -78,34 +97,34 @@ function ProfileEditor({ account }) {
       .profile-edit-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;margin-top:18px}.profile-photo{display:grid;align-content:start;justify-items:center;gap:8px;min-width:0}
       .profile-photo .dashboard-avatar{width:88px;height:88px;object-fit:cover}.profile-edit-fields label{display:grid;gap:6px;font-size:13px;font-weight:700}.profile-edit-fields input:not([type=file]){width:100%}
       .profile-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.profile-file-label{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid #e0e7e2;border-radius:8px;background:white;font-size:13px;font-weight:700;cursor:pointer}.profile-file-label:has(input:focus-visible){outline:2px solid #087744;outline-offset:2px}
-      .profile-file-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.profile-file-name{max-width:100%;overflow-wrap:anywhere;color:#718177;font-size:12px;font-weight:400}.profile-image-help{color:#718177;font-size:12px}.profile-field-error{color:#a6253b;font-size:12px}.profile-preview .dashboard-profile{margin-top:18px}.profile-preview .dashboard-profile h3{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-preview .dashboard-profile p:last-child{margin:5px 0 0;color:#718177;font-size:13px;overflow-wrap:anywhere}.profile-preview .dashboard-avatar{object-fit:cover}.profile-preview .dashboard-hero{min-height:260px;justify-content:flex-end}.profile-preview .hero-art{overflow:hidden}.profile-preview .hero-art img{width:100%;height:100%;object-fit:cover}.profile-preview .hero-dialogue p{overflow-wrap:anywhere}.profile-save-note{color:#805100;font-size:13px;margin-top:14px}
+      .profile-file-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.profile-file-name{max-width:100%;overflow-wrap:anywhere;color:#718177;font-size:12px;font-weight:400}.profile-image-help{color:#718177;font-size:12px}.profile-field-error{color:#a6253b;font-size:12px}.profile-preview .dashboard-profile{margin-top:18px}.profile-preview .dashboard-profile h3{margin:0;font-size:19px;overflow-wrap:anywhere}.profile-preview .dashboard-profile p:last-child{margin:5px 0 0;color:#718177;font-size:13px;overflow-wrap:anywhere}.profile-preview .dashboard-avatar{object-fit:cover}.profile-preview .dashboard-hero{min-height:260px;justify-content:flex-end}.profile-preview .hero-art{overflow:hidden}.profile-preview .hero-art img{width:100%;height:100%;object-fit:cover}.profile-preview .hero-dialogue p{overflow-wrap:anywhere}
       @media(max-width:850px){.profile-edit-grid{grid-template-columns:1fr}}@media(max-width:480px){.profile-edit-layout{grid-template-columns:1fr}.profile-photo{justify-items:start}}
     `}</style>
-    <div className="profile-edit-grid">
+    <fieldset disabled={busy} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}><div className="profile-edit-grid">
       <div className="stack">
         <section className="card profile-edit-card">
           <h2>내 프로필</h2><p>작업실에 표시할 프로필을 설정하세요.</p>
           <div className="profile-edit-layout">
             <div className="profile-photo">
-              {avatar ? <img className="dashboard-avatar" src={avatar} alt="선택한 프로필" /> : <span className="dashboard-avatar" aria-label="기본 프로필">✦</span>}
-              <label className="profile-file-label">사진 변경<input className="profile-file-input" type="file" accept="image/*" onChange={event => chooseImage(event, setAvatar, setAvatarName)} /></label>
-              <button type="button" onClick={() => resetImage(setAvatar, setAvatarName)}>기본 이미지</button>
-              {avatarName && <span className="profile-file-name">{avatarName}</span>}
-              <small className="profile-image-help">이미지 파일 · 최대 10MB</small>
+              {avatar?.url ? <img className="dashboard-avatar" src={avatar.url} alt="선택한 프로필" /> : <span className="dashboard-avatar" aria-label="기본 프로필">✦</span>}
+              <label className="profile-file-label">사진 변경<input className="profile-file-input" type="file" accept="image/png,image/jpeg" onChange={event => chooseImage(event, setAvatarFile)} /></label>
+              <button type="button" onClick={() => resetImage(setAvatarFile)}>기본 이미지</button>
+              {avatarFile?.name && <span className="profile-file-name">{avatarFile?.name}</span>}
+              <small className="profile-image-help">PNG/JPEG · 최대 5MB · 1,600만 픽셀 이하</small>
             </div>
             <div className="profile-edit-fields">
-              <label>닉네임<input value={nickname} maxLength={12} onChange={event => { setNickname(event.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "profile-nickname-error" : undefined} required /></label>
-              {error && <p id="profile-nickname-error" role="alert" className="profile-field-error">{error}</p>}
-              <label>한 줄 상태 메시지<input value={message} onChange={event => setMessage(event.target.value)} placeholder="상태 메시지를 입력하세요" /></label>
+              <label>닉네임<input value={nickname} maxLength={12} onChange={event => { setNickname(event.target.value); setError(""); }} required /></label>
+
+              <label>한 줄 상태 메시지<input maxLength={100} value={message} onChange={event => setMessage(event.target.value)} placeholder="상태 메시지를 입력하세요" /></label>
             </div>
           </div>
         </section>
         <section className="card profile-edit-card">
           <h2>작업실 캐릭터</h2><p>작업실을 안내하는 캐릭터를 미리 꾸며보세요.</p>
           <div className="profile-edit-fields" style={{ marginTop: 18 }}>
-            <label>캐릭터 이름<input value={character} onChange={event => setCharacter(event.target.value)} placeholder="캐릭터 이름" /></label>
-            <div><b>캐릭터 이미지</b><div className="profile-file-actions"><label className="profile-file-label">이미지 선택<input className="profile-file-input" type="file" accept="image/*" onChange={event => chooseImage(event, setCharacterImage, setCharacterImageName)} /></label><button type="button" onClick={() => resetImage(setCharacterImage, setCharacterImageName)}>기본 이미지</button><span className="profile-file-name">{characterImageName || "선택된 파일 없음"}</span></div><small className="profile-image-help">이미지 파일 · 최대 10MB</small></div>
-            <label>한 줄 대사<input value={dialogue} onChange={event => setDialogue(event.target.value)} placeholder="캐릭터의 한 줄 대사" /></label>
+            <label>캐릭터 이름<input maxLength={30} value={character} onChange={event => setCharacter(event.target.value)} placeholder="캐릭터 이름" /></label>
+            <div><b>캐릭터 이미지</b><div className="profile-file-actions"><label className="profile-file-label">이미지 선택<input className="profile-file-input" type="file" accept="image/png,image/jpeg" onChange={event => chooseImage(event, setCharacterFile)} /></label><button type="button" onClick={() => resetImage(setCharacterFile)}>기본 이미지</button><span className="profile-file-name">{characterFile?.name || "선택된 파일 없음"}</span></div><small className="profile-image-help">PNG/JPEG · 최대 5MB · 1,600만 픽셀 이하</small></div>
+            <label>한 줄 대사<input maxLength={100} value={dialogue} onChange={event => setDialogue(event.target.value)} placeholder="캐릭터의 한 줄 대사" /></label>
           </div>
         </section>
         {imageError && <p role="alert" className="profile-field-error">{imageError}</p>}
@@ -113,16 +132,16 @@ function ProfileEditor({ account }) {
       <section className="card profile-preview">
         <h2>작업실 미리보기</h2><p>입력한 내용이 미리보기에 바로 반영됩니다.</p>
         <div className="card dashboard-profile"><div className="dashboard-profile-info">
-          {avatar ? <img className="dashboard-avatar" src={avatar} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">✦</span>}
+          {avatar?.url ? <img className="dashboard-avatar" src={avatar.url} alt="" /> : <span className="dashboard-avatar" aria-hidden="true">✦</span>}
           <div><p className="dashboard-eyebrow">MY STUDIO</p><h3>{nickname.trim() ? `${nickname.trim()}의 작업실` : "내 작업실"}</h3><p>{message.trim() || "오늘도 나만의 작업을 이어가요."}</p></div>
         </div></div>
         <div className="dashboard-hero">
-          <div className="hero-art" aria-hidden="true">{characterImage ? <img src={characterImage} alt="" /> : <><span>✦</span><span>✧</span></>}</div>
+          <div className="hero-art" aria-hidden="true">{characterImage?.url ? <img src={characterImage.url} alt="" /> : <><span>✦</span><span>✧</span></>}</div>
           <div className="hero-dialogue"><span className="hero-name">✦ {character.trim() || "루카"}</span><div className="hero-dialogue-content"><p>{dialogue.trim() || "작가님, 오늘도 함께 작업해요!"}</p></div></div>
         </div>
       </section>
     </div>
-    <p className="profile-save-note">현재 닉네임만 저장됩니다. 사진과 상태 메시지, 캐릭터 정보는 미리보기에서만 확인할 수 있습니다.</p><div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}><button type="button" disabled={busy} onClick={() => navigate("/dashboard")}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "닉네임 저장"}</button></div>
+    </fieldset>{error && <p role="alert" className="profile-field-error">{error}</p>}{(avatar?.error || characterImage?.error) && <p role="alert">저장된 이미지를 불러오지 못했습니다.</p>}<div className="row" style={{ justifyContent: "flex-end", marginTop: 16 }}><button type="button" disabled={busy} onClick={() => navigate("/dashboard")}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "저장 중..." : "저장"}</button></div>
   </form>;
 }
 
@@ -130,6 +149,7 @@ function ProfileEditor({ account }) {
 export default function Settings() {
   const navigate = useNavigate();
   const [account, setAccount] = useState(null);
+  const [profile, setProfile] = useState(null);
   const [editingPassword, setEditingPassword] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -145,13 +165,15 @@ export default function Settings() {
     let active = true;
     setLoading(true);
     setError("");
-    getAccount().then((response) => {
+    const controller = new AbortController();
+    Promise.all([getAccount(), getStudioProfile(controller.signal)]).then(([response, savedProfile]) => {
       if (!active) return;
       setAccount(response.data.data);
+      setProfile(savedProfile);
     }).catch((requestError) => {
       if (active) setError(requestError.response?.data?.error?.message || "계정 정보를 불러오지 못했습니다.");
     }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
+    return () => { active = false; controller.abort(); };
   }, [reload]);
 
   // AI작성: 현재 비밀번호와 새 비밀번호를 확인하고 변경 성공 후 다시 로그인하도록 한다.
@@ -210,7 +232,7 @@ export default function Settings() {
           {notice && <p role="status">{notice}</p>}
           {!loading && !account && <button type="button" onClick={() => setReload((value) => value + 1)}>다시 시도</button>}
           {account && <>
-            <ProfileEditor account={account} />
+            <ProfileEditor profile={profile} />
             <div className="card">
               <h2>계정 설정</h2>
               <div className="row spread"><b>이메일 아이디</b><span>{account.email}</span><span className="badge">변경 불가</span></div>
