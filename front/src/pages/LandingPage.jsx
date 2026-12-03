@@ -22,6 +22,8 @@ export default function Landing() {
       .landing-home{padding-top:24px}.landing-intro.has-image{grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;justify-items:stretch;min-height:0;padding:16px 40px 24px;text-align:left}.landing-intro-image{display:block;width:100%;max-width:620px;max-height:none;height:auto;justify-self:end;border-radius:14px}.landing-feature{min-height:180px}.landing-feature p{margin-top:12px}.landing-feature-link{padding-top:12px}
       /* AI작성: 넓은 화면에서는 제목을 한 줄로 유지하며 이미지보다 앞에 표시한다. */
       .landing-intro-content{position:relative;z-index:1}.landing-intro h1{white-space:nowrap}
+      /* AI작성: 기능 카드의 아이콘과 제목을 함께 강조한다. */
+      .landing-feature-heading svg{width:34px;height:34px}.landing-feature h2{font-size:24px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 24px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
       @media(max-width:700px){.landing-intro h1{white-space:normal}}
     `}</style>
