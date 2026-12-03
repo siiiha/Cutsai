@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlarmClock, CalendarClock, Pencil } from "lucide-react";
+import { AlarmClock, CalendarClock, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
 import { getEpisodes } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
@@ -64,9 +64,11 @@ export default function Dashboard() {
       .dashboard-top{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.dashboard-top .dashboard-profile-info{gap:9px}@media(max-width:800px){.dashboard-top{grid-template-columns:1fr}}
       /* AI작성: 프로필 카드의 제목, 사진과 텍스트를 조금 더 크게 표시한다. */
       .dashboard-top .dashboard-profile h1{font-size:21px}.dashboard-top .dashboard-avatar{width:104px;height:104px}.dashboard-top .dashboard-profile .dashboard-profile-name{font-size:16px}.dashboard-top .dashboard-profile p{font-size:14px}
+      /* AI작성: 사진이 없을 때 설정과 같은 보라색 사람 아이콘을 표시한다. */
+      .dashboard-top .dashboard-avatar.dashboard-default-avatar{background:#eee8fa;color:#6c538e}
     `}</style>
     <div className="dashboard-top">
-      <header className="card dashboard-profile"><div className="dashboard-profile-info"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1>{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar" aria-label="기본 프로필">✦</span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p>{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
+      <header className="card dashboard-profile"><div className="dashboard-profile-info"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1>{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={56} strokeWidth={1.8} aria-hidden="true" /></span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p>{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
       {!loading && !error && view && <section className={`dashboard-hero${character?.url ? " has-character" : ""}`} style={character?.url ? undefined : { backgroundImage: `url(${defaultBackground})` }} aria-label="이어 할 작업"><div className="hero-labels">{featured ? <><span className="hero-date">{formatDDay(featured.dDay)}</span><span className="hero-episode">{featured.episodeLabel} · {featured.stage}</span></> : <span className="hero-episode">새로운 이야기의 시작</span>}</div>{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p><Link className="hero-action" to={featured ? "/episodes" : "/episodes/create"}>{featured ? "이어서 작업" : "첫 회차 등록"} <span aria-hidden="true">›</span></Link></div></div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
