@@ -86,7 +86,10 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
             <label><span>한 줄 메시지</span><input value={message} maxLength={100} onChange={event => setMessage(event.target.value)} /></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
-            <div className="settings-account-row"><b>비밀번호</b><div><button type="button" onClick={onPassword}>변경</button></div></div>
+            {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
+            <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>변경</button></div></div>
+            {/* AI작성: 탈퇴 진입을 계정 정보 아래에 배치한다. */}
+            <div className="settings-account-row"><span>회원 탈퇴</span><div><Link className="settings-withdrawal-button" to="/withdrawal">탈퇴</Link></div></div>
           </div>
         </div>
       </section>
@@ -197,6 +200,8 @@ export default function Settings() {
     <style>{`
       /* AI작성: 설정 카드 제목을 대사 점검 카드 제목과 같은 크기로 표시한다. */
       .settings-card h2{display:flex;align-items:center;gap:9px;font-size:22px}.settings-card h2 svg{color:#087744;flex:none}
+      /* AI작성: 계정 항목의 글자 크기와 탈퇴 버튼을 기존 입력 행에 맞춘다. */
+      .settings-fields label,.settings-account-row,.settings-account-row label{font-size:14px}.settings-withdrawal-button{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 13px;border:1px solid #e0e7e2;border-radius:8px;color:#a6253b;font-weight:700;text-decoration:none}
       .settings-page{max-width:760px;margin:0 auto}.settings-fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}.settings-card h2{margin:0 0 18px}.settings-layout{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px}.settings-fields{display:grid;gap:12px;align-content:start}.settings-fields label,.settings-account-row{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:12px;font-weight:700}.settings-fields input,.settings-account-row input{width:100%;min-width:0}.settings-image-column{min-width:0}.settings-image{width:120px;height:120px;position:relative}.settings-character-image{width:150px;height:100px}.settings-image-select{width:100%;height:100%;padding:0;overflow:hidden;background:#e8f9ef;color:#087744;font-size:32px;cursor:pointer}.settings-image-select img{width:100%;height:100%;object-fit:cover}.settings-image-remove{position:absolute;right:5px;top:5px;width:25px;height:25px;padding:0;border-radius:50%;background:#25342b;color:white;border:1px solid white;font-size:20px;line-height:1;opacity:0;cursor:pointer}.settings-image:hover .settings-image-remove,.settings-image:focus-within .settings-image-remove{opacity:1}.settings-file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.settings-error{color:#a6253b;display:block}.settings-login{border-top:1px solid #e0e7e2;margin-top:20px;padding-top:16px;display:grid;gap:12px}.settings-login h3{margin:0;color:#58635d;font-size:14px}.settings-account-row input{background:#f0f2f0;color:#58635d}.settings-account-row div{text-align:right}.settings-actions{justify-content:flex-end;margin-top:16px}.settings-withdrawal{display:block;margin:32px auto 0;width:max-content;color:#718177;font-size:12px}.settings-modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}.settings-modal{width:min(100%,420px);max-height:calc(100vh - 40px);overflow:auto}.settings-modal h2{margin:0}.settings-modal>.row{margin-bottom:18px}.settings-modal>.row button{border:0;font-size:24px;padding:0;width:32px}.settings-modal .field{display:grid;gap:6px}.settings-modal .field input{width:100%}
       @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}.settings-character-image{width:150px;height:100px}}
     `}</style>
@@ -204,7 +209,7 @@ export default function Settings() {
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
     {notice && <p role="status">{notice}</p>}
-    {!loading && account && profile && <><ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setNotice("설정이 저장되었습니다."); }} /><Link className="settings-withdrawal" to="/withdrawal">회원 탈퇴</Link></>}
+    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setNotice("설정이 저장되었습니다."); }} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}
   </div></main></div>;
 }
