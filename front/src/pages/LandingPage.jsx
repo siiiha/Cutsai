@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { AudioLines, ArrowRight, MessageCircleMore, MonitorPlay } from "lucide-react";
+import { ArrowRight, AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
 import heroImage from "./landing-hero.png";
 
@@ -7,7 +7,7 @@ import heroImage from "./landing-hero.png";
 const features = [
   { title: "원고 미리보기", description: "업로드한 원고를 회차별로 미리 확인하고,\n수정이 필요한 부분을 빠르게 체크해요.", to: "/manuscript/upload", Icon: MonitorPlay },
   { title: "대사 점검", description: "웹툰 대사를 맞춤법·가독성·줄바꿈까지\n한번에 점검하고 자연스럽게 다듬어요.", note: "맞춤법 검사는 준비 중이에요.", to: "/dialogue", Icon: MessageCircleMore },
-  { title: "효과음 사전", description: "상황에 어울리는 효과음과 의성어를 찾고,\n장면에 맞게 골라보세요.", to: "/sound-effects", Icon: AudioLines },
+  { title: "효과음 찾기", description: "상황에 어울리는 효과음과 의성어를 찾고,\n장면에 맞게 골라보세요.", to: "/sound-effects", Icon: AudioLines },
 ];
 
 // AI작성: 비회원에게 제공 중인 기능과 실제 진입 경로를 소개한다.
