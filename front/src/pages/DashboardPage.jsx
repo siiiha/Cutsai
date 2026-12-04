@@ -59,7 +59,6 @@ export default function Dashboard() {
   useEffect(() => { load(); }, []);
 
   const active = view?.items.filter(item => !item.isCompleted) || [];
-  const featured = active.find(item => item.dDay !== null && item.dDay < 0) || active.find(item => item.dDay !== null && item.dDay >= 0) || active[0];
   // AI작성: 완료 처리된 회차 수를 요약에 표시한다.
   const completed = view?.items.filter(item => item.isCompleted).length || 0;
   const soon = active.filter(item => item.dDay !== null && item.dDay >= 0 && item.dDay <= 2).length;
@@ -104,7 +103,8 @@ export default function Dashboard() {
     `}</style>
     <div className="dashboard-top">
       <header className="card dashboard-profile"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={56} strokeWidth={1.8} aria-hidden="true" /></span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p className="dashboard-profile-message">{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
-      {!loading && !error && view && <section className="dashboard-hero" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="이어 할 작업"><div className="hero-labels">{featured ? <><span className="hero-date">{formatDDay(featured.dDay)}</span><span className="hero-episode">{featured.episodeLabel} · {featured.stage}</span></> : <span className="hero-episode">새로운 이야기의 시작</span>}</div>{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p><Link className="hero-action" to={featured ? "/episodes" : "/episodes/create"}>{featured ? "이어서 작업" : "첫 회차 등록"} <span aria-hidden="true">›</span></Link></div></div></section>}
+      {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
+      {!loading && !error && view && <section className="dashboard-hero" style={{ backgroundImage: `url(${defaultBackground})`, justifyContent: "flex-end" }} aria-label="캐릭터 한마디">{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p></div></div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : view && <>
