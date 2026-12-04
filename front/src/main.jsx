@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import WorkLayout from "./components/WorkLayout.jsx";
 import NotFound from "./pages/NotFoundPage.jsx";
+import TeamInvitation from "./pages/TeamInvitationPage.jsx";
 import { screens } from "./screens.js";
 import { restoreSession } from "./api/authApi.js";
 import { useAuthStore } from "./stores/useAuthStore.js";
@@ -98,6 +99,8 @@ createRoot(document.getElementById("root")).render(
     <SessionInitializer>
     <Routes>
       <Route path="/" element={<HomeRoute />} />
+      {/* AI작성: 비로그인 상태에서도 초대 안내를 열 수 있다. */}
+      <Route path="/team-invitations/:token" element={<TeamInvitation />} />
       <Route element={<ManuscriptProvider><WorkLayout /></ManuscriptProvider>}>
         {screens.filter((screen) => ["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary"].includes(screen.id)).map((screen) => (
           <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />

@@ -32,3 +32,11 @@ export function teamEpisodeApi(workspaceId) {
     deleteEpisode: id => client.delete(`${base}/${id}`),
   };
 }
+
+// AI작성: 초대 화면과 작업방 관리에 기존 API를 연결한다.
+export function previewTeamInvitation(token) { return client.get(`/team-invitations/${encodeURIComponent(token)}`); }
+export function joinTeamWorkspace(token) { return client.post(`/team-invitations/${encodeURIComponent(token)}/members`); }
+export function getTeamInvitation(id) { return client.get(`/team-workspaces/${id}/invitation`); }
+export function rotateTeamInvitation(id) { return client.post(`/team-workspaces/${id}/invitation`); }
+export function getTeamMembers(id) { return client.get(`/team-workspaces/${id}/members`); }
+export function removeTeamMember(id, memberId) { return client.delete(`/team-workspaces/${id}/members/${memberId}`); }

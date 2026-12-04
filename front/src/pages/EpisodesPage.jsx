@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
-import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi } from "../api/episodeApi.js";
+import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, getTeamInvitation, rotateTeamInvitation, getTeamMembers, removeTeamMember } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
@@ -66,6 +66,7 @@ function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, o
 
 // AI작성: 참여 작업방을 불러오고 선택한 범위마다 회차 화면 상태를 분리한다.
 export default function Episodes({ initialMode }) {
+  const location = useLocation();
   const [workspaces, setWorkspaces] = useState([]);
   const [workspace, setWorkspace] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -74,14 +75,72 @@ export default function Episodes({ initialMode }) {
   const [name, setName] = useState("");
   const [savingWorkspace, setSavingWorkspace] = useState(false);
   const menuRef = useRef(null);
+  const requestedWorkspace = useRef(location.state?.workspaceId ?? null);
+  const [members, setMembers] = useState([]);
+  const [teamMessage, setTeamMessage] = useState("");
+  const [teamBusy, setTeamBusy] = useState(false);
+  const [showMembers, setShowMembers] = useState(false);
 
-  // AI작성: 현재 회원의 참여 작업방만 목록에 보여준다.
+  // AI작성: 참여 목록을 갱신하고 접근할 수 없게 된 방은 선택에서 제외한다.
   useEffect(() => {
     let active = true;
-    getTeamWorkspaces().then(response => { if (active) setWorkspaces(response.data.data.items); })
-      .catch(() => { if (active) setWorkspaceError("작업방 목록을 불러오지 못했습니다."); });
-    return () => { active = false; };
+    async function refresh() {
+      try {
+        const rooms = (await getTeamWorkspaces()).data.data.items;
+        if (!active) return;
+        setWorkspaces(rooms);
+        setWorkspace(current => {
+          const requested = current?.workspaceId ?? requestedWorkspace.current;
+          requestedWorkspace.current = null;
+          return requested ? rooms.find(room => String(room.workspaceId) === String(requested)) || null : null;
+        });
+        setWorkspaceError("");
+      } catch { if (active) setWorkspaceError("작업방 목록을 불러오지 못했습니다."); }
+    }
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => { active = false; window.removeEventListener("focus", refresh); };
   }, []);
+
+  // AI작성: 방이 바뀌면 팀원 목록과 이전 안내를 초기화한다.
+  useEffect(() => { setMembers([]); setShowMembers(false); setTeamMessage(""); }, [workspace?.workspaceId]);
+
+  // AI작성: 참여자가 현재 유효한 초대 주소를 클립보드에 복사한다.
+  async function copyInvitation() {
+    setTeamBusy(true); setTeamMessage("");
+    try {
+      const token = (await getTeamInvitation(workspace.workspaceId)).data.data.token;
+      await navigator.clipboard.writeText(`${window.location.origin}/team-invitations/${token}`);
+      setTeamMessage("초대 링크를 복사했어요.");
+    } catch { setTeamMessage("초대 링크를 복사하지 못했어요. 권한과 브라우저 설정을 확인해 주세요."); }
+    finally { setTeamBusy(false); }
+  }
+
+  // AI작성: 생성자가 기존 초대를 무효화하고 새 링크를 발급한다.
+  async function rotateInvitation() {
+    if (!window.confirm("기존 초대 링크를 사용할 수 없게 됩니다. 재발급할까요?")) return;
+    setTeamBusy(true); setTeamMessage("");
+    try { await rotateTeamInvitation(workspace.workspaceId); setTeamMessage("초대 링크를 재발급했어요. 새 링크를 복사해 공유해 주세요."); }
+    catch { setTeamMessage("초대 링크를 재발급하지 못했어요."); }
+    finally { setTeamBusy(false); }
+  }
+
+  // AI작성: 참여 권한이 있는 회원에게만 팀원 목록을 보여준다.
+  async function openMembers() {
+    setTeamBusy(true); setTeamMessage("");
+    try { setMembers((await getTeamMembers(workspace.workspaceId)).data.data.items); setShowMembers(true); }
+    catch { setTeamMessage("팀원 목록을 불러오지 못했어요."); }
+    finally { setTeamBusy(false); }
+  }
+
+  // AI작성: 내보내기와 초대 링크 재발급을 서버에서 한 번에 처리한다.
+  async function removeMember(member) {
+    if (!window.confirm(`이 팀원을 내보내고 초대 링크를 재발급할까요?`)) return;
+    setTeamBusy(true); setTeamMessage("");
+    try { await removeTeamMember(workspace.workspaceId, member.memberId); setMembers(previous => previous.filter(item => item.memberId !== member.memberId)); setTeamMessage("팀원을 내보내고 초대 링크를 재발급했어요."); }
+    catch { setTeamMessage("팀원을 내보내지 못했어요."); }
+    finally { setTeamBusy(false); }
+  }
 
   // AI작성: 바깥 클릭과 Escape로 선택 메뉴를 닫는다.
   useEffect(() => {
@@ -116,6 +175,13 @@ export default function Episodes({ initialMode }) {
         <button type="button" className="workspace-create" onClick={() => { setMenuOpen(false); setWorkspaceError(""); setCreating(true); }}>+ 작업방 만들기</button>
       </div>}
     </div>
+    {workspace && <div className="workspace-actions" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+      <button type="button" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button>
+      <button type="button" disabled={teamBusy} onClick={openMembers}>팀원 보기</button>
+      {workspace.isOwner && <button type="button" disabled={teamBusy} onClick={rotateInvitation}>초대 링크 재발급</button>}
+    </div>}
+    {teamMessage && <p role="status">{teamMessage}</p>}
+    {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><h2 id="team-members-title">팀원</h2><ul>{members.map(member => <li key={member.memberId}>{member.nickname ? `${member.nickname.slice(0, 1)}${"*".repeat(Math.max(1, member.nickname.length - 1))}` : "팀원"}{member.isOwner && " (방 생성자)"} {workspace.isOwner && !member.isOwner && <button type="button" disabled={teamBusy} onClick={() => removeMember(member)}>내보내고 초대 링크 재발급</button>}</li>)}</ul><div className="actions"><button type="button" onClick={() => setShowMembers(false)}>닫기</button></div>{teamMessage && <p role="status">{teamMessage}</p>}</div></div>}
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
     {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={50} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
   </>;
