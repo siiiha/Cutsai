@@ -12,64 +12,57 @@ export function DialogueProvider({ children }) {
   return <DialogueContext.Provider value={{ text, setText, checked, setChecked }}>{children}</DialogueContext.Provider>;
 }
 
-// AI작성: 문장 끝을 우선 분리하고 긴 말풍선은 쉼표 또는 어절 경계에서 나눈다.
-function splitBubbles(value) {
-  const sentences = [];
-  const ends = /[.!?。！？]+["'”’」』]*/gu;
-  let start = 0;
-  for (const match of value.matchAll(ends)) {
-    const end = match.index + match[0].length;
-    if (value.slice(end).trim()) {
-      const sentence = value.slice(start, end).trim();
-      if (sentence) sentences.push(sentence);
-      start = end;
-    }
-  }
-  const last = value.slice(start).trim();
-  if (last) sentences.push(last);
-
-  const bubbles = [];
-  for (const sentence of sentences) {
-    let remaining = sentence;
-    while ([...remaining].length >= 28) {
-      const chars = [...remaining];
-      const min = Math.ceil(chars.length / 3);
-      const max = Math.floor(chars.length * 2 / 3);
-      const commas = [];
-      const spaces = [];
-      for (let i = min; i <= max; i++) {
-        if (/[，,]/u.test(chars[i - 1]) && chars.slice(i).join("").trim()) commas.push(i);
-        if (/\s/u.test(chars[i]) && !/[.!?。！？,，]/u.test(chars.slice(i).join("").trimStart()[0] || "")) spaces.push(i);
+// AI작성: 어절 경계에서 후보를 비교해 가운데가 긴 줄 배치와 읽는 호흡을 함께 고려한다.
+function suggestLines(value) {
+  const words = value.trim().split(/\s+/u).filter(Boolean);
+  if (!words.length) return [];
+  const n = words.length;
+  const total = [...words.join(" ")].length;
+  const preferred = Math.max(1, Math.ceil(total / 13));
+  let best = null;
+  for (let count = 1; count <= Math.min(n, Math.max(5, preferred + 1)); count++) {
+    const dp = Array.from({ length: count + 1 }, () => Array(n + 1).fill(null));
+    dp[0][0] = { score: 0, lines: [] };
+    for (let line = 0; line < count; line++) {
+      for (let start = 0; start < n; start++) {
+        const prev = dp[line][start];
+        if (!prev) continue;
+        for (let end = start + 1; end <= n - (count - line - 1); end++) {
+          const text = words.slice(start, end).join(" ");
+          const length = [...text].length;
+          if (length > 22 && end > start + 1) break;
+          const center = (count - 1) / 2;
+          const shape = count === 1 ? 1 : 1.2 - 0.4 * Math.abs(line - center) / Math.max(center, 1);
+          const punctuation = /[.!?。！？,，]$/u.test(words[end - 1]);
+          const score = prev.score + (length - total / count * shape) ** 2 + Math.max(0, length - 18) ** 2 * 3 + (length < 4 && count > 1 ? 18 : 0) - (punctuation && end < n ? 5 : 0);
+          if (!dp[line + 1][end] || score < dp[line + 1][end].score) dp[line + 1][end] = { score, lines: [...prev.lines, text] };
+        }
       }
-      const candidates = commas.length ? commas : spaces;
-      if (!candidates.length) break;
-      const boundary = candidates.reduce((best, point) => Math.abs(point - chars.length / 2) < Math.abs(best - chars.length / 2) ? point : best);
-      const head = chars.slice(0, boundary).join("").trim();
-      const tail = chars.slice(boundary).join("").trim();
-      if (!head || !tail) break;
-      bubbles.push(head);
-      remaining = tail;
     }
-    if (remaining) bubbles.push(remaining);
+    const candidate = dp[count][n];
+    if (!candidate) continue;
+    const score = candidate.score + (count - preferred) ** 2 * 24 + Math.max(0, count - 5) * 15;
+    if (!best || score < best.score) best = { score, lines: candidate.lines };
   }
-  return bubbles.length > 1 ? bubbles : [];
+  return best?.lines || [value.trim()];
 }
 
-// AI작성: 기존 줄바꿈을 보존하며 문장부호와 어절 사이 공백만 줄바꿈으로 바꾼다.
-function wrapLines(value) {
-  return value.split("\n").map((line) => {
-    let remaining = line;
-    let output = "";
-    while (remaining.length > 18) {
-      const candidates = [...remaining.matchAll(/\s+/g)].filter((m) => m.index >= 12 && m.index <= 18 && m.index + m[0].length < remaining.length);
-      if (!candidates.length) break;
-      const punctuation = candidates.filter((m) => /[.!?。！？,，]$/.test(remaining.slice(0, m.index)));
-      const boundary = (punctuation.length ? punctuation : candidates).at(-1);
-      output += remaining.slice(0, boundary.index + boundary[0].length) + "\n";
-      remaining = remaining.slice(boundary.index + boundary[0].length);
+// AI작성: 기존 줄바꿈을 유지하고 다섯 줄을 넘으면 문장부호가 있는 경계를 우선해 나눈다.
+function suggestBubbles(value) {
+  const bubbles = [];
+  for (const paragraph of value.trim().split(/\n[ \t]*\n/u).filter(Boolean)) {
+    let lines = paragraph.split(/\r?\n/u).flatMap(suggestLines);
+    while (lines.length > 5) {
+      let boundary = Math.min(5, lines.length - 2);
+      for (let i = boundary; i >= 3; i--) {
+        if (/[.!?。！？,，]["'”’」』]*$/u.test(lines[i - 1])) { boundary = i; break; }
+      }
+      bubbles.push(lines.slice(0, boundary).join("\n"));
+      lines = lines.slice(boundary);
     }
-    return output + remaining;
-  }).join("\n");
+    if (lines.length) bubbles.push(lines.join("\n"));
+  }
+  return bubbles;
 }
 
 // AI작성: 안내 확인 후 현재 입력을 기준으로 결과를 생성하고 원본을 최초 한 번만 보관한다.
@@ -79,19 +72,29 @@ export default function DialoguePage() {
   const { pathname } = useLocation();
   const { text, setText, checked, setChecked } = state;
   const [copyNotice, setCopyNotice] = useState("");
+  const [splitApplied, setSplitApplied] = useState(false);
   const consent = pathname.endsWith("/consent");
   const result = pathname.endsWith("/results");
   if (consent || (result && checked === null)) return <Navigate to="/dialogue" replace />;
   const stale = result && text !== checked;
   const sentences = (checked || "").match(/[^.!?。！？\n]+[.!?。！？]*/gu) || [];
   const longSentences = sentences.map((sentence) => sentence.trim()).filter((sentence) => [...sentence].length >= 28);
-  const bubbles = splitBubbles(checked || "");
-  const wrapped = wrapLines(checked || "");
+  const bubbles = suggestBubbles(checked || "");
+  const wrapped = bubbles.join("\n\n");
 
   // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
-  function runCheck() { if (!text.trim()) return; setChecked(text); setCopyNotice(""); navigate("/dialogue/results"); }
+  function runCheck() { if (!text.trim()) return; setChecked(text); setCopyNotice(""); setSplitApplied(false); navigate("/dialogue/results"); }
   // AI작성: 선택한 제안만 현재 입력에 반영하고 이전 결과를 재적용하지 못하게 한다.
   function apply(value) { setText(value); setCopyNotice(""); }
+
+  // AI작성: 분할을 먼저 반영한 뒤 각 말풍선을 기준으로 줄바꿈 제안을 다시 계산한다.
+  function applySplit() {
+    const divided = bubbles.map((bubble) => bubble.replace(/\n/g, " ")).join("\n\n");
+    setText(divided);
+    setChecked(divided);
+    setSplitApplied(true);
+    setCopyNotice("");
+  }
 
   // AI작성: 줄바꿈 제안을 개행 그대로 복사하고 실패 시 안내한다.
   async function copyWrapped() {
@@ -116,8 +119,8 @@ export default function DialoguePage() {
       <div className="dialogue-results">
         <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3><p className="dialogue-muted">맞춤법 검사는 아직 연동되지 않았어요.</p></div>
         <div className="dialogue-result"><h3><Eye aria-hidden="true" size={19} />가독성 점검</h3>{!result || stale ? <p className="dialogue-muted">읽기 긴 문장이 있는지 확인해요.</p> : longSentences.length ? longSentences.map((sentence, index) => <div key={index}><p className="dialogue-prose">{sentence}</p><div className="dialogue-split-item"><strong>가독성</strong><span>28자 이상으로 한 호흡에 읽기 길 수 있어요.</span></div></div>) : <p>제안 없음</p>}</div>
-        <div className="dialogue-result"><h3><Split aria-hidden="true" size={19} />말풍선 분할</h3>{!result || stale ? <p className="dialogue-muted">긴 대사를 여러 말풍선으로 나눠요.</p> : bubbles.length ? <><p>문장 끝이나 쉼표, 어절 사이에서 호흡을 나눌 수 있어요.</p>{bubbles.map((bubble, index) => <div className="dialogue-split-item" key={index}><strong>말풍선 {index + 1}</strong><span>{bubble}</span></div>)}<div className="dialogue-result-actions"><button type="button" onClick={() => apply(bubbles.join("\n\n"))}>분할 적용</button></div></> : <p>제안 없음</p>}</div>
-        <div className="dialogue-result"><h3><TextQuote aria-hidden="true" size={19} />말풍선 안 줄바꿈</h3>{!result || stale ? <p className="dialogue-muted">읽기 편한 위치에서 줄을 나눠요.</p> : wrapped !== checked ? <><p>문장부호와 어절 경계에서 줄을 나눌 수 있어요.</p><div className="dialogue-bubble">{wrapped}</div><div className="dialogue-result-actions"><button type="button" onClick={copyWrapped}><Copy className="dialogue-copy-icon" aria-hidden="true" size={14} />복사</button><button type="button" onClick={() => apply(wrapped)}>줄바꿈 적용</button></div>{copyNotice && <p role="status">{copyNotice}</p>}</> : <p>제안 없음</p>}</div>
+        <div className="dialogue-result"><h3><Split aria-hidden="true" size={19} />말풍선 분할</h3>{!result || stale ? <p className="dialogue-muted">한 말풍선에 5줄을 목표로 대사를 나눠요.</p> : bubbles.length > 1 ? <><p>{splitApplied ? "분할을 적용했어요." : "기존 빈 줄과 문장부호를 고려해 말풍선을 나눴어요."}</p>{bubbles.map((bubble, index) => <div className="dialogue-split-item" key={index}><strong>말풍선 {index + 1}</strong><span>{bubble.replace(/\n/g, " ")}</span></div>)}{!splitApplied && <div className="dialogue-result-actions"><button type="button" onClick={applySplit}>분할 적용</button></div>}</> : <p>추가 분할 제안 없음</p>}</div>
+        <div className="dialogue-result"><h3><TextQuote aria-hidden="true" size={19} />말풍선 안 줄바꿈</h3>{!result || stale ? <p className="dialogue-muted">어절과 호흡을 고려해 가운데가 긴 형태로 나눠요.</p> : bubbles.length > 1 && !splitApplied ? <p className="dialogue-muted">말풍선 분할을 적용하면 각 말풍선에 맞춰 줄바꿈을 제안해요.</p> : <><p>가운데 줄이 길어지도록 제안해요. 문맥과 실제 말풍선 크기에 맞게 조정해 주세요.</p>{bubbles.map((bubble, index) => <div key={index}><div className="dialogue-split-item"><strong>말풍선 {index + 1}</strong></div><div className="dialogue-bubble" style={{ textAlign: "center" }}>{bubble}</div></div>)}<div className="dialogue-result-actions"><button type="button" onClick={copyWrapped}><Copy className="dialogue-copy-icon" aria-hidden="true" size={14} />복사</button><button type="button" onClick={() => apply(wrapped)}>줄바꿈 적용</button></div>{copyNotice && <p role="status">{copyNotice}</p>}</>}</div>
       </div>
     </section></div>
   </main></div>;
