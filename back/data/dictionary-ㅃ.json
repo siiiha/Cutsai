@@ -1,0 +1,769 @@
+[
+  {
+    "id": "onomatopoeia-015",
+    "rootExpression": "뽀드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "마찰하다",
+        "description": "단단하거나 매끈한 것이 세게 문질러질 때 나는 높은 소리",
+        "example": "젖은 컵을 문지르자 뽀드득 소리가 났다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "마찰하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-016",
+    "rootExpression": "삐걱",
+    "derivedForms": [
+      "삐걱거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "마찰하다",
+        "description": "나무나 금속이 압력을 받아 비틀릴 때 나는 소리",
+        "example": "사람이 올라서자 계단이 삐걱 울렸다."
+      }
+    ],
+    "tags": [
+      "계단",
+      "사물(기타)",
+      "마찰하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-076",
+    "rootExpression": "뽀송",
+    "derivedForms": [
+      "뽀송뽀송",
+      "뽀송하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "촉감"
+        ],
+        "coreMeaning": "마르다",
+        "description": "습기나 물기가 말라 보드랍고 산뜻한 느낌",
+        "example": "햇볕에 잘 말린 이불에서 뽀송뽀송한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "산뜻함",
+      "건조",
+      "촉감"
+    ]
+  },
+  {
+    "id": "onomatopoeia-096",
+    "rootExpression": "뾰로통",
+    "derivedForms": [
+      "뾰로통하다",
+      "뾰로통해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "표정"
+        ],
+        "coreMeaning": "토라지다",
+        "description": "마음에 들지 않거나 서운해서 입을 내밀고 토라진 모양",
+        "example": "약속이 늦어지자 뾰로통한 표정으로 앉아 있었다."
+      }
+    ],
+    "tags": [
+      "토라짐",
+      "서운함",
+      "표정"
+    ]
+  },
+  {
+    "id": "onomatopoeia-136",
+    "rootExpression": "뿌듯",
+    "derivedForms": [
+      "뿌듯하다",
+      "뿌듯해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "만족스럽다",
+        "description": "스스로 애쓴 일이나 결과가 보람차고 흡족한 느낌",
+        "example": "계획한 분량의 복습을 마치고 마음이 뿌듯했다."
+      }
+    ],
+    "tags": [
+      "보람",
+      "성취감",
+      "만족"
+    ]
+  },
+  {
+    "id": "onomatopoeia-155",
+    "rootExpression": "삑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "카드 단말기가 삑 울렸다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-156",
+    "rootExpression": "삐",
+    "derivedForms": [
+      "삐삐"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "타이머가 삐 울렸다."
+      }
+    ],
+    "tags": [
+      "타이머",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-157",
+    "rootExpression": "삐빅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "인식기가 삐빅 울리고 문이 열렸다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-158",
+    "rootExpression": "삐리릭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "호출기가 삐리릭 울렸다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-172",
+    "rootExpression": "삐걱삐걱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "낡은 회전문이 삐걱삐걱 돌아갔다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-202",
+    "rootExpression": "뻥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "빵 봉지가 뻥 터졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-203",
+    "rootExpression": "빵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "카트 경적이 빵 울렸다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-206",
+    "rootExpression": "뻐걱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "휘어진 판자가 뻐걱 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-207",
+    "rootExpression": "삐그덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "낡은 마룻장이 삐그덕 울렸다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-208",
+    "rootExpression": "빠각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "플라스틱 자가 빠각 부러졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-209",
+    "rootExpression": "빠지직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "굵은 나뭇가지가 빠지직 갈라졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-210",
+    "rootExpression": "빠직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "얇은 얼음판이 빠직 금 갔다."
+      }
+    ],
+    "tags": [
+      "얼음",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-211",
+    "rootExpression": "빠작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "종이컵이 발밑에서 빠작 구겨졌다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "종이컵",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-212",
+    "rootExpression": "뽁",
+    "derivedForms": [
+      "뽁뽁"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "포장 완충재의 공기방울을 뽁 터뜨렸다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "공기방울",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-213",
+    "rootExpression": "뽀각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "얇은 나뭇가지가 뽀각 부러졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-271",
+    "rootExpression": "삐약",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "병아리가 어미 뒤에서 삐약 울었다."
+      }
+    ],
+    "tags": [
+      "병아리",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-384",
+    "rootExpression": "빠득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "그는 분을 참으며 이를 빠득 갈았다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-385",
+    "rootExpression": "뿌드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "발밑의 눈이 뿌드득 뭉개졌다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-426",
+    "rootExpression": "삐죽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "아이는 간식을 못 받자 입술을 삐죽 내밀었다."
+      }
+    ],
+    "tags": [
+      "입술",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-427",
+    "rootExpression": "뾰죽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "동생이 토라져 입술을 뾰죽 내밀었다."
+      }
+    ],
+    "tags": [
+      "입술",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-428",
+    "rootExpression": "뿌루퉁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "답을 못 들은 아이는 뿌루퉁한 표정이었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-450",
+    "rootExpression": "빤히",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "고양이가 빈 그릇을 빤히 보았다."
+      }
+    ],
+    "tags": [
+      "그릇",
+      "고양이",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-471",
+    "rootExpression": "삐딱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "그는 난간에 몸을 삐딱하게 기댔다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-573",
+    "rootExpression": "빤짝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "작은 별 하나가 빤짝 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-586",
+    "rootExpression": "뾰족",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "고양이의 귀가 뾰족하게 솟았다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-588",
+    "rootExpression": "삐뚤빼뚤",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "아이가 이름을 삐뚤빼뚤 썼다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-599",
+    "rootExpression": "빽빽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "서랍 안에 서류가 빽빽하게 들어 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  }
+]

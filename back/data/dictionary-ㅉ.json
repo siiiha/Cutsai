@@ -1,0 +1,781 @@
+[
+  {
+    "id": "onomatopoeia-008",
+    "rootExpression": "쨍그랑",
+    "derivedForms": [
+      "쨍그랑거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "깨지다",
+        "description": "유리나 쇠붙이가 떨어지거나 깨질 때 나는 날카로운 소리",
+        "example": "유리잔이 바닥에서 쨍그랑 깨졌다."
+      }
+    ],
+    "tags": [
+      "유리",
+      "사물(기타)",
+      "깨지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-036",
+    "rootExpression": "쭈뼛",
+    "derivedForms": [
+      "쭈뼛거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "망설이다",
+        "description": "어색하거나 두려워 머뭇거리며 움직이는 모양",
+        "example": "아이는 문 앞에서 쭈뼛 서 있었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "망설이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-079",
+    "rootExpression": "쫀득",
+    "derivedForms": [
+      "쫀득쫀득",
+      "쫀득거리다",
+      "쫀득하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "차지다",
+        "description": "찰기가 있고 탄력이 있어 씹을 때 쫀득하게 당기는 느낌",
+        "example": "갓 만든 인절미가 쫀득쫀득해서 맛있었다."
+      }
+    ],
+    "tags": [
+      "떡",
+      "식감",
+      "찰기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-095",
+    "rootExpression": "찡긋",
+    "derivedForms": [
+      "찡긋찡긋",
+      "찡긋거리다",
+      "찡긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "일그러지다",
+        "description": "눈이나 얼굴을 살짝 찌푸리거나 윙크하듯 가볍게 움직이는 모양",
+        "example": "신맛이 강해 한쪽 눈을 찡긋했다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "찡그림",
+      "윙크"
+    ]
+  },
+  {
+    "id": "onomatopoeia-123",
+    "rootExpression": "짱짱",
+    "derivedForms": [
+      "짱짱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "탄력"
+        ],
+        "coreMeaning": "단단하다",
+        "description": "줄이나 물건, 체력 등이 팽팽하고 단단하여 힘이 있는 모양",
+        "example": "새로 산 운동화 밑창이 짱짱해서 발이 편했다."
+      }
+    ],
+    "tags": [
+      "탄력",
+      "견고함",
+      "체력"
+    ]
+  },
+  {
+    "id": "onomatopoeia-133",
+    "rootExpression": "쫑긋",
+    "derivedForms": [
+      "쫑긋쫑긋",
+      "쫑긋세우다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "반응"
+        ],
+        "coreMeaning": "세우다",
+        "description": "소리에 관심을 기울이며 귀를 바짝 세우거나 주의를 집중하는 모양",
+        "example": "간식 봉지 소리에 강아지가 귀를 쫑긋 세웠다."
+      }
+    ],
+    "tags": [
+      "집중",
+      "귀기울임",
+      "동물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-144",
+    "rootExpression": "짤랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "열쇠고리가 짤랑 흔들렸다."
+      }
+    ],
+    "tags": [
+      "열쇠",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-145",
+    "rootExpression": "짤각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "철제 버클이 짤각 맞물렸다."
+      }
+    ],
+    "tags": [
+      "버클",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-146",
+    "rootExpression": "짤깍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "자물쇠가 짤깍 잠겼다."
+      }
+    ],
+    "tags": [
+      "자물쇠",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-147",
+    "rootExpression": "쨍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "금속 막대가 쨍 부딪혔다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-214",
+    "rootExpression": "쩍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "마른 흙바닥이 쩍 갈라졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-215",
+    "rootExpression": "쩌적",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "얼어붙은 연못 표면이 쩌적 갈라졌다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "연못",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-216",
+    "rootExpression": "쩌억",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "커다란 얼음 조각이 쩌억 갈라졌다."
+      }
+    ],
+    "tags": [
+      "얼음",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-217",
+    "rootExpression": "쩌저적",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "벽면의 금이 쩌저적 번졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-219",
+    "rootExpression": "짜악",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "손뼉을 짜악 쳤다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-220",
+    "rootExpression": "짝",
+    "derivedForms": [
+      "짝짝"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "두 사람이 손바닥을 짝 마주쳤다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-233",
+    "rootExpression": "쪼르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "주전자에서 물이 쪼르르 흘러나왔다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-272",
+    "rootExpression": "짹짹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "참새가 처마 밑에서 짹짹 울었다."
+      }
+    ],
+    "tags": [
+      "참새",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-280",
+    "rootExpression": "찌르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "풀숲의 귀뚜라미가 찌르르 울었다."
+      }
+    ],
+    "tags": [
+      "귀뚜라미",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-281",
+    "rootExpression": "찌르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "귀뚜라미가 돌담 아래에서 찌르륵 울었다."
+      }
+    ],
+    "tags": [
+      "귀뚜라미",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-336",
+    "rootExpression": "쯧",
+    "derivedForms": [
+      "쯧쯧"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "혀를 차다",
+        "description": "못마땅하거나 안타까워 혀를 한 번 차는 소리",
+        "example": "그녀가 쯧 혀를 찼다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "혀를 차다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-337",
+    "rootExpression": "쩝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "먹다",
+        "description": "음식이나 음료를 먹고 마실 때 나는 소리",
+        "example": "그가 입을 쩝 다시고 화면을 바라봤다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-338",
+    "rootExpression": "짭짭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "먹다",
+        "description": "음식이나 음료를 먹고 마실 때 나는 소리",
+        "example": "아이가 입맛을 짭짭 다셨다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-383",
+    "rootExpression": "쫙",
+    "derivedForms": [
+      "쫙쫙"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "그는 봉투를 쫙 찢었다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-430",
+    "rootExpression": "찡그리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "인물이 눈이 부셔 얼굴을 찡그렸다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-431",
+    "rootExpression": "찌푸리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "그는 쓴 약을 삼키고 얼굴을 찌푸렸다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-468",
+    "rootExpression": "쪼그리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "아이는 모래성을 보려고 쪼그려 앉았다."
+      }
+    ],
+    "tags": [
+      "모래",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-550",
+    "rootExpression": "쫄깃쫄깃",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "갓 찧은 떡이 쫄깃쫄깃했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-551",
+    "rootExpression": "쫀쫀",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "새 고무줄이 쫀쫀했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-613",
+    "rootExpression": "찔끔",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정을 느끼다",
+        "description": "놀라거나 긴장하거나 마음이 가라앉는 상태",
+        "example": "친구가 우는 얼굴을 보자 눈물이 찔끔 났다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "눈물",
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-619",
+    "rootExpression": "쩔쩔",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정을 느끼다",
+        "description": "놀라거나 긴장하거나 마음이 가라앉는 상태",
+        "example": "갑작스러운 질문에 아이가 쩔쩔 맸다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-631",
+    "rootExpression": "찌릿",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "저리다",
+        "description": "몸의 한 부분이 가늘게 저리고 아픈 느낌",
+        "example": "손끝이 찌릿 저렸다."
+      }
+    ],
+    "tags": [
+      "손끝",
+      "감각",
+      "저리다"
+    ]
+  }
+]

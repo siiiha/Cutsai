@@ -1,0 +1,248 @@
+[
+  {
+    "id": "onomatopoeia-085",
+    "rootExpression": "너울",
+    "derivedForms": [
+      "너울너울",
+      "너울거리다",
+      "너울대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "물결이나 춤사위, 옷자락 등이 크고 유연하게 넘실거리며 움직이는 모양",
+        "example": "긴 치맛자락이 바람에 너울너울 춤추듯 흔들렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "파도",
+      "유연함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-101",
+    "rootExpression": "느릿",
+    "derivedForms": [
+      "느릿느릿",
+      "느릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "급하지 않고 여유 있거나 힘없이 느리게 움직이는 모양",
+        "example": "일요일 아침 공기를 즐기며 느릿느릿 걸었다."
+      }
+    ],
+    "tags": [
+      "여유",
+      "느림",
+      "산책"
+    ]
+  },
+  {
+    "id": "onomatopoeia-260",
+    "rootExpression": "냐옹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "새끼 고양이가 상자 안에서 냐옹 울었다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-403",
+    "rootExpression": "냅다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "아이가 공을 보자 냅다 뛰었다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-459",
+    "rootExpression": "나동그라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "장난감 통이 발에 걸려 나동그라졌다."
+      }
+    ],
+    "tags": [
+      "장난감",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-462",
+    "rootExpression": "냉큼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "아이는 바닥의 동전을 냉큼 주웠다."
+      }
+    ],
+    "tags": [
+      "동전",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-463",
+    "rootExpression": "넙죽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "그는 미끄러지며 빈 매트에 넙죽 엎어졌다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-464",
+    "rootExpression": "납작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "고양이가 몸을 납작 낮췄다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-479",
+    "rootExpression": "나풀",
+    "derivedForms": [
+      "나풀나풀"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "종이 조각이 나풀 떠올랐다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-546",
+    "rootExpression": "눅눅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "문을 닫아 둔 방 안이 눅눅했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  }
+]

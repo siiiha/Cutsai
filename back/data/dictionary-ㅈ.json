@@ -1,0 +1,688 @@
+[
+  {
+    "id": "onomatopoeia-004",
+    "rootExpression": "주룩",
+    "derivedForms": [
+      "주룩주룩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "내리다",
+        "description": "빗줄기가 길게 이어지며 내리는 소리",
+        "example": "처마 밖으로 비가 주룩 내렸다."
+      }
+    ],
+    "tags": [
+      "날씨",
+      "내리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-005",
+    "rootExpression": "졸졸",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "흐르다",
+        "description": "가느다란 물줄기가 계속 흐르는 소리",
+        "example": "돌 사이로 시냇물이 졸졸 흘렀다."
+      }
+    ],
+    "tags": [
+      "시냇물",
+      "물",
+      "흐르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-051",
+    "rootExpression": "지글",
+    "derivedForms": [
+      "지글지글",
+      "지글거리다",
+      "지글대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "끓다",
+        "description": "기름이나 국물이 센 불에 타거나 끓으며 기포를 일으키는 소리·모양",
+        "example": "불판 위에서 삼겹살이 지글지글 익어갔다."
+      }
+    ],
+    "tags": [
+      "요리",
+      "구이",
+      "불"
+    ]
+  },
+  {
+    "id": "onomatopoeia-057",
+    "rootExpression": "재채기",
+    "derivedForms": [
+      "재채기하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "터지다",
+        "description": "코 점막이 자극을 받아 숨을 갑자기 세차게 내뿜으며 나는 소리",
+        "example": "먼지를 마시자마자 재채기가 연달아 나왔다."
+      }
+    ],
+    "tags": [
+      "알레르기",
+      "감기",
+      "신체반응"
+    ]
+  },
+  {
+    "id": "onomatopoeia-063",
+    "rootExpression": "중얼",
+    "derivedForms": [
+      "중얼중얼",
+      "중얼거리다",
+      "중얼대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "혼자서나 남이 잘 못 알아들을 정도로 작은 소리로 낮게 말하는 모양·소리",
+        "example": "할 일을 떠올리며 중얼중얼 메모를 적었다."
+      }
+    ],
+    "tags": [
+      "혼잣말",
+      "작은소리",
+      "생각"
+    ]
+  },
+  {
+    "id": "onomatopoeia-108",
+    "rootExpression": "주르륵",
+    "derivedForms": [
+      "주르륵흐르다",
+      "주르륵떨어지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "미끄러지다",
+        "description": "물건이나 액체 등이 줄을 이어 미끄러지듯 흘러내리는 모양",
+        "example": "어깨에 걸쳤던 가방 끈이 주르륵 흘러내렸다."
+      }
+    ],
+    "tags": [
+      "흘러내림",
+      "미끄러짐",
+      "일상"
+    ]
+  },
+  {
+    "id": "onomatopoeia-113",
+    "rootExpression": "자욱",
+    "derivedForms": [
+      "자욱하다",
+      "자욱해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "대기"
+        ],
+        "coreMeaning": "퍼지다",
+        "description": "안개나 연기, 먼지 등이 짙게 깔려 앞이 잘 보이지 않는 모양",
+        "example": "새벽 산길에 자욱하게 안개가 내려앉았다."
+      }
+    ],
+    "tags": [
+      "안개",
+      "연기",
+      "풍경"
+    ]
+  },
+  {
+    "id": "onomatopoeia-132",
+    "rootExpression": "조곤",
+    "derivedForms": [
+      "조곤조곤",
+      "조곤거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "차분하고 부드러운 목소리로 조리 있게 이야기하는 모양",
+        "example": "복잡한 설명을 조곤조곤 알기 쉽게 풀어냈다."
+      }
+    ],
+    "tags": [
+      "차분함",
+      "설명",
+      "말투"
+    ]
+  },
+  {
+    "id": "onomatopoeia-143",
+    "rootExpression": "쟁그랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "동전이 빈 통 안에서 쟁그랑 울렸다."
+      }
+    ],
+    "tags": [
+      "동전",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-153",
+    "rootExpression": "절그럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "허리춤의 사슬이 절그럭 흔들렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-169",
+    "rootExpression": "지잉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "전동 톱이 지잉 돌아갔다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-170",
+    "rootExpression": "지직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "라디오에 지직 잡음이 섞였다."
+      }
+    ],
+    "tags": [
+      "라디오",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-273",
+    "rootExpression": "지지배배",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "제비가 전깃줄 위에서 지지배배 울었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-326",
+    "rootExpression": "재잘재잘",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "사람의 목소리가 작은 소리로 새거나 크게 흘러나오는 소리",
+        "example": "아이들이 소풍 이야기를 재잘재잘 늘어놓았다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-327",
+    "rootExpression": "조잘조잘",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "사람의 목소리가 작은 소리로 새거나 크게 흘러나오는 소리",
+        "example": "아이는 돌아오는 길 내내 조잘조잘 말했다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-328",
+    "rootExpression": "종알종알",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "사람의 목소리가 작은 소리로 새거나 크게 흘러나오는 소리",
+        "example": "그녀는 막내가 종알종알 하는 이야기에 귀를 기울였다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-329",
+    "rootExpression": "지껄지껄",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "사람의 목소리가 작은 소리로 새거나 크게 흘러나오는 소리",
+        "example": "사람들이 선술집에서 지껄지껄 떠들었다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-354",
+    "rootExpression": "자글자글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "팬에 뜨거운 기름이 자글자글 끓었다."
+      }
+    ],
+    "tags": [
+      "기름",
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-389",
+    "rootExpression": "저벅저벅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "경비원이 저벅저벅 복도를 지나갔다."
+      }
+    ],
+    "tags": [
+      "경비원",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-391",
+    "rootExpression": "절뚝",
+    "derivedForms": [
+      "절뚝절뚝"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "그녀가 절뚝 발을 내디뎠다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-392",
+    "rootExpression": "종종",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "친구가 종종 걸음으로 버스를 따라갔다."
+      }
+    ],
+    "tags": [
+      "버스",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-404",
+    "rootExpression": "잽싸게",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "고양이가 참새를 보고 잽싸게 몸을 낮췄다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "참새",
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-406",
+    "rootExpression": "재깍재깍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "주문이 들어오자 직원들이 재깍재깍 음식을 내왔다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-544",
+    "rootExpression": "질척",
+    "derivedForms": [
+      "질척질척"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "비 온 뒤 골목 바닥이 질척했다."
+      }
+    ],
+    "tags": [
+      "골목",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-545",
+    "rootExpression": "질퍽질퍽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "장화에 질퍽질퍽한 흙이 달라붙었다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-606",
+    "rootExpression": "조마조마",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "불안하다",
+        "description": "나쁜 일이 생길까 봐 내내 마음을 놓지 못하는 모양",
+        "example": "답을 기다리며 마음이 조마조마했다."
+      }
+    ],
+    "tags": [
+      "다리",
+      "정서",
+      "불안하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-629",
+    "rootExpression": "질질",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "흐르다",
+        "description": "묽은 액체가 조금씩 새거나 흘러내리는 모양",
+        "example": "녹은 아이스크림이 손등에 질질 흘렀다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "흐르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-630",
+    "rootExpression": "주르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "흘러내리다",
+        "description": "액체가 길고 가느다란 줄을 이루며 흐르는 모양",
+        "example": "녹은 물감이 유리판 아래로 주르르 흘렀다."
+      }
+    ],
+    "tags": [
+      "유리",
+      "액체",
+      "흘러내리다"
+    ]
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "id": "onomatopoeia-012",
+    "rootExpression": "타닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "타다",
+        "description": "작은 불똥이 튀거나 장작이 타며 가볍게 터지는 소리",
+        "example": "장작에서 타닥 불똥이 튀었다."
+      }
+    ],
+    "tags": [
+      "장작",
+      "열",
+      "타다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-017",
+    "rootExpression": "투덜",
+    "derivedForms": [
+      "투덜거리다",
+      "투덜대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "불평하다",
+        "description": "마음에 들지 않는 일을 작은 소리로 불평하는 말소리",
+        "example": "그는 청소를 맡게 되자 투덜댔다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "불평하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-024",
+    "rootExpression": "터벅",
+    "derivedForms": [
+      "터벅터벅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "기운 없이 발걸음을 무겁게 옮기는 모양",
+        "example": "그는 가방을 끌며 터벅터벅 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-048",
+    "rootExpression": "탁탁",
+    "derivedForms": [
+      "탁탁거리다",
+      "탁탁대다",
+      "탁탁치다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "두드리다",
+        "description": "가볍고 단단한 물체가 잇따라 부딪치거나 두드릴 때 나는 소리",
+        "example": "손끝으로 책상을 탁탁 두드리며 생각했다."
+      }
+    ],
+    "tags": [
+      "두드림",
+      "손짓",
+      "가벼운소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-049",
+    "rootExpression": "톡톡",
+    "derivedForms": [
+      "톡톡거리다",
+      "톡톡튀다",
+      "톡톡치다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "튀다",
+        "description": "작고 가벼운 것이 튕기거나 가볍게 부딪치며 내는 작고 명랑한 소리",
+        "example": "탄산음료 거품이 입안에서 톡톡 튀었다."
+      }
+    ],
+    "tags": [
+      "탄산",
+      "가벼움",
+      "명랑함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-080",
+    "rootExpression": "탱글",
+    "derivedForms": [
+      "탱글탱글",
+      "탱글거리다",
+      "탱글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "탄력"
+        ],
+        "coreMeaning": "탄력있다",
+        "description": "수분과 탄력이 살아 있어 탱탱하고 통통하게 튀어 오를 듯한 모양",
+        "example": "면발이 탱글탱글하게 잘 삶아졌다."
+      }
+    ],
+    "tags": [
+      "탄력",
+      "면발",
+      "수분"
+    ]
+  },
+  {
+    "id": "onomatopoeia-174",
+    "rootExpression": "타다닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "그는 키보드를 타다닥 쳐서 답장을 보냈다."
+      }
+    ],
+    "tags": [
+      "키보드",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-186",
+    "rootExpression": "탁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "그는 책을 탁 덮었다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-188",
+    "rootExpression": "톡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "물방울이 유리창을 톡 두드렸다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "유리",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-189",
+    "rootExpression": "툭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "사과가 책상 아래로 툭 떨어졌다."
+      }
+    ],
+    "tags": [
+      "책상",
+      "사과",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-198",
+    "rootExpression": "탕",
+    "derivedForms": [
+      "탕탕"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "그는 방문을 탕 닫았다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-221",
+    "rootExpression": "텅",
+    "derivedForms": [
+      "텅텅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "빈 통 위로 벽돌이 텅 떨어졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-225",
+    "rootExpression": "퉁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "현을 튕기자 낮은 음이 퉁 울렸다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-231",
+    "rootExpression": "투둑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "굵은 빗방울이 지붕에 투둑 떨어지기 시작했다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "빗방울",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-232",
+    "rootExpression": "투두둑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "굵은 빗방울이 빗물받이에 투두둑 떨어졌다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "빗방울",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-237",
+    "rootExpression": "텀벙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "묵직한 돌이 연못에 텀벙 빠졌다."
+      }
+    ],
+    "tags": [
+      "연못",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-360",
+    "rootExpression": "타닥타닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "벽난로에서 장작이 타닥타닥 탔다."
+      }
+    ],
+    "tags": [
+      "장작",
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-388",
+    "rootExpression": "터덜터덜",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "아이가 어깨를 늘어뜨리고 터덜터덜 돌아왔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-390",
+    "rootExpression": "타박타박",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "소년이 타박타박 마을길을 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-460",
+    "rootExpression": "털썩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "지친 그녀는 의자에 털썩 주저앉았다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-461",
+    "rootExpression": "터억",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "그는 발을 책상 위에 터억 올렸다."
+      }
+    ],
+    "tags": [
+      "책상",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  }
+]

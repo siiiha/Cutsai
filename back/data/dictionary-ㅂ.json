@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "onomatopoeia-011",
+    "rootExpression": "부스럭",
+    "derivedForms": [
+      "부스럭거리다",
+      "부스럭대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "종이나 마른 잎이 뒤섞이거나 구겨지며 나는 소리",
+        "example": "봉지 안에서 부스럭 소리가 났다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-018",
+    "rootExpression": "바스락",
+    "derivedForms": [
+      "바스락거리다",
+      "바스락대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "마르고 얇은 것이 가볍게 스칠 때 나는 소리",
+        "example": "낙엽 한 장이 바스락 밟혔다."
+      }
+    ],
+    "tags": [
+      "낙엽",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-019",
+    "rootExpression": "보글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "끓다",
+        "description": "작은 거품이 올라와 터질 때 나는 소리",
+        "example": "끓기 시작한 국에서 보글 소리가 났다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "끓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-022",
+    "rootExpression": "반짝",
+    "derivedForms": [
+      "반짝이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "빛나다",
+        "description": "작은 빛이 순간적으로 드러나는 모양",
+        "example": "풀잎에 맺힌 이슬이 반짝 빛났다."
+      }
+    ],
+    "tags": [
+      "이슬",
+      "시각",
+      "빛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-031",
+    "rootExpression": "번쩍",
+    "derivedForms": [
+      "번쩍이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "빛나다",
+        "description": "강한 빛이 갑자기 드러났다 사라지는 모양",
+        "example": "흐린 하늘이 번쩍 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "빛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-038",
+    "rootExpression": "번들",
+    "derivedForms": [
+      "번들거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "윤이 나다",
+        "description": "기름기 따위로 겉면에 매끄러운 윤이 도는 모양",
+        "example": "조명 아래서 코끝이 번들거렸다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "윤이 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-045",
+    "rootExpression": "바삭",
+    "derivedForms": [
+      "바삭바삭",
+      "바삭거리다",
+      "바삭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "부서지다",
+        "description": "잘 마르거나 튀겨진 물건·음식을 씹거나 부술 때 가볍게 부서지는 소리",
+        "example": "갓 튀긴 감자튀김에서 바삭 소리가 났다."
+      }
+    ],
+    "tags": [
+      "바삭함",
+      "음식",
+      "건조"
+    ]
+  },
+  {
+    "id": "onomatopoeia-052",
+    "rootExpression": "부글",
+    "derivedForms": [
+      "부글부글",
+      "부글거리다",
+      "부글대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "끓다",
+        "description": "물이나 국물이 세게 끓어오르며 거품을 내뿜는 소리·모양",
+        "example": "찌개가 부글부글 끓어 넘치려 했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "치밀다",
+        "description": "화나 불만, 감정 등이 속에서 세게 끓어오르는 모양",
+        "example": "억울한 마음에 속이 부글부글 끓었다."
+      }
+    ],
+    "tags": [
+      "끓음",
+      "분노",
+      "감정"
+    ]
+  },
+  {
+    "id": "onomatopoeia-074",
+    "rootExpression": "보슬",
+    "derivedForms": [
+      "보슬보슬",
+      "보슬비"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "내리다",
+        "description": "가늘고 작은 빗방울이 소리 없이 조용히 내리는 모양",
+        "example": "봄비가 보슬보슬 내리며 거리를 적셨다."
+      }
+    ],
+    "tags": [
+      "봄비",
+      "날씨",
+      "잔잔함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-082",
+    "rootExpression": "반질",
+    "derivedForms": [
+      "반질반질",
+      "반질거리다",
+      "반질하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "매끄럽다",
+        "description": "오래 쓰거나 잘 닦여서 표면이 매끄럽고 기름지게 윤이 나는 모양",
+        "example": "손때가 묻은 나무 식탁이 반질반질하게 빛났다."
+      }
+    ],
+    "tags": [
+      "윤기",
+      "표면",
+      "매끄러움"
+    ]
+  },
+  {
+    "id": "onomatopoeia-084",
+    "rootExpression": "보들",
+    "derivedForms": [
+      "보들보들",
+      "보들거리다",
+      "보들하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "촉감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "털이나 천, 피부 등이 보드랍고 연하여 기분 좋게 닿는 모양",
+        "example": "새로 산 니트 스웨터가 보들보들했다."
+      }
+    ],
+    "tags": [
+      "니트",
+      "부드러움",
+      "촉감"
+    ]
+  },
+  {
+    "id": "onomatopoeia-093",
+    "rootExpression": "방긋",
+    "derivedForms": [
+      "방긋방긋",
+      "방긋웃다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "웃다",
+        "description": "꽃이 피듯 환하고 밝게 웃는 모양",
+        "example": "선물을 건네자 방긋 웃으며 고마워했다."
+      }
+    ],
+    "tags": [
+      "환한웃음",
+      "기쁨",
+      "표정"
+    ]
+  },
+  {
+    "id": "onomatopoeia-100",
+    "rootExpression": "부랴부랴",
+    "derivedForms": [
+      "부랴부랴하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "서두르다",
+        "description": "갑작스러운 일이나 시간 부족으로 매우 급하게 서두르는 모양",
+        "example": "회의 시작 알람을 듣고 부랴부랴 자리로 돌아갔다."
+      }
+    ],
+    "tags": [
+      "급박함",
+      "서두름",
+      "일상"
+    ]
+  },
+  {
+    "id": "onomatopoeia-104",
+    "rootExpression": "비틀",
+    "derivedForms": [
+      "비틀비틀",
+      "비틀거리다",
+      "비틀대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "기우뚱하다",
+        "description": "힘이 빠지거나 중심을 못 잡아 한쪽으로 기울며 걷는 모양",
+        "example": "오래 걸어서 다리가 풀렸는지 비틀거리며 앉았다."
+      }
+    ],
+    "tags": [
+      "비틀거림",
+      "피로",
+      "균형"
+    ]
+  },
+  {
+    "id": "onomatopoeia-105",
+    "rootExpression": "빙글",
+    "derivedForms": [
+      "빙글빙글",
+      "빙글거리다",
+      "빙글돌다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "제자리나 한 지점을 중심으로 둥글게 계속 도는 모양",
+        "example": "나뭇잎 한 장이 바람을 타고 빙글빙글 돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "움직임",
+      "바람"
+    ]
+  },
+  {
+    "id": "onomatopoeia-127",
+    "rootExpression": "부르르",
+    "derivedForms": [
+      "부르르떨다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "떨다",
+        "description": "추위나 소름, 긴장 때문에 온몸을 짧고 세게 떠는 모양",
+        "example": "찬물을 뒤집어쓴 듯 몸을 부르르 떨었다."
+      }
+    ],
+    "tags": [
+      "떨림",
+      "추위",
+      "소름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-128",
+    "rootExpression": "벌떡",
+    "derivedForms": [
+      "벌떡일어나다",
+      "벌떡앉다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "일어나다",
+        "description": "누워 있거나 앉아 있다가 갑자기 힘차게 몸을 일으키는 모양",
+        "example": "알람 소리를 듣자마자 침대에서 벌떡 일어났다."
+      }
+    ],
+    "tags": [
+      "기상",
+      "순발력",
+      "자세"
+    ]
+  },
+  {
+    "id": "onomatopoeia-163",
+    "rootExpression": "부르릉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "오토바이가 부르릉 시동을 걸었다."
+      }
+    ],
+    "tags": [
+      "오토바이",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-164",
+    "rootExpression": "부릉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "자동차가 부릉 출발했다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-165",
+    "rootExpression": "부웅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "스쿠터가 부웅 골목을 빠져나갔다."
+      }
+    ],
+    "tags": [
+      "골목",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-275",
+    "rootExpression": "부엉부엉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "숲 안쪽에서 부엉이가 부엉부엉 울었다."
+      }
+    ],
+    "tags": [
+      "부엉이",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-346",
+    "rootExpression": "바사삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "먹다",
+        "description": "음식이나 음료를 먹고 마실 때 나는 소리",
+        "example": "얇은 튀김옷이 바사삭 부서졌다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-362",
+    "rootExpression": "보글보글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "국물이 보글보글 끓었다."
+      }
+    ],
+    "tags": [
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-363",
+    "rootExpression": "벅벅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "그녀가 바닥을 벅벅 문질렀다."
+      }
+    ],
+    "tags": [
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-381",
+    "rootExpression": "북북",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "걸레로 굳은 얼룩을 북북 문질렀다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-382",
+    "rootExpression": "박박",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "그녀가 냄비 바닥을 박박 문질렀다."
+      }
+    ],
+    "tags": [
+      "냄비",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-393",
+    "rootExpression": "비척비척",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "그는 무거운 짐을 들고 비척비척 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-394",
+    "rootExpression": "비칠비칠",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "그는 기운이 빠져 비칠비칠 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-414",
+    "rootExpression": "방실",
+    "derivedForms": [
+      "방실방실"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "아이가 장난감을 보자 방실 웃었다."
+      }
+    ],
+    "tags": [
+      "장난감",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-415",
+    "rootExpression": "벙긋",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "아기가 엄마 얼굴을 보고 벙긋 웃었다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-416",
+    "rootExpression": "벙글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "할머니가 손자의 인사에 벙글 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-419",
+    "rootExpression": "빙긋",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "그녀는 사과를 받고 빙긋 웃었다."
+      }
+    ],
+    "tags": [
+      "사과",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-420",
+    "rootExpression": "빙그레",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "할아버지가 손자를 보며 빙그레 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-421",
+    "rootExpression": "배시시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "잠에서 깬 아기가 배시시 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-422",
+    "rootExpression": "베시시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "선물을 받은 아이가 베시시 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-455",
+    "rootExpression": "부릅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "그는 깜짝 놀라 눈을 부릅 떴다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-456",
+    "rootExpression": "부리부리",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "그가 부리부리 빛나는 눈으로 앞을 응시했다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-457",
+    "rootExpression": "벌러덩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "아이가 소파에 벌러덩 누웠다."
+      }
+    ],
+    "tags": [
+      "소파",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-458",
+    "rootExpression": "발라당",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "강아지가 배를 내보이며 발라당 누웠다."
+      }
+    ],
+    "tags": [
+      "강아지",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-495",
+    "rootExpression": "벌컥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "그녀가 문을 벌컥 열었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-503",
+    "rootExpression": "버둥버둥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "강아지가 물 밖으로 나오려고 버둥버둥 몸을 움직였다."
+      }
+    ],
+    "tags": [
+      "강아지",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-506",
+    "rootExpression": "부들부들",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "그는 분을 참느라 손을 부들부들 떨었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-507",
+    "rootExpression": "바들바들",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "아이는 겁이 나 다리를 바들바들 떨었다."
+      }
+    ],
+    "tags": [
+      "다리",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-510",
+    "rootExpression": "벌벌",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "아이는 몹시 무서워 벌벌 떨었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-517",
+    "rootExpression": "뱅글",
+    "derivedForms": [
+      "뱅글뱅글"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "소년이 의자에 앉아 뱅글 돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-518",
+    "rootExpression": "빙빙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "선풍기 날개가 빙빙 돌았다."
+      }
+    ],
+    "tags": [
+      "선풍기",
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-540",
+    "rootExpression": "반들반들",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "손때가 묻은 난간이 반들반들했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-541",
+    "rootExpression": "번지르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "기름을 바른 종이 표면이 번지르르했다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "기름",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-553",
+    "rootExpression": "부슬부슬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "손으로 비비자 마른 흙이 부슬부슬 흩어졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-570",
+    "rootExpression": "번쩍번쩍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "회전목마에 달린 전등이 번쩍번쩍 빛났다."
+      }
+    ],
+    "tags": [
+      "전등",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-571",
+    "rootExpression": "번뜩",
+    "derivedForms": [
+      "번뜩번뜩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "어둠 속에서 금속이 번뜩 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-572",
+    "rootExpression": "번득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "문틈 사이의 금속 모서리가 번득 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-574",
+    "rootExpression": "반짝반짝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "크리스마스트리의 전구가 반짝반짝 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-575",
+    "rootExpression": "번드르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "example": "새로 칠한 광택제가 번드르르 빛났다."
+      }
+    ],
+    "tags": [
+      "광택",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-594",
+    "rootExpression": "볼록",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "두꺼운 주머니가 볼록하게 튀어나왔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-595",
+    "rootExpression": "불룩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "배낭 한쪽이 불룩 솟았다."
+      }
+    ],
+    "tags": [
+      "배낭",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-638",
+    "rootExpression": "복슬복슬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "촉감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "솜털이나 짧은 털이 아주 가볍고 부드러운 모양",
+        "example": "담요 아래로 강아지의 복슬복슬한 발이 나왔다."
+      }
+    ],
+    "tags": [
+      "강아지",
+      "담요",
+      "촉감",
+      "부드럽다"
+    ]
+  }
+]

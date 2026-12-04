@@ -1,0 +1,765 @@
+[
+  {
+    "id": "onomatopoeia-014",
+    "rootExpression": "찰칵",
+    "derivedForms": [
+      "찰칵찰칵"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "셔터나 잠금장치 따위가 맞물릴 때 나는 가벼운 소리",
+        "example": "카메라 셔터가 찰칵 울렸다."
+      }
+    ],
+    "tags": [
+      "셔터",
+      "카메라",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-029",
+    "rootExpression": "출렁",
+    "derivedForms": [
+      "출렁이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "담긴 물이 한쪽에서 다른 쪽으로 크게 쏠리는 모양",
+        "example": "배가 기울자 통 안의 물이 출렁 움직였다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-041",
+    "rootExpression": "철썩",
+    "derivedForms": [
+      "철썩철썩",
+      "철썩거리다",
+      "철썩대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물결이나 걸쭉한 액체 등이 넓은 면에 세게 부딪치며 내는 소리",
+        "example": "파도가 방파제에 철썩 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "파도",
+      "물소리",
+      "충격"
+    ]
+  },
+  {
+    "id": "onomatopoeia-050",
+    "rootExpression": "치이익",
+    "derivedForms": [
+      "치이익거리다",
+      "치이익대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "지글거리다",
+        "description": "뜨거운 철판이나 기름에 물기나 재료가 닿을 때 내는 날카로운 소리",
+        "example": "달궈진 팬에 고기를 올리자 치이익 소리가 났다."
+      }
+    ],
+    "tags": [
+      "요리",
+      "열기",
+      "철판"
+    ]
+  },
+  {
+    "id": "onomatopoeia-075",
+    "rootExpression": "추적",
+    "derivedForms": [
+      "추적추적",
+      "추적거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "내리다",
+        "description": "비가 오랫동안 축축하고 음산하게 그치지 않고 내리는 모양",
+        "example": "하루 종일 추적추적 비가 내려 기분이 가라앉았다."
+      }
+    ],
+    "tags": [
+      "장마",
+      "비",
+      "축축함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-077",
+    "rootExpression": "축축",
+    "derivedForms": [
+      "축축하다",
+      "축축해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "촉감"
+        ],
+        "coreMeaning": "젖다",
+        "description": "물기나 습기가 배어들어 눅눅하고 축축한 모양",
+        "example": "장마철이라 방 안 공기가 축축했다."
+      }
+    ],
+    "tags": [
+      "습기",
+      "장마",
+      "눅눅함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-102",
+    "rootExpression": "총총",
+    "derivedForms": [
+      "총총걸음",
+      "총총히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "바쁘거나 가볍게 종종걸음으로 빠르게 걷는 모양",
+        "example": "비가 오기 전에 집에 가려고 발걸음을 총총 옮겼다."
+      }
+    ],
+    "tags": [
+      "종종걸음",
+      "걸음",
+      "빠름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-111",
+    "rootExpression": "찰랑",
+    "derivedForms": [
+      "찰랑찰랑",
+      "찰랑거리다",
+      "찰랑대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "출렁이다",
+        "description": "물이 잔잔하게 흔들리며 맑고 가볍게 부딪치는 소리·모양",
+        "example": "잔잔한 호숫가 물결이 찰랑찰랑 일렁였다."
+      }
+    ],
+    "tags": [
+      "물결",
+      "호수",
+      "잔잔함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-112",
+    "rootExpression": "출렁출렁",
+    "derivedForms": [
+      "출렁거리다",
+      "출렁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "일렁이다",
+        "description": "물이나 액체가 크게 넘실거리며 흔들리는 모양",
+        "example": "양동이에 담긴 물이 출렁출렁 넘칠 듯했다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "흔들림",
+      "물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-141",
+    "rootExpression": "챙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "두 검이 챙 맞부딪쳤다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-142",
+    "rootExpression": "챙그랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "은쟁반이 챙그랑 바닥에 떨어졌다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-150",
+    "rootExpression": "철그럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "발목의 쇠사슬이 철그럭 끌렸다."
+      }
+    ],
+    "tags": [
+      "쇠사슬",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-151",
+    "rootExpression": "철컹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "철문이 철컹 닫혔다."
+      }
+    ],
+    "tags": [
+      "철문",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-152",
+    "rootExpression": "철컥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "안전고리가 철컥 걸렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-171",
+    "rootExpression": "치직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "무전기에서 치직 잡음이 났다."
+      }
+    ],
+    "tags": [
+      "무전기",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-177",
+    "rootExpression": "찰캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "가방의 쇠로 된 잠금장치가 찰캉 채워졌다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-236",
+    "rootExpression": "첨벙",
+    "derivedForms": [
+      "첨벙첨벙"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "장화가 웅덩이에 첨벙 들어갔다."
+      }
+    ],
+    "tags": [
+      "웅덩이",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-239",
+    "rootExpression": "참방",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "새가 물에 발을 담그자 참방 소리가 났다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-240",
+    "rootExpression": "찰박",
+    "derivedForms": [
+      "찰박찰박"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "물이 배 옆에 찰박 부딪혔다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-241",
+    "rootExpression": "촤르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "샤워기에서 물이 촤르르 퍼졌다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-242",
+    "rootExpression": "처얼썩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "큰 파도가 방파제에 처얼썩 부딪혔다."
+      }
+    ],
+    "tags": [
+      "파도",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-355",
+    "rootExpression": "치익",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "팬에 물을 붓자 치익 소리가 났다."
+      }
+    ],
+    "tags": [
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-356",
+    "rootExpression": "칙",
+    "derivedForms": [
+      "칙칙"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "뜨거운 다리미에서 증기가 칙 나왔다."
+      }
+    ],
+    "tags": [
+      "다리",
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-407",
+    "rootExpression": "차근차근",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "선배가 풀이 과정을 차근차근 설명했다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-408",
+    "rootExpression": "착착",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "그녀는 목록대로 짐을 착착 챙겼다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-446",
+    "rootExpression": "초롱초롱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "발표 차례를 기다리는 아이의 눈이 초롱초롱 빛났다."
+      }
+    ],
+    "tags": [
+      "다리",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-472",
+    "rootExpression": "척",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "친구가 의자 위에 발을 척 올렸다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-547",
+    "rootExpression": "촉촉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "비를 맞은 잎이 촉촉했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-596",
+    "rootExpression": "차곡차곡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "그녀는 편지를 상자에 차곡차곡 쌓았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-600",
+    "rootExpression": "촘촘",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "그녀가 천을 촘촘하게 꿰맸다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-611",
+    "rootExpression": "철렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "놀라다",
+        "description": "갑자기 놀라 마음이 아래로 무겁게 내려앉는 느낌",
+        "example": "발밑이 꺼지는 줄 알고 가슴이 철렁 내려앉았다."
+      }
+    ],
+    "tags": [
+      "가슴",
+      "정서",
+      "놀라다"
+    ]
+  }
+]

@@ -12,7 +12,7 @@ public class DictionaryResourceConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         String directory = Path.of("data").toAbsolutePath().normalize().toUri().toString();
-        registry.addResourceHandler("/dictionary.json")
+        registry.addResourceHandler("/dictionary.json", "/dictionary-*.json")
                 .addResourceLocations(directory)
                 .setCacheControl(CacheControl.noCache());
     }

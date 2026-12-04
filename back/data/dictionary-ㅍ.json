@@ -1,0 +1,795 @@
+[
+  {
+    "id": "onomatopoeia-081",
+    "rootExpression": "푸석",
+    "derivedForms": [
+      "푸석푸석",
+      "푸석거리다",
+      "푸석하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "거칠다",
+        "description": "수분이나 윤기가 빠져 들뜨고 거칠거나 바스러지는 모양",
+        "example": "잠을 설쳤더니 피부와 머릿결이 푸석해졌다."
+      }
+    ],
+    "tags": [
+      "건조",
+      "피로",
+      "질감"
+    ]
+  },
+  {
+    "id": "onomatopoeia-086",
+    "rootExpression": "펄럭",
+    "derivedForms": [
+      "펄럭펄럭",
+      "펄럭거리다",
+      "펄럭이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "깃발이나 얇은 천, 종이 등이 바람에 세차게 나부끼며 흔들리는 모양",
+        "example": "옥상 위 깃발이 바람에 펄럭펄럭 나부꼈다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "깃발",
+      "나부낌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-110",
+    "rootExpression": "퐁당",
+    "derivedForms": [
+      "퐁당퐁당",
+      "퐁당빠지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "빠지다",
+        "description": "물건이나 사람이 물속으로 가볍게 떨어지며 내는 소리",
+        "example": "호수에 돌멩이를 던지자 퐁당 소리가 났다."
+      }
+    ],
+    "tags": [
+      "물소리",
+      "입수",
+      "가벼움"
+    ]
+  },
+  {
+    "id": "onomatopoeia-129",
+    "rootExpression": "풀썩",
+    "derivedForms": [
+      "풀썩주저앉다",
+      "풀썩쓰러지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "주저앉다",
+        "description": "힘이 빠져 맥없이 바닥이나 의자 위로 주저앉는 모양",
+        "example": "집에 도착하자마자 현관 앞에 풀썩 주저앉았다."
+      }
+    ],
+    "tags": [
+      "탈진",
+      "피로",
+      "주저앉음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-182",
+    "rootExpression": "푸슉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "공기 펌프에서 바람이 푸슉 빠졌다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-200",
+    "rootExpression": "퍽",
+    "derivedForms": [
+      "퍽퍽"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "공이 담벼락에 퍽 부딪혔다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-201",
+    "rootExpression": "펑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "풍선이 머리 위에서 펑 터졌다."
+      }
+    ],
+    "tags": [
+      "풍선",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-204",
+    "rootExpression": "팡",
+    "derivedForms": [
+      "팡팡"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "파티 폭죽이 팡 터졌다."
+      }
+    ],
+    "tags": [
+      "폭죽",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-205",
+    "rootExpression": "퐁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "병마개가 퐁 빠졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-218",
+    "rootExpression": "퍼억",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "커다란 공이 매트에 퍼억 부딪혔다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-238",
+    "rootExpression": "풍덩",
+    "derivedForms": [
+      "풍덩풍덩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "개가 강물에 풍덩 뛰어들었다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-299",
+    "rootExpression": "풉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "웃다",
+        "description": "사람이 웃으며 내는 소리",
+        "example": "친구가 농담을 듣자 풉 웃음을 터뜨렸다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "웃다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-310",
+    "rootExpression": "푸우",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨 쉬다",
+        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
+        "example": "그가 볼에 찬 공기를 푸우 내뿜었다."
+      }
+    ],
+    "tags": [
+      "호흡",
+      "숨 쉬다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-357",
+    "rootExpression": "파직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "장작이 파직 타며 불똥이 튀었다."
+      }
+    ],
+    "tags": [
+      "장작",
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-358",
+    "rootExpression": "파지직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "불 속의 나뭇가지가 파지직 탔다."
+      }
+    ],
+    "tags": [
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-361",
+    "rootExpression": "팔팔",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "열"
+        ],
+        "coreMeaning": "가열되다",
+        "description": "열을 받아 타거나 익을 때 나는 소리",
+        "example": "냄비의 물이 팔팔 끓었다."
+      }
+    ],
+    "tags": [
+      "냄비",
+      "열",
+      "가열되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-473",
+    "rootExpression": "푹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "그는 베개에 얼굴을 푹 묻었다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-480",
+    "rootExpression": "팔랑",
+    "derivedForms": [
+      "팔랑팔랑"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "책장이 바람에 팔랑 넘어갔다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-481",
+    "rootExpression": "파닥",
+    "derivedForms": [
+      "파닥파닥"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "새가 날개를 파닥 쳤다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-482",
+    "rootExpression": "푸드덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "닭이 놀라 날개를 푸드덕 움직였다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-483",
+    "rootExpression": "퍼덕퍼덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "오리가 물 위에서 날개를 퍼덕퍼덕 쳤다."
+      }
+    ],
+    "tags": [
+      "오리",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-484",
+    "rootExpression": "펄떡",
+    "derivedForms": [
+      "펄떡펄떡"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "물고기가 그물 위에서 펄떡 뛰었다."
+      }
+    ],
+    "tags": [
+      "물고기",
+      "그물",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-485",
+    "rootExpression": "팔딱",
+    "derivedForms": [
+      "팔딱팔딱"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "작은 물고기가 팔딱 튀어 올랐다."
+      }
+    ],
+    "tags": [
+      "물고기",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-488",
+    "rootExpression": "폴짝",
+    "derivedForms": [
+      "폴짝폴짝"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "고양이가 담장 위로 폴짝 뛰었다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "담장",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-504",
+    "rootExpression": "파르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "떨다",
+        "description": "입술이나 눈꺼풀처럼 작은 부분이 빠르고 가늘게 떨리는 모양",
+        "example": "추위에 그녀의 입술이 파르르 떨렸다."
+      }
+    ],
+    "tags": [
+      "입술",
+      "떨림",
+      "떨다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-505",
+    "rootExpression": "포르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "날아오르다",
+        "description": "작은 새 따위가 매우 가볍게 날아오르는 모양",
+        "example": "참새가 가지 끝에서 포르르 날아올랐다."
+      }
+    ],
+    "tags": [
+      "참새",
+      "이동",
+      "날아오르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-519",
+    "rootExpression": "핑",
+    "derivedForms": [
+      "핑핑"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "팽이가 핑 돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-528",
+    "rootExpression": "폭신",
+    "derivedForms": [
+      "폭신폭신"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "그녀가 폭신한 쿠션에 앉았다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-529",
+    "rootExpression": "푹신",
+    "derivedForms": [
+      "푹신푹신"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "고양이가 푹신한 매트 위에 몸을 눕혔다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-530",
+    "rootExpression": "포근",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "햇볕에 말린 이불이 포근했다."
+      }
+    ],
+    "tags": [
+      "이불",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-554",
+    "rootExpression": "푸슬푸슬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "구운 고구마 속이 푸슬푸슬 부서졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-555",
+    "rootExpression": "포슬포슬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "삶은 감자가 포슬포슬 부서졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  }
+]

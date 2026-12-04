@@ -1,0 +1,554 @@
+[
+  {
+    "id": "onomatopoeia-028",
+    "rootExpression": "말랑",
+    "derivedForms": [
+      "말랑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "촉감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "힘을 조금만 주어도 쉽게 눌릴 만큼 부드러운 모양",
+        "example": "갓 구운 빵은 속까지 말랑했다."
+      }
+    ],
+    "tags": [
+      "촉감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-037",
+    "rootExpression": "몽글",
+    "derivedForms": [
+      "몽글몽글"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "뭉치다",
+        "description": "부드럽고 작은 덩이가 둥글게 맺히는 모양",
+        "example": "우유를 젓자 부드러운 덩이가 몽글 생겼다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "뭉치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-097",
+    "rootExpression": "머뭇",
+    "derivedForms": [
+      "머뭇머뭇",
+      "머뭇거리다",
+      "머뭇대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "태도"
+        ],
+        "coreMeaning": "망설이다",
+        "description": "결정을 내리지 못하거나 말을 꺼내지 못하고 망설이는 모양",
+        "example": "질문할 타이밍을 재다 머뭇거리기만 했다."
+      }
+    ],
+    "tags": [
+      "망설임",
+      "주저",
+      "심리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-115",
+    "rootExpression": "몽롱",
+    "derivedForms": [
+      "몽롱하다",
+      "몽롱해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "의식"
+        ],
+        "coreMeaning": "흐릿하다",
+        "description": "졸리거나 잠에서 깨어날 때처럼 의식이나 시야가 흐릿하고 나른한 모양",
+        "example": "알람 소리에 몽롱한 정신으로 눈을 떴다."
+      }
+    ],
+    "tags": [
+      "잠결",
+      "나른함",
+      "의식"
+    ]
+  },
+  {
+    "id": "onomatopoeia-252",
+    "rootExpression": "멍멍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "마당의 개가 멍멍 짖었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-265",
+    "rootExpression": "메에",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "염소가 울타리 곁에서 메에 울었다."
+      }
+    ],
+    "tags": [
+      "염소",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-279",
+    "rootExpression": "맴맴",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "동물이 내는 울음소리",
+        "example": "매미가 한낮에 맴맴 울었다."
+      }
+    ],
+    "tags": [
+      "매미",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-445",
+    "rootExpression": "말똥말똥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "아이의 눈이 늦은 시간에도 말똥말똥 빛났다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-451",
+    "rootExpression": "물끄러미",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "그녀는 닫힌 문을 물끄러미 보았다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-452",
+    "rootExpression": "멀거니",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "아이는 떠나는 버스를 멀거니 바라봤다."
+      }
+    ],
+    "tags": [
+      "버스",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-453",
+    "rootExpression": "멀뚱멀뚱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "example": "둘은 할 말을 잃고 서로를 멀뚱멀뚱 바라봤다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-525",
+    "rootExpression": "몰캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "젤리를 누르자 몰캉 들어갔다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-526",
+    "rootExpression": "물컹",
+    "derivedForms": [
+      "물컹물컹"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "잘 익은 복숭아가 손 안에서 물컹 눌렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-527",
+    "rootExpression": "물렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "따뜻한 떡이 손에 물렁하게 잡혔다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-537",
+    "rootExpression": "미끈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "젖은 돌이 미끈했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-538",
+    "rootExpression": "미끌미끌",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "비누를 쥐니 손이 미끌미끌했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-539",
+    "rootExpression": "미끈덩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "물 묻은 생선이 손에서 미끈덩 빠졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-542",
+    "rootExpression": "매끈매끈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "example": "잘 다듬은 돌 표면이 매끈매끈했다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-581",
+    "rootExpression": "뭉실뭉실",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "구름이 뭉실뭉실 피어올랐다."
+      }
+    ],
+    "tags": [
+      "구름",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-582",
+    "rootExpression": "몽실몽실",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "어린 양의 털이 몽실몽실했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-583",
+    "rootExpression": "뭉게뭉게",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "산등성이에 구름이 뭉게뭉게 피어올랐다."
+      }
+    ],
+    "tags": [
+      "구름",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-584",
+    "rootExpression": "뭉텅",
+    "derivedForms": [
+      "뭉텅뭉텅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "실뭉치가 뭉텅 잘려 나갔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-585",
+    "rootExpression": "뭉뚝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "낡은 연필 끝이 뭉뚝했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  }
+]

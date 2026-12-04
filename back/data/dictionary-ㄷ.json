@@ -1,0 +1,957 @@
+[
+  {
+    "id": "onomatopoeia-003",
+    "rootExpression": "두근",
+    "derivedForms": [
+      "두근거리다",
+      "두근대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "뛰다",
+        "description": "긴장하거나 설레어 심장이 힘차게 뛰는 느낌",
+        "example": "이름이 불리자 가슴이 두근 뛰었다."
+      }
+    ],
+    "tags": [
+      "가슴",
+      "현상",
+      "뛰다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-040",
+    "rootExpression": "댕그랑",
+    "derivedForms": [
+      "댕그랑댕그랑",
+      "댕그랑거리다",
+      "댕그랑대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "울리다",
+        "description": "작은 종이나 방울, 동전 등이 부딪치며 맑고 경쾌하게 울리는 소리",
+        "example": "카페 문이 열리자 머리 위 종이 댕그랑 울렸다."
+      }
+    ],
+    "tags": [
+      "종소리",
+      "방울",
+      "경쾌함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-089",
+    "rootExpression": "두리번",
+    "derivedForms": [
+      "두리번두리번",
+      "두리번거리다",
+      "두리번대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "둘러보다",
+        "description": "무언가를 찾거나 주변 상황을 살피려고 고개를 좌우로 자꾸 돌리는 모양",
+        "example": "역 출구 앞에서 친구를 찾으며 두리번거렸다."
+      }
+    ],
+    "tags": [
+      "주변살피기",
+      "찾기",
+      "시선"
+    ]
+  },
+  {
+    "id": "onomatopoeia-106",
+    "rootExpression": "데굴",
+    "derivedForms": [
+      "데굴데굴",
+      "데굴거리다",
+      "데굴구르다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "구르다",
+        "description": "둥글거나 작은 물건·사람이 바닥을 따라 자꾸 구르는 모양",
+        "example": "탁구공이 바닥에 떨어지자 데굴데굴 굴러갔다."
+      }
+    ],
+    "tags": [
+      "구름",
+      "공",
+      "움직임"
+    ]
+  },
+  {
+    "id": "onomatopoeia-130",
+    "rootExpression": "도란",
+    "derivedForms": [
+      "도란도란",
+      "도란거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "관계상태",
+          "대화"
+        ],
+        "coreMeaning": "이야기하다",
+        "description": "정답고 화기애애한 분위기 속에서 나직하게 이야기를 나누는 모양",
+        "example": "카페 창가에 앉아 도란도란 근황을 나눴다."
+      }
+    ],
+    "tags": [
+      "대화",
+      "정겨움",
+      "분위기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-149",
+    "rootExpression": "달그락",
+    "derivedForms": [
+      "달그락달그락"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "서랍 속 숟가락이 달그락 움직였다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-154",
+    "rootExpression": "덜그럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "금속류가 닿거나 울릴 때 나는 소리",
+        "example": "수레에 실린 냄비가 덜그럭 울렸다."
+      }
+    ],
+    "tags": [
+      "냄비",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-161",
+    "rootExpression": "드르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "프린터가 드르륵 종이를 뱉었다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "프린터",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-162",
+    "rootExpression": "드르렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "오래된 엔진이 드르렁 시동을 걸었다."
+      }
+    ],
+    "tags": [
+      "엔진",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-178",
+    "rootExpression": "드륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "카메라의 필름이 드륵 감겼다."
+      }
+    ],
+    "tags": [
+      "카메라",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-179",
+    "rootExpression": "덜컥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "낡은 승강기가 덜컥 멈췄다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-180",
+    "rootExpression": "드드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "기계나 도구가 작동하면서 나는 소리",
+        "example": "전동 셔터가 드드득 올라갔다."
+      }
+    ],
+    "tags": [
+      "셔터",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-222",
+    "rootExpression": "덩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "북을 덩한 번 쳤다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-223",
+    "rootExpression": "둥",
+    "derivedForms": [
+      "둥둥"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "무대 뒤에서 북이 둥 울렸다."
+      }
+    ],
+    "tags": [
+      "무대",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-224",
+    "rootExpression": "두둥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "무대가 어두워지자 북소리가 두둥 울렸다."
+      }
+    ],
+    "tags": [
+      "무대",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-227",
+    "rootExpression": "딩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "피아노 건반을 누르자 딩 소리가 났다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-228",
+    "rootExpression": "딩동",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부딪치다",
+        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "example": "현관 초인종이 딩동 울렸다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "초인종",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-375",
+    "rootExpression": "드득",
+    "derivedForms": [
+      "드득드득"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "무거운 의자 다리가 바닥에 드득 긁혔다."
+      }
+    ],
+    "tags": [
+      "다리",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-376",
+    "rootExpression": "득득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "그는 철판을 솔로 득득 문질렀다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-386",
+    "rootExpression": "뒤뚱",
+    "derivedForms": [
+      "뒤뚱뒤뚱"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "걸음의 속도나 힘, 자세가 드러나는 모양",
+        "example": "아기 오리가 뒤뚱한 걸음 옮겼다."
+      }
+    ],
+    "tags": [
+      "오리",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-413",
+    "rootExpression": "더듬더듬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "그녀가 어두운 방에서 더듬더듬 스위치를 찾았다."
+      }
+    ],
+    "tags": [
+      "스위치",
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-496",
+    "rootExpression": "덥석",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "아이가 내민 손을 덥석 잡았다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-497",
+    "rootExpression": "덜렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "가방에 매단 열쇠가 덜렁 매달렸다."
+      }
+    ],
+    "tags": [
+      "열쇠",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-498",
+    "rootExpression": "대롱대롱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "처마 끝에 고드름이 대롱대롱 매달렸다."
+      }
+    ],
+    "tags": [
+      "고드름",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-499",
+    "rootExpression": "달랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "가방에 방울 하나가 달랑 매달려 있었다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-508",
+    "rootExpression": "덜덜",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "추워진 그는 이를 덜덜 떨었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-511",
+    "rootExpression": "달달",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "몸이나 물체가 흔들리거나 순간적으로 움직이는 모양",
+        "example": "그녀는 체온이 떨어져 턱을 달달 떨었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-521",
+    "rootExpression": "돌돌",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "그녀가 종이를 돌돌 말았다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-522",
+    "rootExpression": "대굴",
+    "derivedForms": [
+      "대굴대굴"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "주먹만 한 공이 대굴 굴렀다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-523",
+    "rootExpression": "도르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "구슬이 기울어진 책상 위를 도르르 굴렀다."
+      }
+    ],
+    "tags": [
+      "책상",
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-524",
+    "rootExpression": "도르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "돌다",
+        "description": "몸이나 물체가 둥글게 도는 모양",
+        "example": "연필이 책상 아래로 도르륵 굴러 떨어졌다."
+      }
+    ],
+    "tags": [
+      "책상",
+      "회전",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-579",
+    "rootExpression": "동글동글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "그녀가 반죽을 동글동글 빚었다."
+      }
+    ],
+    "tags": [
+      "반죽",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-580",
+    "rootExpression": "둥글둥글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "조약돌 끝이 둥글둥글했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-587",
+    "rootExpression": "들쭉날쭉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "제멋대로 쌓은 상자 윗부분이 들쭉날쭉했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-602",
+    "rootExpression": "다닥다닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "벽에 안내문이 다닥다닥 붙어 있었다."
+      }
+    ],
+    "tags": [
+      "안내문",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-603",
+    "rootExpression": "덕지덕지",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "캐리어에 스티커가 덕지덕지 붙어 있었다."
+      }
+    ],
+    "tags": [
+      "스티커",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-604",
+    "rootExpression": "듬성듬성",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모양을 이루다",
+        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "example": "마당에 풀이 듬성듬성 자랐다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-608",
+    "rootExpression": "두근두근",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정을 느끼다",
+        "description": "놀라거나 긴장하거나 마음이 가라앉는 상태",
+        "example": "무대 뒤에서 심장이 두근두근 뛰었다."
+      }
+    ],
+    "tags": [
+      "심장",
+      "무대",
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-612",
+    "rootExpression": "덜컹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정을 느끼다",
+        "description": "놀라거나 긴장하거나 마음이 가라앉는 상태",
+        "example": "문자를 읽는 순간 가슴이 덜컹 내려앉았다."
+      }
+    ],
+    "tags": [
+      "가슴",
+      "정서",
+      "감정을 느끼다"
+    ]
+  }
+]

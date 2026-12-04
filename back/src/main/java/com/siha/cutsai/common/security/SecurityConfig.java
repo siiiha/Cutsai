@@ -42,7 +42,7 @@ public class SecurityConfig {
                         // AI작성: 초대 미리보기만 공개하며 참여 요청과 작업방 API는 인증을 요구한다.
                         .requestMatchers(HttpMethod.GET, "/api/team-invitations/*").permitAll()
                         // AI작성: 사전 JSON은 비회원 화면이 읽는 공개 정적 파일이다.
-                        .requestMatchers(HttpMethod.GET, "/dictionary.json").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/dictionary.json", "/dictionary-*.json").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider, memberMapper), UsernamePasswordAuthenticationFilter.class)

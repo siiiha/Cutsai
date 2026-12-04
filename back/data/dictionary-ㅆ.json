@@ -1,0 +1,378 @@
+[
+  {
+    "id": "onomatopoeia-007",
+    "rootExpression": "쏴",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "쏟아지다",
+        "description": "거센 물줄기가 한꺼번에 쏟아지는 소리",
+        "example": "수문이 열리자 물이 쏴 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "물",
+      "쏟아지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-070",
+    "rootExpression": "싸늘",
+    "derivedForms": [
+      "싸늘하다",
+      "싸늘해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "차갑다",
+        "description": "공기나 체온 등이 차갑게 식어 서늘한 느낌",
+        "example": "해가 지자 밤공기가 싸늘하게 변했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "관계상태",
+          "분위기"
+        ],
+        "coreMeaning": "냉랭하다",
+        "description": "분위기나 시선, 태도 등이 차갑고 냉담하게 느껴지는 모양",
+        "example": "그의 말에 방 안 분위기가 싸늘해졌다."
+      }
+    ],
+    "tags": [
+      "냉기",
+      "분위기",
+      "차가움"
+    ]
+  },
+  {
+    "id": "onomatopoeia-094",
+    "rootExpression": "씨익",
+    "derivedForms": [
+      "씨익웃다",
+      "씨익거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "웃다",
+        "description": "속마음을 감추거나 은근한 만족·장난기를 담아 입꼬리를 올리며 웃는 모양",
+        "example": "좋은 아이디어가 떠올랐는지 씨익 웃었다."
+      }
+    ],
+    "tags": [
+      "미소",
+      "장난기",
+      "만족"
+    ]
+  },
+  {
+    "id": "onomatopoeia-235",
+    "rootExpression": "쏴아",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "비가 창밖에 쏴아 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-246",
+    "rootExpression": "쌩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "울리다",
+        "description": "바람이나 천둥이 내는 소리",
+        "example": "세찬 바람이 골목을 쌩 스쳐 갔다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "골목",
+      "날씨",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-313",
+    "rootExpression": "쌕쌕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨 쉬다",
+        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
+        "example": "잠든 아기가 쌕쌕 숨을 쉬었다."
+      }
+    ],
+    "tags": [
+      "호흡",
+      "숨 쉬다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-323",
+    "rootExpression": "쑥덕쑥덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "사람의 목소리가 작은 소리로 새거나 크게 흘러나오는 소리",
+        "example": "두 사람이 방 구석에서 쑥덕쑥덕 떠들었다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-369",
+    "rootExpression": "싹둑",
+    "derivedForms": [
+      "싹둑싹둑"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "그녀가 리본을 싹둑 잘랐다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-372",
+    "rootExpression": "싹싹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "바닥을 걸레로 싹싹 문질렀다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-373",
+    "rootExpression": "쓱싹",
+    "derivedForms": [
+      "쓱싹쓱싹"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "마른 얼룩을 천으로 쓱싹 닦았다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-374",
+    "rootExpression": "쓱쓱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "스치다",
+        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "example": "연필로 그림자를 쓱쓱 칠했다."
+      }
+    ],
+    "tags": [
+      "그림자",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-405",
+    "rootExpression": "쏜살같이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "동작을 빠르게 하거나 더디게 진행하는 모양",
+        "example": "선수가 출발 신호에 쏜살같이 달려 나갔다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-432",
+    "rootExpression": "씰룩",
+    "derivedForms": [
+      "씰룩씰룩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "example": "화난 것을 참던 그의 입술이 씰룩 움직였다."
+      }
+    ],
+    "tags": [
+      "입술",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-474",
+    "rootExpression": "쑥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "아이가 커튼 밖으로 고개를 쑥 내밀었다."
+      }
+    ],
+    "tags": [
+      "커튼",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-475",
+    "rootExpression": "쏙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "example": "거북이가 등딱지 안으로 머리를 쏙 넣었다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  }
+]
