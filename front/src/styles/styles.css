@@ -41,7 +41,7 @@ button{font-weight:bold;white-space:nowrap}
 .main{width:min(100%,var(--content-width))}
 .head{margin-bottom:25px}
 /* AI작성: 작업 화면 제목의 크기와 상단 여백, 아이콘 스타일을 통일한다. */
-.page-workspace{padding-top:36px}.page-title h1{display:flex;align-items:center;gap:12px;font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.15}.page-title-icon{width:42px;height:42px;flex:none;color:#18372a}.page-title h1 span{position:relative}.page-title h1 span::after{content:"";position:absolute;left:1px;bottom:-6px;width:65%;height:3px;border-radius:3px;background:var(--studio-mint);transform:rotate(-2deg)}.page-title p{font-size:13px;color:#718379}@media(max-width:700px){.page-workspace{padding:26px 16px 40px}.page-title h1{font-size:30px}.page-title-icon{width:34px;height:34px}}
+.page-workspace{padding-top:36px}/* AI작성: 화면 헤더 설명의 입력된 줄바꿈을 유지한다. */.page-workspace header p{white-space:pre-line}.page-title h1{display:flex;align-items:center;gap:12px;font-size:38px;font-weight:800;letter-spacing:-1.2px;line-height:1.15}.page-title-icon{width:42px;height:42px;flex:none;color:#18372a}.page-title h1 span{position:relative}.page-title h1 span::after{content:"";position:absolute;left:1px;bottom:-6px;width:65%;height:3px;border-radius:3px;background:var(--studio-mint);transform:rotate(-2deg)}.page-title p{font-size:13px;color:#718379}@media(max-width:700px){.page-workspace{padding:26px 16px 40px}.page-title h1{font-size:30px}.page-title-icon{width:34px;height:34px}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
 .stat b{display:block;font-size:26px;margin-top:8px}
 .stat:nth-child(2){background:#FFF3D6}
@@ -219,7 +219,8 @@ input{width:100%;min-width:0}
       .episode-table-card{overflow-x:auto;border-color:var(--studio-border);border-radius:14px;box-shadow:0 4px 18px #315c4010}
       .episode-list-table{min-width:850px;table-layout:fixed;text-align:center}
       .episode-list-table th{background:#e9f8ee;color:#52705d;font-size:13px}
-      .episode-list-table tbody td{padding-top:12px;padding-bottom:12px;border-color:#edf3ef;font-size:13px}
+      /* AI작성: 회차 관리 목록 행의 상하 여백을 조정한다. */
+      .episode-list-table tbody td{padding-top:9px;padding-bottom:9px;border-color:#edf3ef;font-size:13px}
       .episode-list-table td:first-child{font-weight:700}
       /* AI작성: 완료된 회차와 삭제 버튼의 표시를 같은 곳에서 관리한다. */
       .episode-list-table .episode-completed{background:#f1f3f1;color:#849088}.episode-delete-button{height:30px;padding:0 12px;border:1px solid #e0e7e2;border-radius:16px;background:#ffe8eb;color:#a6253b;font-size:12px;font-weight:600;cursor:pointer}

@@ -14,3 +14,32 @@ export function updateEpisodeCompletion(episodeId, isCompleted) { return client.
 
 // AI작성: 지정한 회차를 삭제한다.
 export function deleteEpisode(episodeId) { return client.delete(`/episodes/${episodeId}`); }
+
+// AI작성: 현재 회원이 참여한 작업방을 조회한다.
+export function getTeamWorkspaces() { return client.get("/team-workspaces"); }
+
+// AI작성: 이름으로 작업방을 생성한다.
+export function createTeamWorkspace(name) { return client.post("/team-workspaces", { name }); }
+
+// AI작성: 선택한 작업방의 회차 API를 기존 회차 화면과 같은 계약으로 제공한다.
+export function teamEpisodeApi(workspaceId) {
+  const base = `/team-workspaces/${workspaceId}/episodes`;
+  return {
+    getEpisodes: () => client.get(base),
+    createEpisode: values => client.post(base, values),
+    updateEpisode: (id, values) => client.patch(`${base}/${id}`, values),
+    updateEpisodeCompletion: (id, isCompleted) => client.patch(`${base}/${id}/completion`, { isCompleted }),
+    deleteEpisode: id => client.delete(`${base}/${id}`),
+  };
+}
+
+// AI작성: 초대 화면과 작업방 관리에 기존 API를 연결한다.
+export function previewTeamInvitation(token) { return client.get(`/team-invitations/${encodeURIComponent(token)}`); }
+export function joinTeamWorkspace(token) { return client.post(`/team-invitations/${encodeURIComponent(token)}/members`); }
+export function getTeamInvitation(id) { return client.get(`/team-workspaces/${id}/invitation`); }
+export function rotateTeamInvitation(id) { return client.post(`/team-workspaces/${id}/invitation`); }
+export function getTeamMembers(id) { return client.get(`/team-workspaces/${id}/members`); }
+export function removeTeamMember(id, memberId) { return client.delete(`/team-workspaces/${id}/members/${memberId}`); }
+
+// AI작성: 방 생성자가 선택한 작업방을 삭제한다.
+export function deleteTeamWorkspace(id) { return client.delete(`/team-workspaces/${id}`); }
