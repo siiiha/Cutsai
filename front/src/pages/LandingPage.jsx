@@ -4,6 +4,9 @@ import WorkLayout from "../components/WorkLayout.jsx";
 import heroImage from "./landing-hero.png";
 import titleBrush from "./landing-brush.png";
 import titleRays from "./landing-rays.png";
+import manuscriptImage from "./landing-manuscript.png";
+import dialogueImage from "./landing-dialogue.png";
+import soundImage from "./landing-sound.png";
 
 // AI작성: 실제 비회원 기능 경로와 카드에 표시할 내용을 함께 관리한다.
 const features = [
@@ -31,6 +34,8 @@ export default function Landing() {
       /* AI작성: 제목 밑줄과 설명 문구 사이에 여유를 둔다. */
       .landing-intro p{margin-top:28px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 24px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
+      /* AI??: ?? ???? ?? ??? ????. */
+      .landing-feature-image{display:block;width:100%;height:150px;object-fit:contain;margin-top:12px}
       @media(max-width:700px){.landing-intro h1{white-space:normal}.landing-title-rays{display:none}.landing-title-brush{width:3.2em;height:auto}}
     `}</style>
     <main className="landing-home">
@@ -48,6 +53,10 @@ export default function Landing() {
           <div className="landing-feature-heading"><Icon aria-hidden="true" size={27} /><h2>{title}</h2></div>
           {/* AI작성: 설명에 지정한 줄바꿈을 화면에 반영한다. */}
           <p className="description-text">{description}</p>
+          {/* AI??: ? ?? ??? ??? ???? ????. */}
+          {to === "/manuscript/upload" && <img className="landing-feature-image" src={manuscriptImage} alt="" />}
+          {to === "/dialogue" && <img className="landing-feature-image" src={dialogueImage} alt="" />}
+          {to === "/sound-effects" && <img className="landing-feature-image" src={soundImage} alt="" />}
           {note && <small className="landing-feature-note">{note}</small>}
           <Link className="landing-feature-link" to={to} aria-label={`${title} 이동`}>바로가기 <ArrowRight aria-hidden="true" size={16} /></Link>
         </article>)}
