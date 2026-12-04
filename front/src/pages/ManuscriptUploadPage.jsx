@@ -91,7 +91,7 @@ export function useManuscript() { return useContext(ManuscriptContext); }
 export default function ManuscriptUpload() {
   const { files, errors, loading, addFiles, removeFile, clearFiles, moveFile } = useManuscript();
   // AI작성: 선택한 화면 너비를 미리보기에 적용한다.
-  const [previewWidth, setPreviewWidth] = useState(690);
+  const [previewWidth, setPreviewWidth] = useState(360);
   const input = useRef(null);
   const dragged = useRef(null);
   return <div className="workspace page-workspace"><main className="main">
