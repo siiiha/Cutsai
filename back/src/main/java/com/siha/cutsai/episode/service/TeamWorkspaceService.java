@@ -14,7 +14,7 @@ public interface TeamWorkspaceService {
     WorkspaceResponse createWorkspace(long memberId, String name);
 
     /** AI작성: 초대 화면에 표시할 유효한 작업방 이름을 조회한다. */
-    InvitationPreview previewInvitation(String token);
+    InvitationPreview previewInvitation(String token, Long memberId);
 
     /** AI작성: 현재 유효한 초대 토큰으로 작업방에 참여한다. */
     WorkspaceResponse joinWorkspace(long memberId, String token);
@@ -52,8 +52,8 @@ public interface TeamWorkspaceService {
     /** AI작성: 로그인 회원 기준 생성자 여부를 포함한 작업방 응답이다. */
     record WorkspaceResponse(long workspaceId, String name, boolean isOwner) {}
 
-    /** AI작성: 공개 초대 화면에 필요한 작업방 이름만 노출한다. */
-    record InvitationPreview(String name) {}
+    /** AI작성: 공개 초대 화면에 이름과 참여 회원에게만 작업방 식별자를 노출한다. */
+    record InvitationPreview(String name, Long workspaceId) {}
 
     /** AI작성: 초대 링크를 만들 때 사용할 현재 초대 토큰이다. */
     record InvitationResponse(String token) {}

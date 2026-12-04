@@ -97,6 +97,17 @@ class TeamWorkspaceServiceImplTest {
         verify(mapper, never()).deleteWorkspace(WORKSPACE_ID, MEMBER_ID);
     }
 
+    /** AI작성: 일반 팀원은 초대 토큰을 조회할 수 없지만 참여 여부는 확인한다. */
+    @Test
+    void memberCanCheckMembershipButCannotReadInvitationToken() {
+        WorkspaceRow room = workspace();
+        when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(room));
+        when(mapper.findWorkspaceByInviteToken(TOKEN)).thenReturn(Optional.of(room));
+        assertEquals(HttpStatus.FORBIDDEN,
+                assertThrows(ApiException.class, () -> service.getInvitation(MEMBER_ID, WORKSPACE_ID)).getStatus());
+        assertEquals(Long.valueOf(WORKSPACE_ID), service.previewInvitation(TOKEN, MEMBER_ID).workspaceId());
+        assertEquals(null, service.previewInvitation(TOKEN, null).workspaceId());
+    }
     /** AI작성: 비참여자는 초대 토큰을 조회할 수 없다. */
     @Test
     void nonMemberCannotReadInvitation() {

@@ -86,6 +86,8 @@ class TeamWorkspaceSecurityIntegrationTest {
     /** AI작성: 로그인한 일반 팀원은 생성자 전용 API를 직접 호출해도 거절된다. */
     @Test
     void memberCannotPerformOwnerActions() throws Exception {
+        mvc.perform(get(WORKSPACE_PATH + "/invitation").header("Authorization", memberToken))
+                .andExpect(status().isForbidden());
         mvc.perform(post(WORKSPACE_PATH + "/invitation").header("Authorization", memberToken))
                 .andExpect(status().isForbidden());
         mvc.perform(delete(WORKSPACE_PATH + "/members/" + OWNER_ID).header("Authorization", memberToken))

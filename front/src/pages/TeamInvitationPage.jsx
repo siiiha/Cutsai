@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import Brand from "../components/Brand.jsx";
-import { getTeamInvitation, getTeamWorkspaces, joinTeamWorkspace, previewTeamInvitation } from "../api/episodeApi.js";
+import { joinTeamWorkspace, previewTeamInvitation } from "../api/episodeApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
 const EXPIRED = "초대 링크가 만료됐어요. 방을 만든 사람에게 새 링크를 요청해 주세요.";
@@ -19,7 +19,7 @@ export default function TeamInvitation() {
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
 
-  // AI작성: 유효한 초대와 현재 회원의 기존 참여 여부를 확인한다.
+  // AI작성: 초대 안내 응답에서 현재 회원의 기존 참여 여부를 확인한다.
   useEffect(() => {
     let active = true;
     async function load() {
@@ -28,10 +28,8 @@ export default function TeamInvitation() {
         const preview = await previewTeamInvitation(token);
         if (!active) return;
         setName(preview.data.data.name);
-        if (accessToken) {
-          const rooms = (await getTeamWorkspaces()).data.data.items;
-          const invitations = await Promise.all(rooms.map(room => getTeamInvitation(room.workspaceId)));
-          if (active) setJoined(rooms.find((room, index) => invitations[index].data.data.token === token) || null);
+        if (accessToken && preview.data.data.workspaceId != null) {
+          setJoined({ workspaceId: preview.data.data.workspaceId });
         }
       } catch (requestError) {
         if (active) setError(requestError.response?.data?.error?.code === "INVITATION-001" ? EXPIRED : "초대 정보를 확인하지 못했어요. 다시 시도해 주세요.");

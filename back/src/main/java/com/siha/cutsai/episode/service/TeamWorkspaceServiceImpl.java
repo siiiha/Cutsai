@@ -55,9 +55,13 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 유효한 초대의 방 이름만 공개한다. */
     @Override
-    public InvitationPreview previewInvitation(String token) {
-        return new InvitationPreview(mapper.findWorkspaceByInviteToken(validToken(token))
-                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation).name);
+    public InvitationPreview previewInvitation(String token, Long memberId) {
+        WorkspaceRow workspace = mapper.findWorkspaceByInviteToken(validToken(token))
+                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
+        // AI작성: 참여자만 자신이 속한 방 식별자를 확인할 수 있다.
+        Long joinedWorkspaceId = memberId != null && mapper.findWorkspace(workspace.workspaceId, memberId).isPresent()
+                ? workspace.workspaceId : null;
+        return new InvitationPreview(workspace.name, joinedWorkspaceId);
     }
 
     /** AI작성: 방 행을 잠가 초대 재발급과 참여가 동시에 일어나지 않도록 한다. */
@@ -81,9 +85,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
                 .toList();
     }
 
-    /** AI작성: 참여 회원에게 현재 초대 토큰을 반환한다. */
+    /** AI작성: 방 생성자에게만 현재 초대 토큰을 반환한다. */
     @Override
     public InvitationResponse getInvitation(long memberId, long workspaceId) {
+        requireOwner(memberId, workspaceId);
         return new InvitationResponse(requireWorkspace(memberId, workspaceId).inviteToken);
     }
 

@@ -52,8 +52,8 @@ public class TeamWorkspaceController {
 
     /** AI작성: 유효한 초대 링크에 해당하는 작업방 이름을 반환한다. */
     @GetMapping("/team-invitations/{token}")
-    public ApiResponse<InvitationPreview> previewInvitation(@PathVariable String token) {
-        return ApiResponse.ok(service.previewInvitation(token));
+    public ApiResponse<InvitationPreview> previewInvitation(@PathVariable String token, @AuthenticationPrincipal Long memberId) {
+        return ApiResponse.ok(service.previewInvitation(token, memberId));
     }
 
     /** AI작성: 로그인 회원을 유효한 초대의 작업방에 참여시킨다. */
@@ -68,7 +68,7 @@ public class TeamWorkspaceController {
         return ApiResponse.ok(new Items<>(service.listMembers(memberId, workspaceId)));
     }
 
-    /** AI작성: 작업방 참여자에게 현재 초대 토큰을 반환한다. */
+    /** AI작성: 방 생성자에게 현재 초대 토큰을 반환한다. */
     @GetMapping("/team-workspaces/{workspaceId}/invitation")
     public ApiResponse<InvitationResponse> getInvitation(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId) {
         return ApiResponse.ok(service.getInvitation(memberId, workspaceId));
