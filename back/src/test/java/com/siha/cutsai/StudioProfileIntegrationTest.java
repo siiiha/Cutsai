@@ -1,0 +1,139 @@
+package com.siha.cutsai;
+
+import com.siha.cutsai.common.jwt.JwtProvider;
+import com.siha.cutsai.member.dto.StudioProfile;
+import com.siha.cutsai.member.dto.StudioProfile.ImageKind;
+import com.siha.cutsai.member.mapper.MemberMapper;
+import com.siha.cutsai.member.mapper.StudioProfileMapper;
+import com.siha.cutsai.member.service.AccountService;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.Optional;
+
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+/** AI작성: 실제 JWT 필터와 multipart 요청을 사용하고 DB 경계만 대체한다. */
+@SpringBootTest
+class StudioProfileIntegrationTest {
+    private static final String PATH = "/api/account/studio-profile";
+    @Autowired private WebApplicationContext context;
+    @Autowired private JwtProvider jwt;
+    @MockitoBean private MemberMapper members;
+    @MockitoBean private StudioProfileMapper profiles;
+    @MockitoBean private AccountService accounts;
+    private MockMvc mvc;
+    private String ownerToken;
+    private String otherToken;
+
+    @DynamicPropertySource
+    static void signingKey(DynamicPropertyRegistry properties) {
+        byte[] key = new byte[32];
+        new java.security.SecureRandom().nextBytes(key);
+        properties.add("jwt.secret", () -> Base64.getEncoder().encodeToString(key));
+    }
+
+    /** AI작성: 테스트 회원별 JWT와 설정 조회 결과를 준비한다. */
+    @BeforeEach
+    void setUp() {
+        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+        when(members.findTokenState(1)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
+        when(members.findTokenState(2)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
+        ownerToken = "Bearer " + jwt.createAccessToken(1, Instant.now());
+        otherToken = "Bearer " + jwt.createAccessToken(2, Instant.now());
+        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, false, false)));
+        when(profiles.find(2)).thenReturn(Optional.of(new StudioProfile("다른작가", null, null, null, false, false)));
+    }
+
+    /** AI작성: 기본 상태와 이미지 요청이 로그인 회원에게만 귀속되는지 확인한다. */
+    @Test
+    void readsOnlyOwnSettingsAndImage() throws Exception {
+        byte[] png = png();
+        when(profiles.findImage(1, ImageKind.AVATAR)).thenReturn(Optional.of(new StudioProfile.Image("image/png", png)));
+        mvc.perform(get(PATH)).andExpect(status().isUnauthorized());
+        mvc.perform(get(PATH + "/images/AVATAR")).andExpect(status().isUnauthorized());
+        mvc.perform(get(PATH).param("memberId", "2").header("Authorization", ownerToken))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.data.nickname").value("작가"))
+                .andExpect(jsonPath("$.data.hasAvatar").value(false));
+        mvc.perform(get(PATH + "/images/AVATAR").header("Authorization", ownerToken))
+                .andExpect(status().isOk()).andExpect(content().bytes(png)).andExpect(header().string("Cache-Control", "no-store"));
+        mvc.perform(get(PATH + "/images/AVATAR").param("memberId", "1").header("Authorization", otherToken))
+                .andExpect(status().isNotFound());
+    }
+
+    /** AI작성: 파일 없는 저장은 이미지를 유지하고 복원은 지정된 종류만 삭제한다. */
+    @Test
+    void keepsImagesUnlessExplicitlyChanged() throws Exception {
+        mvc.perform(multipart(PATH).file(settings(false, false)).header("Authorization", ownerToken))
+                .andExpect(status().isOk());
+        verify(accounts).changeNickname(1, "작가");
+        verify(profiles).save(1, "작업 중", null, null);
+        verify(profiles, never()).saveImage(anyLong(), any(), any());
+        verify(profiles, never()).deleteImage(anyLong(), any());
+
+        byte[] png = png();
+        mvc.perform(multipart(PATH).file(settings(true, false))
+                        .file(new MockMultipartFile("characterImage", "character.png", "image/png", png))
+                        .header("Authorization", ownerToken))
+                .andExpect(status().isOk());
+        verify(profiles).deleteImage(1, ImageKind.AVATAR);
+        verify(profiles).saveImage(eq(1L), eq(ImageKind.CHARACTER), argThat(image ->
+                "image/png".equals(image.mediaType()) && java.util.Arrays.equals(png, image.content())));
+        verify(profiles, never()).deleteImage(1, ImageKind.CHARACTER);
+
+        mvc.perform(multipart(PATH).file(settings(false, true))
+                        .file(new MockMultipartFile("avatar", "avatar.png", "image/png", png))
+                        .header("Authorization", ownerToken))
+                .andExpect(status().isOk());
+        verify(profiles).saveImage(eq(1L), eq(ImageKind.AVATAR), any());
+        verify(profiles).deleteImage(1, ImageKind.CHARACTER);
+    }
+
+    /** AI작성: 잘못된 파일이나 용량 초과가 닉네임 변경 전에 거절되는지 확인한다. */
+    @Test
+    void rejectsInvalidImageBeforeAnyWrites() throws Exception {
+        mvc.perform(multipart(PATH).file(settings(false, false))
+                        .file(new MockMultipartFile("avatar", "fake.png", "image/png", new byte[] {1, 2}))
+                        .header("Authorization", ownerToken))
+                .andExpect(status().isBadRequest());
+        mvc.perform(multipart(PATH).file(settings(false, false))
+                        .file(new MockMultipartFile("avatar", "large.png", "image/png", new byte[5 * 1024 * 1024 + 1]))
+                        .header("Authorization", ownerToken))
+                .andExpect(status().isBadRequest());
+        verifyNoInteractions(accounts, profiles);
+    }
+
+    /** AI작성: JSON과 실제 PNG로 브라우저 업로드와 같은 요청을 구성한다. */
+    private MockMultipartFile settings(boolean resetAvatar, boolean resetCharacter) {
+        String json = """
+                {"nickname":"작가","statusMessage":"작업 중","characterName":" ","characterDialogue":"",
+                 "resetAvatar":%s,"resetCharacterImage":%s}
+                """.formatted(resetAvatar, resetCharacter);
+        return new MockMultipartFile("settings", "settings.json", "application/json", json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    /** AI작성: 검증에 사용할 작은 PNG를 생성한다. */
+    private byte[] png() throws Exception {
+        var output = new ByteArrayOutputStream();
+        ImageIO.write(new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB), "png", output);
+        return output.toByteArray();
+    }
+}

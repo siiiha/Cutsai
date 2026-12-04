@@ -90,6 +90,8 @@ export function useManuscript() { return useContext(ManuscriptContext); }
 // AI작성: 원고를 추가하고 읽는 순서를 정리하는 화면이다.
 export default function ManuscriptUpload() {
   const { files, errors, loading, addFiles, removeFile, clearFiles, moveFile } = useManuscript();
+  // AI작성: 선택한 화면 너비를 미리보기에 적용한다.
+  const [previewWidth, setPreviewWidth] = useState(360);
   const input = useRef(null);
   const dragged = useRef(null);
   return <div className="workspace page-workspace"><main className="main">
@@ -102,10 +104,13 @@ export default function ManuscriptUpload() {
       .manuscript-editor .drop{padding:25px 12px;background:#f8fbf9}.manuscript-editor .drop h2{margin:0;font-size:14px}.manuscript-editor .drop p{font-size:12px}
       .manuscript-list-heading{margin:20px 0 4px;gap:10px}.manuscript-list-heading h2{margin:0;font-size:15px}.manuscript-list-heading button{height:34px;font-size:12px}
       .manuscript-editor .manuscript-file{gap:7px;padding:8px}.manuscript-file-thumb{width:46px;height:55px;flex:none;border-radius:6px;object-fit:cover;background:#edf3ef}.manuscript-file-number{flex:none;min-width:17px;text-align:center;color:#087744;font-size:12px}.manuscript-editor .manuscript-file span{font-size:12px}.manuscript-editor .manuscript-file button{height:32px;padding:0 8px}
-      .manuscript-preview-heading{margin:0 0 14px;font-size:15px}.manuscript-preview-area{display:flex;justify-content:center;align-items:flex-start;min-height:557px;padding:16px;background:#f2f7f4;border:1px solid #e0ebe4;border-radius:10px}
-      .manuscript-editor .manuscript-reader{width:min(690px,100%);height:min(70vh,720px);min-height:360px;margin:0;overflow-y:auto}.manuscript-editor .manuscript-reader img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
-      .manuscript-preview-empty{display:grid;place-items:center;width:100%;min-height:480px;text-align:center;color:#718379;font-size:13px}
-      @media(max-width:800px){.manuscript-editor{grid-template-columns:minmax(0,1fr)}.manuscript-preview-area{min-height:360px;padding:12px}.manuscript-preview-empty{min-height:320px}.manuscript-editor .manuscript-reader{height:60vh;min-height:300px}}
+      /* AI작성: 미리보기 너비 선택을 제목 옆에 배치한다. */
+      .manuscript-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.manuscript-preview-toolbar label{display:flex;align-items:center;gap:8px;font-size:13px}.manuscript-preview-toolbar select{height:36px;padding:0 10px;border:1px solid var(--studio-border);border-radius:8px;background:white;font:inherit}
+      /* AI작성: 미리보기 높이를 화면에 맞추고 스크롤을 회색 영역에 표시한다. */
+      .manuscript-preview-heading{margin:0;font-size:18px}.manuscript-preview-area{display:flex;justify-content:center;align-items:flex-start;height:min(60vh,600px);min-height:300px;overflow-y:auto;padding:16px;background:#f2f7f4;border:1px solid #e0ebe4;border-radius:10px}
+      .manuscript-editor .manuscript-reader{max-width:100%;height:auto;min-height:0;margin:0;overflow:visible}.manuscript-editor .manuscript-reader img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+      .manuscript-preview-empty{display:grid;place-items:center;width:100%;min-height:380px;text-align:center;color:#718379;font-size:13px}
+      @media(max-width:800px){.manuscript-editor{grid-template-columns:minmax(0,1fr)}.manuscript-preview-area{height:50vh;min-height:240px;padding:12px}.manuscript-preview-empty{min-height:216px}}
       @media(max-width:380px){.manuscript-editor-files,.manuscript-editor-preview{padding:14px}.manuscript-editor .manuscript-file{gap:4px}.manuscript-file-thumb{width:38px;height:46px}.manuscript-editor .manuscript-file button{padding:0 6px}}
     `}</style>
     <div className="manuscript-editor">
@@ -127,7 +132,7 @@ export default function ManuscriptUpload() {
           <button type="button" aria-label={`${item.file.name} 제거`} onClick={() => removeFile(item.id)}>×</button>
         </div>)}
       </section>
-      <section className="card manuscript-editor-preview" aria-label="모바일 원고 미리보기"><h2 className="manuscript-preview-heading">모바일 미리보기</h2><div className="manuscript-preview-area">{files.length ? <div className="reader manuscript-reader" aria-label="원고 미리보기" tabIndex={0}>{files.map(item => <img key={item.id} src={item.url} alt={item.file.name} />)}</div> : <div className="manuscript-preview-empty">원고를 추가하면 여기에 미리보기가 표시돼요</div>}</div></section>
+      <section className="card manuscript-editor-preview" aria-label="모바일 원고 미리보기"><div className="manuscript-preview-toolbar"><h2 className="manuscript-preview-heading">모바일 미리보기</h2><label><select aria-label="미리보기 너비" value={previewWidth} onChange={(event) => setPreviewWidth(Number(event.target.value))}>{[360, 390, 430, 690].map((width) => <option key={width} value={width}>{width}px</option>)}</select></label></div><div className="manuscript-preview-area" aria-label="원고 미리보기" tabIndex={0}>{files.length ? <div className="reader manuscript-reader" style={{ width: previewWidth }}>{files.map(item => <img key={item.id} src={item.url} alt={item.file.name} />)}</div> : <div className="manuscript-preview-empty">원고를 추가하면 여기에 미리보기가 표시돼요</div>}</div></section>
     </div>
   </main></div>;
 }

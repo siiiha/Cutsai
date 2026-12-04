@@ -48,7 +48,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({MethodArgumentNotValidException.class, MissingServletRequestParameterException.class,
             MissingServletRequestPartException.class, MaxUploadSizeExceededException.class, HttpMessageNotReadableException.class})
     public ResponseEntity<ApiResponse<Void>> handleValidation(Exception e) {
-        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "입력값과 PNG 파일 크기를 확인해 주세요."));
+        return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "입력값과 이미지 파일 크기를 확인해 주세요."));
     }
 
     // 그 밖의 모든 예외 → 500. 원인은 서버 로그에만 남기고 응답에는 노출하지 않는다.

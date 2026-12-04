@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.siha.cutsai.member.mapper.StudioProfileMapper">
+    <!-- AI작성: 설정이 없는 활성 회원도 기본 상태로 조회한다. -->
+    <select id="find" resultType="com.siha.cutsai.member.dto.StudioProfile">
+        SELECT m.nickname, p.status_message, p.character_name, p.character_dialogue,
+               EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'AVATAR') AS has_avatar,
+               EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'CHARACTER') AS has_character_image
+        FROM member m LEFT JOIN studio_profile p ON p.member_id = m.member_id
+        WHERE m.member_id = #{memberId} AND m.withdrawn_at IS NULL
+    </select>
+    <insert id="save">
+        INSERT INTO studio_profile (member_id, status_message, character_name, character_dialogue)
+        VALUES (#{memberId}, #{statusMessage}, #{characterName}, #{characterDialogue})
+        ON DUPLICATE KEY UPDATE status_message = #{statusMessage}, character_name = #{characterName},
+                                character_dialogue = #{characterDialogue}
+    </insert>
+    <select id="findImage" resultType="com.siha.cutsai.member.dto.StudioProfile$Image">
+        SELECT i.media_type, i.content
+        FROM studio_profile_image i JOIN member m ON m.member_id = i.member_id
+        WHERE i.member_id = #{memberId} AND i.image_kind = #{kind} AND m.withdrawn_at IS NULL
+    </select>
+    <insert id="saveImage">
+        INSERT INTO studio_profile_image (member_id, image_kind, media_type, content)
+        VALUES (#{memberId}, #{kind}, #{image.mediaType}, #{image.content})
+        ON DUPLICATE KEY UPDATE media_type = #{image.mediaType}, content = #{image.content}
+    </insert>
+    <delete id="deleteImage">
+        DELETE FROM studio_profile_image WHERE member_id = #{memberId} AND image_kind = #{kind}
+    </delete>
+</mapper>

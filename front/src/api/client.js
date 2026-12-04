@@ -35,7 +35,12 @@ client.interceptors.request.use((config) => {
 client.interceptors.response.use(undefined, async (error) => {
   const request = error.config;
   const isTokenRequest = [AUTH_ENDPOINTS.login, AUTH_ENDPOINTS.refresh, AUTH_ENDPOINTS.accountRecovery].includes(request?.url);
-  const code = error.response?.data?.error?.code;
+  // AI작성: 이미지 응답용 blob 요청에서도 만료 오류를 읽어 JWT를 재발급한다.
+  let data = error.response?.data;
+  if (error.response?.status === 401 && data instanceof Blob && data.type.includes("json")) {
+    try { data = JSON.parse(await data.text()); } catch { /* 기존 오류를 그대로 반환한다. */ }
+  }
+  const code = data?.error?.code;
   if (code !== "TOKEN_EXPIRED" || !request || request._retried || isTokenRequest) return Promise.reject(error);
   request._retried = true;
   try { request.headers.Authorization = `Bearer ${await refreshAccessToken()}`; return client(request); }
