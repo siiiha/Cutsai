@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper">
+    <!-- AI작성: 작업방과 회차의 공통 조회 컬럼을 재사용한다. -->
+    <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token</sql>
+    <sql id="episodeColumns">
+        e.episode_id, e.workspace_id, e.episode_label, e.stage, e.due_date,
+        (e.completed_at IS NOT NULL) AS completed
+    </sql>
+    <!-- AI작성: 회차 요청마다 해당 방에 회원이 참여하고 있는지 확인한다. -->
+    <sql id="episodeMembership">
+        EXISTS (SELECT 1 FROM team_workspace_member membership
+                WHERE membership.workspace_id = e.workspace_id AND membership.member_id = #{memberId})
+    </sql>
+
+    <!-- AI작성: 회원이 참여 중인 작업방을 조회한다. -->
+    <select id="findWorkspaces" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
+        SELECT <include refid="workspaceColumns"/>
+        FROM team_workspace w
+        JOIN team_workspace_member membership ON membership.workspace_id = w.workspace_id
+        WHERE membership.member_id = #{memberId}
+        ORDER BY w.workspace_id DESC
+    </select>
+    <!-- AI작성: 방에 참여 중인 회원에게만 작업방 정보를 제공한다. -->
+    <select id="findWorkspace" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
+        SELECT <include refid="workspaceColumns"/>
+        FROM team_workspace w
+        JOIN team_workspace_member membership ON membership.workspace_id = w.workspace_id
+        WHERE w.workspace_id = #{workspaceId} AND membership.member_id = #{memberId}
+    </select>
+    <!-- AI작성: 초대 토큰의 유효성을 조회한다. -->
+    <select id="findWorkspaceByInviteToken" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
+        SELECT <include refid="workspaceColumns"/>
+        FROM team_workspace w WHERE w.invite_token = #{token}
+    </select>
+    <!-- AI작성: 참여 트랜잭션 동안 토큰 재발급과 작업방 삭제를 직렬화한다. -->
+    <select id="lockWorkspaceByInviteToken" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
+        SELECT <include refid="workspaceColumns"/>
+        FROM team_workspace w WHERE w.invite_token = #{token} FOR UPDATE
+    </select>
+    <!-- AI작성: 새 작업방과 생성된 식별자를 저장한다. -->
+    <insert id="insertWorkspace" useGeneratedKeys="true" keyProperty="workspaceId">
+        INSERT INTO team_workspace (owner_id, name, invite_token)
+        VALUES (#{ownerId}, #{name}, #{inviteToken})
+    </insert>
+    <!-- AI작성: 회원을 방에 참여시키며 중복은 기본 키로 제한한다. -->
+    <insert id="insertMember">
+        INSERT INTO team_workspace_member (workspace_id, member_id)
+        VALUES (#{workspaceId}, #{memberId})
+    </insert>
+    <!-- AI작성: 요청자가 해당 방의 참여자일 때만 팀원 목록을 반환한다. -->
+    <select id="findMembers" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$MemberRow">
+        SELECT m.member_id, m.nickname
+        FROM team_workspace_member membership
+        JOIN member m ON m.member_id = membership.member_id
+        WHERE membership.workspace_id = #{workspaceId}
+          AND EXISTS (SELECT 1 FROM team_workspace_member requester
+                      WHERE requester.workspace_id = membership.workspace_id AND requester.member_id = #{memberId})
+        ORDER BY membership.joined_at, m.member_id
+    </select>
+    <!-- AI작성: 생성자만 초대 토큰을 교체할 수 있다. -->
+    <update id="rotateInviteToken">
+        UPDATE team_workspace SET invite_token = #{token}
+        WHERE workspace_id = #{workspaceId} AND owner_id = #{ownerId}
+    </update>
+    <!-- AI작성: 생성자는 자신을 제외한 참여자만 내보낼 수 있다. -->
+    <delete id="removeMember">
+        DELETE membership FROM team_workspace_member membership
+        JOIN team_workspace w ON w.workspace_id = membership.workspace_id
+        WHERE membership.workspace_id = #{workspaceId} AND w.owner_id = #{ownerId}
+          AND membership.member_id = #{targetMemberId} AND membership.member_id != w.owner_id
+    </delete>
+    <!-- AI작성: 작업방 생성자만 작업방을 삭제할 수 있다. -->
+    <delete id="deleteWorkspace">
+        DELETE FROM team_workspace WHERE workspace_id = #{workspaceId} AND owner_id = #{ownerId}
+    </delete>
+
+    <!-- AI작성: 참여 중인 작업방의 회차 목록을 조회한다. -->
+    <select id="findEpisodes" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$TeamEpisodeRow">
+        SELECT <include refid="episodeColumns"/> FROM team_episode_schedule e
+        WHERE e.workspace_id = #{workspaceId} AND <include refid="episodeMembership"/>
+        ORDER BY e.episode_id DESC
+    </select>
+    <!-- AI작성: 요청한 회차가 선택한 작업방에 속하는지 함께 확인한다. -->
+    <select id="findEpisode" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$TeamEpisodeRow">
+        SELECT <include refid="episodeColumns"/> FROM team_episode_schedule e
+        WHERE e.workspace_id = #{workspaceId} AND e.episode_id = #{episodeId}
+          AND <include refid="episodeMembership"/>
+    </select>
+    <!-- AI작성: 참여 회원만 팀 회차를 등록한다. -->
+    <insert id="insertEpisode" useGeneratedKeys="true" keyProperty="episode.episodeId">
+        INSERT INTO team_episode_schedule (workspace_id, episode_label, stage, due_date, completed_at)
+        SELECT #{episode.workspaceId}, #{episode.episodeLabel}, #{episode.stage},
+               #{episode.dueDate,jdbcType=DATE}, NULL
+        FROM team_workspace_member membership
+        WHERE membership.workspace_id = #{episode.workspaceId} AND membership.member_id = #{memberId}
+    </insert>
+    <!-- AI작성: 참여 중인 방에 속한 회차의 정보만 변경한다. -->
+    <update id="updateEpisode">
+        UPDATE team_episode_schedule e
+        SET e.episode_label = #{episode.episodeLabel}, e.stage = #{episode.stage},
+            e.due_date = #{episode.dueDate,jdbcType=DATE}
+        WHERE e.workspace_id = #{episode.workspaceId} AND e.episode_id = #{episode.episodeId}
+          AND <include refid="episodeMembership"/>
+    </update>
+    <!-- AI작성: 참여 중인 방에 속한 회차의 완료 여부만 변경한다. -->
+    <update id="completeEpisode">
+        UPDATE team_episode_schedule e
+        SET e.completed_at = CASE WHEN #{completed} THEN COALESCE(e.completed_at, UTC_TIMESTAMP()) ELSE NULL END
+        WHERE e.workspace_id = #{workspaceId} AND e.episode_id = #{episodeId}
+          AND <include refid="episodeMembership"/>
+    </update>
+    <!-- AI작성: 참여 중인 방에 속한 회차만 삭제한다. -->
+    <delete id="deleteEpisode">
+        DELETE e FROM team_episode_schedule e
+        WHERE e.workspace_id = #{workspaceId} AND e.episode_id = #{episodeId}
+          AND <include refid="episodeMembership"/>
+    </delete>
+</mapper>
