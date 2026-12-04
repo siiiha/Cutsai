@@ -132,7 +132,7 @@ public class TeamWorkspaceController {
     }
 
     /** AI작성: 작업방 이름의 필수 여부와 길이를 검증한다. */
-    public record CreateWorkspaceRequest(@NotBlank @Size(max = 50) String name) {}
+    public record CreateWorkspaceRequest(@NotBlank @Size(max = 10) String name) {}
 
     /** AI작성: 목록을 기존 회차 API와 같은 형식으로 반환한다. */
     public record Items<T>(List<T> items) {}

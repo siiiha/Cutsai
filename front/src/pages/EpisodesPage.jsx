@@ -155,7 +155,7 @@ export default function Episodes({ initialMode }) {
   async function submitWorkspace(event) {
     event.preventDefault();
     const trimmed = name.trim();
-    if (!trimmed || trimmed.length > 50) { setWorkspaceError("작업방 이름은 1~50자로 입력해 주세요."); return; }
+    if (!trimmed || trimmed.length > 10) { setWorkspaceError("작업방 이름은 1~10자로 입력해 주세요."); return; }
     setSavingWorkspace(true); setWorkspaceError("");
     try {
       const created = (await createTeamWorkspace(trimmed)).data.data;
@@ -183,7 +183,7 @@ export default function Episodes({ initialMode }) {
     {teamMessage && <p role="status">{teamMessage}</p>}
     {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><h2 id="team-members-title">팀원</h2><ul>{members.map(member => <li key={member.memberId}>{member.nickname ? `${member.nickname.slice(0, 1)}${"*".repeat(Math.max(1, member.nickname.length - 1))}` : "팀원"}{member.isOwner && " (방 생성자)"} {workspace.isOwner && !member.isOwner && <button type="button" disabled={teamBusy} onClick={() => removeMember(member)}>내보내고 초대 링크 재발급</button>}</li>)}</ul><div className="actions"><button type="button" onClick={() => setShowMembers(false)}>닫기</button></div>{teamMessage && <p role="status">{teamMessage}</p>}</div></div>}
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
-    {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={50} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
+    {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
   </>;
   return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} />;
 }

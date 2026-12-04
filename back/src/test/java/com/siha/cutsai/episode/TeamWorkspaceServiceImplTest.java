@@ -33,6 +33,18 @@ class TeamWorkspaceServiceImplTest {
     private final TeamWorkspaceMapper mapper = mock(TeamWorkspaceMapper.class);
     private final TeamWorkspaceServiceImpl service = new TeamWorkspaceServiceImpl(mapper);
 
+    /** AI작성: 작업방 이름은 10자까지 허용하고 11자는 저장 전에 거절한다. */
+    @Test
+    void workspaceNameLengthBoundary() {
+        org.mockito.Mockito.doAnswer(invocation -> {
+            WorkspaceRow row = invocation.getArgument(0);
+            row.workspaceId = WORKSPACE_ID;
+            return 1;
+        }).when(mapper).insertWorkspace(org.mockito.ArgumentMatchers.any(WorkspaceRow.class));
+        assertEquals("가나다라마바사아자차", service.createWorkspace(OWNER_ID, "가나다라마바사아자차").name());
+        assertThrows(ApiException.class, () -> service.createWorkspace(OWNER_ID, "가나다라마바사아자차카"));
+        verify(mapper, org.mockito.Mockito.times(1)).insertWorkspace(org.mockito.ArgumentMatchers.any(WorkspaceRow.class));
+    }
     /** AI작성: 기존 참여자는 유효한 링크를 다시 열어도 중복 등록하지 않는다. */
     @Test
     void existingMemberJoinsWithoutDuplicate() {

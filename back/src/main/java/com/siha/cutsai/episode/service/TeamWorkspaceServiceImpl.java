@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final int TOKEN_BYTES = 32;
-    private static final int MAX_NAME_LENGTH = 50;
+    private static final int MAX_NAME_LENGTH = 10;
     private static final String DEFAULT_STAGE = "콘티";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
