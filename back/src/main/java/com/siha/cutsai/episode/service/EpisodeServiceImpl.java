@@ -27,7 +27,7 @@ public class EpisodeServiceImpl implements EpisodeService {
 
     /** AI작성: 현재 회원의 목록만 반환한다. */
     public List<EpisodeResponse> list(long memberId) {
-        return mapper.findAll(memberId).stream().map(this::response).toList();
+        return mapper.findAll(memberId).stream().map(EpisodeServiceImpl::response).toList();
     }
     /** AI작성: 완료 여부와 마감일을 이용해 집계하고 마감일 없는 회차는 뒤에 둔다. */
     public DashboardResponse dashboard(long memberId) {
@@ -101,10 +101,10 @@ public class EpisodeServiceImpl implements EpisodeService {
     }
     /** AI작성: 회원 범위로 단일 회차를 찾는다. */
     private EpisodeRow find(long memberId, long id) {
-        return mapper.find(memberId, id).orElseThrow(this::missing);
+        return mapper.find(memberId, id).orElseThrow(EpisodeServiceImpl::missing);
     }
     /** AI작성: 전체 단계를 균등하게 나누며 완료된 회차는 100%로 표시한다. */
-    private EpisodeResponse response(EpisodeRow row) {
+    static EpisodeResponse response(EpisodeRow row) {
         // AI작성: 저장된 단계가 허용 목록에 없으면 잘못된 진행률을 반환하지 않는다.
         int stageIndex = STAGES.indexOf(row.stage);
         if (stageIndex < 0) {
@@ -114,36 +114,36 @@ public class EpisodeServiceImpl implements EpisodeService {
                 row.completed, row.completed ? 100 : stageIndex * 100 / STAGES.size());
     }
     /** AI작성: 회차명 길이와 공백을 검증한다. */
-    private String validLabel(String value) {
+    static String validLabel(String value) {
         if (value == null || value.isBlank() || value.length() > 50) {
             throw invalid();
         }
         return value;
     }
     /** AI작성: 허용된 작업 단계만 받는다. */
-    private String validStage(String value) {
+    static String validStage(String value) {
         if (value == null || !STAGES.contains(value)) {
             throw invalid();
         }
         return value;
     }
     /** AI작성: 부분 수정 값의 타입을 검증한다. */
-    private String asString(Object value) {
+    static String asString(Object value) {
         if (!(value instanceof String s)) {
             throw invalid();
         }
         return s;
     }
     /** AI작성: 잘못된 요청을 공통 오류로 변환한다. */
-    private ApiException invalid() {
+    static ApiException invalid() {
         return new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "입력값을 확인해 주세요.");
     }
     /** AI작성: 다른 회원의 정보 노출을 방지한다. */
-    private ApiException missing() {
+    static ApiException missing() {
         return new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "회차를 찾을 수 없습니다.");
     }
     /** AI작성: DB의 회원별 고유 제약 충돌을 안내한다. */
-    private ApiException duplicate() {
+    static ApiException duplicate() {
         return new ApiException(HttpStatus.CONFLICT, "RESOURCE-002", "이미 존재하는 회차명입니다.");
     }
 }
