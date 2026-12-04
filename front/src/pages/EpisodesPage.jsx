@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
+import ConfirmModal from "../components/ConfirmModal.jsx";
 import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, getTeamInvitation, rotateTeamInvitation, getTeamMembers, removeTeamMember } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
@@ -211,6 +212,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const [saving, setSaving] = useState(false);
   // AI작성: 전체 완료 및 일괄 삭제 요청 중 중복 실행을 막는다.
   const [bulkSaving, setBulkSaving] = useState(false);
+  // AI작성: 사용자가 확인한 완료 회차만 삭제하도록 대상을 보관한다.
+  const [bulkDeleteTargets, setBulkDeleteTargets] = useState(null);
   // AI작성: 목록에서 수정 중인 회차명과 저장 상태를 관리한다. 입력란 높이는 표 행이 늘어나지 않도록 제한한다.
   const [editingId, setEditingId] = useState(null);
   const [editingLabel, setEditingLabel] = useState("");
@@ -256,8 +259,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   }
   // AI작성: 사용자가 확인한 완료 회차만 일괄 삭제한다.
   async function removeCompleted() {
-    const targets = items.filter(item => item.isCompleted);
-    if (!targets.length || !window.confirm(`완료된 회차 ${targets.length}개를 모두 삭제하시겠습니까?`)) return;
+    const targets = bulkDeleteTargets;
+    if (!targets?.length || bulkSaving) return;
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
@@ -265,6 +268,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
       catch { failed += 1; }
     }
     await load();
+    setBulkDeleteTargets(null);
     if (failed) setError(`${failed}개 회차를 삭제하지 못했습니다. 다시 시도해 주세요.`);
     setBulkSaving(false);
   }
@@ -321,7 +325,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={removeCompleted} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={() => setBulkDeleteTargets(items.filter(item => item.isCompleted))} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
@@ -364,6 +368,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
     {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
+    {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
+    {bulkDeleteTargets && <ConfirmModal title="완료 회차 삭제 확인" confirmLabel="삭제" onConfirm={removeCompleted} onClose={() => setBulkDeleteTargets(null)} busy={bulkSaving} danger><p>완료된 회차 <b>{bulkDeleteTargets.length}개</b>를 모두 삭제합니다.</p></ConfirmModal>}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
