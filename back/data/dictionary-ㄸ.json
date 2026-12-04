@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-039",
+    "id": "onomatopoeia-tt-001",
     "rootExpression": "똑딱",
     "derivedForms": [
       "똑딱똑딱",
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-091",
+    "id": "onomatopoeia-tt-002",
     "rootExpression": "똘망",
     "derivedForms": [
       "똘망똘망",
@@ -55,7 +55,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-107",
+    "id": "onomatopoeia-tt-003",
     "rootExpression": "또르르",
     "derivedForms": [
       "또르르구르다",
@@ -82,7 +82,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-109",
+    "id": "onomatopoeia-tt-004",
     "rootExpression": "뚝뚝",
     "derivedForms": [
       "뚝뚝떨어지다",
@@ -109,7 +109,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-140",
+    "id": "onomatopoeia-tt-005",
     "rootExpression": "땡",
     "derivedForms": [],
     "senses": [
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-148",
+    "id": "onomatopoeia-tt-006",
     "rootExpression": "딸랑",
     "derivedForms": [
       "딸랑딸랑"
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-159",
+    "id": "onomatopoeia-tt-007",
     "rootExpression": "띠링",
     "derivedForms": [],
     "senses": [
@@ -184,7 +184,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-160",
+    "id": "onomatopoeia-tt-008",
     "rootExpression": "따르릉",
     "derivedForms": [],
     "senses": [
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-173",
+    "id": "onomatopoeia-tt-009",
     "rootExpression": "따닥",
     "derivedForms": [],
     "senses": [
@@ -233,7 +233,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-175",
+    "id": "onomatopoeia-tt-010",
     "rootExpression": "딸깍",
     "derivedForms": [],
     "senses": [
@@ -256,7 +256,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-176",
+    "id": "onomatopoeia-tt-011",
     "rootExpression": "딸각",
     "derivedForms": [],
     "senses": [
@@ -280,7 +280,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-183",
+    "id": "onomatopoeia-tt-012",
     "rootExpression": "뚜뚜",
     "derivedForms": [],
     "senses": [
@@ -303,7 +303,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-187",
+    "id": "onomatopoeia-tt-013",
     "rootExpression": "딱",
     "derivedForms": [],
     "senses": [
@@ -326,7 +326,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-190",
+    "id": "onomatopoeia-tt-014",
     "rootExpression": "똑똑",
     "derivedForms": [],
     "senses": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-191",
+    "id": "onomatopoeia-tt-015",
     "rootExpression": "뚝",
     "derivedForms": [],
     "senses": [
@@ -373,7 +373,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-192",
+    "id": "onomatopoeia-tt-016",
     "rootExpression": "뚜둑",
     "derivedForms": [],
     "senses": [
@@ -397,7 +397,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-193",
+    "id": "onomatopoeia-tt-017",
     "rootExpression": "뚜드득",
     "derivedForms": [],
     "senses": [
@@ -420,7 +420,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-199",
+    "id": "onomatopoeia-tt-018",
     "rootExpression": "땅",
     "derivedForms": [],
     "senses": [
@@ -445,7 +445,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-226",
+    "id": "onomatopoeia-tt-019",
     "rootExpression": "띵",
     "derivedForms": [],
     "senses": [
@@ -468,7 +468,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-229",
+    "id": "onomatopoeia-tt-020",
     "rootExpression": "똑또독",
     "derivedForms": [],
     "senses": [
@@ -493,7 +493,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-230",
+    "id": "onomatopoeia-tt-021",
     "rootExpression": "또독또독",
     "derivedForms": [],
     "senses": [
@@ -518,7 +518,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-387",
+    "id": "onomatopoeia-tt-022",
     "rootExpression": "뚜벅",
     "derivedForms": [
       "뚜벅뚜벅"
@@ -543,7 +543,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-409",
+    "id": "onomatopoeia-tt-023",
     "rootExpression": "뚝딱",
     "derivedForms": [],
     "senses": [
@@ -566,7 +566,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-429",
+    "id": "onomatopoeia-tt-024",
     "rootExpression": "뚱",
     "derivedForms": [],
     "senses": [
@@ -589,7 +589,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-454",
+    "id": "onomatopoeia-tt-025",
     "rootExpression": "뚫어지게",
     "derivedForms": [],
     "senses": [
@@ -613,7 +613,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-515",
+    "id": "onomatopoeia-tt-026",
     "rootExpression": "뜨끔",
     "derivedForms": [],
     "senses": [
@@ -636,7 +636,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-564",
+    "id": "onomatopoeia-tt-027",
     "rootExpression": "또렷",
     "derivedForms": [
       "또렷또렷"
@@ -661,7 +661,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-565",
+    "id": "onomatopoeia-tt-028",
     "rootExpression": "뚜렷",
     "derivedForms": [],
     "senses": [
@@ -684,7 +684,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-605",
+    "id": "onomatopoeia-tt-029",
     "rootExpression": "띄엄띄엄",
     "derivedForms": [],
     "senses": [
@@ -708,7 +708,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-627",
+    "id": "onomatopoeia-tt-030",
     "rootExpression": "따끈",
     "derivedForms": [],
     "senses": [
@@ -731,7 +731,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-632",
+    "id": "onomatopoeia-tt-031",
     "rootExpression": "따끔따끔",
     "derivedForms": [],
     "senses": [

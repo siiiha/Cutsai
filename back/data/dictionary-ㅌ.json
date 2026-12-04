@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-012",
+    "id": "onomatopoeia-t-001",
     "rootExpression": "타닥",
     "derivedForms": [],
     "senses": [
@@ -24,7 +24,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-017",
+    "id": "onomatopoeia-t-002",
     "rootExpression": "투덜",
     "derivedForms": [
       "투덜거리다",
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-024",
+    "id": "onomatopoeia-t-003",
     "rootExpression": "터벅",
     "derivedForms": [
       "터벅터벅"
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-048",
+    "id": "onomatopoeia-t-004",
     "rootExpression": "탁탁",
     "derivedForms": [
       "탁탁거리다",
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-049",
+    "id": "onomatopoeia-t-005",
     "rootExpression": "톡톡",
     "derivedForms": [
       "톡톡거리다",
@@ -131,7 +131,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-080",
+    "id": "onomatopoeia-t-006",
     "rootExpression": "탱글",
     "derivedForms": [
       "탱글탱글",
@@ -159,7 +159,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-174",
+    "id": "onomatopoeia-t-007",
     "rootExpression": "타다닥",
     "derivedForms": [],
     "senses": [
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-186",
+    "id": "onomatopoeia-t-008",
     "rootExpression": "탁",
     "derivedForms": [],
     "senses": [
@@ -206,7 +206,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-188",
+    "id": "onomatopoeia-t-009",
     "rootExpression": "톡",
     "derivedForms": [],
     "senses": [
@@ -231,7 +231,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-189",
+    "id": "onomatopoeia-t-010",
     "rootExpression": "툭",
     "derivedForms": [],
     "senses": [
@@ -256,7 +256,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-198",
+    "id": "onomatopoeia-t-011",
     "rootExpression": "탕",
     "derivedForms": [
       "탕탕"
@@ -281,7 +281,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-221",
+    "id": "onomatopoeia-t-012",
     "rootExpression": "텅",
     "derivedForms": [
       "텅텅"
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-225",
+    "id": "onomatopoeia-t-013",
     "rootExpression": "퉁",
     "derivedForms": [],
     "senses": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-231",
+    "id": "onomatopoeia-t-014",
     "rootExpression": "투둑",
     "derivedForms": [],
     "senses": [
@@ -354,7 +354,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-232",
+    "id": "onomatopoeia-t-015",
     "rootExpression": "투두둑",
     "derivedForms": [],
     "senses": [
@@ -379,7 +379,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-237",
+    "id": "onomatopoeia-t-016",
     "rootExpression": "텀벙",
     "derivedForms": [],
     "senses": [
@@ -403,7 +403,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-360",
+    "id": "onomatopoeia-t-017",
     "rootExpression": "타닥타닥",
     "derivedForms": [],
     "senses": [
@@ -427,7 +427,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-388",
+    "id": "onomatopoeia-t-018",
     "rootExpression": "터덜터덜",
     "derivedForms": [],
     "senses": [
@@ -450,7 +450,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-390",
+    "id": "onomatopoeia-t-019",
     "rootExpression": "타박타박",
     "derivedForms": [],
     "senses": [
@@ -473,7 +473,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-460",
+    "id": "onomatopoeia-t-020",
     "rootExpression": "털썩",
     "derivedForms": [],
     "senses": [
@@ -496,7 +496,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-461",
+    "id": "onomatopoeia-t-021",
     "rootExpression": "터억",
     "derivedForms": [],
     "senses": [

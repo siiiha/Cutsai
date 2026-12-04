@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-034",
+    "id": "onomatopoeia-h-001",
     "rootExpression": "휘청",
     "derivedForms": [
       "휘청거리다"
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-042",
+    "id": "onomatopoeia-h-002",
     "rootExpression": "후두둑",
     "derivedForms": [
       "후두둑후두둑",
@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-054",
+    "id": "onomatopoeia-h-003",
     "rootExpression": "훌쩍",
     "derivedForms": [
       "훌쩍훌쩍",
@@ -94,7 +94,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-055",
+    "id": "onomatopoeia-h-004",
     "rootExpression": "하품",
     "derivedForms": [
       "하품하다",
@@ -121,7 +121,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-059",
+    "id": "onomatopoeia-h-005",
     "rootExpression": "하하",
     "derivedForms": [
       "하하호호",
@@ -148,7 +148,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-060",
+    "id": "onomatopoeia-h-006",
     "rootExpression": "히히",
     "derivedForms": [
       "히히거리다",
@@ -175,7 +175,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-061",
+    "id": "onomatopoeia-h-007",
     "rootExpression": "흑흑",
     "derivedForms": [
       "흑흑거리다",
@@ -203,7 +203,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-069",
+    "id": "onomatopoeia-h-008",
     "rootExpression": "후끈",
     "derivedForms": [
       "후끈후끈",
@@ -231,7 +231,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-087",
+    "id": "onomatopoeia-h-009",
     "rootExpression": "흔들",
     "derivedForms": [
       "흔들흔들",
@@ -259,7 +259,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-099",
+    "id": "onomatopoeia-h-010",
     "rootExpression": "허둥지둥",
     "derivedForms": [
       "허둥지둥하다",
@@ -286,7 +286,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-122",
+    "id": "onomatopoeia-h-011",
     "rootExpression": "헐렁",
     "derivedForms": [
       "헐렁헐렁",
@@ -313,7 +313,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-124",
+    "id": "onomatopoeia-h-012",
     "rootExpression": "흐물",
     "derivedForms": [
       "흐물흐물",
@@ -341,7 +341,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-135",
+    "id": "onomatopoeia-h-013",
     "rootExpression": "황당",
     "derivedForms": [
       "황당하다",
@@ -368,7 +368,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-244",
+    "id": "onomatopoeia-h-014",
     "rootExpression": "휘잉",
     "derivedForms": [],
     "senses": [
@@ -392,7 +392,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-245",
+    "id": "onomatopoeia-h-015",
     "rootExpression": "휭",
     "derivedForms": [],
     "senses": [
@@ -416,7 +416,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-247",
+    "id": "onomatopoeia-h-016",
     "rootExpression": "휙휙",
     "derivedForms": [],
     "senses": [
@@ -440,7 +440,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-262",
+    "id": "onomatopoeia-h-017",
     "rootExpression": "하악",
     "derivedForms": [],
     "senses": [
@@ -464,7 +464,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-267",
+    "id": "onomatopoeia-h-018",
     "rootExpression": "히힝",
     "derivedForms": [],
     "senses": [
@@ -487,7 +487,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-295",
+    "id": "onomatopoeia-h-019",
     "rootExpression": "허허",
     "derivedForms": [],
     "senses": [
@@ -510,7 +510,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-296",
+    "id": "onomatopoeia-h-020",
     "rootExpression": "호호",
     "derivedForms": [],
     "senses": [
@@ -533,7 +533,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-298",
+    "id": "onomatopoeia-h-021",
     "rootExpression": "헤헤",
     "derivedForms": [],
     "senses": [
@@ -556,7 +556,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-300",
+    "id": "onomatopoeia-h-022",
     "rootExpression": "흐흐",
     "derivedForms": [],
     "senses": [
@@ -580,7 +580,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-301",
+    "id": "onomatopoeia-h-023",
     "rootExpression": "흑",
     "derivedForms": [],
     "senses": [
@@ -603,7 +603,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-302",
+    "id": "onomatopoeia-h-024",
     "rootExpression": "흐윽",
     "derivedForms": [],
     "senses": [
@@ -626,7 +626,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-303",
+    "id": "onomatopoeia-h-025",
     "rootExpression": "흐엉",
     "derivedForms": [],
     "senses": [
@@ -649,7 +649,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-306",
+    "id": "onomatopoeia-h-026",
     "rootExpression": "헉",
     "derivedForms": [
       "헉헉"
@@ -675,7 +675,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-307",
+    "id": "onomatopoeia-h-027",
     "rootExpression": "헐떡헐떡",
     "derivedForms": [],
     "senses": [
@@ -698,7 +698,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-308",
+    "id": "onomatopoeia-h-028",
     "rootExpression": "후",
     "derivedForms": [],
     "senses": [
@@ -721,7 +721,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-309",
+    "id": "onomatopoeia-h-029",
     "rootExpression": "후우",
     "derivedForms": [],
     "senses": [
@@ -744,7 +744,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-311",
+    "id": "onomatopoeia-h-030",
     "rootExpression": "후욱",
     "derivedForms": [],
     "senses": [
@@ -767,7 +767,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-312",
+    "id": "onomatopoeia-h-031",
     "rootExpression": "흐읍",
     "derivedForms": [],
     "senses": [
@@ -790,7 +790,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-335",
+    "id": "onomatopoeia-h-032",
     "rootExpression": "흠흠",
     "derivedForms": [],
     "senses": [
@@ -813,7 +813,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-339",
+    "id": "onomatopoeia-h-033",
     "rootExpression": "후루룩",
     "derivedForms": [],
     "senses": [
@@ -837,7 +837,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-340",
+    "id": "onomatopoeia-h-034",
     "rootExpression": "호로록",
     "derivedForms": [],
     "senses": [
@@ -861,7 +861,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-341",
+    "id": "onomatopoeia-h-035",
     "rootExpression": "후룩",
     "derivedForms": [],
     "senses": [
@@ -886,7 +886,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-342",
+    "id": "onomatopoeia-h-036",
     "rootExpression": "호록",
     "derivedForms": [],
     "senses": [
@@ -909,7 +909,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-353",
+    "id": "onomatopoeia-h-037",
     "rootExpression": "홀짝",
     "derivedForms": [
       "홀짝홀짝"
@@ -934,7 +934,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-359",
+    "id": "onomatopoeia-h-038",
     "rootExpression": "화르륵",
     "derivedForms": [],
     "senses": [
@@ -958,7 +958,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-400",
+    "id": "onomatopoeia-h-039",
     "rootExpression": "후다닥",
     "derivedForms": [],
     "senses": [
@@ -981,7 +981,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-401",
+    "id": "onomatopoeia-h-040",
     "rootExpression": "후닥닥",
     "derivedForms": [],
     "senses": [
@@ -1005,7 +1005,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-402",
+    "id": "onomatopoeia-h-041",
     "rootExpression": "호다닥",
     "derivedForms": [],
     "senses": [
@@ -1028,7 +1028,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-410",
+    "id": "onomatopoeia-h-042",
     "rootExpression": "후딱",
     "derivedForms": [],
     "senses": [
@@ -1051,7 +1051,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-423",
+    "id": "onomatopoeia-h-043",
     "rootExpression": "헤죽",
     "derivedForms": [],
     "senses": [
@@ -1074,7 +1074,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-424",
+    "id": "onomatopoeia-h-044",
     "rootExpression": "히죽히죽",
     "derivedForms": [],
     "senses": [
@@ -1097,7 +1097,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-438",
+    "id": "onomatopoeia-h-045",
     "rootExpression": "힐끗",
     "derivedForms": [],
     "senses": [
@@ -1120,7 +1120,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-439",
+    "id": "onomatopoeia-h-046",
     "rootExpression": "힐끔",
     "derivedForms": [
       "힐끔힐끔"
@@ -1145,7 +1145,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-440",
+    "id": "onomatopoeia-h-047",
     "rootExpression": "흘끗",
     "derivedForms": [],
     "senses": [
@@ -1168,7 +1168,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-441",
+    "id": "onomatopoeia-h-048",
     "rootExpression": "흘끔",
     "derivedForms": [],
     "senses": [
@@ -1192,7 +1192,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-477",
+    "id": "onomatopoeia-h-049",
     "rootExpression": "흐느적흐느적",
     "derivedForms": [],
     "senses": [
@@ -1215,7 +1215,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-478",
+    "id": "onomatopoeia-h-050",
     "rootExpression": "하늘하늘",
     "derivedForms": [],
     "senses": [
@@ -1240,7 +1240,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-489",
+    "id": "onomatopoeia-h-051",
     "rootExpression": "훌렁",
     "derivedForms": [],
     "senses": [
@@ -1263,7 +1263,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-490",
+    "id": "onomatopoeia-h-052",
     "rootExpression": "획",
     "derivedForms": [],
     "senses": [
@@ -1286,7 +1286,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-491",
+    "id": "onomatopoeia-h-053",
     "rootExpression": "휘리릭",
     "derivedForms": [],
     "senses": [
@@ -1309,7 +1309,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-492",
+    "id": "onomatopoeia-h-054",
     "rootExpression": "홱",
     "derivedForms": [],
     "senses": [
@@ -1333,7 +1333,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-493",
+    "id": "onomatopoeia-h-055",
     "rootExpression": "확",
     "derivedForms": [],
     "senses": [
@@ -1356,7 +1356,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-512",
+    "id": "onomatopoeia-h-056",
     "rootExpression": "후들후들",
     "derivedForms": [],
     "senses": [
@@ -1380,7 +1380,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-513",
+    "id": "onomatopoeia-h-057",
     "rootExpression": "화들짝",
     "derivedForms": [],
     "senses": [
@@ -1403,7 +1403,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-514",
+    "id": "onomatopoeia-h-058",
     "rootExpression": "흠칫",
     "derivedForms": [],
     "senses": [
@@ -1427,7 +1427,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-520",
+    "id": "onomatopoeia-h-059",
     "rootExpression": "휘휘",
     "derivedForms": [],
     "senses": [
@@ -1450,7 +1450,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-556",
+    "id": "onomatopoeia-h-060",
     "rootExpression": "희끗",
     "derivedForms": [
       "희끗희끗"
@@ -1475,7 +1475,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-557",
+    "id": "onomatopoeia-h-061",
     "rootExpression": "희끄무레",
     "derivedForms": [],
     "senses": [
@@ -1498,7 +1498,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-561",
+    "id": "onomatopoeia-h-062",
     "rootExpression": "희미",
     "derivedForms": [],
     "senses": [
@@ -1522,7 +1522,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-562",
+    "id": "onomatopoeia-h-063",
     "rootExpression": "흐릿",
     "derivedForms": [],
     "senses": [
@@ -1546,7 +1546,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-563",
+    "id": "onomatopoeia-h-064",
     "rootExpression": "흐리멍덩",
     "derivedForms": [],
     "senses": [
@@ -1569,7 +1569,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-576",
+    "id": "onomatopoeia-h-065",
     "rootExpression": "훤히",
     "derivedForms": [],
     "senses": [
@@ -1593,7 +1593,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-577",
+    "id": "onomatopoeia-h-066",
     "rootExpression": "환히",
     "derivedForms": [],
     "senses": [
@@ -1616,7 +1616,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-578",
+    "id": "onomatopoeia-h-067",
     "rootExpression": "희번덕",
     "derivedForms": [],
     "senses": [
@@ -1639,7 +1639,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-616",
+    "id": "onomatopoeia-h-068",
     "rootExpression": "허겁지겁",
     "derivedForms": [],
     "senses": [
@@ -1662,7 +1662,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-617",
+    "id": "onomatopoeia-h-069",
     "rootExpression": "허덕허덕",
     "derivedForms": [],
     "senses": [

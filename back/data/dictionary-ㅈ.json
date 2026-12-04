@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-004",
+    "id": "onomatopoeia-j-001",
     "rootExpression": "주룩",
     "derivedForms": [
       "주룩주룩"
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-005",
+    "id": "onomatopoeia-j-002",
     "rootExpression": "졸졸",
     "derivedForms": [],
     "senses": [
@@ -49,7 +49,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-051",
+    "id": "onomatopoeia-j-003",
     "rootExpression": "지글",
     "derivedForms": [
       "지글지글",
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-057",
+    "id": "onomatopoeia-j-004",
     "rootExpression": "재채기",
     "derivedForms": [
       "재채기하다"
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-063",
+    "id": "onomatopoeia-j-005",
     "rootExpression": "중얼",
     "derivedForms": [
       "중얼중얼",
@@ -131,7 +131,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-108",
+    "id": "onomatopoeia-j-006",
     "rootExpression": "주르륵",
     "derivedForms": [
       "주르륵흐르다",
@@ -158,7 +158,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-113",
+    "id": "onomatopoeia-j-007",
     "rootExpression": "자욱",
     "derivedForms": [
       "자욱하다",
@@ -185,7 +185,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-132",
+    "id": "onomatopoeia-j-008",
     "rootExpression": "조곤",
     "derivedForms": [
       "조곤조곤",
@@ -212,7 +212,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-143",
+    "id": "onomatopoeia-j-009",
     "rootExpression": "쟁그랑",
     "derivedForms": [],
     "senses": [
@@ -236,7 +236,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-153",
+    "id": "onomatopoeia-j-010",
     "rootExpression": "절그럭",
     "derivedForms": [],
     "senses": [
@@ -259,7 +259,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-169",
+    "id": "onomatopoeia-j-011",
     "rootExpression": "지잉",
     "derivedForms": [],
     "senses": [
@@ -282,7 +282,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-170",
+    "id": "onomatopoeia-j-012",
     "rootExpression": "지직",
     "derivedForms": [],
     "senses": [
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-273",
+    "id": "onomatopoeia-j-013",
     "rootExpression": "지지배배",
     "derivedForms": [],
     "senses": [
@@ -329,7 +329,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-326",
+    "id": "onomatopoeia-j-014",
     "rootExpression": "재잘재잘",
     "derivedForms": [],
     "senses": [
@@ -352,7 +352,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-327",
+    "id": "onomatopoeia-j-015",
     "rootExpression": "조잘조잘",
     "derivedForms": [],
     "senses": [
@@ -375,7 +375,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-328",
+    "id": "onomatopoeia-j-016",
     "rootExpression": "종알종알",
     "derivedForms": [],
     "senses": [
@@ -398,7 +398,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-329",
+    "id": "onomatopoeia-j-017",
     "rootExpression": "지껄지껄",
     "derivedForms": [],
     "senses": [
@@ -421,7 +421,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-354",
+    "id": "onomatopoeia-j-018",
     "rootExpression": "자글자글",
     "derivedForms": [],
     "senses": [
@@ -445,7 +445,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-389",
+    "id": "onomatopoeia-j-019",
     "rootExpression": "저벅저벅",
     "derivedForms": [],
     "senses": [
@@ -469,7 +469,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-391",
+    "id": "onomatopoeia-j-020",
     "rootExpression": "절뚝",
     "derivedForms": [
       "절뚝절뚝"
@@ -494,7 +494,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-392",
+    "id": "onomatopoeia-j-021",
     "rootExpression": "종종",
     "derivedForms": [],
     "senses": [
@@ -518,7 +518,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-404",
+    "id": "onomatopoeia-j-022",
     "rootExpression": "잽싸게",
     "derivedForms": [],
     "senses": [
@@ -543,7 +543,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-406",
+    "id": "onomatopoeia-j-023",
     "rootExpression": "재깍재깍",
     "derivedForms": [],
     "senses": [
@@ -566,7 +566,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-544",
+    "id": "onomatopoeia-j-024",
     "rootExpression": "질척",
     "derivedForms": [
       "질척질척"
@@ -592,7 +592,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-545",
+    "id": "onomatopoeia-j-025",
     "rootExpression": "질퍽질퍽",
     "derivedForms": [],
     "senses": [
@@ -615,7 +615,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-606",
+    "id": "onomatopoeia-j-026",
     "rootExpression": "조마조마",
     "derivedForms": [],
     "senses": [
@@ -639,7 +639,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-629",
+    "id": "onomatopoeia-j-027",
     "rootExpression": "질질",
     "derivedForms": [],
     "senses": [
@@ -662,7 +662,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-630",
+    "id": "onomatopoeia-j-028",
     "rootExpression": "주르르",
     "derivedForms": [],
     "senses": [

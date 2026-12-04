@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-015",
+    "id": "onomatopoeia-pp-001",
     "rootExpression": "뽀드득",
     "derivedForms": [],
     "senses": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-016",
+    "id": "onomatopoeia-pp-002",
     "rootExpression": "삐걱",
     "derivedForms": [
       "삐걱거리다"
@@ -49,7 +49,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-076",
+    "id": "onomatopoeia-pp-003",
     "rootExpression": "뽀송",
     "derivedForms": [
       "뽀송뽀송",
@@ -76,7 +76,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-096",
+    "id": "onomatopoeia-pp-004",
     "rootExpression": "뾰로통",
     "derivedForms": [
       "뾰로통하다",
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-136",
+    "id": "onomatopoeia-pp-005",
     "rootExpression": "뿌듯",
     "derivedForms": [
       "뿌듯하다",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-155",
+    "id": "onomatopoeia-pp-006",
     "rootExpression": "삑",
     "derivedForms": [],
     "senses": [
@@ -153,7 +153,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-156",
+    "id": "onomatopoeia-pp-007",
     "rootExpression": "삐",
     "derivedForms": [
       "삐삐"
@@ -179,7 +179,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-157",
+    "id": "onomatopoeia-pp-008",
     "rootExpression": "삐빅",
     "derivedForms": [],
     "senses": [
@@ -202,7 +202,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-158",
+    "id": "onomatopoeia-pp-009",
     "rootExpression": "삐리릭",
     "derivedForms": [],
     "senses": [
@@ -225,7 +225,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-172",
+    "id": "onomatopoeia-pp-010",
     "rootExpression": "삐걱삐걱",
     "derivedForms": [],
     "senses": [
@@ -248,7 +248,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-202",
+    "id": "onomatopoeia-pp-011",
     "rootExpression": "뻥",
     "derivedForms": [],
     "senses": [
@@ -271,7 +271,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-203",
+    "id": "onomatopoeia-pp-012",
     "rootExpression": "빵",
     "derivedForms": [],
     "senses": [
@@ -294,7 +294,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-206",
+    "id": "onomatopoeia-pp-013",
     "rootExpression": "뻐걱",
     "derivedForms": [],
     "senses": [
@@ -317,7 +317,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-207",
+    "id": "onomatopoeia-pp-014",
     "rootExpression": "삐그덕",
     "derivedForms": [],
     "senses": [
@@ -340,7 +340,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-208",
+    "id": "onomatopoeia-pp-015",
     "rootExpression": "빠각",
     "derivedForms": [],
     "senses": [
@@ -363,7 +363,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-209",
+    "id": "onomatopoeia-pp-016",
     "rootExpression": "빠지직",
     "derivedForms": [],
     "senses": [
@@ -386,7 +386,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-210",
+    "id": "onomatopoeia-pp-017",
     "rootExpression": "빠직",
     "derivedForms": [],
     "senses": [
@@ -410,7 +410,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-211",
+    "id": "onomatopoeia-pp-018",
     "rootExpression": "빠작",
     "derivedForms": [],
     "senses": [
@@ -435,7 +435,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-212",
+    "id": "onomatopoeia-pp-019",
     "rootExpression": "뽁",
     "derivedForms": [
       "뽁뽁"
@@ -462,7 +462,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-213",
+    "id": "onomatopoeia-pp-020",
     "rootExpression": "뽀각",
     "derivedForms": [],
     "senses": [
@@ -485,7 +485,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-271",
+    "id": "onomatopoeia-pp-021",
     "rootExpression": "삐약",
     "derivedForms": [],
     "senses": [
@@ -509,7 +509,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-384",
+    "id": "onomatopoeia-pp-022",
     "rootExpression": "빠득",
     "derivedForms": [],
     "senses": [
@@ -532,7 +532,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-385",
+    "id": "onomatopoeia-pp-023",
     "rootExpression": "뿌드득",
     "derivedForms": [],
     "senses": [
@@ -555,7 +555,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-426",
+    "id": "onomatopoeia-pp-024",
     "rootExpression": "삐죽",
     "derivedForms": [],
     "senses": [
@@ -579,7 +579,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-427",
+    "id": "onomatopoeia-pp-025",
     "rootExpression": "뾰죽",
     "derivedForms": [],
     "senses": [
@@ -603,7 +603,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-428",
+    "id": "onomatopoeia-pp-026",
     "rootExpression": "뿌루퉁",
     "derivedForms": [],
     "senses": [
@@ -626,7 +626,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-450",
+    "id": "onomatopoeia-pp-027",
     "rootExpression": "빤히",
     "derivedForms": [],
     "senses": [
@@ -651,7 +651,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-471",
+    "id": "onomatopoeia-pp-028",
     "rootExpression": "삐딱",
     "derivedForms": [],
     "senses": [
@@ -674,7 +674,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-573",
+    "id": "onomatopoeia-pp-029",
     "rootExpression": "빤짝",
     "derivedForms": [],
     "senses": [
@@ -697,7 +697,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-586",
+    "id": "onomatopoeia-pp-030",
     "rootExpression": "뾰족",
     "derivedForms": [],
     "senses": [
@@ -721,7 +721,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-588",
+    "id": "onomatopoeia-pp-031",
     "rootExpression": "삐뚤빼뚤",
     "derivedForms": [],
     "senses": [
@@ -744,7 +744,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-599",
+    "id": "onomatopoeia-pp-032",
     "rootExpression": "빽빽",
     "derivedForms": [],
     "senses": [

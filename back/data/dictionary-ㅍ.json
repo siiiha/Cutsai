@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-081",
+    "id": "onomatopoeia-p-001",
     "rootExpression": "푸석",
     "derivedForms": [
       "푸석푸석",
@@ -28,7 +28,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-086",
+    "id": "onomatopoeia-p-002",
     "rootExpression": "펄럭",
     "derivedForms": [
       "펄럭펄럭",
@@ -56,7 +56,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-110",
+    "id": "onomatopoeia-p-003",
     "rootExpression": "퐁당",
     "derivedForms": [
       "퐁당퐁당",
@@ -83,7 +83,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-129",
+    "id": "onomatopoeia-p-004",
     "rootExpression": "풀썩",
     "derivedForms": [
       "풀썩주저앉다",
@@ -110,7 +110,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-182",
+    "id": "onomatopoeia-p-005",
     "rootExpression": "푸슉",
     "derivedForms": [],
     "senses": [
@@ -134,7 +134,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-200",
+    "id": "onomatopoeia-p-006",
     "rootExpression": "퍽",
     "derivedForms": [
       "퍽퍽"
@@ -159,7 +159,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-201",
+    "id": "onomatopoeia-p-007",
     "rootExpression": "펑",
     "derivedForms": [],
     "senses": [
@@ -183,7 +183,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-204",
+    "id": "onomatopoeia-p-008",
     "rootExpression": "팡",
     "derivedForms": [
       "팡팡"
@@ -209,7 +209,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-205",
+    "id": "onomatopoeia-p-009",
     "rootExpression": "퐁",
     "derivedForms": [],
     "senses": [
@@ -232,7 +232,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-218",
+    "id": "onomatopoeia-p-010",
     "rootExpression": "퍼억",
     "derivedForms": [],
     "senses": [
@@ -255,7 +255,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-238",
+    "id": "onomatopoeia-p-011",
     "rootExpression": "풍덩",
     "derivedForms": [
       "풍덩풍덩"
@@ -280,7 +280,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-299",
+    "id": "onomatopoeia-p-012",
     "rootExpression": "풉",
     "derivedForms": [],
     "senses": [
@@ -303,7 +303,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-310",
+    "id": "onomatopoeia-p-013",
     "rootExpression": "푸우",
     "derivedForms": [],
     "senses": [
@@ -326,7 +326,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-357",
+    "id": "onomatopoeia-p-014",
     "rootExpression": "파직",
     "derivedForms": [],
     "senses": [
@@ -350,7 +350,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-358",
+    "id": "onomatopoeia-p-015",
     "rootExpression": "파지직",
     "derivedForms": [],
     "senses": [
@@ -373,7 +373,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-361",
+    "id": "onomatopoeia-p-016",
     "rootExpression": "팔팔",
     "derivedForms": [],
     "senses": [
@@ -397,7 +397,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-473",
+    "id": "onomatopoeia-p-017",
     "rootExpression": "푹",
     "derivedForms": [],
     "senses": [
@@ -421,7 +421,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-480",
+    "id": "onomatopoeia-p-018",
     "rootExpression": "팔랑",
     "derivedForms": [
       "팔랑팔랑"
@@ -447,7 +447,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-481",
+    "id": "onomatopoeia-p-019",
     "rootExpression": "파닥",
     "derivedForms": [
       "파닥파닥"
@@ -472,7 +472,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-482",
+    "id": "onomatopoeia-p-020",
     "rootExpression": "푸드덕",
     "derivedForms": [],
     "senses": [
@@ -495,7 +495,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-483",
+    "id": "onomatopoeia-p-021",
     "rootExpression": "퍼덕퍼덕",
     "derivedForms": [],
     "senses": [
@@ -519,7 +519,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-484",
+    "id": "onomatopoeia-p-022",
     "rootExpression": "펄떡",
     "derivedForms": [
       "펄떡펄떡"
@@ -546,7 +546,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-485",
+    "id": "onomatopoeia-p-023",
     "rootExpression": "팔딱",
     "derivedForms": [
       "팔딱팔딱"
@@ -572,7 +572,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-488",
+    "id": "onomatopoeia-p-024",
     "rootExpression": "폴짝",
     "derivedForms": [
       "폴짝폴짝"
@@ -599,7 +599,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-504",
+    "id": "onomatopoeia-p-025",
     "rootExpression": "파르르",
     "derivedForms": [],
     "senses": [
@@ -623,7 +623,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-505",
+    "id": "onomatopoeia-p-026",
     "rootExpression": "포르르",
     "derivedForms": [],
     "senses": [
@@ -647,7 +647,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-519",
+    "id": "onomatopoeia-p-027",
     "rootExpression": "핑",
     "derivedForms": [
       "핑핑"
@@ -672,7 +672,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-528",
+    "id": "onomatopoeia-p-028",
     "rootExpression": "폭신",
     "derivedForms": [
       "폭신폭신"
@@ -697,7 +697,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-529",
+    "id": "onomatopoeia-p-029",
     "rootExpression": "푹신",
     "derivedForms": [
       "푹신푹신"
@@ -723,7 +723,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-530",
+    "id": "onomatopoeia-p-030",
     "rootExpression": "포근",
     "derivedForms": [],
     "senses": [
@@ -747,7 +747,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-554",
+    "id": "onomatopoeia-p-031",
     "rootExpression": "푸슬푸슬",
     "derivedForms": [],
     "senses": [
@@ -770,7 +770,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-555",
+    "id": "onomatopoeia-p-032",
     "rootExpression": "포슬포슬",
     "derivedForms": [],
     "senses": [

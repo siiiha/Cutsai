@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-011",
+    "id": "onomatopoeia-b-001",
     "rootExpression": "부스럭",
     "derivedForms": [
       "부스럭거리다",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-018",
+    "id": "onomatopoeia-b-002",
     "rootExpression": "바스락",
     "derivedForms": [
       "바스락거리다",
@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-019",
+    "id": "onomatopoeia-b-003",
     "rootExpression": "보글",
     "derivedForms": [],
     "senses": [
@@ -76,7 +76,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-022",
+    "id": "onomatopoeia-b-004",
     "rootExpression": "반짝",
     "derivedForms": [
       "반짝이다"
@@ -102,7 +102,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-031",
+    "id": "onomatopoeia-b-005",
     "rootExpression": "번쩍",
     "derivedForms": [
       "번쩍이다"
@@ -127,7 +127,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-038",
+    "id": "onomatopoeia-b-006",
     "rootExpression": "번들",
     "derivedForms": [
       "번들거리다"
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-045",
+    "id": "onomatopoeia-b-007",
     "rootExpression": "바삭",
     "derivedForms": [
       "바삭바삭",
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-052",
+    "id": "onomatopoeia-b-008",
     "rootExpression": "부글",
     "derivedForms": [
       "부글부글",
@@ -220,7 +220,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-074",
+    "id": "onomatopoeia-b-009",
     "rootExpression": "보슬",
     "derivedForms": [
       "보슬보슬",
@@ -247,7 +247,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-082",
+    "id": "onomatopoeia-b-010",
     "rootExpression": "반질",
     "derivedForms": [
       "반질반질",
@@ -275,7 +275,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-084",
+    "id": "onomatopoeia-b-011",
     "rootExpression": "보들",
     "derivedForms": [
       "보들보들",
@@ -303,7 +303,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-093",
+    "id": "onomatopoeia-b-012",
     "rootExpression": "방긋",
     "derivedForms": [
       "방긋방긋",
@@ -330,7 +330,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-100",
+    "id": "onomatopoeia-b-013",
     "rootExpression": "부랴부랴",
     "derivedForms": [
       "부랴부랴하다"
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-104",
+    "id": "onomatopoeia-b-014",
     "rootExpression": "비틀",
     "derivedForms": [
       "비틀비틀",
@@ -384,7 +384,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-105",
+    "id": "onomatopoeia-b-015",
     "rootExpression": "빙글",
     "derivedForms": [
       "빙글빙글",
@@ -412,7 +412,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-127",
+    "id": "onomatopoeia-b-016",
     "rootExpression": "부르르",
     "derivedForms": [
       "부르르떨다"
@@ -438,7 +438,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-128",
+    "id": "onomatopoeia-b-017",
     "rootExpression": "벌떡",
     "derivedForms": [
       "벌떡일어나다",
@@ -465,7 +465,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-163",
+    "id": "onomatopoeia-b-018",
     "rootExpression": "부르릉",
     "derivedForms": [],
     "senses": [
@@ -489,7 +489,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-164",
+    "id": "onomatopoeia-b-019",
     "rootExpression": "부릉",
     "derivedForms": [],
     "senses": [
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-165",
+    "id": "onomatopoeia-b-020",
     "rootExpression": "부웅",
     "derivedForms": [],
     "senses": [
@@ -536,7 +536,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-275",
+    "id": "onomatopoeia-b-021",
     "rootExpression": "부엉부엉",
     "derivedForms": [],
     "senses": [
@@ -560,7 +560,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-346",
+    "id": "onomatopoeia-b-022",
     "rootExpression": "바사삭",
     "derivedForms": [],
     "senses": [
@@ -583,7 +583,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-362",
+    "id": "onomatopoeia-b-023",
     "rootExpression": "보글보글",
     "derivedForms": [],
     "senses": [
@@ -606,7 +606,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-363",
+    "id": "onomatopoeia-b-024",
     "rootExpression": "벅벅",
     "derivedForms": [],
     "senses": [
@@ -629,7 +629,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-381",
+    "id": "onomatopoeia-b-025",
     "rootExpression": "북북",
     "derivedForms": [],
     "senses": [
@@ -652,7 +652,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-382",
+    "id": "onomatopoeia-b-026",
     "rootExpression": "박박",
     "derivedForms": [],
     "senses": [
@@ -676,7 +676,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-393",
+    "id": "onomatopoeia-b-027",
     "rootExpression": "비척비척",
     "derivedForms": [],
     "senses": [
@@ -699,7 +699,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-394",
+    "id": "onomatopoeia-b-028",
     "rootExpression": "비칠비칠",
     "derivedForms": [],
     "senses": [
@@ -722,7 +722,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-414",
+    "id": "onomatopoeia-b-029",
     "rootExpression": "방실",
     "derivedForms": [
       "방실방실"
@@ -748,7 +748,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-415",
+    "id": "onomatopoeia-b-030",
     "rootExpression": "벙긋",
     "derivedForms": [],
     "senses": [
@@ -772,7 +772,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-416",
+    "id": "onomatopoeia-b-031",
     "rootExpression": "벙글",
     "derivedForms": [],
     "senses": [
@@ -795,7 +795,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-419",
+    "id": "onomatopoeia-b-032",
     "rootExpression": "빙긋",
     "derivedForms": [],
     "senses": [
@@ -819,7 +819,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-420",
+    "id": "onomatopoeia-b-033",
     "rootExpression": "빙그레",
     "derivedForms": [],
     "senses": [
@@ -842,7 +842,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-421",
+    "id": "onomatopoeia-b-034",
     "rootExpression": "배시시",
     "derivedForms": [],
     "senses": [
@@ -865,7 +865,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-422",
+    "id": "onomatopoeia-b-035",
     "rootExpression": "베시시",
     "derivedForms": [],
     "senses": [
@@ -888,7 +888,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-455",
+    "id": "onomatopoeia-b-036",
     "rootExpression": "부릅",
     "derivedForms": [],
     "senses": [
@@ -911,7 +911,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-456",
+    "id": "onomatopoeia-b-037",
     "rootExpression": "부리부리",
     "derivedForms": [],
     "senses": [
@@ -934,7 +934,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-457",
+    "id": "onomatopoeia-b-038",
     "rootExpression": "벌러덩",
     "derivedForms": [],
     "senses": [
@@ -958,7 +958,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-458",
+    "id": "onomatopoeia-b-039",
     "rootExpression": "발라당",
     "derivedForms": [],
     "senses": [
@@ -982,7 +982,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-495",
+    "id": "onomatopoeia-b-040",
     "rootExpression": "벌컥",
     "derivedForms": [],
     "senses": [
@@ -1005,7 +1005,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-503",
+    "id": "onomatopoeia-b-041",
     "rootExpression": "버둥버둥",
     "derivedForms": [],
     "senses": [
@@ -1029,7 +1029,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-506",
+    "id": "onomatopoeia-b-042",
     "rootExpression": "부들부들",
     "derivedForms": [],
     "senses": [
@@ -1052,7 +1052,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-507",
+    "id": "onomatopoeia-b-043",
     "rootExpression": "바들바들",
     "derivedForms": [],
     "senses": [
@@ -1076,7 +1076,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-510",
+    "id": "onomatopoeia-b-044",
     "rootExpression": "벌벌",
     "derivedForms": [],
     "senses": [
@@ -1099,7 +1099,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-517",
+    "id": "onomatopoeia-b-045",
     "rootExpression": "뱅글",
     "derivedForms": [
       "뱅글뱅글"
@@ -1124,7 +1124,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-518",
+    "id": "onomatopoeia-b-046",
     "rootExpression": "빙빙",
     "derivedForms": [],
     "senses": [
@@ -1148,7 +1148,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-540",
+    "id": "onomatopoeia-b-047",
     "rootExpression": "반들반들",
     "derivedForms": [],
     "senses": [
@@ -1171,7 +1171,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-541",
+    "id": "onomatopoeia-b-048",
     "rootExpression": "번지르르",
     "derivedForms": [],
     "senses": [
@@ -1196,7 +1196,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-553",
+    "id": "onomatopoeia-b-049",
     "rootExpression": "부슬부슬",
     "derivedForms": [],
     "senses": [
@@ -1219,7 +1219,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-570",
+    "id": "onomatopoeia-b-050",
     "rootExpression": "번쩍번쩍",
     "derivedForms": [],
     "senses": [
@@ -1243,7 +1243,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-571",
+    "id": "onomatopoeia-b-051",
     "rootExpression": "번뜩",
     "derivedForms": [
       "번뜩번뜩"
@@ -1268,7 +1268,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-572",
+    "id": "onomatopoeia-b-052",
     "rootExpression": "번득",
     "derivedForms": [],
     "senses": [
@@ -1291,7 +1291,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-574",
+    "id": "onomatopoeia-b-053",
     "rootExpression": "반짝반짝",
     "derivedForms": [],
     "senses": [
@@ -1314,7 +1314,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-575",
+    "id": "onomatopoeia-b-054",
     "rootExpression": "번드르르",
     "derivedForms": [],
     "senses": [
@@ -1338,7 +1338,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-594",
+    "id": "onomatopoeia-b-055",
     "rootExpression": "볼록",
     "derivedForms": [],
     "senses": [
@@ -1361,7 +1361,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-595",
+    "id": "onomatopoeia-b-056",
     "rootExpression": "불룩",
     "derivedForms": [],
     "senses": [
@@ -1385,7 +1385,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-638",
+    "id": "onomatopoeia-b-057",
     "rootExpression": "복슬복슬",
     "derivedForms": [],
     "senses": [

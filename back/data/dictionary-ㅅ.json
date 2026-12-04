@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-020",
+    "id": "onomatopoeia-s-001",
     "rootExpression": "살랑",
     "derivedForms": [
       "살랑살랑",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-025",
+    "id": "onomatopoeia-s-002",
     "rootExpression": "사뿐",
     "derivedForms": [],
     "senses": [
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-035",
+    "id": "onomatopoeia-s-003",
     "rootExpression": "실룩",
     "derivedForms": [
       "실룩거리다"
@@ -77,7 +77,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-064",
+    "id": "onomatopoeia-s-004",
     "rootExpression": "수군",
     "derivedForms": [
       "수군수군",
@@ -105,7 +105,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-065",
+    "id": "onomatopoeia-s-005",
     "rootExpression": "소곤",
     "derivedForms": [
       "소곤소곤",
@@ -133,7 +133,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-071",
+    "id": "onomatopoeia-s-006",
     "rootExpression": "서늘",
     "derivedForms": [
       "서늘하다",
@@ -160,7 +160,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-072",
+    "id": "onomatopoeia-s-007",
     "rootExpression": "산들",
     "derivedForms": [
       "산들산들",
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-073",
+    "id": "onomatopoeia-s-008",
     "rootExpression": "솔솔",
     "derivedForms": [
       "솔솔불다",
@@ -214,7 +214,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-092",
+    "id": "onomatopoeia-s-009",
     "rootExpression": "싱긋",
     "derivedForms": [
       "싱긋싱긋",
@@ -242,7 +242,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-103",
+    "id": "onomatopoeia-s-010",
     "rootExpression": "성큼",
     "derivedForms": [
       "성큼성큼",
@@ -269,7 +269,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-117",
+    "id": "onomatopoeia-s-011",
     "rootExpression": "선명",
     "derivedForms": [
       "선명하다",
@@ -296,7 +296,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-120",
+    "id": "onomatopoeia-s-012",
     "rootExpression": "새하얗다",
     "derivedForms": [
       "새하얗게"
@@ -322,7 +322,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-138",
+    "id": "onomatopoeia-s-013",
     "rootExpression": "산뜻",
     "derivedForms": [
       "산뜻하다",
@@ -349,7 +349,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-181",
+    "id": "onomatopoeia-s-014",
     "rootExpression": "쉬익",
     "derivedForms": [],
     "senses": [
@@ -372,7 +372,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-243",
+    "id": "onomatopoeia-s-015",
     "rootExpression": "솨",
     "derivedForms": [],
     "senses": [
@@ -395,7 +395,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-314",
+    "id": "onomatopoeia-s-016",
     "rootExpression": "새근새근",
     "derivedForms": [],
     "senses": [
@@ -419,7 +419,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-322",
+    "id": "onomatopoeia-s-017",
     "rootExpression": "속닥속닥",
     "derivedForms": [],
     "senses": [
@@ -442,7 +442,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-351",
+    "id": "onomatopoeia-s-018",
     "rootExpression": "사각사각",
     "derivedForms": [],
     "senses": [
@@ -465,7 +465,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-364",
+    "id": "onomatopoeia-s-019",
     "rootExpression": "서걱",
     "derivedForms": [
       "서걱서걱"
@@ -490,7 +490,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-365",
+    "id": "onomatopoeia-s-020",
     "rootExpression": "사박",
     "derivedForms": [
       "사박사박"
@@ -515,7 +515,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-366",
+    "id": "onomatopoeia-s-021",
     "rootExpression": "사부작",
     "derivedForms": [],
     "senses": [
@@ -539,7 +539,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-367",
+    "id": "onomatopoeia-s-022",
     "rootExpression": "사사삭",
     "derivedForms": [],
     "senses": [
@@ -562,7 +562,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-368",
+    "id": "onomatopoeia-s-023",
     "rootExpression": "삭",
     "derivedForms": [],
     "senses": [
@@ -586,7 +586,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-370",
+    "id": "onomatopoeia-s-024",
     "rootExpression": "슥",
     "derivedForms": [
       "슥슥"
@@ -612,7 +612,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-371",
+    "id": "onomatopoeia-s-025",
     "rootExpression": "슥삭",
     "derivedForms": [],
     "senses": [
@@ -635,7 +635,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-417",
+    "id": "onomatopoeia-s-026",
     "rootExpression": "싱글벙글",
     "derivedForms": [],
     "senses": [
@@ -658,7 +658,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-418",
+    "id": "onomatopoeia-s-027",
     "rootExpression": "싱글싱글",
     "derivedForms": [],
     "senses": [
@@ -682,7 +682,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-425",
+    "id": "onomatopoeia-s-028",
     "rootExpression": "실실",
     "derivedForms": [],
     "senses": [
@@ -705,7 +705,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-494",
+    "id": "onomatopoeia-s-029",
     "rootExpression": "솟구치다",
     "derivedForms": [],
     "senses": [
@@ -728,7 +728,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-622",
+    "id": "onomatopoeia-s-030",
     "rootExpression": "싱숭생숭",
     "derivedForms": [],
     "senses": [
@@ -751,7 +751,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-623",
+    "id": "onomatopoeia-s-031",
     "rootExpression": "시무룩",
     "derivedForms": [],
     "senses": [
@@ -774,7 +774,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-624",
+    "id": "onomatopoeia-s-032",
     "rootExpression": "시큰둥",
     "derivedForms": [],
     "senses": [
@@ -797,7 +797,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-625",
+    "id": "onomatopoeia-s-033",
     "rootExpression": "시퍼렇다",
     "derivedForms": [],
     "senses": [
@@ -820,7 +820,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-626",
+    "id": "onomatopoeia-s-034",
     "rootExpression": "새빨갛다",
     "derivedForms": [],
     "senses": [
@@ -843,7 +843,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-628",
+    "id": "onomatopoeia-s-035",
     "rootExpression": "서늘서늘",
     "derivedForms": [],
     "senses": [

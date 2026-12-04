@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-009",
+    "id": "onomatopoeia-kk-001",
     "rootExpression": "꼬르륵",
     "derivedForms": [],
     "senses": [
@@ -23,7 +23,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-026",
+    "id": "onomatopoeia-kk-002",
     "rootExpression": "꾸물",
     "derivedForms": [
       "꾸물거리다",
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-027",
+    "id": "onomatopoeia-kk-003",
     "rootExpression": "꼼지락",
     "derivedForms": [
       "꼼지락거리다"
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-053",
+    "id": "onomatopoeia-kk-004",
     "rootExpression": "꿀꺽",
     "derivedForms": [
       "꿀꺽꿀꺽",
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-058",
+    "id": "onomatopoeia-kk-005",
     "rootExpression": "낄낄",
     "derivedForms": [
       "낄낄거리다",
@@ -131,7 +131,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-078",
+    "id": "onomatopoeia-kk-006",
     "rootExpression": "끈적",
     "derivedForms": [
       "끈적끈적",
@@ -159,7 +159,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-083",
+    "id": "onomatopoeia-kk-007",
     "rootExpression": "까칠",
     "derivedForms": [
       "까칠까칠",
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-090",
+    "id": "onomatopoeia-kk-008",
     "rootExpression": "깜빡",
     "derivedForms": [
       "깜빡깜빡",
@@ -239,7 +239,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-121",
+    "id": "onomatopoeia-kk-009",
     "rootExpression": "꾸깃",
     "derivedForms": [
       "꾸깃꾸깃",
@@ -267,7 +267,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-139",
+    "id": "onomatopoeia-kk-010",
     "rootExpression": "깡",
     "derivedForms": [],
     "senses": [
@@ -291,7 +291,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-256",
+    "id": "onomatopoeia-kk-011",
     "rootExpression": "깨갱",
     "derivedForms": [],
     "senses": [
@@ -314,7 +314,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-257",
+    "id": "onomatopoeia-kk-012",
     "rootExpression": "낑낑",
     "derivedForms": [],
     "senses": [
@@ -338,7 +338,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-266",
+    "id": "onomatopoeia-kk-013",
     "rootExpression": "꿀꿀",
     "derivedForms": [],
     "senses": [
@@ -362,7 +362,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-269",
+    "id": "onomatopoeia-kk-014",
     "rootExpression": "꼬끼오",
     "derivedForms": [],
     "senses": [
@@ -386,7 +386,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-270",
+    "id": "onomatopoeia-kk-015",
     "rootExpression": "꼬꼬댁",
     "derivedForms": [],
     "senses": [
@@ -410,7 +410,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-274",
+    "id": "onomatopoeia-kk-016",
     "rootExpression": "까악",
     "derivedForms": [],
     "senses": [
@@ -434,7 +434,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-277",
+    "id": "onomatopoeia-kk-017",
     "rootExpression": "꽥꽥",
     "derivedForms": [],
     "senses": [
@@ -458,7 +458,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-286",
+    "id": "onomatopoeia-kk-018",
     "rootExpression": "깔깔",
     "derivedForms": [],
     "senses": [
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-287",
+    "id": "onomatopoeia-kk-019",
     "rootExpression": "까르르",
     "derivedForms": [],
     "senses": [
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-288",
+    "id": "onomatopoeia-kk-020",
     "rootExpression": "깔깔깔",
     "derivedForms": [],
     "senses": [
@@ -527,7 +527,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-289",
+    "id": "onomatopoeia-kk-021",
     "rootExpression": "낄낄낄",
     "derivedForms": [],
     "senses": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-294",
+    "id": "onomatopoeia-kk-022",
     "rootExpression": "껄껄",
     "derivedForms": [],
     "senses": [
@@ -573,7 +573,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-332",
+    "id": "onomatopoeia-kk-023",
     "rootExpression": "꺅",
     "derivedForms": [],
     "senses": [
@@ -598,7 +598,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-333",
+    "id": "onomatopoeia-kk-024",
     "rootExpression": "꺄악",
     "derivedForms": [],
     "senses": [
@@ -621,7 +621,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-377",
+    "id": "onomatopoeia-kk-025",
     "rootExpression": "끽",
     "derivedForms": [],
     "senses": [
@@ -644,7 +644,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-378",
+    "id": "onomatopoeia-kk-026",
     "rootExpression": "끼익",
     "derivedForms": [],
     "senses": [
@@ -667,7 +667,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-379",
+    "id": "onomatopoeia-kk-027",
     "rootExpression": "끼이익",
     "derivedForms": [],
     "senses": [
@@ -691,7 +691,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-380",
+    "id": "onomatopoeia-kk-028",
     "rootExpression": "끼룩끼룩",
     "derivedForms": [],
     "senses": [
@@ -715,7 +715,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-411",
+    "id": "onomatopoeia-kk-029",
     "rootExpression": "꾸역꾸역",
     "derivedForms": [],
     "senses": [
@@ -738,7 +738,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-433",
+    "id": "onomatopoeia-kk-030",
     "rootExpression": "꿈틀",
     "derivedForms": [
       "꿈틀꿈틀"
@@ -764,7 +764,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-447",
+    "id": "onomatopoeia-kk-031",
     "rootExpression": "깜박",
     "derivedForms": [
       "깜박깜박"
@@ -789,7 +789,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-448",
+    "id": "onomatopoeia-kk-032",
     "rootExpression": "껌벅",
     "derivedForms": [
       "껌벅껌벅"
@@ -814,7 +814,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-469",
+    "id": "onomatopoeia-kk-033",
     "rootExpression": "꼿꼿",
     "derivedForms": [],
     "senses": [
@@ -837,7 +837,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-470",
+    "id": "onomatopoeia-kk-034",
     "rootExpression": "꼿꼿이",
     "derivedForms": [],
     "senses": [
@@ -861,7 +861,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-486",
+    "id": "onomatopoeia-kk-035",
     "rootExpression": "껑충",
     "derivedForms": [
       "껑충껑충"
@@ -887,7 +887,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-487",
+    "id": "onomatopoeia-kk-036",
     "rootExpression": "깡충",
     "derivedForms": [
       "깡충깡충"
@@ -912,7 +912,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-500",
+    "id": "onomatopoeia-kk-037",
     "rootExpression": "꼬물꼬물",
     "derivedForms": [],
     "senses": [
@@ -937,7 +937,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-502",
+    "id": "onomatopoeia-kk-038",
     "rootExpression": "꼼질꼼질",
     "derivedForms": [],
     "senses": [
@@ -960,7 +960,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-516",
+    "id": "onomatopoeia-kk-039",
     "rootExpression": "깜짝",
     "derivedForms": [],
     "senses": [
@@ -984,7 +984,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-531",
+    "id": "onomatopoeia-kk-040",
     "rootExpression": "까슬까슬",
     "derivedForms": [],
     "senses": [
@@ -1007,7 +1007,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-532",
+    "id": "onomatopoeia-kk-041",
     "rootExpression": "꺼끌꺼끌",
     "derivedForms": [],
     "senses": [
@@ -1032,7 +1032,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-543",
+    "id": "onomatopoeia-kk-042",
     "rootExpression": "끈끈",
     "derivedForms": [],
     "senses": [
@@ -1056,7 +1056,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-548",
+    "id": "onomatopoeia-kk-043",
     "rootExpression": "꼬들꼬들",
     "derivedForms": [],
     "senses": [
@@ -1079,7 +1079,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-549",
+    "id": "onomatopoeia-kk-044",
     "rootExpression": "꾸덕꾸덕",
     "derivedForms": [],
     "senses": [
@@ -1103,7 +1103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-590",
+    "id": "onomatopoeia-kk-045",
     "rootExpression": "꼬불꼬불",
     "derivedForms": [],
     "senses": [
@@ -1127,7 +1127,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-636",
+    "id": "onomatopoeia-kk-046",
     "rootExpression": "꾸벅",
     "derivedForms": [],
     "senses": [

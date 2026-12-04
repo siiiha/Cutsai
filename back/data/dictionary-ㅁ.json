@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-028",
+    "id": "onomatopoeia-m-001",
     "rootExpression": "말랑",
     "derivedForms": [
       "말랑하다"
@@ -25,7 +25,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-037",
+    "id": "onomatopoeia-m-002",
     "rootExpression": "몽글",
     "derivedForms": [
       "몽글몽글"
@@ -50,7 +50,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-097",
+    "id": "onomatopoeia-m-003",
     "rootExpression": "머뭇",
     "derivedForms": [
       "머뭇머뭇",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-115",
+    "id": "onomatopoeia-m-004",
     "rootExpression": "몽롱",
     "derivedForms": [
       "몽롱하다",
@@ -105,7 +105,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-252",
+    "id": "onomatopoeia-m-005",
     "rootExpression": "멍멍",
     "derivedForms": [],
     "senses": [
@@ -128,7 +128,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-265",
+    "id": "onomatopoeia-m-006",
     "rootExpression": "메에",
     "derivedForms": [],
     "senses": [
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-279",
+    "id": "onomatopoeia-m-007",
     "rootExpression": "맴맴",
     "derivedForms": [],
     "senses": [
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-445",
+    "id": "onomatopoeia-m-008",
     "rootExpression": "말똥말똥",
     "derivedForms": [],
     "senses": [
@@ -199,7 +199,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-451",
+    "id": "onomatopoeia-m-009",
     "rootExpression": "물끄러미",
     "derivedForms": [],
     "senses": [
@@ -222,7 +222,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-452",
+    "id": "onomatopoeia-m-010",
     "rootExpression": "멀거니",
     "derivedForms": [],
     "senses": [
@@ -246,7 +246,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-453",
+    "id": "onomatopoeia-m-011",
     "rootExpression": "멀뚱멀뚱",
     "derivedForms": [],
     "senses": [
@@ -269,7 +269,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-525",
+    "id": "onomatopoeia-m-012",
     "rootExpression": "몰캉",
     "derivedForms": [],
     "senses": [
@@ -292,7 +292,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-526",
+    "id": "onomatopoeia-m-013",
     "rootExpression": "물컹",
     "derivedForms": [
       "물컹물컹"
@@ -317,7 +317,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-527",
+    "id": "onomatopoeia-m-014",
     "rootExpression": "물렁",
     "derivedForms": [],
     "senses": [
@@ -340,7 +340,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-537",
+    "id": "onomatopoeia-m-015",
     "rootExpression": "미끈",
     "derivedForms": [],
     "senses": [
@@ -363,7 +363,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-538",
+    "id": "onomatopoeia-m-016",
     "rootExpression": "미끌미끌",
     "derivedForms": [],
     "senses": [
@@ -386,7 +386,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-539",
+    "id": "onomatopoeia-m-017",
     "rootExpression": "미끈덩",
     "derivedForms": [],
     "senses": [
@@ -409,7 +409,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-542",
+    "id": "onomatopoeia-m-018",
     "rootExpression": "매끈매끈",
     "derivedForms": [],
     "senses": [
@@ -433,7 +433,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-581",
+    "id": "onomatopoeia-m-019",
     "rootExpression": "뭉실뭉실",
     "derivedForms": [],
     "senses": [
@@ -457,7 +457,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-582",
+    "id": "onomatopoeia-m-020",
     "rootExpression": "몽실몽실",
     "derivedForms": [],
     "senses": [
@@ -480,7 +480,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-583",
+    "id": "onomatopoeia-m-021",
     "rootExpression": "뭉게뭉게",
     "derivedForms": [],
     "senses": [
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-584",
+    "id": "onomatopoeia-m-022",
     "rootExpression": "뭉텅",
     "derivedForms": [
       "뭉텅뭉텅"
@@ -529,7 +529,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-585",
+    "id": "onomatopoeia-m-023",
     "rootExpression": "뭉뚝",
     "derivedForms": [],
     "senses": [

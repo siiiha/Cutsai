@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-014",
+    "id": "onomatopoeia-ch-001",
     "rootExpression": "찰칵",
     "derivedForms": [
       "찰칵찰칵"
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-029",
+    "id": "onomatopoeia-ch-002",
     "rootExpression": "출렁",
     "derivedForms": [
       "출렁이다"
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-041",
+    "id": "onomatopoeia-ch-003",
     "rootExpression": "철썩",
     "derivedForms": [
       "철썩철썩",
@@ -80,7 +80,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-050",
+    "id": "onomatopoeia-ch-004",
     "rootExpression": "치이익",
     "derivedForms": [
       "치이익거리다",
@@ -107,7 +107,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-075",
+    "id": "onomatopoeia-ch-005",
     "rootExpression": "추적",
     "derivedForms": [
       "추적추적",
@@ -134,7 +134,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-077",
+    "id": "onomatopoeia-ch-006",
     "rootExpression": "축축",
     "derivedForms": [
       "축축하다",
@@ -161,7 +161,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-102",
+    "id": "onomatopoeia-ch-007",
     "rootExpression": "총총",
     "derivedForms": [
       "총총걸음",
@@ -188,7 +188,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-111",
+    "id": "onomatopoeia-ch-008",
     "rootExpression": "찰랑",
     "derivedForms": [
       "찰랑찰랑",
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-112",
+    "id": "onomatopoeia-ch-009",
     "rootExpression": "출렁출렁",
     "derivedForms": [
       "출렁거리다",
@@ -243,7 +243,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-141",
+    "id": "onomatopoeia-ch-010",
     "rootExpression": "챙",
     "derivedForms": [],
     "senses": [
@@ -266,7 +266,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-142",
+    "id": "onomatopoeia-ch-011",
     "rootExpression": "챙그랑",
     "derivedForms": [],
     "senses": [
@@ -289,7 +289,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-150",
+    "id": "onomatopoeia-ch-012",
     "rootExpression": "철그럭",
     "derivedForms": [],
     "senses": [
@@ -313,7 +313,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-151",
+    "id": "onomatopoeia-ch-013",
     "rootExpression": "철컹",
     "derivedForms": [],
     "senses": [
@@ -337,7 +337,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-152",
+    "id": "onomatopoeia-ch-014",
     "rootExpression": "철컥",
     "derivedForms": [],
     "senses": [
@@ -360,7 +360,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-171",
+    "id": "onomatopoeia-ch-015",
     "rootExpression": "치직",
     "derivedForms": [],
     "senses": [
@@ -384,7 +384,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-177",
+    "id": "onomatopoeia-ch-016",
     "rootExpression": "찰캉",
     "derivedForms": [],
     "senses": [
@@ -407,7 +407,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-236",
+    "id": "onomatopoeia-ch-017",
     "rootExpression": "첨벙",
     "derivedForms": [
       "첨벙첨벙"
@@ -433,7 +433,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-239",
+    "id": "onomatopoeia-ch-018",
     "rootExpression": "참방",
     "derivedForms": [],
     "senses": [
@@ -456,7 +456,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-240",
+    "id": "onomatopoeia-ch-019",
     "rootExpression": "찰박",
     "derivedForms": [
       "찰박찰박"
@@ -481,7 +481,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-241",
+    "id": "onomatopoeia-ch-020",
     "rootExpression": "촤르르",
     "derivedForms": [],
     "senses": [
@@ -504,7 +504,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-242",
+    "id": "onomatopoeia-ch-021",
     "rootExpression": "처얼썩",
     "derivedForms": [],
     "senses": [
@@ -528,7 +528,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-355",
+    "id": "onomatopoeia-ch-022",
     "rootExpression": "치익",
     "derivedForms": [],
     "senses": [
@@ -551,7 +551,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-356",
+    "id": "onomatopoeia-ch-023",
     "rootExpression": "칙",
     "derivedForms": [
       "칙칙"
@@ -577,7 +577,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-407",
+    "id": "onomatopoeia-ch-024",
     "rootExpression": "차근차근",
     "derivedForms": [],
     "senses": [
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-408",
+    "id": "onomatopoeia-ch-025",
     "rootExpression": "착착",
     "derivedForms": [],
     "senses": [
@@ -623,7 +623,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-446",
+    "id": "onomatopoeia-ch-026",
     "rootExpression": "초롱초롱",
     "derivedForms": [],
     "senses": [
@@ -647,7 +647,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-472",
+    "id": "onomatopoeia-ch-027",
     "rootExpression": "척",
     "derivedForms": [],
     "senses": [
@@ -670,7 +670,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-547",
+    "id": "onomatopoeia-ch-028",
     "rootExpression": "촉촉",
     "derivedForms": [],
     "senses": [
@@ -693,7 +693,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-596",
+    "id": "onomatopoeia-ch-029",
     "rootExpression": "차곡차곡",
     "derivedForms": [],
     "senses": [
@@ -716,7 +716,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-600",
+    "id": "onomatopoeia-ch-030",
     "rootExpression": "촘촘",
     "derivedForms": [],
     "senses": [
@@ -739,7 +739,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-611",
+    "id": "onomatopoeia-ch-031",
     "rootExpression": "철렁",
     "derivedForms": [],
     "senses": [

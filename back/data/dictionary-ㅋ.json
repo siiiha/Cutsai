@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-002",
+    "id": "onomatopoeia-k-001",
     "rootExpression": "쾅",
     "derivedForms": [
       "쾅쾅"
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-006",
+    "id": "onomatopoeia-k-002",
     "rootExpression": "쿵쾅",
     "derivedForms": [
       "쿵쾅거리다"
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-010",
+    "id": "onomatopoeia-k-003",
     "rootExpression": "쿨쿨",
     "derivedForms": [],
     "senses": [
@@ -75,7 +75,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-056",
+    "id": "onomatopoeia-k-004",
     "rootExpression": "콜록",
     "derivedForms": [
       "콜록콜록",
@@ -103,7 +103,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-184",
+    "id": "onomatopoeia-k-005",
     "rootExpression": "쿵",
     "derivedForms": [
       "쿵쿵"
@@ -128,7 +128,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-185",
+    "id": "onomatopoeia-k-006",
     "rootExpression": "쿵덕",
     "derivedForms": [],
     "senses": [
@@ -153,7 +153,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-234",
+    "id": "onomatopoeia-k-007",
     "rootExpression": "콸콸",
     "derivedForms": [],
     "senses": [
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-250",
+    "id": "onomatopoeia-k-008",
     "rootExpression": "쿠르릉",
     "derivedForms": [],
     "senses": [
@@ -200,7 +200,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-251",
+    "id": "onomatopoeia-k-009",
     "rootExpression": "쿠궁",
     "derivedForms": [],
     "senses": [
@@ -224,7 +224,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-254",
+    "id": "onomatopoeia-k-010",
     "rootExpression": "컹컹",
     "derivedForms": [],
     "senses": [
@@ -248,7 +248,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-255",
+    "id": "onomatopoeia-k-011",
     "rootExpression": "캥캥",
     "derivedForms": [],
     "senses": [
@@ -271,7 +271,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-283",
+    "id": "onomatopoeia-k-012",
     "rootExpression": "크르릉",
     "derivedForms": [],
     "senses": [
@@ -295,7 +295,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-290",
+    "id": "onomatopoeia-k-013",
     "rootExpression": "키득",
     "derivedForms": [
       "키득키득"
@@ -320,7 +320,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-291",
+    "id": "onomatopoeia-k-014",
     "rootExpression": "킥킥",
     "derivedForms": [],
     "senses": [
@@ -343,7 +343,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-292",
+    "id": "onomatopoeia-k-015",
     "rootExpression": "크크",
     "derivedForms": [],
     "senses": [
@@ -366,7 +366,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-293",
+    "id": "onomatopoeia-k-016",
     "rootExpression": "크하하",
     "derivedForms": [],
     "senses": [
@@ -389,7 +389,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-315",
+    "id": "onomatopoeia-k-017",
     "rootExpression": "컥",
     "derivedForms": [],
     "senses": [
@@ -412,7 +412,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-316",
+    "id": "onomatopoeia-k-018",
     "rootExpression": "켁",
     "derivedForms": [
       "켁켁"
@@ -438,7 +438,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-317",
+    "id": "onomatopoeia-k-019",
     "rootExpression": "쿨럭",
     "derivedForms": [
       "쿨럭쿨럭"
@@ -464,7 +464,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-320",
+    "id": "onomatopoeia-k-020",
     "rootExpression": "코오",
     "derivedForms": [],
     "senses": [
@@ -488,7 +488,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-597",
+    "id": "onomatopoeia-k-021",
     "rootExpression": "켜켜이",
     "derivedForms": [],
     "senses": [
@@ -512,7 +512,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-609",
+    "id": "onomatopoeia-k-022",
     "rootExpression": "콩닥",
     "derivedForms": [
       "콩닥콩닥"
@@ -538,7 +538,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-633",
+    "id": "onomatopoeia-k-023",
     "rootExpression": "콕",
     "derivedForms": [],
     "senses": [

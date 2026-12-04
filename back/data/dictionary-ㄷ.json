@@ -1,6 +1,6 @@
 [
   {
-    "id": "onomatopoeia-003",
+    "id": "onomatopoeia-d-001",
     "rootExpression": "두근",
     "derivedForms": [
       "두근거리다",
@@ -27,7 +27,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-040",
+    "id": "onomatopoeia-d-002",
     "rootExpression": "댕그랑",
     "derivedForms": [
       "댕그랑댕그랑",
@@ -55,7 +55,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-089",
+    "id": "onomatopoeia-d-003",
     "rootExpression": "두리번",
     "derivedForms": [
       "두리번두리번",
@@ -83,7 +83,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-106",
+    "id": "onomatopoeia-d-004",
     "rootExpression": "데굴",
     "derivedForms": [
       "데굴데굴",
@@ -111,7 +111,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-130",
+    "id": "onomatopoeia-d-005",
     "rootExpression": "도란",
     "derivedForms": [
       "도란도란",
@@ -138,7 +138,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-149",
+    "id": "onomatopoeia-d-006",
     "rootExpression": "달그락",
     "derivedForms": [
       "달그락달그락"
@@ -163,7 +163,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-154",
+    "id": "onomatopoeia-d-007",
     "rootExpression": "덜그럭",
     "derivedForms": [],
     "senses": [
@@ -187,7 +187,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-161",
+    "id": "onomatopoeia-d-008",
     "rootExpression": "드르륵",
     "derivedForms": [],
     "senses": [
@@ -212,7 +212,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-162",
+    "id": "onomatopoeia-d-009",
     "rootExpression": "드르렁",
     "derivedForms": [],
     "senses": [
@@ -236,7 +236,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-178",
+    "id": "onomatopoeia-d-010",
     "rootExpression": "드륵",
     "derivedForms": [],
     "senses": [
@@ -260,7 +260,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-179",
+    "id": "onomatopoeia-d-011",
     "rootExpression": "덜컥",
     "derivedForms": [],
     "senses": [
@@ -283,7 +283,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-180",
+    "id": "onomatopoeia-d-012",
     "rootExpression": "드드득",
     "derivedForms": [],
     "senses": [
@@ -307,7 +307,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-222",
+    "id": "onomatopoeia-d-013",
     "rootExpression": "덩",
     "derivedForms": [],
     "senses": [
@@ -330,7 +330,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-223",
+    "id": "onomatopoeia-d-014",
     "rootExpression": "둥",
     "derivedForms": [
       "둥둥"
@@ -356,7 +356,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-224",
+    "id": "onomatopoeia-d-015",
     "rootExpression": "두둥",
     "derivedForms": [],
     "senses": [
@@ -380,7 +380,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-227",
+    "id": "onomatopoeia-d-016",
     "rootExpression": "딩",
     "derivedForms": [],
     "senses": [
@@ -403,7 +403,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-228",
+    "id": "onomatopoeia-d-017",
     "rootExpression": "딩동",
     "derivedForms": [],
     "senses": [
@@ -428,7 +428,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-375",
+    "id": "onomatopoeia-d-018",
     "rootExpression": "드득",
     "derivedForms": [
       "드득드득"
@@ -454,7 +454,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-376",
+    "id": "onomatopoeia-d-019",
     "rootExpression": "득득",
     "derivedForms": [],
     "senses": [
@@ -477,7 +477,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-386",
+    "id": "onomatopoeia-d-020",
     "rootExpression": "뒤뚱",
     "derivedForms": [
       "뒤뚱뒤뚱"
@@ -503,7 +503,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-413",
+    "id": "onomatopoeia-d-021",
     "rootExpression": "더듬더듬",
     "derivedForms": [],
     "senses": [
@@ -527,7 +527,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-496",
+    "id": "onomatopoeia-d-022",
     "rootExpression": "덥석",
     "derivedForms": [],
     "senses": [
@@ -550,7 +550,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-497",
+    "id": "onomatopoeia-d-023",
     "rootExpression": "덜렁",
     "derivedForms": [],
     "senses": [
@@ -574,7 +574,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-498",
+    "id": "onomatopoeia-d-024",
     "rootExpression": "대롱대롱",
     "derivedForms": [],
     "senses": [
@@ -598,7 +598,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-499",
+    "id": "onomatopoeia-d-025",
     "rootExpression": "달랑",
     "derivedForms": [],
     "senses": [
@@ -622,7 +622,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-508",
+    "id": "onomatopoeia-d-026",
     "rootExpression": "덜덜",
     "derivedForms": [],
     "senses": [
@@ -645,7 +645,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-511",
+    "id": "onomatopoeia-d-027",
     "rootExpression": "달달",
     "derivedForms": [],
     "senses": [
@@ -668,7 +668,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-521",
+    "id": "onomatopoeia-d-028",
     "rootExpression": "돌돌",
     "derivedForms": [],
     "senses": [
@@ -692,7 +692,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-522",
+    "id": "onomatopoeia-d-029",
     "rootExpression": "대굴",
     "derivedForms": [
       "대굴대굴"
@@ -717,7 +717,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-523",
+    "id": "onomatopoeia-d-030",
     "rootExpression": "도르르",
     "derivedForms": [],
     "senses": [
@@ -741,7 +741,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-524",
+    "id": "onomatopoeia-d-031",
     "rootExpression": "도르륵",
     "derivedForms": [],
     "senses": [
@@ -765,7 +765,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-579",
+    "id": "onomatopoeia-d-032",
     "rootExpression": "동글동글",
     "derivedForms": [],
     "senses": [
@@ -789,7 +789,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-580",
+    "id": "onomatopoeia-d-033",
     "rootExpression": "둥글둥글",
     "derivedForms": [],
     "senses": [
@@ -812,7 +812,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-587",
+    "id": "onomatopoeia-d-034",
     "rootExpression": "들쭉날쭉",
     "derivedForms": [],
     "senses": [
@@ -835,7 +835,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-602",
+    "id": "onomatopoeia-d-035",
     "rootExpression": "다닥다닥",
     "derivedForms": [],
     "senses": [
@@ -859,7 +859,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-603",
+    "id": "onomatopoeia-d-036",
     "rootExpression": "덕지덕지",
     "derivedForms": [],
     "senses": [
@@ -883,7 +883,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-604",
+    "id": "onomatopoeia-d-037",
     "rootExpression": "듬성듬성",
     "derivedForms": [],
     "senses": [
@@ -906,7 +906,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-608",
+    "id": "onomatopoeia-d-038",
     "rootExpression": "두근두근",
     "derivedForms": [],
     "senses": [
@@ -931,7 +931,7 @@
     ]
   },
   {
-    "id": "onomatopoeia-612",
+    "id": "onomatopoeia-d-039",
     "rootExpression": "덜컹",
     "derivedForms": [],
     "senses": [
