@@ -9,7 +9,7 @@ import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeCon
 import { daysUntil, formatDDay } from "./dashboardModel.js";
 
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
-const EPISODES_PER_PAGE = 9;
+const EPISODES_PER_PAGE = 10;
 const PAGE_GROUP_SIZE = 5;
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
