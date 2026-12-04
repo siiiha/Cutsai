@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PasswordInput from "../components/PasswordInput.jsx";
+import Brand from "../components/Brand.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import EmailVerification from "../components/EmailVerification.jsx";
 import { register } from "../api/authApi.js";
@@ -84,7 +85,8 @@ export default function Signup() {
   return (
     <div className="auth">
       <div className="card">
-        <div className="brand"><span className="mark">✎</span>Cutsai 회원가입</div>
+        {/* AI작성: 공통 헤더와 같은 로고를 표시한다. */}
+        <Brand />
         <form className="form" onSubmit={submit}>
           {/* AI작성: 회원가입 목적의 인증 상태와 인증번호를 가입 요청에 전달한다. */}
           <EmailVerification purpose="SIGNUP" onChange={setVerification} />
