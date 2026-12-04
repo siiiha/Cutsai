@@ -14,3 +14,21 @@ export function updateEpisodeCompletion(episodeId, isCompleted) { return client.
 
 // AI작성: 지정한 회차를 삭제한다.
 export function deleteEpisode(episodeId) { return client.delete(`/episodes/${episodeId}`); }
+
+// AI작성: 현재 회원이 참여한 작업방을 조회한다.
+export function getTeamWorkspaces() { return client.get("/team-workspaces"); }
+
+// AI작성: 이름으로 작업방을 생성한다.
+export function createTeamWorkspace(name) { return client.post("/team-workspaces", { name }); }
+
+// AI작성: 선택한 작업방의 회차 API를 기존 회차 화면과 같은 계약으로 제공한다.
+export function teamEpisodeApi(workspaceId) {
+  const base = `/team-workspaces/${workspaceId}/episodes`;
+  return {
+    getEpisodes: () => client.get(base),
+    createEpisode: values => client.post(base, values),
+    updateEpisode: (id, values) => client.patch(`${base}/${id}`, values),
+    updateEpisodeCompletion: (id, isCompleted) => client.patch(`${base}/${id}/completion`, { isCompleted }),
+    deleteEpisode: id => client.delete(`${base}/${id}`),
+  };
+}

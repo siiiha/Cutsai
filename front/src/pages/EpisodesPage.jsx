@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
-import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion } from "../api/episodeApi.js";
+import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
@@ -34,9 +34,11 @@ function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange })
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
-function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
+function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
   return <div className="episode-toolbar">
     <div className="episode-filters">
+      {/* AI작성: 작업방 선택을 상태 필터와 검색 앞에 배치한다. */}
+      {selector}
       <div role="group" aria-label="완료 상태 필터" className="episode-tabs">
         {["전체", "작업 중", "완료"].map(status => (
           <button key={status} type="button" aria-pressed={statusFilter === status} onClick={() => onStatusChange(status)}>{status}</button>
@@ -62,8 +64,67 @@ function EpisodeToolbar({ statusFilter, onStatusChange, searchInput, onSearchInp
   </div>;
 }
 
-// AI작성: 회원의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
+// AI작성: 참여 작업방을 불러오고 선택한 범위마다 회차 화면 상태를 분리한다.
 export default function Episodes({ initialMode }) {
+  const [workspaces, setWorkspaces] = useState([]);
+  const [workspace, setWorkspace] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [workspaceError, setWorkspaceError] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [name, setName] = useState("");
+  const [savingWorkspace, setSavingWorkspace] = useState(false);
+  const menuRef = useRef(null);
+
+  // AI작성: 현재 회원의 참여 작업방만 목록에 보여준다.
+  useEffect(() => {
+    let active = true;
+    getTeamWorkspaces().then(response => { if (active) setWorkspaces(response.data.data.items); })
+      .catch(() => { if (active) setWorkspaceError("작업방 목록을 불러오지 못했습니다."); });
+    return () => { active = false; };
+  }, []);
+
+  // AI작성: 바깥 클릭과 Escape로 선택 메뉴를 닫는다.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const outside = event => { if (!menuRef.current?.contains(event.target)) setMenuOpen(false); };
+    const escape = event => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("pointerdown", outside); document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [menuOpen]);
+
+  // AI작성: 작업방 이름을 검증하고 생성된 방으로 전환한다.
+  async function submitWorkspace(event) {
+    event.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed || trimmed.length > 50) { setWorkspaceError("작업방 이름은 1~50자로 입력해 주세요."); return; }
+    setSavingWorkspace(true); setWorkspaceError("");
+    try {
+      const created = (await createTeamWorkspace(trimmed)).data.data;
+      setWorkspaces(previous => [...previous, created]); setWorkspace(created); setCreating(false); setName("");
+    } catch (error) { setWorkspaceError(error.response?.data?.error?.message || "작업방을 만들지 못했습니다. 다시 시도해 주세요."); }
+    finally { setSavingWorkspace(false); }
+  }
+
+  const selector = <>
+    {/* AI작성: 메뉴를 표 위에 겹쳐 표시하여 목록 폭을 유지한다. */}
+    <style>{`.workspace-selector{position:relative;display:inline-block;margin:0;z-index:5}.workspace-selector-trigger{min-width:150px;text-align:left;cursor:pointer}.workspace-selector-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;max-width:min(320px,85vw);max-height:300px;overflow-y:auto;padding:5px;border:1px solid var(--studio-border);border-radius:10px;background:#fff;box-shadow:0 8px 24px #15261d26}.workspace-selector-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;height:auto;min-height:38px;padding:8px 10px;border:0;background:transparent;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.workspace-selector-menu button:hover,.workspace-selector-menu button:focus-visible{background:#e8f9ef}.workspace-selector-menu .workspace-create{border-top:1px solid #e0e7e2;border-radius:0;color:#087744}.workspace-create-modal{z-index:20}.workspace-create-modal .field input{width:100%}`}</style>
+    <div className="workspace-selector" ref={menuRef}>
+      <button type="button" className="workspace-selector-trigger" aria-haspopup="true" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}>{workspace?.name || "내 회차"} ▾</button>
+      {menuOpen && <div className="workspace-selector-menu">
+        <button type="button" onClick={() => { setWorkspace(null); setMenuOpen(false); }}>{"내 회차"}{!workspace && <span aria-label="선택됨">✓</span>}</button>
+        {workspaces.map(room => <button type="button" key={room.workspaceId} onClick={() => { setWorkspace(room); setMenuOpen(false); }}>{room.name}{workspace?.workspaceId === room.workspaceId && <span aria-label="선택됨">✓</span>}</button>)}
+        <button type="button" className="workspace-create" onClick={() => { setMenuOpen(false); setWorkspaceError(""); setCreating(true); }}>+ 작업방 만들기</button>
+      </div>}
+    </div>
+    {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
+    {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={50} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
+  </>;
+  return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} />;
+}
+
+// AI작성: 선택 범위의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
+function WorkspaceEpisodes({ initialMode, workspace, selector }) {
+  const api = workspace ? teamEpisodeApi(workspace.workspaceId) : { getEpisodes, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
   const navigate = useNavigate();
   const location = useLocation();
   const [items, setItems] = useState([]);
@@ -96,7 +157,7 @@ export default function Episodes({ initialMode }) {
   // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
   async function load() {
     setLoading(true); setError(""); setLoadError(false);
-    try { setItems((await getEpisodes()).data.data.items); }
+    try { setItems((await api.getEpisodes()).data.data.items); }
     catch { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); }
     finally { setLoading(false); }
   }
@@ -106,8 +167,8 @@ export default function Episodes({ initialMode }) {
   async function save(values) {
     setSaving(true); setError("");
     try {
-      if (selected) await updateEpisode(selected.episodeId, values);
-      else await createEpisode(values);
+      if (selected) await api.updateEpisode(selected.episodeId, values);
+      else await api.createEpisode(values);
       setModal(""); setSelected(null); await load();
       if (initialMode) navigate("/episodes", { replace: true });
     } catch (e) { throw e; }
@@ -120,7 +181,7 @@ export default function Episodes({ initialMode }) {
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
-      try { await updateEpisodeCompletion(item.episodeId, target); }
+      try { await api.updateEpisodeCompletion(item.episodeId, target); }
       catch { failed += 1; }
     }
     await load();
@@ -134,7 +195,7 @@ export default function Episodes({ initialMode }) {
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
-      try { await deleteEpisode(item.episodeId); }
+      try { await api.deleteEpisode(item.episodeId); }
       catch { failed += 1; }
     }
     await load();
@@ -147,8 +208,8 @@ export default function Episodes({ initialMode }) {
     const stage = finished ? stages[index] : stages[index + 1];
     if (stage === item.stage && !!item.isCompleted === finished) return;
     try {
-      if (stage !== item.stage) await updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
-      if (!!item.isCompleted !== finished) await updateEpisodeCompletion(item.episodeId, finished);
+      if (stage !== item.stage) await api.updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
+      if (!!item.isCompleted !== finished) await api.updateEpisodeCompletion(item.episodeId, finished);
       await load();
     } catch { await load(); setError("작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
   }
@@ -158,14 +219,14 @@ export default function Episodes({ initialMode }) {
     if (!label || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
     if (label === item.episodeLabel) { setEditingId(null); return; }
     setLabelSaving(true); setError("");
-    try { await updateEpisode(item.episodeId, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
+    try { await api.updateEpisode(item.episodeId, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
     catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setLabelSaving(false); }
   }
   // AI작성: 선택한 마감일을 저장하고 목록을 갱신한다.
   async function saveDate(item, date) {
     setDateSaving(true); setError("");
-    try { await updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
+    try { await api.updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
     catch { setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setDateSaving(false); }
   }
@@ -173,7 +234,7 @@ export default function Episodes({ initialMode }) {
   async function remove() {
     if (!selected) return;
     setSaving(true);
-    try { await deleteEpisode(selected.episodeId); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
+    try { await api.deleteEpisode(selected.episodeId); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
     catch { setError("회차를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setSaving(false); }
   }
@@ -194,7 +255,7 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={removeCompleted} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={removeCompleted} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
