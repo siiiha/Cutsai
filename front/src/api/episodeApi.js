@@ -40,3 +40,6 @@ export function getTeamInvitation(id) { return client.get(`/team-workspaces/${id
 export function rotateTeamInvitation(id) { return client.post(`/team-workspaces/${id}/invitation`); }
 export function getTeamMembers(id) { return client.get(`/team-workspaces/${id}/members`); }
 export function removeTeamMember(id, memberId) { return client.delete(`/team-workspaces/${id}/members/${memberId}`); }
+
+// AI작성: 방 생성자가 선택한 작업방을 삭제한다.
+export function deleteTeamWorkspace(id) { return client.delete(`/team-workspaces/${id}`); }

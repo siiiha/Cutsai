@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
-import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember } from "../api/episodeApi.js";
+import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
@@ -81,6 +81,7 @@ export default function Episodes({ initialMode }) {
   const [teamMessage, setTeamMessage] = useState("");
   const [teamBusy, setTeamBusy] = useState(false);
   const [showMembers, setShowMembers] = useState(false);
+  const [confirmDeleteWorkspace, setConfirmDeleteWorkspace] = useState(false);
 
   // AI작성: 참여 목록을 갱신하고 접근할 수 없게 된 방은 선택에서 제외한다.
   useEffect(() => {
@@ -104,7 +105,7 @@ export default function Episodes({ initialMode }) {
   }, []);
 
   // AI작성: 방이 바뀌면 팀원 목록과 이전 안내를 초기화한다.
-  useEffect(() => { setMembers([]); setShowMembers(false); setTeamMessage(""); }, [workspace?.workspaceId]);
+  useEffect(() => { setMembers([]); setShowMembers(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
 
   // AI작성: 방 생성자가 복사할 때마다 새 링크를 발급하고 클립보드에 복사한다.
   async function copyInvitation() {
@@ -135,6 +136,18 @@ export default function Episodes({ initialMode }) {
     setTeamBusy(true); setTeamMessage("");
     try { await removeTeamMember(workspace.workspaceId, member.memberId); setMembers(previous => previous.filter(item => item.memberId !== member.memberId)); setTeamMessage("팀원을 내보내고 초대 링크를 재발급했어요."); }
     catch { setTeamMessage("팀원을 내보내지 못했어요."); }
+    finally { setTeamBusy(false); }
+  }
+
+  // AI작성: 생성자가 삭제를 확인한 작업방을 서버에서 제거하고 개인 회차로 되돌아간다.
+  async function removeWorkspace() {
+    if (!workspace || teamBusy) return;
+    setTeamBusy(true);
+    try {
+      await deleteTeamWorkspace(workspace.workspaceId);
+      setWorkspaces(previous => previous.filter(room => room.workspaceId !== workspace.workspaceId));
+      setConfirmDeleteWorkspace(false); setShowMembers(false); setWorkspace(null);
+    } catch { setConfirmDeleteWorkspace(false); setTeamMessage("작업방을 삭제하지 못했어요. 다시 시도해 주세요."); }
     finally { setTeamBusy(false); }
   }
 
@@ -171,15 +184,12 @@ export default function Episodes({ initialMode }) {
         <button type="button" className="workspace-create" onClick={() => { setMenuOpen(false); setWorkspaceError(""); setCreating(true); }}>+ 작업방 만들기</button>
       </div>}
     </div>
-    {workspace && <div className="workspace-actions" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-      {workspace.isOwner && <button type="button" disabled={teamBusy} onClick={copyInvitation} title="복사할 때마다 이전 링크가 만료됩니다">초대 링크 복사</button>}
-      <button type="button" disabled={teamBusy} onClick={openMembers}>팀원 보기</button>
-      {workspace.isOwner && <small>복사할 때마다 이전 링크가 만료돼요.</small>}
-    </div>}
+    {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>작업방 관리</button>}
     {/* AI작성: 초대와 팀원 처리 결과를 공통 안내 모달로 보여준다. */}
     {teamMessage && <ConfirmModal title="안내" showCancel={false} onConfirm={() => setTeamMessage("")} onClose={() => setTeamMessage("")}><p>{teamMessage}</p></ConfirmModal>}
-    {/* AI작성: 작업방 팀원의 닉네임을 표시한다. */}
-    {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><h2 id="team-members-title">팀원</h2><ul>{members.map(member => <li key={member.memberId}>{member.nickname || "팀원"}{member.isOwner && " (방 생성자)"} {workspace.isOwner && !member.isOwner && <button type="button" disabled={teamBusy} onClick={() => removeMember(member)}>내보내고 초대 링크 재발급</button>}</li>)}</ul><div className="actions"><button type="button" onClick={() => setShowMembers(false)}>닫기</button></div></div></div>}
+    {/* AI작성: 작업방 관리 안에 팀원과 생성자 전용 기능을 모아 표시한다. */}
+    {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><h2 id="team-members-title">작업방 관리</h2><h3>팀원</h3><ul>{members.map(member => <li key={member.memberId}>{member.nickname || "팀원"}{member.isOwner && " (방 생성자)"} {workspace.isOwner && !member.isOwner && <button type="button" disabled={teamBusy} onClick={() => removeMember(member)}>내보내고 초대 링크 재발급</button>}</li>)}</ul><div className="actions">{workspace.isOwner && <><button type="button" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button><button type="button" className="danger" disabled={teamBusy} onClick={() => setConfirmDeleteWorkspace(true)}>방 삭제</button></>}<button type="button" disabled={teamBusy} onClick={() => setShowMembers(false)}>닫기</button></div></div></div>}
+    {confirmDeleteWorkspace && workspace && <ConfirmModal title="작업방 삭제 확인" confirmLabel="삭제" onConfirm={removeWorkspace} onClose={() => setConfirmDeleteWorkspace(false)} busy={teamBusy} danger><p><b>{workspace.name}</b> 작업방과 방에 속한 회차가 모두 삭제됩니다. 계속할까요?</p></ConfirmModal>}
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
     {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
   </>;
