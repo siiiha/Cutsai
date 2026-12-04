@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
-// AI작성: 삭제 등 사용자 확인이 필요한 안내 모달을 공통으로 표시한다.
-export default function ConfirmModal({ title, children, confirmLabel = "확인", onConfirm, onClose, busy = false, danger = false }) {
+// AI작성: 확인 및 취소가 필요한 모달과 확인만 필요한 안내 모달을 공통으로 표시한다.
+export default function ConfirmModal({ title, children, confirmLabel = "확인", onConfirm, onClose, busy = false, danger = false, showCancel = true }) {
   const dialogRef = useRef(null);
 
   // AI작성: 브라우저 다이얼로그로 포커스와 Escape 닫기를 관리한다.
@@ -16,6 +16,6 @@ export default function ConfirmModal({ title, children, confirmLabel = "확인",
     <style>{`.cutsai-confirm-modal::backdrop{background:#15261d69}`}</style>
     <h2 id="confirm-modal-title">{title}</h2>
     {children}
-    <div className="actions"><button type="button" onClick={onClose} disabled={busy}>취소</button><button type="button" className={danger ? "danger" : "primary"} onClick={onConfirm} disabled={busy}>{busy ? "처리 중..." : confirmLabel}</button></div>
+    <div className="actions">{showCancel && <button type="button" onClick={onClose} disabled={busy}>취소</button>}<button type="button" className={danger ? "danger" : "primary"} onClick={onConfirm} disabled={busy}>{busy ? "처리 중..." : confirmLabel}</button></div>
   </dialog>;
 }
