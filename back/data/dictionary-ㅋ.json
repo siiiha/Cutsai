@@ -1,9 +1,9 @@
 [
   {
     "id": "onomatopoeia-k-001",
-    "rootExpression": "쾅",
+    "rootExpression": "카랑카랑",
     "derivedForms": [
-      "쾅쾅"
+      "카랑카랑하다"
     ],
     "senses": [
       {
@@ -11,25 +11,106 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사물",
-          "사물(기타)"
+          "사람",
+          "목소리"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "무거운 물건이 세게 부딪치며 나는 큰 소리",
-        "example": "바람에 현관문이 쾅 닫혔다."
+        "coreMeaning": "맑고 날카롭게 울리다",
+        "description": "목소리나 소리가 맑고 높으며 날카롭게 울리는 모양.",
+        "example": "교실 뒤편에서도 선생님의 카랑카랑한 목소리가 들렸다."
       }
     ],
     "tags": [
-      "바람",
-      "사물(기타)",
-      "부딪치다"
+      "목소리",
+      "울림",
+      "높은음"
     ]
   },
   {
     "id": "onomatopoeia-k-002",
-    "rootExpression": "쿵쾅",
+    "rootExpression": "카악",
     "derivedForms": [
-      "쿵쾅거리다"
+      "카악카악"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "가래"
+        ],
+        "coreMeaning": "가래를 뱉다",
+        "description": "목에 걸린 가래를 뱉으려고 목구멍에서 거칠게 내는 소리.",
+        "example": "그는 길가에 침을 뱉으며 카악 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "가래",
+      "목",
+      "침"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-003",
+    "rootExpression": "칼칼",
+    "derivedForms": [
+      "칼칼하다",
+      "칼칼히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "목"
+        ],
+        "coreMeaning": "목이 마르고 거칠다",
+        "description": "목 안이 말라 따갑거나 매운맛이 강해 목에 자극이 느껴지는 상태.",
+        "example": "먼지를 많이 마셔 목이 칼칼했다."
+      }
+    ],
+    "tags": [
+      "목",
+      "건조",
+      "매운맛"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-004",
+    "rootExpression": "캄캄",
+    "derivedForms": [
+      "캄캄하다",
+      "캄캄히",
+      "캄캄해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태",
+          "어둠"
+        ],
+        "coreMeaning": "아주 어둡다",
+        "description": "빛이 거의 없어 사물의 윤곽조차 알아보기 어려운 상태.",
+        "example": "정전이 되자 방 안이 캄캄해졌다."
+      }
+    ],
+    "tags": [
+      "어둠",
+      "밤",
+      "정전"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-005",
+    "rootExpression": "캉캉",
+    "derivedForms": [
+      "캉캉거리다"
     ],
     "senses": [
       {
@@ -38,22 +119,81 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "충돌"
         ],
-        "coreMeaning": "울리다",
-        "description": "무거운 충격으로 크고 요란하게 울리는 소리",
-        "example": "위층에서 쿵쾅 소리가 났다."
+        "coreMeaning": "단단한 것이 연달아 울리다",
+        "description": "단단한 물체가 부딪치거나 두드려져 맑고 단단하게 연달아 울리는 소리.",
+        "example": "공사장 안쪽에서 금속을 치는 캉캉 소리가 났다."
       }
     ],
     "tags": [
-      "사물(기타)",
-      "울리다"
+      "금속",
+      "두드림",
+      "울림"
     ]
   },
   {
-    "id": "onomatopoeia-k-003",
-    "rootExpression": "쿨쿨",
-    "derivedForms": [],
+    "id": "onomatopoeia-k-006",
+    "rootExpression": "캐득",
+    "derivedForms": [
+      "캐득캐득",
+      "캐득거리다",
+      "캐득대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "참지 못하고 웃다",
+        "description": "웃음을 억누르지 못하고 짧고 가볍게 터뜨리는 소리.",
+        "example": "친구의 장난에 아이들이 캐득 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "장난",
+      "아이"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-007",
+    "rootExpression": "캥캥",
+    "derivedForms": [
+      "캥캥거리다",
+      "캥캥대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "날카롭게 울다",
+        "description": "개나 작은 동물이 놀라거나 아플 때 날카롭게 내는 울음소리.",
+        "example": "강아지가 발을 밟히자 캥캥 울었다."
+      }
+    ],
+    "tags": [
+      "동물",
+      "울음",
+      "통증"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-008",
+    "rootExpression": "컥",
+    "derivedForms": [
+      "컥컥",
+      "컥컥거리다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
@@ -63,19 +203,180 @@
           "신체반응",
           "호흡"
         ],
-        "coreMeaning": "코를 골다",
-        "description": "깊이 잠들어 코를 거칠게 고는 소리",
-        "example": "형은 소파에서 쿨쿨 코를 골았다."
+        "coreMeaning": "숨이 막히다",
+        "description": "숨이 갑자기 막히거나 목에 무언가 걸렸을 때 짧게 터지는 소리.",
+        "example": "물을 급히 마시다 컥 하고 사레가 들렸다."
       }
     ],
     "tags": [
-      "소파",
+      "사레",
       "호흡",
-      "코를 골다"
+      "목"
     ]
   },
   {
-    "id": "onomatopoeia-k-004",
+    "id": "onomatopoeia-k-009",
+    "rootExpression": "컬컬",
+    "derivedForms": [
+      "컬컬하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "목"
+        ],
+        "coreMeaning": "목이 몹시 마르다",
+        "description": "목 안이 말라 물을 마시고 싶을 만큼 칼칼하고 텁텁한 상태.",
+        "example": "오래 말했더니 목이 컬컬해졌다."
+      }
+    ],
+    "tags": [
+      "갈증",
+      "목",
+      "건조"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-010",
+    "rootExpression": "컴컴",
+    "derivedForms": [
+      "컴컴하다",
+      "컴컴히",
+      "컴컴해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태",
+          "어둠"
+        ],
+        "coreMeaning": "어둑하고 어둡다",
+        "description": "빛이 부족해 주변이 어둡고 침침하게 보이는 상태.",
+        "example": "해가 지자 골목이 컴컴해졌다."
+      }
+    ],
+    "tags": [
+      "어둠",
+      "골목",
+      "밤"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-011",
+    "rootExpression": "컹컹",
+    "derivedForms": [
+      "컹컹거리다",
+      "컹컹대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "개"
+        ],
+        "coreMeaning": "개가 짖다",
+        "description": "개가 굵고 거친 목소리로 연달아 짖는 소리.",
+        "example": "낯선 발소리에 개가 컹컹 짖었다."
+      }
+    ],
+    "tags": [
+      "개",
+      "짖음",
+      "경계"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-012",
+    "rootExpression": "켁",
+    "derivedForms": [
+      "켁켁",
+      "켁켁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "기침"
+        ],
+        "coreMeaning": "사레가 들리다",
+        "description": "목에 걸린 것을 뱉어 내거나 사레가 들렸을 때 거칠게 나는 소리.",
+        "example": "매운 연기에 켁 소리가 절로 났다."
+      }
+    ],
+    "tags": [
+      "사레",
+      "기침",
+      "목"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-013",
+    "rootExpression": "켜켜이",
+    "derivedForms": [
+      "켜켜"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "모양",
+          "겹"
+        ],
+        "coreMeaning": "여러 겹으로 쌓이다",
+        "description": "물건이나 층이 여러 겹으로 포개져 쌓인 모양.",
+        "example": "책상 위에 먼지가 켜켜이 쌓여 있었다."
+      }
+    ],
+    "tags": [
+      "겹",
+      "층",
+      "쌓임"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-014",
+    "rootExpression": "콕",
+    "derivedForms": [
+      "콕콕",
+      "콕콕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "찌르기"
+        ],
+        "coreMeaning": "작고 날카롭게 찌르다",
+        "description": "끝이 뾰족한 것으로 한 지점을 가볍고 날카롭게 찌르는 모양.",
+        "example": "그는 손가락으로 지도 위 한 곳을 콕 짚었다."
+      }
+    ],
+    "tags": [
+      "찌르기",
+      "손가락",
+      "지목"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-015",
     "rootExpression": "콜록",
     "derivedForms": [
       "콜록콜록",
@@ -89,483 +390,81 @@
         "semanticPath": [
           "의성어",
           "신체반응",
-          "호흡"
+          "기침"
         ],
         "coreMeaning": "기침하다",
-        "description": "목에 무언가 걸리거나 감기 기운이 있을 때 가볍게 기침하는 소리",
-        "example": "건조한 공기 때문에 목이 칼칼해 콜록거렸다."
+        "description": "목에 자극이 생기거나 숨길이 막힐 때 짧게 터져 나오는 기침 소리.",
+        "example": "먼지가 날리자 그가 콜록 기침했다."
       }
     ],
     "tags": [
       "기침",
-      "목감기",
-      "신체"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-005",
-    "rootExpression": "쿵",
-    "derivedForms": [
-      "쿵쿵"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
-        "example": "상자가 쿵 바닥에 떨어졌다."
-      }
-    ],
-    "tags": [
-      "사물(기타)",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-006",
-    "rootExpression": "쿵덕",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
-        "example": "빈 나무통이 계단 아래로 쿵덕 떨어졌다."
-      }
-    ],
-    "tags": [
-      "나무",
-      "계단",
-      "사물(기타)",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-007",
-    "rootExpression": "콸콸",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "자연현상",
-          "물"
-        ],
-        "coreMeaning": "떨어지다",
-        "description": "물이 떨어지거나 부딪치며 나는 소리",
-        "example": "열린 수문에서 물이 콸콸 쏟아졌다."
-      }
-    ],
-    "tags": [
-      "물",
-      "떨어지다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-008",
-    "rootExpression": "쿠르릉",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "자연현상",
-          "날씨"
-        ],
-        "coreMeaning": "울리다",
-        "description": "바람이나 천둥이 내는 소리",
-        "example": "먼 산에서 천둥이 쿠르릉 울렸다."
-      }
-    ],
-    "tags": [
-      "천둥",
-      "날씨",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-009",
-    "rootExpression": "쿠궁",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "자연현상",
-          "날씨"
-        ],
-        "coreMeaning": "울리다",
-        "description": "바람이나 천둥이 내는 소리",
-        "example": "번쩍이는 빛 뒤로 천둥이 쿠궁 울렸다."
-      }
-    ],
-    "tags": [
-      "천둥",
-      "날씨",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-010",
-    "rootExpression": "컹컹",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
-        "example": "담장 너머 큰 개가 컹컹 짖었다."
-      }
-    ],
-    "tags": [
-      "담장",
-      "울음",
-      "울다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-011",
-    "rootExpression": "캥캥",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
-        "example": "작은 개가 문 앞에서 캥캥 짖었다."
-      }
-    ],
-    "tags": [
-      "울음",
-      "울다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-012",
-    "rootExpression": "크르릉",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
-        "example": "늑대가 목구멍에서 크르릉 소리를 냈다."
-      }
-    ],
-    "tags": [
-      "늑대",
-      "울음",
-      "울다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-013",
-    "rootExpression": "키득",
-    "derivedForms": [
-      "키득키득"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "사람이 웃으며 내는 소리",
-        "example": "소년이 고개를 숙이고 키득 웃었다."
-      }
-    ],
-    "tags": [
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-014",
-    "rootExpression": "킥킥",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "사람이 웃으며 내는 소리",
-        "example": "두 사람은 입을 가리고 킥킥 웃었다."
-      }
-    ],
-    "tags": [
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-015",
-    "rootExpression": "크크",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "사람이 웃으며 내는 소리",
-        "example": "그는 메시지를 보며 크크 웃었다."
-      }
-    ],
-    "tags": [
-      "웃음",
-      "웃다"
+      "목",
+      "호흡"
     ]
   },
   {
     "id": "onomatopoeia-k-016",
-    "rootExpression": "크하하",
-    "derivedForms": [],
+    "rootExpression": "콜콜",
+    "derivedForms": [
+      "콜콜거리다",
+      "콜콜대다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사람",
-          "웃음"
+          "신체반응",
+          "수면"
         ],
-        "coreMeaning": "웃다",
-        "description": "사람이 웃으며 내는 소리",
-        "example": "단장이 배를 잡고 크하하 웃었다."
+        "coreMeaning": "코를 골다",
+        "description": "잠든 사람이 코를 가볍고 반복적으로 고는 소리.",
+        "example": "옆방에서 아버지가 콜콜 코를 골았다."
       }
     ],
     "tags": [
-      "웃음",
-      "웃다"
+      "잠",
+      "코골이",
+      "호흡"
     ]
   },
   {
     "id": "onomatopoeia-k-017",
-    "rootExpression": "컥",
-    "derivedForms": [],
+    "rootExpression": "콤콤",
+    "derivedForms": [
+      "콤콤하다",
+      "콤콤히"
+    ],
     "senses": [
       {
         "senseId": "s-01",
-        "type": "의성어",
+        "type": "의태어",
         "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
+          "의태어",
+          "감각",
+          "냄새"
         ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
-        "example": "물이 사레에 들자 컥 소리가 났다."
+        "coreMeaning": "구수하면서도 퀴퀴한 냄새가 나다",
+        "description": "발효되거나 오래 둔 음식 등에서 다소 강하고 묵직한 냄새가 나는 상태.",
+        "example": "방 안에 젓갈 냄새가 콤콤하게 배어 있었다."
       }
     ],
     "tags": [
-      "호흡",
-      "숨 쉬다"
+      "냄새",
+      "발효",
+      "음식"
     ]
   },
   {
     "id": "onomatopoeia-k-018",
-    "rootExpression": "켁",
+    "rootExpression": "콩",
     "derivedForms": [
-      "켁켁"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
-        "example": "연기를 들이마신 그가 켁 기침했다."
-      }
-    ],
-    "tags": [
-      "기침",
-      "호흡",
-      "숨 쉬다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-019",
-    "rootExpression": "쿨럭",
-    "derivedForms": [
-      "쿨럭쿨럭"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
-        "example": "할아버지가 쿨럭 기침했다."
-      }
-    ],
-    "tags": [
-      "기침",
-      "호흡",
-      "숨 쉬다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-020",
-    "rootExpression": "코오",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨을 들이쉬거나 내쉬거나 기침할 때 나는 소리",
-        "example": "아이가 베개에 얼굴을 묻고 코오 숨을 내쉬었다."
-      }
-    ],
-    "tags": [
-      "얼굴",
-      "호흡",
-      "숨 쉬다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-021",
-    "rootExpression": "켜켜이",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "형상"
-        ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
-        "example": "묵은 종이 위에 먼지가 켜켜이 쌓였다."
-      }
-    ],
-    "tags": [
-      "종이",
-      "형상",
-      "모양을 이루다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-022",
-    "rootExpression": "콩닥",
-    "derivedForms": [
-      "콩닥콩닥"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "감정을 느끼다",
-        "description": "놀라거나 긴장하거나 마음이 가라앉는 상태",
-        "example": "문자를 보자 심장이 콩닥 뛰었다."
-      }
-    ],
-    "tags": [
-      "심장",
-      "정서",
-      "감정을 느끼다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-023",
-    "rootExpression": "콕",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "쑤시다",
-        "description": "몸의 한 부분이 바늘로 한 번 찌르듯 아픈 느낌",
-        "example": "발바닥을 바늘로 콕 찌르는 듯했다."
-      }
-    ],
-    "tags": [
-      "감각",
-      "쑤시다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-024",
-    "rootExpression": "쾅당",
-    "derivedForms": [
-      "쾅당쾅당",
-      "쾅당거리다"
+      "콩콩",
+      "콩콩거리다",
+      "콩콩대다",
+      "콩콩이다"
     ],
     "senses": [
       {
@@ -574,119 +473,26 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "충돌"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "크고 무거운 물건이 단단한 바닥이나 벽에 세차게 부딪쳐 울리는 소리",
-        "example": "철제 사다리가 벽을 치며 쾅당 쓰러졌다."
+        "coreMeaning": "작게 부딪치다",
+        "description": "작고 단단한 물체가 다른 곳에 가볍게 부딪칠 때 나는 소리.",
+        "example": "도토리 하나가 지붕에 콩 떨어졌다."
       }
     ],
     "tags": [
       "충돌",
-      "사다리",
-      "사물(기타)",
-      "부딪치다"
+      "작은물체",
+      "낙하"
     ]
   },
   {
-    "id": "onomatopoeia-k-025",
-    "rootExpression": "쿵더쿵",
+    "id": "onomatopoeia-k-019",
+    "rootExpression": "콩닥",
     "derivedForms": [
-      "쿵더쿵쿵더쿵"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "악기"
-        ],
-        "coreMeaning": "울리다",
-        "description": "장구나 북 같은 타악기를 흥겹게 두드릴 때 나는 장단 소리",
-        "example": "마당 한가운데서 쿵더쿵 장구 소리가 울려 퍼졌다."
-      }
-    ],
-    "tags": [
-      "장구",
-      "악기",
-      "풍물",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-026",
-    "rootExpression": "쿵작",
-    "derivedForms": [
-      "쿵작쿵작",
-      "쿵작거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "악기"
-        ],
-        "coreMeaning": "울리다",
-        "description": "경쾌한 박자에 맞춰 악기를 연주하거나 발을 구르는 소리",
-        "example": "라디오에서 흘러나오는 쿵작 소리에 어깨가 들썩였다."
-      }
-    ],
-    "tags": [
-      "리듬",
-      "음악",
-      "악기",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-027",
-    "rootExpression": "쿵짝",
-    "derivedForms": [
-      "쿵짝쿵짝"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "악기"
-        ],
-        "coreMeaning": "울리다",
-        "description": "흥겨운 반주나 춤곡의 박자가 규칙적으로 울리는 소리",
-        "example": "골목 선술집에서 쿵짝 트로트 반주가 새어 나왔다."
-      },
-      {
-        "senseId": "s-02",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "맞추다",
-        "description": "둘 이상의 사람 사이에 의사나 행동의 호흡이 잘 들어맞는 모양",
-        "example": "두 사람은 눈빛만 봐도 쿵짝이 잘 맞았다."
-      }
-    ],
-    "tags": [
-      "호흡",
-      "박자",
-      "악기",
-      "맞추다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-028",
-    "rootExpression": "쿵쾅쿵쾅",
-    "derivedForms": [
-      "쿵쾅쿵쾅거리다"
+      "콩닥콩닥",
+      "콩닥거리다",
+      "콩닥대다"
     ],
     "senses": [
       {
@@ -697,1075 +503,24 @@
           "신체반응",
           "심장"
         ],
-        "coreMeaning": "뛰다",
-        "description": "놀라거나 긴장해서 심장이 매우 크고 빠르게 고동치는 소리",
-        "example": "무대 커튼이 열리자 심장이 쿵쾅쿵쾅 뛰었다."
+        "coreMeaning": "심장이 뛰다",
+        "description": "긴장하거나 설렐 때 심장이 빠르고 가볍게 뛰는 소리.",
+        "example": "발표 차례가 다가오자 가슴이 콩닥거렸다."
       }
     ],
     "tags": [
       "심장",
-      "긴장",
-      "무대",
-      "뛰다"
+      "두근거림",
+      "긴장"
     ]
   },
   {
-    "id": "onomatopoeia-k-029",
-    "rootExpression": "쿵쿵거리다",
-    "derivedForms": [
-      "쿵쿵대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "보행"
-        ],
-        "coreMeaning": "걷다",
-        "description": "화나거나 급한 걸음으로 바닥을 세게 디디며 걷는 소리",
-        "example": "그는 잔뜩 화가 난 표정으로 복도를 쿵쿵거리며 걸어갔다."
-      }
-    ],
-    "tags": [
-      "발소리",
-      "분노",
-      "보행",
-      "걷다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-030",
-    "rootExpression": "쿠당",
-    "derivedForms": [
-      "쿠당탕",
-      "쿠당퉁탕"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "넘어지다",
-        "description": "무거운 물건이나 사람이 요란하게 넘어지며 바닥에 부딪치는 소리",
-        "example": "짐을 잔뜩 든 직원이 문턱에 걸려 쿠당 넘어졌다."
-      }
-    ],
-    "tags": [
-      "넘어짐",
-      "충돌",
-      "사물(기타)",
-      "넘어지다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-031",
-    "rootExpression": "쿠르르",
-    "derivedForms": [
-      "쿠르르르"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "자연현상",
-          "물"
-        ],
-        "coreMeaning": "흐르다",
-        "description": "많은 양의 물이나 흙더미가 한꺼번에 쏟아져 내리는 소리",
-        "example": "폭우에 젖은 산비탈의 흙이 쿠르르 무너져 내렸다."
-      }
-    ],
-    "tags": [
-      "산사태",
-      "폭우",
-      "물",
-      "흐르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-032",
-    "rootExpression": "쿠웅",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "울리다",
-        "description": "거대한 물체가 떨어지거나 폭발할 때 땅까지 흔들리며 길게 울리는 소리",
-        "example": "성벽 일부가 무너지며 땅바닥에 쿠웅 떨어졌다."
-      }
-    ],
-    "tags": [
-      "진동",
-      "붕괴",
-      "사물(기타)",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-033",
-    "rootExpression": "쾅쾅거리다",
-    "derivedForms": [
-      "쾅쾅대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "두드리다",
-        "description": "닫힌 문이나 벽을 주먹이나 물건으로 거칠게 연달아 두드리는 소리",
-        "example": "밖에서 누군가 다급하게 현관문을 쾅쾅거렸다."
-      }
-    ],
-    "tags": [
-      "문두드림",
-      "다급함",
-      "행동",
-      "두드리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-034",
-    "rootExpression": "쾡하다",
-    "derivedForms": [
-      "쾡하니",
-      "쾡해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "지치다",
-        "description": "잠을 못 자거나 몹시 피곤하여 눈이 퀭하게 들어가고 생기가 없는 모양",
-        "example": "밤새 마감 작업을 한 탓에 두 눈이 쾡해졌다."
-      }
-    ],
-    "tags": [
-      "피로",
-      "밤샘",
-      "표정",
-      "지치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-035",
-    "rootExpression": "쾌활하다",
-    "derivedForms": [
-      "쾌활히",
-      "쾌활하게"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "명랑하다",
-        "description": "마음이 상쾌하고 명랑하여 말과 행동에 활기가 넘치는 태도",
-        "example": "전학생은 낯선 교실에서도 쾌활하게 인사를 건넸다."
-      }
-    ],
-    "tags": [
-      "활기",
-      "성격",
-      "정서",
-      "명랑하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-036",
-    "rootExpression": "카랑카랑",
-    "derivedForms": [
-      "카랑카랑하다",
-      "카랑카랑히"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "목소리"
-        ],
-        "coreMeaning": "울리다",
-        "description": "목소리가 맑고 높으며 쩌렁쩌렁하게 울리는 소리",
-        "example": "노교수의 카랑카랑한 목소리가 대강당을 가득 채웠다."
-      }
-    ],
-    "tags": [
-      "목소리",
-      "연설",
-      "카리스마",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-037",
-    "rootExpression": "카악",
-    "derivedForms": [
-      "캭"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "뱉다",
-        "description": "목에 걸린 가래나 이물질을 뱉어내기 위해 목구멍을 세게 긁는 소리",
-        "example": "골목 어귀에서 남자가 목을 가다듬으며 카악 소리를 냈다."
-      }
-    ],
-    "tags": [
-      "가래",
-      "목구멍",
-      "호흡",
-      "뱉다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-038",
-    "rootExpression": "칼칼하다",
-    "derivedForms": [
-      "칼칼히",
-      "칼칼해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "마르다",
-        "description": "목안이 건조하고 간질간질하여 기침이 날 것 같은 느낌",
-        "example": "미세먼지가 심한 날이라 목이 유독 칼칼했다."
-      },
-      {
-        "senseId": "s-02",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "미각"
-        ],
-        "coreMeaning": "얼큰하다",
-        "description": "국물이나 음식 맛이 맵고 시원하여 입안이 개운한 느낌",
-        "example": "비 오는 날에는 칼칼한 김치찌개 국물이 제격이다."
-      }
-    ],
-    "tags": [
-      "목감기",
-      "국물",
-      "감각",
-      "미각"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-039",
-    "rootExpression": "캄캄하다",
-    "derivedForms": [
-      "캄캄히",
-      "깜깜하다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "빛"
-        ],
-        "coreMeaning": "어둡다",
-        "description": "빛이 전혀 없어 사물을 분간할 수 없을 정도로 몹시 어두운 상태",
-        "example": "정전이 되자 복도가 순식간에 캄캄해졌다."
-      }
-    ],
-    "tags": [
-      "어둠",
-      "정전",
-      "밤",
-      "어둡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-040",
-    "rootExpression": "캉캉",
-    "derivedForms": [
-      "캉캉거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "짖다",
-        "description": "여우나 작은 개가 날카롭고 높게 연달아 짖는 소리",
-        "example": "풀숲에 숨은 어린 여우가 캉캉 짖으며 경계했다."
-      }
-    ],
-    "tags": [
-      "여우",
-      "강아지",
-      "울음",
-      "짖다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-041",
-    "rootExpression": "캐득캐득",
-    "derivedForms": [
-      "캐득거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "어린아이나 철없는 사람이 자지러지게 계속 웃는 소리",
-        "example": "장난감을 본 아기가 배를 들썩이며 캐득캐득 웃었다."
-      }
-    ],
-    "tags": [
-      "아기",
-      "웃음",
-      "장난",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-042",
-    "rootExpression": "캬",
-    "derivedForms": [
-      "캬아"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "감탄"
-        ],
-        "coreMeaning": "감탄하다",
-        "description": "시원한 음료를 마시거나 통쾌한 장면을 볼 때 내지르는 감탄 소리",
-        "example": "얼음물을 단숨에 들이켠 그는 캬 소리를 내며 잔을 내려놓았다."
-      }
-    ],
-    "tags": [
-      "탄산",
-      "시원함",
-      "감탄",
-      "감탄하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-043",
-    "rootExpression": "캬르르",
-    "derivedForms": [
-      "캬르륵"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "맑고 경쾌한 목소리로 굴리듯 터뜨리는 웃음소리",
-        "example": "소녀들은 비밀 이야기를 나누며 캬르르 웃음을 터뜨렸다."
-      }
-    ],
-    "tags": [
-      "소녀",
-      "웃음",
-      "경쾌함",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-044",
-    "rootExpression": "캬악",
-    "derivedForms": [
-      "캬악거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "위협하다",
-        "description": "고양이나 맹수가 털을 곤두세우고 상대를 위협하며 내는 날카로운 소리",
-        "example": "길고양이가 낯선 발자국 소리에 놀라 캬악 하악질을 했다."
-      }
-    ],
-    "tags": [
-      "고양이",
-      "위협",
-      "울음",
-      "위협하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-045",
-    "rootExpression": "커다랗다",
-    "derivedForms": [
-      "커다랗게"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "형상"
-        ],
-        "coreMeaning": "크다",
-        "description": "부피나 넓이, 규모가 보통 수준을 넘어 매우 큰 모양",
-        "example": "마을 어귀에 수백 년 된 커다란 느티나무가 서 있다."
-      }
-    ],
-    "tags": [
-      "거대함",
-      "형상",
-      "규모",
-      "크다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-046",
-    "rootExpression": "커덕",
-    "derivedForms": [
-      "커덕커덕",
-      "커덕거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "기계"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "헐거워진 나무나 기계 부품이 서로 맞부딪치며 덜거덕거리는 소리",
-        "example": "오래된 수레바퀴가 자갈길을 지나며 커덕 소리를 냈다."
-      }
-    ],
-    "tags": [
-      "수레",
-      "고장",
-      "기계",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-047",
-    "rootExpression": "커억",
-    "derivedForms": [
-      "커억커억"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "소화"
-        ],
-        "coreMeaning": "트림하다",
-        "description": "음식을 배불리 먹은 뒤 목구멍으로 공기가 거칠게 올라오는 소리",
-        "example": "국밥 한 그릇을 비운 아저씨가 만족스럽게 커억 트림을 했다."
-      }
-    ],
-    "tags": [
-      "트림",
-      "식사",
-      "소화",
-      "트림하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-048",
-    "rootExpression": "컥컥",
-    "derivedForms": [
-      "컥컥거리다",
-      "컥컥대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "막히다",
-        "description": "목이 메거나 숨통이 막혀 연달아 숨을 들이켜며 막히는 소리",
-        "example": "매운 연기를 들이마신 대원들이 컥컥거리며 기침을 쏟아냈다."
-      }
-    ],
-    "tags": [
-      "질식",
-      "연기",
-      "호흡",
-      "막히다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-049",
-    "rootExpression": "컬럭",
-    "derivedForms": [
-      "컬럭컬럭",
-      "컬럭거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "목 깊은 곳에서 가래가 끓으며 거칠고 울림 있게 기침하는 소리",
-        "example": "찬 바람을 맞은 노인이 가슴을 쓸어내리며 컬럭 기침을 했다."
-      }
-    ],
-    "tags": [
-      "기침",
-      "감기",
-      "호흡",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-050",
-    "rootExpression": "컬컬하다",
-    "derivedForms": [
-      "컬컬히",
-      "컬컬해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "목마르다",
-        "description": "갈증이 나거나 술 생각이 나서 목안이 마르고 텁텁한 느낌",
-        "example": "오후 내내 말을 많이 했더니 목이 컬컬해졌다."
-      }
-    ],
-    "tags": [
-      "갈증",
-      "목마름",
-      "감각",
-      "목마르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-051",
-    "rootExpression": "컴컴하다",
-    "derivedForms": [
-      "컴컴히",
-      "컴컴해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "빛"
-        ],
-        "coreMeaning": "어둡다",
-        "description": "해가 지거나 구름이 끼어 주변이 어둑어둑하고 침침한 상태",
-        "example": "먹구름이 몰려오자 한낮인데도 하늘이 컴컴해졌다."
-      }
-    ],
-    "tags": [
-      "먹구름",
-      "황혼",
-      "빛",
-      "어둡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-052",
-    "rootExpression": "케케묵다",
-    "derivedForms": [
-      "케케묵은"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "시간"
-        ],
-        "coreMeaning": "오래되다",
-        "description": "물건이나 생각 따위가 아주 오래되어 낡고 시대에 뒤떨어진 상태",
-        "example": "다락방 구석에서 케케묵은 일기장 한 권을 찾아냈다."
-      }
-    ],
-    "tags": [
-      "오래됨",
-      "다락방",
-      "유물",
-      "오래되다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-053",
-    "rootExpression": "켕기다",
-    "derivedForms": [
-      "켕기는",
-      "켕겨서"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "불안하다",
-        "description": "지은 죄나 숨기는 일이 있어 마음이 편하지 않고 조마조마한 상태",
-        "example": "거짓말을 한 뒤라 선생님과 눈을 마주치기가 켕겼다."
-      }
-    ],
-    "tags": [
-      "양심",
-      "불안",
-      "정서",
-      "불안하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-054",
-    "rootExpression": "켜켜",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "형상"
-        ],
-        "coreMeaning": "겹치다",
-        "description": "여러 겹이나 층이 포개어져 쌓여 있는 모양",
-        "example": "시루떡에 팥고물이 켜켜 얹혀 먹음직스러웠다."
-      }
-    ],
-    "tags": [
-      "겹침",
-      "층",
-      "형상",
-      "겹치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-055",
-    "rootExpression": "코골이",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "코를 골다",
-        "description": "잠든 사람이 숨을 쉴 때 목젖 부위가 떨리며 내는 거친 소리",
-        "example": "옆방에서 들려오는 우렁찬 코골이 소리에 잠을 설쳤다."
-      }
-    ],
-    "tags": [
-      "수면",
-      "호흡",
-      "소음",
-      "코를 골다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-056",
-    "rootExpression": "코끝이 찡하다",
-    "derivedForms": [
-      "코끝이 찡해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "감동하다",
-        "description": "슬프거나 감격스러운 마음을 억누를 때 콧날이 시큰하고 눈물이 날 듯한 느낌",
-        "example": "어머니의 손편지를 읽는 순간 코끝이 찡해졌다."
-      }
-    ],
-    "tags": [
-      "감동",
-      "눈물",
-      "정서",
-      "감동하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-057",
-    "rootExpression": "코맹맹이",
-    "derivedForms": [
-      "코맹맹이소리"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "목소리"
-        ],
-        "coreMeaning": "말하다",
-        "description": "코가 막히거나 콧소리가 섞여 웅웅거리는 듯이 내는 말소리",
-        "example": "감기에 걸린 동생은 하루 종일 코맹맹이 소리로 말했다."
-      }
-    ],
-    "tags": [
-      "코감기",
-      "비염",
-      "목소리",
-      "말하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-058",
-    "rootExpression": "코웃음",
-    "derivedForms": [
-      "코웃음치다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "상대의 말이나 행동을 업신여기며 코로 콧바람을 뿜듯 비웃는 소리",
-        "example": "악당은 주인공의 경고를 듣고 콧방귀를 뀌며 코웃음을 쳤다."
-      }
-    ],
-    "tags": [
-      "비웃음",
-      "경멸",
-      "웃음",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-059",
-    "rootExpression": "코콜콜",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "코를 골다",
-        "description": "곤히 잠든 어린아이나 작은 동물이 고르게 코를 고는 소리",
-        "example": "강아지가 담요 속에서 코콜콜 단잠에 빠졌다."
-      }
-    ],
-    "tags": [
-      "단잠",
-      "강아지",
-      "호흡",
-      "코를 골다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-060",
-    "rootExpression": "콕콕",
-    "derivedForms": [
-      "콕콕거리다",
-      "콕콕 쑤시다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "쑤시다",
-        "description": "몸의 한 부위가 뾰족한 것으로 연달아 찌르듯이 아픈 느낌",
-        "example": "과식을 했는지 아랫배가 콕콕 쑤셨다."
-      },
-      {
-        "senseId": "s-02",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "찌르다",
-        "description": "손가락이나 뾰족한 물건으로 대상을 가볍게 여러 번 찍거나 찌르는 모양",
-        "example": "아이는 포크로 케이크 위 딸기를 콕콕 찔러 보았다."
-      }
-    ],
-    "tags": [
-      "통증",
-      "찌르기",
-      "감각",
-      "행동"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-061",
-    "rootExpression": "콘콘",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "목이 간질거려 작고 낮게 연달아 기침하는 소리",
-        "example": "먼지 쌓인 창고에 들어가자 콘콘 마른기침이 나왔다."
-      }
-    ],
-    "tags": [
-      "마른기침",
-      "먼지",
-      "호흡",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-062",
-    "rootExpression": "콜콜",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "자연현상",
-          "물"
-        ],
-        "coreMeaning": "솟다",
-        "description": "샘물이나 맑은 물이 바닥에서 쉼 없이 솟아오르며 흐르는 소리",
-        "example": "바위틈에서 맑은 약수가 콜콜 솟아나고 있었다."
-      }
-    ],
-    "tags": [
-      "샘물",
-      "약수",
-      "물",
-      "솟다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-063",
-    "rootExpression": "콤콤하다",
-    "derivedForms": [
-      "콤콤히"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "후각"
-        ],
-        "coreMeaning": "냄새나다",
-        "description": "오래 묵은 메주나 곰팡이에서 나는 듯한 퀴퀴하고 눅눅한 냄새가 나는 상태",
-        "example": "지하실 문을 열자 콤콤한 곰팡이 냄새가 풍겼다."
-      }
-    ],
-    "tags": [
-      "곰팡이",
-      "지하실",
-      "후각",
-      "냄새나다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-064",
-    "rootExpression": "콧방귀",
-    "derivedForms": [
-      "콧방귀를 뀌다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "어이가 없거나 하찮게 여겨 콧구멍으로 바람을 세게 내뿜는 소리",
-        "example": "그는 허풍 섞인 자랑을 듣더니 흥 하고 콧방귀를 뀌었다."
-      }
-    ],
-    "tags": [
-      "무시",
-      "허세",
-      "웃음",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-065",
-    "rootExpression": "콩",
-    "derivedForms": [
-      "콩콩"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "단단하고 작은 물체가 바닥이나 벽에 가볍게 부딪치는 소리",
-        "example": "탁구공이 테이블 모서리에 콩 맞고 튕겨 나갔다."
-      }
-    ],
-    "tags": [
-      "탁구공",
-      "충돌",
-      "사물(기타)",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-066",
-    "rootExpression": "콩닥거리다",
-    "derivedForms": [
-      "콩닥대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "설레다",
-        "description": "첫사랑을 마주하거나 기대되는 일을 앞두고 가슴이 자꾸 두근거리는 모양",
-        "example": "좋아하는 선배가 다가오자 가슴이 주체할 수 없이 콩닥거렸다."
-      }
-    ],
-    "tags": [
-      "설렘",
-      "짝사랑",
-      "정서",
-      "설레다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-067",
+    "id": "onomatopoeia-k-020",
     "rootExpression": "콩당",
     "derivedForms": [
       "콩당콩당",
-      "콩당거리다"
+      "콩당거리다",
+      "콩당대다"
     ],
     "senses": [
       {
@@ -1773,104 +528,22 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사물",
-          "사물(기타)"
+          "신체반응",
+          "심장"
         ],
-        "coreMeaning": "울리다",
-        "description": "작은 북이나 텅 빈 통을 가볍게 두드릴 때 통통 울리는 소리",
-        "example": "아이가 장난감 북을 채로 콩당 두드렸다."
+        "coreMeaning": "둔하게 뛰다",
+        "description": "심장이나 단단한 물체가 둔탁한 박자로 연달아 울리는 소리.",
+        "example": "놀란 가슴이 한동안 콩당거렸다."
       }
     ],
     "tags": [
-      "장난감",
-      "북",
-      "사물(기타)",
-      "울리다"
+      "심장",
+      "박동",
+      "충격"
     ]
   },
   {
-    "id": "onomatopoeia-k-068",
-    "rootExpression": "콩알만 하다",
-    "derivedForms": [
-      "콩알만 해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "위축되다",
-        "description": "몹시 겁을 먹거나 놀라서 간이나 마음이 아주 작아진 듯 위축된 상태",
-        "example": "무서운 이야기를 들은 뒤라 간이 콩알만 해졌다."
-      }
-    ],
-    "tags": [
-      "공포",
-      "겁",
-      "정서",
-      "위축되다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-069",
-    "rootExpression": "콩콩거리다",
-    "derivedForms": [
-      "콩콩대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "두드리다",
-        "description": "단단한 바닥이나 벽을 작고 야무지게 연달아 두드리는 소리",
-        "example": "윗집 아이가 고무공을 바닥에 콩콩거리며 튕겼다."
-      }
-    ],
-    "tags": [
-      "층간소음",
-      "고무공",
-      "사물(기타)",
-      "두드리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-070",
-    "rootExpression": "콩팥콩팥",
-    "derivedForms": [
-      "콩팥거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "두근거리다",
-        "description": "조바심이 나거나 몹시 초조하여 가슴이 연신 뛰는 모양",
-        "example": "합격자 발표 버튼을 누르기 직전 가슴이 콩팥콩팥 뛰었다."
-      }
-    ],
-    "tags": [
-      "초조",
-      "발표",
-      "정서",
-      "두근거리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-071",
+    "id": "onomatopoeia-k-021",
     "rootExpression": "콰광",
     "derivedForms": [
       "콰광쾅"
@@ -1881,26 +554,26 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "자연현상",
-          "날씨"
+          "자연",
+          "폭발"
         ],
-        "coreMeaning": "울리다",
-        "description": "벼락이 치거나 거대한 폭발이 일어날 때 천지가 진동하며 터지는 소리",
-        "example": "시커먼 먹구름 속에서 콰광 하고 벼락이 내리쳤다."
+        "coreMeaning": "큰 폭발음이 나다",
+        "description": "폭발이나 큰 충격으로 매우 크고 요란하게 울리는 소리.",
+        "example": "멀리서 콰광 하는 폭발음이 들렸다."
       }
     ],
     "tags": [
-      "벼락",
       "폭발",
-      "날씨",
-      "울리다"
+      "충격",
+      "큰소리"
     ]
   },
   {
-    "id": "onomatopoeia-k-072",
+    "id": "onomatopoeia-k-022",
     "rootExpression": "콰당",
     "derivedForms": [
-      "콰당탕"
+      "콰당탕",
+      "콰당거리다"
     ],
     "senses": [
       {
@@ -1908,26 +581,25 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사물",
-          "사물(기타)"
+          "동작",
+          "넘어짐"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "유리나 그릇, 가구 따위가 한꺼번에 넘어지며 요란하게 부서지듯 부딪치는 소리",
-        "example": "선반이 무너지면서 쌓여 있던 상자들이 콰당 쏟아졌다."
+        "coreMeaning": "큰 소리를 내며 넘어지다",
+        "description": "사람이나 물체가 무겁게 쓰러지거나 바닥에 부딪칠 때 나는 소리.",
+        "example": "의자가 뒤로 넘어지며 콰당 소리를 냈다."
       }
     ],
     "tags": [
-      "붕괴",
-      "사고",
-      "사물(기타)",
-      "부딪치다"
+      "넘어짐",
+      "충돌",
+      "소란"
     ]
   },
   {
-    "id": "onomatopoeia-k-073",
+    "id": "onomatopoeia-k-023",
     "rootExpression": "콰르르",
     "derivedForms": [
-      "콰르릉"
+      "콰르르하다"
     ],
     "senses": [
       {
@@ -1935,23 +607,22 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "자연현상",
-          "물"
+          "자연",
+          "쏟아짐"
         ],
-        "coreMeaning": "쏟아지다",
-        "description": "거센 물줄기나 소나기가 한꺼번에 세차게 쏟아져 내리는 소리",
-        "example": "댐의 수문이 열리자 강물이 콰르르 쏟아져 내렸다."
+        "coreMeaning": "한꺼번에 쏟아지다",
+        "description": "많은 물건이나 물이 한꺼번에 세차게 쏟아지거나 무너져 내리는 소리.",
+        "example": "쌓아 둔 상자가 콰르르 무너졌다."
       }
     ],
     "tags": [
-      "댐",
-      "폭포",
-      "물",
-      "쏟아지다"
+      "쏟아짐",
+      "무너짐",
+      "물"
     ]
   },
   {
-    "id": "onomatopoeia-k-074",
+    "id": "onomatopoeia-k-024",
     "rootExpression": "콰직",
     "derivedForms": [
       "콰직콰직",
@@ -1966,20 +637,19 @@
           "사물",
           "파손"
         ],
-        "coreMeaning": "부서지다",
-        "description": "단단한 껍질이나 얼음, 나무판 따위가 강한 힘에 눌려 깨지거나 부러지는 소리",
-        "example": "거인의 발에 밟힌 바위가 콰직 금이 가며 부서졌다."
+        "coreMeaning": "세게 부서지다",
+        "description": "단단한 물체가 강한 힘에 눌리거나 깨질 때 나는 거친 소리.",
+        "example": "발밑에서 마른 나뭇가지가 콰직 부러졌다."
       }
     ],
     "tags": [
-      "파괴",
-      "액션",
       "파손",
-      "부서지다"
+      "부러짐",
+      "압력"
     ]
   },
   {
-    "id": "onomatopoeia-k-075",
+    "id": "onomatopoeia-k-025",
     "rootExpression": "콱",
     "derivedForms": [
       "콱콱"
@@ -1990,49 +660,185 @@
         "type": "의태어",
         "semanticPath": [
           "의태어",
-          "사람",
-          "행동"
+          "동작",
+          "힘"
         ],
-        "coreMeaning": "잡다",
-        "description": "손이나 입으로 대상을 힘껏 세게 쥐거나 물거나 틀어막는 모양",
-        "example": "그는 떨어지는 동생의 손목을 콱 붙잡았다."
+        "coreMeaning": "세차게 움켜잡다",
+        "description": "무엇을 갑자기 힘주어 잡거나 막아 버리는 모양.",
+        "example": "그는 문고리를 콱 움켜쥐었다."
       }
     ],
     "tags": [
-      "악력",
-      "긴박함",
-      "행동",
-      "잡다"
+      "움켜쥠",
+      "힘",
+      "갑작스러움"
     ]
   },
   {
-    "id": "onomatopoeia-k-076",
-    "rootExpression": "콸콸콸",
-    "derivedForms": [],
+    "id": "onomatopoeia-k-026",
+    "rootExpression": "콸콸",
+    "derivedForms": [
+      "콸콸콸",
+      "콸콸거리다",
+      "콸콸대다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "자연현상",
-          "물"
+          "자연",
+          "물흐름"
         ],
-        "coreMeaning": "흐르다",
-        "description": "많은 액체가 막힘 없이 시원스럽게 계속 흘러나오는 소리",
-        "example": "수도꼭지를 끝까지 틀자 맑은 물이 콸콸콸 쏟아졌다."
+        "coreMeaning": "물이 세차게 흐르다",
+        "description": "물이나 액체가 많은 양으로 힘차게 흘러나오는 소리.",
+        "example": "수도꼭지에서 물이 콸콸 쏟아졌다."
       }
     ],
     "tags": [
-      "수도",
-      "물줄기",
       "물",
-      "흐르다"
+      "흐름",
+      "수도"
     ]
   },
   {
-    "id": "onomatopoeia-k-077",
-    "rootExpression": "쾅쾅쾅",
+    "id": "onomatopoeia-k-027",
+    "rootExpression": "쾅",
+    "derivedForms": [
+      "쾅쾅",
+      "쾅쾅거리다",
+      "쾅쾅대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "세게 부딪치다",
+        "description": "무거운 문이나 물체가 세게 부딪치거나 닫힐 때 나는 크고 울리는 소리.",
+        "example": "바람에 현관문이 쾅 닫혔다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "문",
+      "큰소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-028",
+    "rootExpression": "쾌쾌",
+    "derivedForms": [
+      "쾌쾌하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "오래 묵어 퀴퀴한 냄새가 나다",
+        "description": "오래 묵은 물건이나 닫힌 공간에서 나는 불쾌하고 답답한 냄새의 상태.",
+        "example": "오랫동안 비워 둔 방에서 쾌쾌한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "묵은공기",
+      "오래됨"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-029",
+    "rootExpression": "쿠궁",
+    "derivedForms": [
+      "쿠궁쿠궁"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충격"
+        ],
+        "coreMeaning": "무겁게 울리다",
+        "description": "크고 무거운 물체가 떨어지거나 부딪치며 낮게 울리는 소리.",
+        "example": "지하에서 쿠궁 하는 진동이 전해졌다."
+      }
+    ],
+    "tags": [
+      "진동",
+      "충격",
+      "낙하"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-030",
+    "rootExpression": "쿠르르",
+    "derivedForms": [
+      "쿠르르거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "흐름"
+        ],
+        "coreMeaning": "낮게 굴러가다",
+        "description": "물이나 작은 물체가 낮고 거친 소리를 내며 연달아 움직이는 모양.",
+        "example": "자갈이 비탈길을 쿠르르 굴러 내려갔다."
+      }
+    ],
+    "tags": [
+      "구름",
+      "자갈",
+      "흐름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-031",
+    "rootExpression": "쿠르릉",
+    "derivedForms": [
+      "쿠르릉거리다",
+      "쿠르릉대다",
+      "쿠르릉쿠르릉"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "천둥"
+        ],
+        "coreMeaning": "천둥이 울리다",
+        "description": "천둥이나 땅속의 큰 움직임처럼 낮고 묵직하게 울리는 소리.",
+        "example": "먹구름 사이로 천둥이 쿠르릉 울렸다."
+      }
+    ],
+    "tags": [
+      "천둥",
+      "우레",
+      "울림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-032",
+    "rootExpression": "쿠웅",
     "derivedForms": [],
     "senses": [
       {
@@ -2041,25 +847,26 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "충격"
         ],
-        "coreMeaning": "울리다",
-        "description": "무거운 물건이 잇달아 세차게 부딪치거나 폭발하며 굉음을 내는 소리",
-        "example": "공사장 굴착기가 암반을 깨부수며 쾅쾅쾅 울렸다."
+        "coreMeaning": "둔중하게 울리다",
+        "description": "큰 물체가 부딪치거나 떨어질 때 낮고 길게 퍼지는 소리.",
+        "example": "거대한 문이 쿠웅 닫혔다."
       }
     ],
     "tags": [
-      "공사장",
-      "굉음",
-      "사물(기타)",
-      "울리다"
+      "충격",
+      "문",
+      "저음"
     ]
   },
   {
-    "id": "onomatopoeia-k-078",
-    "rootExpression": "쾌쾌하다",
+    "id": "onomatopoeia-k-033",
+    "rootExpression": "쿡",
     "derivedForms": [
-      "쾌쾌히"
+      "쿡쿡",
+      "쿡쿡거리다",
+      "쿡쿡대다"
     ],
     "senses": [
       {
@@ -2067,79 +874,322 @@
         "type": "의태어",
         "semanticPath": [
           "의태어",
+          "동작",
+          "찌르기"
+        ],
+        "coreMeaning": "깊숙이 찌르다",
+        "description": "뾰족한 것으로 살이나 물체를 안쪽으로 찌르는 모양.",
+        "example": "옆구리를 쿡 찌르자 그가 돌아봤다."
+      }
+    ],
+    "tags": [
+      "찌르기",
+      "통증",
+      "접촉"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-034",
+    "rootExpression": "쿨럭",
+    "derivedForms": [
+      "쿨럭쿨럭",
+      "쿨럭거리다",
+      "쿨럭대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
           "신체반응",
-          "후각"
+          "기침"
         ],
-        "coreMeaning": "냄새나다",
-        "description": "곰팡이나 땀이 찌들어 코를 찌를 듯 불쾌한 냄새가 나는 상태",
-        "example": "환기를 안 한 탈의실에서 쾌쾌한 땀 냄새가 났다."
+        "coreMeaning": "거칠게 기침하다",
+        "description": "목이나 가슴에 걸린 듯 숨을 거칠게 내뱉으며 기침하는 소리.",
+        "example": "그는 연기를 마시고 쿨럭 기침했다."
       }
     ],
     "tags": [
-      "악취",
-      "환기",
-      "후각",
-      "냄새나다"
+      "기침",
+      "호흡",
+      "연기"
     ]
   },
   {
-    "id": "onomatopoeia-k-079",
-    "rootExpression": "퀭하다",
+    "id": "onomatopoeia-k-035",
+    "rootExpression": "쿨쿨",
     "derivedForms": [
-      "퀭하니",
-      "퀭해지다"
+      "쿨쿨거리다",
+      "쿨쿨대다"
     ],
     "senses": [
       {
         "senseId": "s-01",
-        "type": "의태어",
+        "type": "의성어",
         "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "야위다",
-        "description": "병을 앓거나 극심한 스트레스로 눈자위가 움푹 들어가고 초췌한 모양",
-        "example": "며칠째 굶은 사람처럼 볼이 패고 눈이 퀭했다."
-      }
-    ],
-    "tags": [
-      "초췌함",
-      "다크서클",
-      "표정",
-      "야위다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-080",
-    "rootExpression": "퀴퀴하다",
-    "derivedForms": [
-      "퀴퀴히",
-      "퀴퀴해지다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
+          "의성어",
           "신체반응",
-          "후각"
+          "수면"
         ],
-        "coreMeaning": "냄새나다",
-        "description": "습기가 차거나 오래 묵어 썩은 듯한 불쾌한 냄새가 나는 상태",
-        "example": "장마철이라 옷장 문을 여니 퀴퀴한 습기 냄새가 배어 나왔다."
+        "coreMeaning": "깊이 잠들다",
+        "description": "사람이 깊이 잠들어 숨을 고르게 쉬거나 코를 골 때 나는 소리.",
+        "example": "아이는 소파에서 쿨쿨 잠들었다."
       }
     ],
     "tags": [
-      "장마",
+      "잠",
+      "수면",
+      "코골이"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-036",
+    "rootExpression": "쿵",
+    "derivedForms": [
+      "쿵쿵",
+      "쿵쿵거리다",
+      "쿵쿵대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충격"
+        ],
+        "coreMeaning": "무겁게 부딪치다",
+        "description": "무거운 물체가 떨어지거나 바닥을 내리칠 때 나는 둔하고 묵직한 소리.",
+        "example": "상자가 바닥에 쿵 떨어졌다."
+      }
+    ],
+    "tags": [
+      "충격",
+      "발소리",
+      "무거운물체"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-037",
+    "rootExpression": "쿵더쿵",
+    "derivedForms": [
+      "쿵더쿵거리다",
+      "쿵더쿵대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "연달아 울리다",
+        "description": "북이나 장단을 두드리는 듯 둔탁한 소리가 잇따라 나는 모양.",
+        "example": "풍물패의 장단이 쿵더쿵 울렸다."
+      }
+    ],
+    "tags": [
+      "장단",
+      "북",
+      "풍물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-038",
+    "rootExpression": "쿵덕",
+    "derivedForms": [
+      "쿵덕쿵덕",
+      "쿵덕거리다",
+      "쿵덕대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "둔탁하게 두드리다",
+        "description": "북이나 단단한 물체를 둔탁한 박자로 두드릴 때 나는 소리.",
+        "example": "북소리가 쿵덕쿵덕 마당에 퍼졌다."
+      }
+    ],
+    "tags": [
+      "북",
+      "박자",
+      "두드림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-039",
+    "rootExpression": "쿵짝",
+    "derivedForms": [
+      "쿵짝쿵짝",
+      "쿵짝거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "음악"
+        ],
+        "coreMeaning": "장단을 맞추다",
+        "description": "북이나 악기가 일정한 박자로 울리는 소리를 나타내는 말.",
+        "example": "스피커에서 쿵짝쿵짝 음악이 흘러나왔다."
+      }
+    ],
+    "tags": [
+      "음악",
+      "박자",
+      "장단"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-040",
+    "rootExpression": "쿵쾅",
+    "derivedForms": [
+      "쿵쾅쿵쾅",
+      "쿵쾅거리다",
+      "쿵쾅대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "진동"
+        ],
+        "coreMeaning": "요란하게 울리다",
+        "description": "무거운 물체가 연달아 부딪치거나 큰 소리가 잇따라 울리는 소리.",
+        "example": "윗집에서 밤새 쿵쾅 소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "소란",
+      "진동",
+      "발소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-041",
+    "rootExpression": "퀭",
+    "derivedForms": [
+      "퀭하다",
+      "퀭하니"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "표정",
+          "피로"
+        ],
+        "coreMeaning": "눈이 움푹하고 핼쑥하다",
+        "description": "피곤하거나 수척해 눈가가 움푹 들어가고 얼굴빛이 핼쑥한 모양.",
+        "example": "밤을 새운 그의 눈이 퀭했다."
+      }
+    ],
+    "tags": [
+      "피로",
+      "눈",
+      "수척"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-042",
+    "rootExpression": "퀴퀴",
+    "derivedForms": [
+      "퀴퀴하다",
+      "퀴퀴히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "고약하고 묵은 냄새가 나다",
+        "description": "오래 묵은 물건이나 습한 곳에서 나는 불쾌하고 탁한 냄새의 상태.",
+        "example": "닫아 둔 창고에서 퀴퀴한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
       "습기",
-      "후각",
-      "냄새나다"
+      "묵은공기"
     ]
   },
   {
-    "id": "onomatopoeia-k-081",
+    "id": "onomatopoeia-k-043",
+    "rootExpression": "크르르",
+    "derivedForms": [
+      "크르르거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "낮게 으르렁거리다",
+        "description": "짐승이나 사람이 목 안쪽에서 낮고 거친 소리를 내는 모양.",
+        "example": "사슬에 묶인 짐승이 크르르 으르렁거렸다."
+      }
+    ],
+    "tags": [
+      "으르렁",
+      "위협",
+      "동물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-044",
+    "rootExpression": "크르릉",
+    "derivedForms": [
+      "크르릉거리다",
+      "크르릉대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "으르렁거리다",
+        "description": "짐승이 목 안쪽에서 낮고 거칠게 내는 위협적인 소리.",
+        "example": "문 앞의 개가 낯선 사람을 보고 크르릉거렸다."
+      }
+    ],
+    "tags": [
+      "으르렁",
+      "위협",
+      "동물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-045",
     "rootExpression": "크륵",
     "derivedForms": [
       "크륵크륵",
@@ -2152,132 +1202,26 @@
         "semanticPath": [
           "의성어",
           "신체반응",
-          "호흡"
+          "목소리"
         ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨이 막히거나 목이 졸릴 때 목구멍 안쪽에서 낮고 거칠게 새어 나오는 소리",
-        "example": "갑작스러운 충격에 숨이 턱 막히며 크륵 소리가 새어 나왔다."
+        "coreMeaning": "목에서 거친 소리를 내다",
+        "description": "목구멍이나 가슴에서 막힌 듯 짧고 거친 소리가 나는 모양.",
+        "example": "괴물은 목 안에서 크륵 소리를 냈다."
       }
     ],
     "tags": [
-      "숨막힘",
-      "목구멍",
-      "호흡",
-      "숨 쉬다"
+      "목소리",
+      "거친숨",
+      "괴물"
     ]
   },
   {
-    "id": "onomatopoeia-k-082",
-    "rootExpression": "크나크다",
+    "id": "onomatopoeia-k-046",
+    "rootExpression": "크크",
     "derivedForms": [
-      "크나큰"
+      "크크크",
+      "크크거리다"
     ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "정도"
-        ],
-        "coreMeaning": "크다",
-        "description": "영향이나 가치, 슬픔, 기쁨 따위의 정도가 이루 말할 수 없이 큰 상태",
-        "example": "스승의 가르침은 제자에게 크나큰 깨달음을 주었다."
-      }
-    ],
-    "tags": [
-      "감격",
-      "비중",
-      "정도",
-      "크다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-083",
-    "rootExpression": "크르르",
-    "derivedForms": [
-      "크르륵"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "으르렁거리다",
-        "description": "맹수나 개가 이빨을 드러내고 낮고 거칠게 목울림을 내는 소리",
-        "example": "사냥개가 침입자를 향해 낮은 소리로 크르르 으르렁거렸다."
-      }
-    ],
-    "tags": [
-      "맹수",
-      "경계",
-      "울음",
-      "으르렁거리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-084",
-    "rootExpression": "크악",
-    "derivedForms": [
-      "크아악"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "비명"
-        ],
-        "coreMeaning": "소리치다",
-        "description": "극심한 고통이나 공포에 질려 목청껏 지르는 거친 비명 소리",
-        "example": "함정에 빠진 병사가 다리를 부여잡고 크악 비명을 질렀다."
-      }
-    ],
-    "tags": [
-      "비명",
-      "고통",
-      "전투",
-      "소리치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-085",
-    "rootExpression": "크으",
-    "derivedForms": [
-      "크으으"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "감탄"
-        ],
-        "coreMeaning": "감탄하다",
-        "description": "뜨끈한 국물이나 술을 마시고 속이 풀릴 때 내쉬는 깊은 탄성 소리",
-        "example": "해장국 국물을 한 숟가락 떠먹은 그가 크으 하고 탄성을 내뱉었다."
-      }
-    ],
-    "tags": [
-      "해장",
-      "만족",
-      "감탄",
-      "감탄하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-086",
-    "rootExpression": "크크크",
-    "derivedForms": [],
     "senses": [
       {
         "senseId": "s-01",
@@ -2287,48 +1231,23 @@
           "사람",
           "웃음"
         ],
-        "coreMeaning": "웃다",
-        "description": "음흉하거나 짓궂은 속내를 품고 입을 다문 채 낮게 새어 나오는 웃음소리",
-        "example": "계획대로 함정에 걸려든 모습을 보며 악역이 크크크 웃었다."
+        "coreMeaning": "낮게 웃다",
+        "description": "입을 다문 채 목 안쪽으로 작고 낮게 웃는 소리.",
+        "example": "그는 혼자 생각하다가 크크 웃었다."
       }
     ],
     "tags": [
-      "음흉함",
-      "악역",
       "웃음",
-      "웃다"
+      "낮은웃음",
+      "장난"
     ]
   },
   {
-    "id": "onomatopoeia-k-087",
-    "rootExpression": "큰소리로",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "외치다",
-        "description": "주변 사람이 모두 들을 수 있을 만큼 목소리를 높여 당당히 말하는 모양",
-        "example": "반장은 운동장 끝에 있는 친구를 향해 큰소리로 이름을 불렀다."
-      }
-    ],
-    "tags": [
-      "외침",
-      "당당함",
-      "행동",
-      "외치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-088",
+    "id": "onomatopoeia-k-047",
     "rootExpression": "클클",
     "derivedForms": [
-      "클클거리다"
+      "클클거리다",
+      "클클대다"
     ],
     "senses": [
       {
@@ -2339,49 +1258,23 @@
           "사람",
           "웃음"
         ],
-        "coreMeaning": "웃다",
-        "description": "웃음을 참으려다 목구멍에서 새어 나오는 낮고 잦은 웃음소리",
-        "example": "엄숙한 회의 시간인데도 우스꽝스러운 실수에 클클 웃음이 새어 나왔다."
+        "coreMeaning": "느긋하게 웃다",
+        "description": "나직하고 느슨하게 이어지는 웃음소리.",
+        "example": "할아버지는 옛날이야기를 하며 클클 웃었다."
       }
     ],
     "tags": [
-      "웃음참기",
-      "회의",
       "웃음",
-      "웃다"
+      "노인",
+      "여유"
     ]
   },
   {
-    "id": "onomatopoeia-k-089",
+    "id": "onomatopoeia-k-048",
     "rootExpression": "킁",
     "derivedForms": [
-      "킁킁"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "냄새 맡다",
-        "description": "냄새를 맡거나 코가 막혔을 때 코로 숨을 짧게 들이마시거나 내쉬는 소리",
-        "example": "부엌에서 고소한 냄새가 나자 강아지가 코를 킁 들이마셨다."
-      }
-    ],
-    "tags": [
-      "후각",
-      "코",
-      "호흡",
-      "냄새 맡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-090",
-    "rootExpression": "킁킁거리다",
-    "derivedForms": [
+      "킁킁",
+      "킁킁거리다",
       "킁킁대다"
     ],
     "senses": [
@@ -2390,37 +1283,26 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "동물",
-          "행동"
+          "신체반응",
+          "후각"
         ],
-        "coreMeaning": "냄새 맡다",
-        "description": "동물이 바닥이나 물건에 코를 대고 냄새를 찾느라 연신 코를 벌름거리는 소리",
-        "example": "탐지견이 가방 주변을 킁킁거리며 맴돌았다."
-      },
-      {
-        "senseId": "s-02",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "울음"
-        ],
-        "coreMeaning": "훌쩍이다",
-        "description": "울음을 참느라 콧물을 들이마시며 낮게 훌쩍거리는 소리",
-        "example": "서러움이 북받친 아이가 고개를 숙인 채 킁킁거렸다."
+        "coreMeaning": "코로 냄새를 들이마시다",
+        "description": "냄새를 맡으려고 코로 짧게 숨을 들이마시는 소리.",
+        "example": "강아지가 바닥에 코를 대고 킁 냄새를 맡았다."
       }
     ],
     "tags": [
-      "탐지견",
-      "훌쩍임",
-      "호흡",
-      "냄새 맡다"
+      "후각",
+      "냄새",
+      "코"
     ]
   },
   {
-    "id": "onomatopoeia-k-091",
-    "rootExpression": "키득거리다",
+    "id": "onomatopoeia-k-049",
+    "rootExpression": "키득",
     "derivedForms": [
+      "키득키득",
+      "키득거리다",
       "키득대다"
     ],
     "senses": [
@@ -2432,103 +1314,22 @@
           "사람",
           "웃음"
         ],
-        "coreMeaning": "웃다",
-        "description": "남몰래 장난을 치거나 재미있는 장면을 보고 입을 가린 채 자꾸 웃는 소리",
-        "example": "뒷자리에 앉은 학생 둘이 쪽지를 주고받으며 키득거렸다."
+        "coreMeaning": "소리 죽여 웃다",
+        "description": "웃음을 참으면서 입안으로 가볍고 짧게 웃는 소리.",
+        "example": "둘은 선생님 몰래 키득 웃었다."
       }
     ],
     "tags": [
-      "교실",
+      "웃음",
       "장난",
-      "웃음",
-      "웃다"
+      "참는웃음"
     ]
   },
   {
-    "id": "onomatopoeia-k-092",
-    "rootExpression": "키스득",
-    "derivedForms": [
-      "키스득키스득"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "이 사이로 바람이 새는 듯 조용하고 은밀하게 웃는 소리",
-        "example": "그는 상대의 실수를 눈치채고 혼자 키스득 웃었다."
-      }
-    ],
-    "tags": [
-      "은밀함",
-      "미소",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-093",
-    "rootExpression": "키읔",
-    "derivedForms": [
-      "키읔키읔"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "목구멍을 좁히며 참으려다 삐져나오는 가늘고 짧은 웃음소리",
-        "example": "농담을 들은 친구가 콧바람을 내뿜으며 키읔 웃음을 터뜨렸다."
-      }
-    ],
-    "tags": [
-      "농담",
-      "웃음",
-      "코믹",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-094",
-    "rootExpression": "키큰",
-    "derivedForms": [
-      "키다리"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "외모"
-        ],
-        "coreMeaning": "크다",
-        "description": "다른 사람이나 사물에 비해 위아래 길이가 훤칠하게 큰 모양",
-        "example": "문틀에 머리가 닿을 듯 키큰 청년이 가게 안으로 들어왔다."
-      }
-    ],
-    "tags": [
-      "장신",
-      "체격",
-      "외모",
-      "크다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-095",
+    "id": "onomatopoeia-k-050",
     "rootExpression": "킥",
     "derivedForms": [
+      "킥킥",
       "킥킥거리다",
       "킥킥대다"
     ],
@@ -2541,20 +1342,19 @@
           "사람",
           "웃음"
         ],
-        "coreMeaning": "웃다",
-        "description": "웃음을 참다가 코와 목 사이에서 짧게 터져 나오는 소리",
-        "example": "진지한 표정을 짓던 그도 결국 킥 하고 웃음을 터뜨렸다."
+        "coreMeaning": "짧게 웃다",
+        "description": "갑자기 터져 나오는 짧고 날카로운 웃음소리.",
+        "example": "그의 엉뚱한 말에 나도 모르게 킥 웃었다."
       }
     ],
     "tags": [
-      "웃음보",
-      "코믹",
       "웃음",
-      "웃다"
+      "폭소",
+      "반응"
     ]
   },
   {
-    "id": "onomatopoeia-k-096",
+    "id": "onomatopoeia-k-051",
     "rootExpression": "킬킬",
     "derivedForms": [
       "킬킬거리다",
@@ -2569,2651 +1369,15 @@
           "사람",
           "웃음"
         ],
-        "coreMeaning": "웃다",
-        "description": "목구멍에서 굴리듯 낮고 간사하거나 짓궂게 계속 웃는 소리",
-        "example": "어두운 골목 구석에서 불량배들이 킬킬거리며 다가왔다."
+        "coreMeaning": "얄밉게 웃다",
+        "description": "남을 놀리거나 재미있어하며 가볍고 반복적으로 웃는 소리.",
+        "example": "아이들은 장난을 성공시키고 킬킬 웃었다."
       }
     ],
     "tags": [
-      "비웃음",
-      "악당",
       "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-097",
-    "rootExpression": "쾅쾅울리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "울리다",
-        "description": "두통이나 숙취로 머릿속이 망치로 두드리듯 심하게 울리는 느낌",
-        "example": "어젯밤 과음한 탓에 아침부터 머리가 쾅쾅울렸다."
-      }
-    ],
-    "tags": [
-      "두통",
-      "숙취",
-      "감각",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-098",
-    "rootExpression": "쿵하고",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "내려앉다",
-        "description": "뜻밖의 충격적인 소식을 듣고 가슴이 철렁 내려앉는 모양",
-        "example": "사고 소식을 듣는 순간 가슴이 쿵하고 내려앉았다."
-      }
-    ],
-    "tags": [
-      "충격",
-      "절망",
-      "정서",
-      "내려앉다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-099",
-    "rootExpression": "콸콸쏟아지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "양"
-        ],
-        "coreMeaning": "많다",
-        "description": "물이나 피, 땀, 말 따위가 걷잡을 수 없이 많은 양으로 터져 나오는 모양",
-        "example": "코피가 휴지로 막을 틈도 없이 콸콸쏟아졌다."
-      }
-    ],
-    "tags": [
-      "코피",
-      "폭포수",
-      "양",
-      "많다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-100",
-    "rootExpression": "카득",
-    "derivedForms": [
-      "카득카득",
-      "카득거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "식사"
-        ],
-        "coreMeaning": "씹다",
-        "description": "단단하고 아삭한 음식을 이빨로 야무지게 씹거나 깨무는 소리",
-        "example": "다람쥐가 도토리 껍질을 앞니로 카득 갉아 먹었다."
-      }
-    ],
-    "tags": [
-      "저작",
-      "다람쥐",
-      "식사",
-      "씹다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-081",
-    "rootExpression": "크륵",
-    "derivedForms": [
-      "크륵크륵",
-      "크륵거리다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "숨 쉬다",
-        "description": "숨이 막히거나 목이 졸릴 때 목구멍 안쪽에서 낮고 거칠게 새어 나오는 소리",
-        "example": "갑작스러운 충격에 숨이 턱 막히며 크륵 소리가 새어 나왔다."
-      }
-    ],
-    "tags": [
-      "숨막힘",
-      "목구멍",
-      "호흡",
-      "숨 쉬다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-201",
-    "rootExpression": "퀴퀴한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "후각"
-        ],
-        "coreMeaning": "냄새나다",
-        "description": "오래 묵은 먼지나 곰팡이가 배어 눅눅하고 역한 냄새가 풍기는 느낌",
-        "example": "오랫동안 문이 닫혀 있던 고택 마루에서 퀴퀴한 냄새가 올라왔다."
-      }
-    ],
-    "tags": [
-      "고택",
-      "먼지냄새",
-      "후각",
-      "냄새나다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-202",
-    "rootExpression": "크나큰",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "슬프다",
-        "description": "상실감이나 충격이 감당하기 어려울 만큼 깊이 밀려오는 상태",
-        "example": "반려견을 떠나보낸 뒤 가족들은 크나큰 슬픔에 잠겼다."
-      }
-    ],
-    "tags": [
-      "상실감",
-      "슬픔",
-      "정서",
-      "슬프다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-203",
-    "rootExpression": "크르릉대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "경계하다",
-        "description": "짐승이 낮고 거친 목울림을 내며 상대를 가까이 오지 못하게 위협하는 소리",
-        "example": "먹이를 지키던 들개가 낯선 그림자를 향해 크르릉댔다."
-      }
-    ],
-    "tags": [
-      "들개",
-      "경계심",
-      "울음",
-      "경계하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-204",
-    "rootExpression": "크아악",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "비명"
-        ],
-        "coreMeaning": "비명지르다",
-        "description": "극도의 공포나 아픔을 이기지 못하고 길고 날카롭게 지르는 비명 소리",
-        "example": "천장에서 거미가 떨어지자 놀란 소년이 크아악 비명을 질렀다."
-      }
-    ],
-    "tags": [
-      "공포",
-      "절규",
-      "비명",
-      "비명지르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-205",
-    "rootExpression": "크으으으",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "감탄"
-        ],
-        "coreMeaning": "탄식하다",
-        "description": "깊은 감동이나 아쉬움, 시원함을 느끼며 목구멍에서 길게 뽑아내는 소리",
-        "example": "정상에서 내려다본 탁 트인 바다 풍경에 등산객이 크으으으 감탄했다."
-      }
-    ],
-    "tags": [
-      "정상",
-      "절경",
-      "감탄",
-      "탄식하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-206",
-    "rootExpression": "크크대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "속으로 우스운 생각을 떠올리며 입술을 오므린 채 낮게 연달아 웃는 소리",
-        "example": "장난칠 궁리를 하던 아이가 혼자 구석에서 크크댔다."
-      }
-    ],
-    "tags": [
-      "궁리",
-      "장난기",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-207",
-    "rootExpression": "큰기침",
-    "derivedForms": [
-      "큰기침하다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "목소리"
-        ],
-        "coreMeaning": "알리다",
-        "description": "자신의 존재를 알리거나 주의를 끌기 위해 일부러 목을 가다듬으며 크게 내는 기침 소리",
-        "example": "방문 앞에 선 할아버지가 인기척을 내려고 헛기침 겸 큰기침을 하셨다."
-      }
-    ],
-    "tags": [
-      "인기척",
-      "체면",
-      "목소리",
-      "알리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-208",
-    "rootExpression": "클클대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "웃음이 터져 나오는 것을 억지로 참느라 목 안쪽에서 작게 울리는 웃음소리",
-        "example": "도서관 열람실에서 우스운 그림을 본 친구가 입을 막고 클클댔다."
-      }
-    ],
-    "tags": [
-      "도서관",
-      "정숙",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-209",
-    "rootExpression": "킁킁",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "냄새 맡다",
-        "description": "무슨 냄새가 나는지 확인하려고 코를 벌름거리며 연신 숨을 들이마시는 모양",
-        "example": "탄 냄새가 나는 것 같아 부엌 쪽으로 고개를 돌리고 킁킁 냄새를 맡았다."
-      }
-    ],
-    "tags": [
-      "부엌",
-      "냄새확인",
-      "행동",
-      "냄새 맡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-210",
-    "rootExpression": "키득키득 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "웃다",
-        "description": "고개를 숙이거나 입을 가린 채 남몰래 자꾸 웃음을 터뜨리는 모양",
-        "example": "수업 시간에 선생님의 말실수를 듣고 아이들이 키득키득 웃었다."
-      }
-    ],
-    "tags": [
-      "수업시간",
-      "말실수",
-      "행동",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-211",
-    "rootExpression": "키스득대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "치아 사이로 바람이 새듯 조용하고 얄밉게 웃는 소리",
-        "example": "상대의 실수를 눈치챈 라이벌이 구석에서 키스득댔다."
-      }
-    ],
-    "tags": [
-      "라이벌",
-      "얄미움",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-212",
-    "rootExpression": "키읔대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "코와 목 사이에서 짧고 가볍게 바람 빠지듯 웃는 소리",
-        "example": "메신저 창을 보며 혼자 방 안에서 키읔댔다."
-      }
-    ],
-    "tags": [
-      "메신저",
-      "채팅",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-213",
-    "rootExpression": "킥킥 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "입꼬리를 실룩거리며 참으려 해도 새어 나오는 웃음을 짓는 모양",
-        "example": "비밀 작전을 세운 아이들이 서로 눈을 맞추며 킥킥 웃었다."
-      }
-    ],
-    "tags": [
-      "작전",
-      "눈맞춤",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-214",
-    "rootExpression": "킬킬거리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "남을 업신여기거나 곤란한 처지를 즐기며 낮고 음흉하게 웃는 모양",
-        "example": "함정에 빠진 상대를 내려다보며 악당들이 킬킬거렸다."
-      }
-    ],
-    "tags": [
-      "악당",
-      "비웃음",
-      "행동",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-215",
-    "rootExpression": "카득카득",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "긁다",
-        "description": "단단한 나무나 껍질, 얼음 표면을 날카로운 것으로 연달아 긁어 내는 소리",
-        "example": "겨울 아침 자동차 앞유리의 성에를 긁개로 카득카득 긁어 냈다."
-      }
-    ],
-    "tags": [
-      "성에",
-      "겨울아침",
-      "사물(기타)",
-      "긁다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-216",
-    "rootExpression": "카랑한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "목소리"
-        ],
-        "coreMeaning": "쩌렁쩌렁하다",
-        "description": "나이가 들어도 기력이 쇠하지 않고 맑고 힘 있게 울리는 목소리",
-        "example": "지휘관의 카랑한 호령이 연병장 끝까지 날아갔다."
-      }
-    ],
-    "tags": [
-      "호령",
-      "지휘관",
-      "목소리",
-      "쩌렁쩌렁하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-217",
-    "rootExpression": "카르르르",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "구르다",
-        "description": "가벼운 나무 구슬이나 주사위 따위가 바닥을 따라 경쾌하게 굴러가는 소리",
-        "example": "보드게임판 위로 주사위가 카르르르 굴러 멈췄다."
-      }
-    ],
-    "tags": [
-      "주사위",
-      "보드게임",
-      "사물(기타)",
-      "구르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-218",
-    "rootExpression": "카악카악 울다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "동물",
-          "행동"
-        ],
-        "coreMeaning": "울다",
-        "description": "까마귀 떼가 하늘을 선회하거나 나뭇가지에 앉아 목을 젖히며 우는 모양",
-        "example": "저녁놀 아래 까마귀 떼가 전선 위에서 카악카악 울었다."
-      }
-    ],
-    "tags": [
-      "저녁놀",
-      "까마귀떼",
-      "행동",
-      "울다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-219",
-    "rootExpression": "칼칼한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "미각"
-        ],
-        "coreMeaning": "맵다",
-        "description": "고춧가루나 후추 등이 들어가 혀끝을 알싸하게 자극하며 개운한 맛",
-        "example": "해물탕 국물이 칼칼해서 속이 확 풀리는 기분이었다."
-      }
-    ],
-    "tags": [
-      "해물탕",
-      "매운맛",
-      "미각",
-      "맵다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-220",
-    "rootExpression": "캄캄한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "막막하다",
-        "description": "앞으로 어떻게 해야 할지 전혀 길이 보이지 않아 답답하고 막막한 심정",
-        "example": "낯선 도시에 홀로 떨어지자 앞날이 캄캄한 기분이 들었다."
-      }
-    ],
-    "tags": [
-      "막막함",
-      "타지생활",
-      "정서",
-      "막막하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-221",
-    "rootExpression": "캉캉 짖다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "동물",
-          "행동"
-        ],
-        "coreMeaning": "짖다",
-        "description": "작은 개나 여우가 귀를 쫑긋 세우고 날카롭게 연달아 짖어 대는 모양",
-        "example": "대문 밖 발소리에 마당 강아지가 캉캉 짖으며 달려 나갔다."
-      }
-    ],
-    "tags": [
-      "마당",
-      "경계",
-      "행동",
-      "짖다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-222",
-    "rootExpression": "캐득캐득 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "어린아이가 까르르 숨이 넘어갈 듯 천진난만하게 웃는 모양",
-        "example": "간지럼을 태우자 아이가 몸을 비틀며 캐득캐득 웃었다."
-      }
-    ],
-    "tags": [
-      "간지럼",
-      "천진난만",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-223",
-    "rootExpression": "캬아아",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "감탄"
-        ],
-        "coreMeaning": "환호하다",
-        "description": "짜릿한 쾌감이나 통쾌한 장면에 가슴이 뚫릴 듯 내지르는 긴 감탄사",
-        "example": "결승골이 들어가는 순간 관중석에서 캬아아 하는 함성이 터졌다."
-      }
-    ],
-    "tags": [
-      "결승골",
-      "관중석",
-      "감탄",
-      "환호하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-224",
-    "rootExpression": "캬르륵",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "목구멍에서 맑게 굴리듯 짧고 귀엽게 터져 나오는 웃음소리",
-        "example": "인형극을 보던 어린아이가 손뼉을 치며 캬르륵 웃었다."
-      }
-    ],
-    "tags": [
-      "인형극",
-      "손뼉",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-225",
-    "rootExpression": "캬악거리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "동물",
-          "울음"
-        ],
-        "coreMeaning": "으르렁거리다",
-        "description": "고양이나 사나운 짐승이 입을 크게 벌리고 날카로운 소리를 내며 위협하는 소리",
-        "example": "구석에 몰린 길고양이가 몸을 부풀리며 캬악거렸다."
-      }
-    ],
-    "tags": [
-      "길고양이",
-      "방어자세",
-      "울음",
-      "으르렁거리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-226",
-    "rootExpression": "커덕커덕",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "교통"
-        ],
-        "coreMeaning": "흔들리다",
-        "description": "낡은 수레나 기차, 마차 따위가 울퉁불퉁한 길을 지나며 덜컹거리는 소리",
-        "example": "짐을 가득 실은 손수레가 비포장도로를 커덕커덕 지나갔다."
-      }
-    ],
-    "tags": [
-      "손수레",
-      "비포장도로",
-      "교통",
-      "흔들리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-227",
-    "rootExpression": "커억커억 울다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "오열하다",
-        "description": "목이 메어 숨이 넘어갈 듯 가슴을 치며 서럽게 우는 모양",
-        "example": "오래된 앨범을 펼친 노모가 사진을 어루만지며 커억커억 울었다."
-      }
-    ],
-    "tags": [
-      "앨범",
-      "그리움",
-      "행동",
-      "오열하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-228",
-    "rootExpression": "컥 막히다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "막히다",
-        "description": "음식물이나 감정, 연기 따위로 목구멍과 숨통이 갑자기 꽉 막히는 모양",
-        "example": "고구마를 급하게 삼키다 목이 컥 막혀 물을 찾았다."
-      }
-    ],
-    "tags": [
-      "고구마",
-      "목막힘",
-      "호흡",
-      "막히다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-229",
-    "rootExpression": "컬럭컬럭 기침하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "가슴이 울릴 정도로 거칠고 깊은 기침을 연달아 하는 모양",
-        "example": "환절기 감기에 걸린 아버지가 거실에서 컬럭컬럭 기침하셨다."
-      }
-    ],
-    "tags": [
-      "환절기",
-      "거실",
-      "행동",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-230",
-    "rootExpression": "컬컬한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "목마르다",
-        "description": "먼지를 마셨거나 갈증이 심해 목안이 바짝 마르고 칼칼한 느낌",
-        "example": "운동장을 뛴 뒤라 컬컬한 목을 시원한 보리차로 축였다."
-      }
-    ],
-    "tags": [
-      "보리차",
-      "운동장",
-      "감각",
-      "목마르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-231",
-    "rootExpression": "컴컴한",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "빛"
-        ],
-        "coreMeaning": "어둡다",
-        "description": "가로등 하나 없는 골목이나 숲속이 빛이 없어 어두침침한 모양",
-        "example": "가로등이 꺼진 컴컴한 골목길을 조심스럽게 걸어갔다."
-      }
-    ],
-    "tags": [
-      "골목길",
-      "가로등",
-      "빛",
-      "어둡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-232",
-    "rootExpression": "케케묵은 이야기",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "시간"
-        ],
-        "coreMeaning": "오래되다",
-        "description": "아주 오랜 세월이 지나 사람들의 기억 속에서 희미해진 옛일",
-        "example": "할아버지는 모닥불 앞에서 젊은 시절의 케케묵은 이야기를 꺼내셨다."
-      }
-    ],
-    "tags": [
-      "모닥불",
-      "옛이야기",
-      "시간",
-      "오래되다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-233",
-    "rootExpression": "켕기는",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "찔리다",
-        "description": "남몰래 잘못한 일이 있어 들킬까 봐 마음이 조마조마하고 걸리는 상태",
-        "example": "제 발이 저린지 켕기는 구석이 있는 표정으로 시선을 피했다."
-      }
-    ],
-    "tags": [
-      "시선회피",
-      "비밀",
-      "정서",
-      "찔리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-234",
-    "rootExpression": "켜켜이 덮이다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "날씨"
-        ],
-        "coreMeaning": "덮이다",
-        "description": "낙엽이나 눈, 안개 따위가 여러 겹으로 두텁게 쌓여 덮인 모양",
-        "example": "가을 산길 위로 붉은 단풍잎이 켜켜이 덮여 있었다."
-      }
-    ],
-    "tags": [
-      "단풍잎",
-      "산길",
-      "날씨",
-      "덮이다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-235",
-    "rootExpression": "코를 골다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "코를 골다",
-        "description": "깊이 잠들어 숨을 들이쉬고 내쉴 때마다 드르렁거리는 소리를 내다",
-        "example": "야근을 마치고 돌아온 형이 눕자마자 우렁차게 코를 골았다."
-      }
-    ],
-    "tags": [
-      "야근",
-      "숙면",
-      "호흡",
-      "코를 골다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-236",
-    "rootExpression": "코끝이 찡해지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "시큰하다",
-        "description": "매운 음식을 먹거나 매서운 찬 바람을 맞아 콧속이 찌릿하고 아린 느낌",
-        "example": "고추냉이를 너무 많이 넣었는지 한 입 먹자마자 코끝이 찡해졌다."
-      }
-    ],
-    "tags": [
-      "고추냉이",
-      "알싸함",
-      "감각",
-      "시큰하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-237",
-    "rootExpression": "코맹맹이",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "말하다",
-        "description": "코가 막힌 상태에서 콧소리를 섞어 웅웅거리듯 말하는 모양",
-        "example": "비염이 심해진 아침에는 누구나 코맹맹이처럼 말하게 된다."
-      }
-    ],
-    "tags": [
-      "비염",
-      "아침",
-      "행동",
-      "말하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-238",
-    "rootExpression": "코웃음을 치다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "입꼬리를 비틀며 상대를 하찮게 여기는 표정으로 비웃는 모양",
-        "example": "귀족은 평민의 항의를 듣고 차갑게 코웃음을 쳤다."
-      }
-    ],
-    "tags": [
-      "귀족",
-      "냉소표정",
-      "표정",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-239",
-    "rootExpression": "코콜콜 자다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "자다",
-        "description": "아무 걱정 없이 고르고 편안한 숨소리를 내며 잠자는 모양",
-        "example": "우유를 다 마신 아기가 엄마 품에서 코콜콜 잤다."
-      }
-    ],
-    "tags": [
-      "아기",
-      "엄마품",
-      "행동",
-      "자다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-240",
-    "rootExpression": "콕 집다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "지목하다",
-        "description": "여러 가지 가운데 핵심이나 특정 대상을 정확히 짚어 내는 모양",
-        "example": "탐정은 용의자 명단에서 한 사람의 이름을 콕 집어 말했다."
-      }
-    ],
-    "tags": [
-      "탐정",
-      "지목",
-      "행동",
-      "지목하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-241",
-    "rootExpression": "콘콘거리는",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "목안이 건조하여 자꾸 작고 낮게 새어 나오는 마른기침 소리",
-        "example": "난방이 잘 안 되는 방에서 밤새 콘콘거리는 기침 소리가 들렸다."
-      }
-    ],
-    "tags": [
-      "건조함",
-      "밤",
-      "호흡",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-242",
-    "rootExpression": "콜록콜록 기침하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "손이나 소매로 입을 가리고 연달아 기침하는 모양",
-        "example": "매캐한 연기를 피하려 옷깃으로 코를 막고 콜록콜록 기침했다."
-      }
-    ],
-    "tags": [
-      "연기피함",
-      "기침동작",
-      "행동",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-243",
-    "rootExpression": "콤콤한 냄새",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "후각"
-        ],
-        "coreMeaning": "냄새나다",
-        "description": "오래 묵은 장류나 곰팡이, 습기 찬 곳에서 나는 퀴퀴한 냄새",
-        "example": "장독대 뚜껑을 열자 묵은 된장의 콤콤한 냄새가 코를 찔렀다."
-      }
-    ],
-    "tags": [
-      "장독대",
-      "된장",
-      "후각",
-      "냄새나다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-244",
-    "rootExpression": "콧방귀를 뀌다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "고개를 돌리며 상대의 말을 전혀 믿지 않거나 비웃는 태도",
-        "example": "허세 가득한 이야기를 듣던 친구가 어이없다는 듯 콧방귀를 뀌었다."
-      }
-    ],
-    "tags": [
-      "어이없음",
-      "불신",
-      "표정",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-245",
-    "rootExpression": "콩 찧다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "실수로 이마나 머리 따위를 딱딱한 곳에 가볍게 부딪치는 모양",
-        "example": "고개를 숙이다 책상 모서리에 이마를 콩 찧었다."
-      }
-    ],
-    "tags": [
-      "이마",
-      "실수",
-      "행동",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-246",
-    "rootExpression": "콩닥콩닥거리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "심장"
-        ],
-        "coreMeaning": "고동치다",
-        "description": "긴장이나 설렘으로 가슴속 맥박이 작고 빠르게 자꾸 뛰는 느낌",
-        "example": "고백 편지를 건네기 직전 심장이 콩닥콩닥거렸다."
-      }
-    ],
-    "tags": [
-      "고백",
-      "맥박",
-      "심장",
-      "고동치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-247",
-    "rootExpression": "콩당콩당",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "악기"
-        ],
-        "coreMeaning": "두드리다",
-        "description": "작은 북이나 소고 따위를 경쾌하고 가볍게 연달아 두드리는 소리",
-        "example": "운동회 응원석에서 소고를 콩당콩당 두드리며 박자를 맞췄다."
-      }
-    ],
-    "tags": [
-      "소고",
-      "운동회",
-      "악기",
-      "두드리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-248",
-    "rootExpression": "콩콩 찧다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "두드리다",
-        "description": "절구나 방아, 지팡이 끝으로 바닥이나 곡식을 자꾸 가볍게 찧는 모양",
-        "example": "할머니께서 돌절구에 마늘을 콩콩 찧으셨다."
-      }
-    ],
-    "tags": [
-      "돌절구",
-      "요리준비",
-      "행동",
-      "두드리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-249",
-    "rootExpression": "콰광 울리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "울리다",
-        "description": "거대한 폭발이나 충돌이 일어나며 주변이 크게 흔들리고 울리는 모양",
-        "example": "채석장에서 발파 작업이 시작되자 산 전체가 콰광 울렸다."
-      }
-    ],
-    "tags": [
-      "채석장",
-      "발파",
-      "사물(기타)",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-250",
-    "rootExpression": "콰당탕거리다",
-    "derivedForms": [
-      "콰당탕대다"
-    ],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "소란스럽다",
-        "description": "여러 물건이 넘어지고 부딪치며 요란하고 시끄럽게 울리는 소리",
-        "example": "부엌에서 냄비와 접시가 한꺼번에 쏟아지며 콰당탕거렸다."
-      }
-    ],
-    "tags": [
-      "냄비",
-      "소란",
-      "사물(기타)",
-      "소란스럽다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-251",
-    "rootExpression": "콰르르 쏟아지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "날씨"
-        ],
-        "coreMeaning": "내리다",
-        "description": "장대비나 우박 따위가 한꺼번에 무섭게 쏟아져 내리는 모양",
-        "example": "먹구름이 몰려오더니 굵은 빗방울이 지붕 위로 콰르르 쏟아졌다."
-      }
-    ],
-    "tags": [
-      "장대비",
-      "지붕",
-      "날씨",
-      "내리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-252",
-    "rootExpression": "콰직 깨지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "파손"
-        ],
-        "coreMeaning": "깨지다",
-        "description": "단단한 유리나 얼음, 껍질 따위가 강한 충격을 받아 부서지는 모양",
-        "example": "돌멩이가 날아와 유리창이 콰직 깨지며 금이 갔다."
-      }
-    ],
-    "tags": [
-      "유리창",
-      "파손모양",
-      "파손",
-      "깨지다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-253",
-    "rootExpression": "콱 물다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "물다",
-        "description": "고통이나 분노, 울음을 참으려고 입술이나 어금니를 힘껏 세게 깨무는 모양",
-        "example": "눈물을 보이지 않으려고 아랫입술을 콱 물었다."
-      }
-    ],
-    "tags": [
-      "인내",
-      "입술",
-      "행동",
-      "물다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-254",
-    "rootExpression": "콸콸 뿜다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "뿜다",
-        "description": "파열된 수도관이나 호스 등에서 물줄기가 거세게 뿜어져 나오는 모양",
-        "example": "공사 중 터진 수도관에서 물이 하늘 높이 콸콸 뿜어져 나왔다."
-      }
-    ],
-    "tags": [
-      "수도관",
-      "분수",
-      "사물(기타)",
-      "뿜다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-255",
-    "rootExpression": "쾅 닫히다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "닫히다",
-        "description": "문이나 뚜껑 따위가 강한 바람이나 힘에 밀려 세차게 닫히는 모양",
-        "example": "돌풍이 불어닥치자 열려 있던 창문이 쾅 닫혔다."
-      }
-    ],
-    "tags": [
-      "돌풍",
-      "문닫힘",
-      "사물(기타)",
-      "닫히다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-256",
-    "rootExpression": "쾌쾌한 냄새",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "후각"
-        ],
-        "coreMeaning": "냄새나다",
-        "description": "오래 묵은 먼지와 습기가 뒤섞여 코끝을 찌르는 불쾌한 냄새",
-        "example": "수십 년간 닫혀 있던 지하 서고에서 쾌쾌한 냄새가 밀려 나왔다."
-      }
-    ],
-    "tags": [
-      "서고",
-      "악취",
-      "후각",
-      "냄새나다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-257",
-    "rootExpression": "퀭한 눈",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "외모"
-        ],
-        "coreMeaning": "피곤하다",
-        "description": "잠을 제대로 자지 못해 눈가가 푹 꺼지고 초점이 흐린 눈매",
-        "example": "시험 기간 내내 밤을 새운 친구가 퀭한 눈으로 등교했다."
-      }
-    ],
-    "tags": [
-      "시험기간",
-      "수면부족",
-      "외모",
-      "피곤하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-258",
-    "rootExpression": "퀴퀴한 공기",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "공간"
-        ],
-        "coreMeaning": "탁하다",
-        "description": "환기가 되지 않아 습하고 묵은 냄새가 가득 배어 있는 실내 공기",
-        "example": "반지하 방 창문을 활짝 열어 퀴퀴한 공기를 밖으로 내보냈다."
-      }
-    ],
-    "tags": [
-      "환기",
-      "반지하",
-      "공간",
-      "탁하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-259",
-    "rootExpression": "크나큰 충격",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "놀라다",
-        "description": "예상치 못한 사건으로 인해 마음속에 매우 큰 충격을 받은 상태",
-        "example": "믿었던 동료의 배신은 그에게 크나큰 충격을 안겨 주었다."
-      }
-    ],
-    "tags": [
-      "배신",
-      "충격상태",
-      "정서",
-      "놀라다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-260",
-    "rootExpression": "크르릉 울다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "동물",
-          "행동"
-        ],
-        "coreMeaning": "경계하다",
-        "description": "늑대나 사나운 개가 자세를 낮추고 목구멍을 울리며 위협하는 모양",
-        "example": "어두운 숲속에서 늑대 한 마리가 이빨을 드러내며 크르릉 울었다."
-      }
-    ],
-    "tags": [
-      "숲속",
-      "늑대",
-      "행동",
-      "경계하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-261",
-    "rootExpression": "크악 비명지르다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "놀라다",
-        "description": "공포나 고통에 질려 입을 크게 벌리고 날카로운 비명을 지르는 모양",
-        "example": "공포 영화를 보던 친구가 깜짝 놀라 크악 비명질렀다."
-      }
-    ],
-    "tags": [
-      "공포영화",
-      "비명표정",
-      "표정",
-      "놀라다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-262",
-    "rootExpression": "크으 감탄하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "만족하다",
-        "description": "미간을 찌푸렸다가 펴며 깊은 만족감과 감탄을 드러내는 표정과 태도",
-        "example": "시원한 냉면 육수를 들이켠 아버지가 눈을 감으며 크으 감탄하셨다."
-      }
-    ],
-    "tags": [
-      "냉면",
-      "만족표정",
-      "표정",
-      "만족하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-263",
-    "rootExpression": "크크 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "입꼬리를 슬쩍 올리며 속마음을 숨긴 채 낮게 웃음 짓는 모양",
-        "example": "비밀을 혼자만 알고 있는 듯 그가 의미심장하게 크크 웃었다."
-      }
-    ],
-    "tags": [
-      "의미심장",
-      "미소표정",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-264",
-    "rootExpression": "큰기침을 하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "위엄을 보이다",
-        "description": "어른이나 윗사람이 자신의 등장을 알리거나 분위기를 잡으려고 일부러 기침하는 행동",
-        "example": "교장 선생님이 단상에 올라 마이크 앞에서 큰기침을 하셨다."
-      }
-    ],
-    "tags": [
-      "단상",
-      "위엄",
-      "행동",
-      "위엄을 보이다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-265",
-    "rootExpression": "클클 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "웃다",
-        "description": "웃음을 참으려 입술을 꾹 다문 채 어깨를 들썩이며 낮게 웃는 모양",
-        "example": "진지한 연극 도중 배우의 가발이 비뚤어지자 관객석에서 클클 웃었다."
-      }
-    ],
-    "tags": [
-      "연극",
-      "관객석",
-      "행동",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-266",
-    "rootExpression": "킁킁 냄새 맡다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "동물",
-          "행동"
-        ],
-        "coreMeaning": "냄새 맡다",
-        "description": "강아지나 고양이가 코끝을 바짝 대고 호기심 어린 모습으로 냄새를 맡는 모양",
-        "example": "새로 사 온 운동화 상자에 고양이가 코를 대고 킁킁 냄새 맡았다."
-      }
-    ],
-    "tags": [
-      "운동화상자",
-      "호기심",
-      "행동",
-      "냄새 맡다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-267",
-    "rootExpression": "키득키득대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사람",
-          "웃음"
-        ],
-        "coreMeaning": "웃다",
-        "description": "서로 눈치를 보며 장난스럽게 낮고 자잘한 웃음을 계속 터뜨리는 소리",
-        "example": "캠프파이어 주변에 둘러앉은 아이들이 밤새 키득키득댔다."
-      }
-    ],
-    "tags": [
-      "캠프파이어",
-      "밤샘수다",
-      "웃음",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-268",
-    "rootExpression": "키스득 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "입술 사이로 바람이 새듯 조용하고 은근하게 웃음을 짓는 모양",
-        "example": "상대의 엉뚱한 착각을 알아챈 그가 고개를 돌리며 키스득 웃었다."
-      }
-    ],
-    "tags": [
-      "착각",
-      "은근한웃음",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-269",
-    "rootExpression": "키읔 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "피식 웃음이 새어 나오며 입꼬리가 짧게 올라가는 모양",
-        "example": "동생의 귀여운 변명을 듣고 누나가 참지 못해 키읔 웃었다."
-      }
-    ],
-    "tags": [
-      "남매",
-      "귀여움",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-270",
-    "rootExpression": "킥킥대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "웃다",
-        "description": "둘이서 머리를 맞대고 비밀스러운 이야기를 나누며 자꾸 웃는 모양",
-        "example": "구석 자리에 앉은 단짝 친구 둘이 사진을 보며 킥킥댔다."
-      }
-    ],
-    "tags": [
-      "단짝",
-      "사진",
-      "행동",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-271",
-    "rootExpression": "킬킬 웃다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "웃다",
-        "description": "눈을 가늘게 뜨고 낮고 짓궂은 표정으로 웃는 모양",
-        "example": "골탕 먹일 계획을 세운 장난꾸러기가 뒤에서 킬킬 웃었다."
-      }
-    ],
-    "tags": [
-      "장난꾸러기",
-      "골탕",
-      "표정",
-      "웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-272",
-    "rootExpression": "카득 씹다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "씹다",
-        "description": "단단한 견과류나 얼음, 무 따위를 어금니로 야무지게 깨물어 씹는 모양",
-        "example": "아삭한 무생채를 한 젓가락 집어 입안에서 카득 씹었다."
-      }
-    ],
-    "tags": [
-      "아삭함",
-      "식사동작",
-      "행동",
-      "씹다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-273",
-    "rootExpression": "카랑카랑 울리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "소리"
-        ],
-        "coreMeaning": "울리다",
-        "description": "목소리나 금속의 맑은 울림이 사방으로 또렷하게 퍼져 나가는 모양",
-        "example": "산사의 새벽 종소리가 맑은 공기를 가르고 카랑카랑 울렸다."
-      }
-    ],
-    "tags": [
-      "산사",
-      "새벽종",
-      "소리",
-      "울리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-274",
-    "rootExpression": "카르르 풀리다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "풀리다",
-        "description": "감겨 있던 실타래나 줄자, 낚싯줄 따위가 한꺼번에 가볍게 풀려 나가는 모양",
-        "example": "바닥에 떨어진 실패에서 실이 카르르 풀리며 굴러갔다."
-      }
-    ],
-    "tags": [
-      "실타래",
-      "실패",
-      "사물(기타)",
-      "풀리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-275",
-    "rootExpression": "칼날같이",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "바람"
-        ],
-        "coreMeaning": "차갑다",
-        "description": "겨울바람이 살을 에는 듯 매우 차갑고 매섭게 불어오는 모양",
-        "example": "한겨울 새벽바람이 뺨을 스치며 칼날같이 매섭게 불었다."
-      }
-    ],
-    "tags": [
-      "한겨울",
-      "칼바람",
-      "바람",
-      "차갑다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-276",
-    "rootExpression": "캄캄해지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "어지럽다",
-        "description": "현기증이 나거나 충격을 받아 눈앞이 갑자기 까맣게 변하는 느낌",
-        "example": "갑자기 자리에서 일어서자 빈혈 때문에 눈앞이 캄캄해졌다."
-      }
-    ],
-    "tags": [
-      "빈혈",
-      "현기증",
-      "감각",
-      "어지럽다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-277",
-    "rootExpression": "캉 소리나다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "금속"
-        ],
-        "coreMeaning": "부딪치다",
-        "description": "쇠붙이나 무기가 서로 세게 맞부딪치며 불꽃이 튀듯 울리는 모양",
-        "example": "두 기사의 검이 허공에서 맞부딪치며 캉 소리났다."
-      }
-    ],
-    "tags": [
-      "검투",
-      "기사",
-      "금속",
-      "부딪치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-278",
-    "rootExpression": "캬 소리내다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "마시다",
-        "description": "시원한 음료나 국물을 들이켠 뒤 상쾌함을 드러내며 탄성을 내뱉는 모양",
-        "example": "여름날 얼음 동동 띄운 식혜를 마시고 캬 소리냈다."
-      }
-    ],
-    "tags": [
-      "식혜",
-      "여름날",
-      "행동",
-      "마시다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-279",
-    "rootExpression": "커다랗게 뜨다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "놀라다",
-        "description": "뜻밖의 광경을 목격하고 눈을 휘둥그레하게 크게 뜨는 표정",
-        "example": "깜짝 생일 파티를 본 주인공이 눈을 커다랗게 떴다."
-      }
-    ],
-    "tags": [
-      "생일파티",
-      "휘둥그레",
-      "표정",
-      "놀라다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-280",
-    "rootExpression": "커덕거리며",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "교통"
-        ],
-        "coreMeaning": "달리다",
-        "description": "낡은 자동차나 자전거, 수레가 덜컹거리며 위태롭게 나아가는 모양",
-        "example": "오래된 트럭이 비탈길을 커덕거리며 힘겹게 올라갔다."
-      }
-    ],
-    "tags": [
-      "트럭",
-      "비탈길",
-      "교통",
-      "달리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-281",
-    "rootExpression": "컥 숨막히다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "감동하다",
-        "description": "벅찬 감동이나 슬픔이 한꺼번에 밀려와 목이 메고 말이 나오지 않는 모양",
-        "example": "수상 소감을 말하려던 배우가 감정이 북받쳐 컥 숨막혔다."
-      }
-    ],
-    "tags": [
-      "수상소감",
-      "목메임",
-      "정서",
-      "감동하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-282",
-    "rootExpression": "컬럭 기침하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "고개를 숙이며 목 깊은 곳에서 터져 나오는 거친 기침을 한 번 하는 모양",
-        "example": "찬 공기를 들이마신 등산객이 손수건으로 입을 막고 컬럭 기침했다."
-      }
-    ],
-    "tags": [
-      "손수건",
-      "찬공기",
-      "행동",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-283",
-    "rootExpression": "컴컴해지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "날씨"
-        ],
-        "coreMeaning": "흐리다",
-        "description": "맑던 하늘에 먹구름이 짙게 끼면서 금세 비가 올 듯 어두워지는 모양",
-        "example": "소나기구름이 몰려오자 오후 세 시인데도 하늘이 컴컴해졌다."
-      }
-    ],
-    "tags": [
-      "소나기구름",
-      "날씨변화",
-      "날씨",
-      "흐리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-284",
-    "rootExpression": "케케묵은 먼지",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "형상"
-        ],
-        "coreMeaning": "쌓이다",
-        "description": "오랜 세월 손길이 닿지 않아 두텁고 낡게 내려앉은 먼지의 모양",
-        "example": "다락방 서랍을 열자 케케묵은 먼지가 뽀얗게 날렸다."
-      }
-    ],
-    "tags": [
-      "먼지",
-      "오래된서랍",
-      "형상",
-      "쌓이다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-285",
-    "rootExpression": "켕기는 마음",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "부담스럽다",
-        "description": "마음 한구석에 걸리는 일이 있어 떳떳하지 못하고 조마조마한 심정",
-        "example": "숙제를 다 못 한 채 학교에 가려니 켕기는 마음을 감출 수 없었다."
-      }
-    ],
-    "tags": [
-      "숙제",
-      "양심의가책",
-      "정서",
-      "부담스럽다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-286",
-    "rootExpression": "켜켜이 포개다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "쌓다",
-        "description": "접시나 책, 이불 따위를 여러 층으로 차곡차곡 겹쳐 올리는 모양",
-        "example": "설거지를 마친 그릇들을 찬장 안에 켜켜이 포개어 넣었다."
-      }
-    ],
-    "tags": [
-      "설거지",
-      "정리정돈",
-      "행동",
-      "쌓다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-287",
-    "rootExpression": "코앞에 닥치다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "상태현상",
-          "시간"
-        ],
-        "coreMeaning": "임박하다",
-        "description": "시험이나 마감, 중요한 일정 따위가 바로 눈앞까지 바짝 다가온 상태",
-        "example": "원고 마감일이 코앞에 닥치자 작가의 손놀림이 빨라졌다."
-      }
-    ],
-    "tags": [
-      "마감",
-      "웹툰작업",
-      "시간",
-      "임박하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-288",
-    "rootExpression": "코끝이 알싸하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "감각"
-        ],
-        "coreMeaning": "차갑다",
-        "description": "겨울 아침의 차가운 공기를 들이마실 때 콧속이 찌릿하고 상쾌하게 시린 느낌",
-        "example": "새벽 첫차를 타러 나선 길에 코끝이 알싸한 겨울 공기가 느껴졌다."
-      }
-    ],
-    "tags": [
-      "첫차",
-      "새벽공기",
-      "감각",
-      "차갑다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-289",
-    "rootExpression": "코웃음 짓다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "표정"
-        ],
-        "coreMeaning": "비웃다",
-        "description": "상대의 실력을 얕보며 한쪽 입꼬리만 슬쩍 올려 비웃는 표정",
-        "example": "초보자의 도전을 받은 고수가 여유롭게 코웃음 지었다."
-      }
-    ],
-    "tags": [
-      "고수",
-      "도발",
-      "표정",
-      "비웃다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-290",
-    "rootExpression": "콕 박히다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "사물(기타)"
-        ],
-        "coreMeaning": "박히다",
-        "description": "뾰족한 바늘이나 압정, 화살 끝 따위가 한곳에 단단히 꽂혀 들어가는 모양",
-        "example": "게시판 코르크 판에 빨간 압정이 콕 박혔다."
-      }
-    ],
-    "tags": [
-      "압정",
-      "게시판",
-      "사물(기타)",
-      "박히다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-291",
-    "rootExpression": "콜록콜록대다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "신체반응",
-          "호흡"
-        ],
-        "coreMeaning": "기침하다",
-        "description": "감기나 먼지 때문에 멈추지 않고 연신 가볍게 기침하는 소리",
-        "example": "분필 가루가 날리는 교실 앞에서 선생님이 콜록콜록댔다."
-      }
-    ],
-    "tags": [
-      "분필가루",
-      "교실",
-      "호흡",
-      "기침하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-292",
-    "rootExpression": "콩닥콩닥 뛰는",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "심리상태",
-          "정서"
-        ],
-        "coreMeaning": "두근거리다",
-        "description": "기대와 설렘, 혹은 작은 긴장으로 가슴이 통통 튀듯 뛰는 상태",
-        "example": "합격 통지서를 열어 보는 손끝과 함께 콩닥콩닥 뛰는 심장 소리가 들렸다."
-      }
-    ],
-    "tags": [
-      "합격통지서",
-      "설렘감정",
-      "정서",
-      "두근거리다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-293",
-    "rootExpression": "콩콩 걷다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "보행"
-        ],
-        "coreMeaning": "걷다",
-        "description": "어린아이나 몸집이 작은 사람이 발뒤꿈치를 들며 가볍고 경쾌하게 걷는 모양",
-        "example": "새 구두를 신은 아이가 신이 나서 마당을 콩콩 걸어 다녔다."
-      }
-    ],
-    "tags": [
-      "새구두",
-      "아이걸음",
-      "보행",
-      "걷다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-294",
-    "rootExpression": "콰광 폭발하다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사물",
-          "파손"
-        ],
-        "coreMeaning": "폭발하다",
-        "description": "화약이나 연료, 마법 에너지 따위가 엄청난 굉음과 함께 터져 나가는 모양",
-        "example": "불꽃이 도화선을 따라가더니 창고 건물이 콰광 폭발했다."
-      }
-    ],
-    "tags": [
-      "도화선",
-      "폭발장면",
-      "파손",
-      "폭발하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-295",
-    "rootExpression": "콰당 넘어지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "넘어지다",
-        "description": "발을 헛디디거나 미끄러져 바닥에 큰 소리를 내며 세게 나동그라지는 모양",
-        "example": "빗물에 젖은 계단을 밟고 미끄러져 콰당 넘어졌다."
-      }
-    ],
-    "tags": [
-      "미끄러짐",
-      "빗길",
-      "행동",
-      "넘어지다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-296",
-    "rootExpression": "콰르르 무너지다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "지형"
-        ],
-        "coreMeaning": "무너지다",
-        "description": "돌무더기나 흙벽, 모래성 따위가 한꺼번에 흘러내리며 무너지는 모양",
-        "example": "파도가 밀려오자 해변에 쌓아 둔 모래성이 콰르르 무너졌다."
-      }
-    ],
-    "tags": [
-      "모래성",
-      "파도",
-      "지형",
-      "무너지다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-297",
-    "rootExpression": "콰직 밟다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "밟다",
-        "description": "마른 나뭇가지나 얇은 얼음, 유리 조각 따위를 발로 세게 밟아 부수는 모양",
-        "example": "어두운 숲길을 걷다 마른 나뭇가지를 콰직 밟아 소리가 났다."
-      }
-    ],
-    "tags": [
-      "발자국",
-      "은신",
-      "행동",
-      "밟다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-298",
-    "rootExpression": "콱 찌르다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "사람",
-          "행동"
-        ],
-        "coreMeaning": "찌르다",
-        "description": "가시나 바늘, 칼끝 따위로 대상을 깊고 세게 한 번 찌르는 모양",
-        "example": "장미 줄기를 만지다 날카로운 가시에 손가락을 콱 찔렸다."
-      }
-    ],
-    "tags": [
-      "장미가시",
-      "따끔함",
-      "행동",
-      "찌르다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-299",
-    "rootExpression": "콸콸 넘치다",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "자연현상",
-          "물"
-        ],
-        "coreMeaning": "넘치다",
-        "description": "그릇이나 욕조, 저수지 등에 물이 가득 차서 바깥으로 세차게 흘러넘치는 모양",
-        "example": "수도꼭지를 잠그는 것을 깜빡해 욕조 밖으로 물이 콸콸 넘쳤다."
-      }
-    ],
-    "tags": [
-      "욕조",
-      "물넘침",
-      "물",
-      "넘치다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-k-300",
-    "rootExpression": "쾅쾅 울리는",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의태어",
-        "semanticPath": [
-          "의태어",
-          "신체반응",
-          "심장"
-        ],
-        "coreMeaning": "고동치다",
-        "description": "극도의 공포나 흥분으로 심장이 가슴 밖으로 튀어나올 듯 세차게 뛰는 모양",
-        "example": "추격자를 피해 골목에 숨은 채 쾅쾅 울리는 가슴을 진정시켰다."
-      }
-    ],
-    "tags": [
-      "추격전",
-      "극도의긴장",
-      "심장",
-      "고동치다"
+      "장난",
+      "놀림"
     ]
   }
 ]
