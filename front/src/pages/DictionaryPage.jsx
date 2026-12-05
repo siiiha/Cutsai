@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { BookOpenText } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
+import { backendUrl } from "../api/backendUrl.js";
 
-const DICTIONARY_INDEX_URL = "/dictionary-index.json";
+const DICTIONARY_INDEX_URL = backendUrl("/dictionary-index.json");
 
 // AI작성: 표현과 뜻, 태그에 검색어와 유형 필터를 함께 적용한다.
 export function filterDictionary(entries, query, type) {
@@ -38,7 +39,7 @@ export function useDictionary() {
       })
       .then((files) => {
         if (!Array.isArray(files) || files.some((file) => typeof file !== "string" || !/^dictionary-[ㄱ-ㅎ가-힣]+\.json$/.test(file))) throw new Error("invalid dictionary index");
-        return Promise.all(files.map((file) => fetch(`/${encodeURIComponent(file)}`, { cache: "no-cache", signal: controller.signal })
+        return Promise.all(files.map((file) => fetch(backendUrl(`/${encodeURIComponent(file)}`), { cache: "no-cache", signal: controller.signal })
           .then((response) => {
             if (!response.ok) throw new Error("dictionary unavailable");
             return response.json();

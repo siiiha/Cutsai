@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, BookOpenText, ImageOff, Search, X } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import client from "../api/client.js";
+import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 import { useDictionary } from "./DictionaryPage.jsx";
 
@@ -9,7 +10,7 @@ import { useDictionary } from "./DictionaryPage.jsx";
 function SoundImage({ src, alt, className }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <span className={`${className} sound-image-fallback`} role="img" aria-label="이미지를 불러올 수 없음"><ImageOff aria-hidden="true" size={24} /><span>이미지 없음</span></span>;
-  return <img className={className} src={src} alt={alt} onError={() => setFailed(true)} />;
+  return <img className={className} src={backendUrl(src)} alt={alt} onError={() => setFailed(true)} />;
 }
 
 // AI작성: 소재 검색과 독립된 표현 사전 상태를 유지하며 결과를 표시한다.
@@ -88,7 +89,7 @@ export default function SoundEffects() {
   // AI작성: 파일 응답을 받아 브라우저에서 실제 다운로드를 시작한다.
   async function download(item) {
     try {
-      const response = await fetch(item.downloadUrl);
+      const response = await fetch(backendUrl(item.downloadUrl));
       if (!response.ok) throw new Error("download failed");
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a"); link.href = url;
