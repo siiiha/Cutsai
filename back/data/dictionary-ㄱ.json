@@ -675,5 +675,7054 @@
       "정서",
       "감정을 느끼다"
     ]
+  },
+  {
+    "id": "onomatopoeia-g-029",
+    "rootExpression": "가물거리다",
+    "derivedForms": [
+      "가물대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "희미하다",
+        "description": "안개나 연기, 멀어진 거리 때문에 형체나 불빛이 아련하게 흔들리며 희미해지는 모양",
+        "example": "새벽 안개 속에서 가로등 불빛이 가물거렸다."
+      }
+    ],
+    "tags": [
+      "새벽안개",
+      "가로등",
+      "시각",
+      "희미하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-030",
+    "rootExpression": "가만가만",
+    "derivedForms": [
+      "가만히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "발자국 소리나 움직임이 드러나지 않게 사뿐사뿐 조심스럽게 걷는 모양",
+        "example": "잠든 동생을 깨우지 않으려 문가로 가만가만 다가갔다."
+      }
+    ],
+    "tags": [
+      "잠투정",
+      "조심보행",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-031",
+    "rootExpression": "가치작거리다",
+    "derivedForms": [
+      "가치작대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "걸리다",
+        "description": "작은 쇠붙이나 옷자락, 걸쇠 따위가 자꾸 가볍게 부딪치며 걸리는 소리",
+        "example": "바람이 불 때마다 헐거운 대문 걸쇠가 가치작거렸다."
+      }
+    ],
+    "tags": [
+      "걸쇠",
+      "바람",
+      "사물(기타)",
+      "걸리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-032",
+    "rootExpression": "간질간질",
+    "derivedForms": [
+      "간질거리다",
+      "간질대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "감각"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "목이나 손바닥, 마음속 한구석이 가볍게 긁히는 듯 간지럽고 근질거리는 느낌",
+        "example": "비밀을 털어놓기 직전 입가가 간질간질했다."
+      }
+    ],
+    "tags": [
+      "비밀",
+      "근질거림",
+      "감각",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-033",
+    "rootExpression": "감질나다",
+    "derivedForms": [
+      "감질나게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "안달나다",
+        "description": "원하는 단서나 결과물이 조금씩만 드러나 궁금증과 조바심이 차오르는 느낌",
+        "example": "범인의 정체를 알 듯 말 듯 감질나게 흘려 말했다."
+      }
+    ],
+    "tags": [
+      "추리",
+      "조바심",
+      "정서",
+      "안달나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-034",
+    "rootExpression": "개굴개굴",
+    "derivedForms": [
+      "개굴거리다",
+      "개굴대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리가 물가나 논밭에서 목을 부풀리며 연달아 우는 소리",
+        "example": "비가 그친 뒤 논밭에서 개구리들이 개굴개굴 울었다."
+      }
+    ],
+    "tags": [
+      "논밭",
+      "비온뒤",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-035",
+    "rootExpression": "개운하다",
+    "derivedForms": [
+      "개운히",
+      "개운해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "감각"
+        ],
+        "coreMeaning": "상쾌하다",
+        "description": "오해를 풀거나 땀을 흘린 뒤 가슴이나 몸이 가볍고 산뜻한 느낌",
+        "example": "오해가 말끔히 풀리자 마음이 한결 개운했다."
+      }
+    ],
+    "tags": [
+      "산뜻함",
+      "오해해소",
+      "감각",
+      "상쾌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-036",
+    "rootExpression": "거뜬하다",
+    "derivedForms": [
+      "거뜬히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "어려운 일이나 무거운 동작도 힘겹지 않고 가볍고 빠르게 처리하는 모양",
+        "example": "높은 담벼락을 단숨에 거뜬히 뛰어넘었다."
+      }
+    ],
+    "tags": [
+      "담벼락",
+      "가벼운동작",
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-037",
+    "rootExpression": "거렁거렁",
+    "derivedForms": [
+      "거렁거리다",
+      "거렁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "목소리를 크게 높여 거칠고 허풍스럽게 떠들거나 외치는 소리",
+        "example": "취객이 시장 골목에서 거렁거렁 큰소리를 쳤다."
+      }
+    ],
+    "tags": [
+      "취객",
+      "큰소리",
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-038",
+    "rootExpression": "거무스름하다",
+    "derivedForms": [
+      "거무스름하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "검은빛이 옅게 깔려 회색이나 어두운 갈색에 가깝게 보이는 색감",
+        "example": "오래된 놋그릇 표면에 거무스름한 세월의 흔적이 남았다."
+      }
+    ],
+    "tags": [
+      "놋그릇",
+      "색채감",
+      "색채",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-039",
+    "rootExpression": "거뭇거뭇하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "어두운 점이나 자국이 여러 곳에 띄엄띄엄 찍힌 듯 눈에 들어오는 모양",
+        "example": "바나나 껍질에 거뭇거뭇한 반점이 생겼다."
+      }
+    ],
+    "tags": [
+      "반점",
+      "껍질",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-040",
+    "rootExpression": "거칠거칠하다",
+    "derivedForms": [
+      "거칠게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "사포나 거친 바위, 마른 입술처럼 표면이 매끄럽지 않고 껄끄러운 감촉",
+        "example": "사막 바람을 맞은 뺨이 거칠거칠하게 트기 시작했다."
+      }
+    ],
+    "tags": [
+      "사막",
+      "껄끄러움",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-041",
+    "rootExpression": "건들건들하다",
+    "derivedForms": [
+      "건들거리다",
+      "건들대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 바꾸다",
+        "description": "진지함 없이 몸을 느슨하게 흔들며 가볍고 불성실한 태도를 취하는 모양",
+        "example": "수업 중에도 의자를 기울이며 건들건들 앉아 있었다."
+      }
+    ],
+    "tags": [
+      "불성실",
+      "의자",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-042",
+    "rootExpression": "게슴츠레하다",
+    "derivedForms": [
+      "게슴츠레하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "졸리거나 나른해서 눈꺼풀을 반쯤만 뜨고 흐릿하게 바라보는 표정",
+        "example": "따뜻한 햇살 아래 고양이가 눈을 게슴츠레 떴다."
+      }
+    ],
+    "tags": [
+      "졸음표정",
+      "나른함",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-043",
+    "rootExpression": "갸우뚱거리다",
+    "derivedForms": [
+      "갸우뚱대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "고개를 한쪽으로 갸웃거리며 의아한 눈길로 상황을 살피는 모양",
+        "example": "지도와 다른 골목 풍경에 고개를 갸우뚱거렸다."
+      }
+    ],
+    "tags": [
+      "의아함",
+      "길찾기",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-044",
+    "rootExpression": "갸웃거리다",
+    "derivedForms": [
+      "갸웃대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "망설이다",
+        "description": "확신이 서지 않아 고개를 갸웃하며 선뜻 결정을 내리지 못하는 모양",
+        "example": "제안서를 들여다보며 팀장이 고개를 갸웃거렸다."
+      }
+    ],
+    "tags": [
+      "제안서",
+      "고민",
+      "정서",
+      "망설이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-045",
+    "rootExpression": "고꾸라지다",
+    "derivedForms": [
+      "고꾸라뜨리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "넘어지다",
+        "description": "균형을 잃거나 충격을 받아 머리가 앞쪽으로 푹 꺾이며 쓰러지는 모양",
+        "example": "계단 끝에서 헛발질을 하며 앞으로 고꾸라졌다."
+      }
+    ],
+    "tags": [
+      "헛발질",
+      "쓰러짐",
+      "속도",
+      "넘어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-046",
+    "rootExpression": "고슬고슬하다",
+    "derivedForms": [
+      "고슬고슬하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "밥알이나 볶음밥, 흙 따위가 서로 뭉치지 않고 알알이 살아 있어 가볍게 흩어지는 질감",
+        "example": "잘 지은 볶음밥이 숟가락 위에서 고슬고슬하게 흩어졌다."
+      }
+    ],
+    "tags": [
+      "볶음밥",
+      "밥알",
+      "질감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-047",
+    "rootExpression": "골골거리다",
+    "derivedForms": [
+      "골골대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "고양이가 기분이 좋거나 안락할 때 목구멍에서 낮고 고르게 울리는 소리",
+        "example": "턱을 쓰다듬자 고양이가 눈을 감고 골골거렸다."
+      }
+    ],
+    "tags": [
+      "쓰다듬기",
+      "안락함",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-048",
+    "rootExpression": "구구거리다",
+    "derivedForms": [
+      "구구대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기가 목을 부풀리며 낮고 부드럽게 구구 소리를 내며 우는 소리",
+        "example": "공원 벤치 근처에서 비둘기들이 구구거리며 모이를 찾았다."
+      }
+    ],
+    "tags": [
+      "공원",
+      "비둘기울음",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-049",
+    "rootExpression": "구불구불하다",
+    "derivedForms": [
+      "구불구불하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "굽다",
+        "description": "길이나 덩굴, 선 따위가 곧지 않고 여러 번 휘어지며 이어진 모양",
+        "example": "구불구불한 시골길을 따라 버스가 천천히 달렸다."
+      }
+    ],
+    "tags": [
+      "시골길",
+      "곡선",
+      "형상",
+      "굽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-050",
+    "rootExpression": "구시렁거리다",
+    "derivedForms": [
+      "구시렁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "투덜거리다",
+        "description": "마음에 들지 않는 일이 있을 때 입속말로 낮고 작게 불평을 늘어놓는 소리",
+        "example": "아침 일찍 일어난 동생이 혼자 구시렁거리며 세수하러 갔다."
+      }
+    ],
+    "tags": [
+      "아침",
+      "투덜거림",
+      "발화",
+      "투덜거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-051",
+    "rootExpression": "궁시렁거리다",
+    "derivedForms": [
+      "궁시렁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "투덜거리다",
+        "description": "남이 잘 못 알아듣게 작고 낮게 불만이나 잔소리를 중얼거리는 소리",
+        "example": "짐을 옮기던 알바생이 뒤에서 궁시렁거렸다."
+      }
+    ],
+    "tags": [
+      "중얼거림",
+      "불만",
+      "발화",
+      "투덜거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-052",
+    "rootExpression": "굼실굼실",
+    "derivedForms": [
+      "굼실거리다",
+      "굼실대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "연기나 구름, 큰 물체 따위가 느리고 둔중하게 물결치듯 움직이는 모양",
+        "example": "굴뚝에서 검은 연기가 굼실굼실 피어올랐다."
+      }
+    ],
+    "tags": [
+      "연기",
+      "느린움직임",
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-053",
+    "rootExpression": "굼뜨다",
+    "derivedForms": [
+      "굼뜨게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "느리다",
+        "description": "몸놀림이나 판단, 행동이 재빠르지 못하고 묵직하게 더딘 모양",
+        "example": "추운 날씨 탓에 손가락 움직임이 굼떴다."
+      }
+    ],
+    "tags": [
+      "추위",
+      "더딤",
+      "자세",
+      "느리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-054",
+    "rootExpression": "굽이굽이",
+    "derivedForms": [
+      "굽이치다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "휘다",
+        "description": "물줄기나 산맥, 길 따위가 여러 굽이를 이루며 길게 이어지는 모양",
+        "example": "은빛 강물이 계곡을 따라 굽이굽이 흘러갔다."
+      }
+    ],
+    "tags": [
+      "강물",
+      "계곡",
+      "형상",
+      "휘다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-055",
+    "rootExpression": "그렁그렁하다",
+    "derivedForms": [
+      "그렁그렁하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "울먹이다",
+        "description": "눈가에 눈물이 가득 차 금방이라도 쏟아질 듯 반짝이는 눈빛",
+        "example": "서운함이 밀려왔는지 눈가가 그렁그렁해졌다."
+      }
+    ],
+    "tags": [
+      "울먹임",
+      "서운함",
+      "표정",
+      "울먹이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-056",
+    "rootExpression": "글썽글썽",
+    "derivedForms": [
+      "글썽거리다",
+      "글썽대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "감격이나 슬픔으로 눈시울에 눈물이 고였다 말았다 하며 흔들리는 모양",
+        "example": "졸업식 노래가 나오자 아이들 눈가에 눈물이 글썽글썽했다."
+      }
+    ],
+    "tags": [
+      "졸업식",
+      "눈시울",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-057",
+    "rootExpression": "기우뚱거리다",
+    "derivedForms": [
+      "기우뚱대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "비틀거리다",
+        "description": "무거운 짐을 들거나 중심을 잃어 몸이 한쪽으로 기울며 위태롭게 걷는 모양",
+        "example": "큰 상자를 안고 걷다가 발을 헛디뎌 기우뚱거렸다."
+      }
+    ],
+    "tags": [
+      "비틀거림",
+      "짐운반",
+      "보행",
+      "비틀거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-058",
+    "rootExpression": "기웃거리다",
+    "derivedForms": [
+      "기웃대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "엿보다",
+        "description": "문틈이나 창문 너머로 목을 빼고 안쪽 동정을 살피며 들여다보는 모양",
+        "example": "주방 문 앞에서 맛있는 냄새를 맡으며 기웃거렸다."
+      }
+    ],
+    "tags": [
+      "주방",
+      "엿보기",
+      "시선",
+      "엿보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-059",
+    "rootExpression": "가물가물하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "아련하다",
+        "description": "기억이나 감각이 선명하지 않고 멀리서 들려오듯 희미하고 아련한 상태",
+        "example": "마취에서 깨어날 무렵 소리가 가물가물하게 들렸다."
+      }
+    ],
+    "tags": [
+      "아련함",
+      "의식",
+      "정서",
+      "아련하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-060",
+    "rootExpression": "가득차다",
+    "derivedForms": [
+      "가득히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "채우다",
+        "description": "빈틈이나 여백 없이 물건이나 사람, 기운 따위가 꽉 들어찬 모양",
+        "example": "공연장 객석이 관객들로 가득 찼다."
+      }
+    ],
+    "tags": [
+      "공연장",
+      "관객",
+      "형상",
+      "채우다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-061",
+    "rootExpression": "가물거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "사라지다",
+        "description": "배나 비행기, 빛 따위가 시야 끝에서 희미하게 흔들리다 멀어지는 모양",
+        "example": "수평선 너머로 돛단배가 가물거리며 멀어졌다."
+      }
+    ],
+    "tags": [
+      "수평선",
+      "돛단배",
+      "시각",
+      "사라지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-062",
+    "rootExpression": "간질대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "가벼운 바람이나 붓끝, 솜털 등이 닿을 때마다 자꾸 간지러운 느낌",
+        "example": "강아지 꼬리가 발목을 스치자 자꾸 간질댔다."
+      }
+    ],
+    "tags": [
+      "강아지꼬리",
+      "발목",
+      "감각",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-063",
+    "rootExpression": "갈팡질팡하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "헤매다",
+        "description": "방향을 잃거나 당황하여 이리저리 갈피를 못 잡고 헤매는 모양",
+        "example": "복잡한 지하철 출구 앞에서 갈팡질팡하며 두리번거렸다."
+      }
+    ],
+    "tags": [
+      "지하철",
+      "헤맴",
+      "보행",
+      "헤매다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-064",
+    "rootExpression": "감질나게 하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "지체하다",
+        "description": "일부러 끝을 맺지 않고 조금씩만 보여 주어 애가 타게 만드는 모양",
+        "example": "작가는 핵심 비밀을 다음 화로 넘기며 감질나게 했다."
+      }
+    ],
+    "tags": [
+      "비밀",
+      "애태우기",
+      "속도",
+      "지체하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-065",
+    "rootExpression": "개굴대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리들이 밤새 웅덩이나 논가에서 요란하고 잦게 울어 대는 소리",
+        "example": "장마철 밤이면 연못가에서 개구리들이 개굴댔다."
+      }
+    ],
+    "tags": [
+      "장마철",
+      "연못가",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-066",
+    "rootExpression": "개운해지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "후련하다",
+        "description": "걱정거리나 묵은 감정이 사라지면서 속이 뻥 뚫린 듯 후련해지는 기분",
+        "example": "진심을 고백하고 나니 무겁던 마음이 개운해졌다."
+      }
+    ],
+    "tags": [
+      "고백",
+      "후련함",
+      "정서",
+      "후련하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-067",
+    "rootExpression": "거뜬히 들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "들다",
+        "description": "무거운 물건이나 짐을 별다른 힘겨움 없이 손쉽게 들어 올리는 모양",
+        "example": "쌀 한 가마니를 한 손으로 거뜬히 들었다."
+      }
+    ],
+    "tags": [
+      "괴력",
+      "짐들기",
+      "자세",
+      "들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-068",
+    "rootExpression": "거렁대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "외치다",
+        "description": "낮고 굵은 목소리로 거칠게 떠들거나 큰소리를 내며 떠드는 소리",
+        "example": "주막 마당에서 덩치 큰 사내가 거렁댔다."
+      }
+    ],
+    "tags": [
+      "주막",
+      "떠듦",
+      "발화",
+      "외치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-069",
+    "rootExpression": "거무스름하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "빛이 약해지거나 검은 기운이 감돌아 물체의 색이 어둑하게 보이는 모양",
+        "example": "해가 지면서 산등성이가 거무스름하게 변했다."
+      }
+    ],
+    "tags": [
+      "산등성이",
+      "해질녘",
+      "시각",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-070",
+    "rootExpression": "거뭇거뭇한",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "얼룩지다",
+        "description": "검은 자국이나 멍, 그을음 따위가 여기저기 흩어져 있는 색깔",
+        "example": "격전을 치른 갑옷 위에 거뭇거뭇한 그을음이 남았다."
+      }
+    ],
+    "tags": [
+      "갑옷",
+      "그을음",
+      "색채",
+      "얼룩지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-071",
+    "rootExpression": "거칠거칠한",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "까끌하다",
+        "description": "손끝으로 만졌을 때 매끄럽지 않고 거친 알갱이나 결이 느껴지는 감촉",
+        "example": "나무껍질의 거칠거칠한 감촉이 손바닥에 전해졌다."
+      }
+    ],
+    "tags": [
+      "나무껍질",
+      "손바닥",
+      "질감",
+      "까끌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-072",
+    "rootExpression": "건들건들 걷다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "어깨와 몸을 느슨하게 흔들며 여유롭거나 건방진 걸음걸이로 걷는 모양",
+        "example": "교문 안으로 건들건들 걸어 들어오는 전학생이 눈에 띄었다."
+      }
+    ],
+    "tags": [
+      "전학생",
+      "걸음걸이",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-073",
+    "rootExpression": "게슴츠레 뜨다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "잠에서 덜 깼거나 기운이 없어 눈을 살짝만 뜨고 바라보는 모양",
+        "example": "알람 소리에 눈을 게슴츠레 뜨고 시계를 확인했다."
+      }
+    ],
+    "tags": [
+      "알람",
+      "기상",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-074",
+    "rootExpression": "갸우뚱 기울이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울이다",
+        "description": "궁금하거나 이해가 되지 않아 고개를 한쪽으로 살짝 기울이는 자세",
+        "example": "수수께끼를 들은 아이가 고개를 갸우뚱 기울였다."
+      }
+    ],
+    "tags": [
+      "수수께끼",
+      "고개기울임",
+      "자세",
+      "기울이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-075",
+    "rootExpression": "갸웃갸웃하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "의심스럽거나 신기해서 고개를 좌우로 갸웃거리며 살피는 모양",
+        "example": "낯선 마법진을 본 모험가가 고개를 갸웃갸웃했다."
+      }
+    ],
+    "tags": [
+      "마법진",
+      "모험가",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-076",
+    "rootExpression": "고꾸라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "넘어지다",
+        "description": "달리다 돌부리에 걸려 앞으로 푹 꺾이며 넘어지는 모양",
+        "example": "돌부리에 발이 걸린 아이가 풀밭 위로 고꾸라졌다."
+      }
+    ],
+    "tags": [
+      "돌부리",
+      "풀밭",
+      "보행",
+      "넘어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-077",
+    "rootExpression": "고슬고슬한 밥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "수분과 뜸이 알맞게 들어 밥알이 뭉개지지 않고 고르게 익은 상태",
+        "example": "갓 지은 고슬고슬한 밥에 따끈한 계란 프라이를 올렸다."
+      }
+    ],
+    "tags": [
+      "계란프라이",
+      "식사",
+      "질감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-078",
+    "rootExpression": "골골대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "고양이가 기분 좋게 가릉거리며 목구멍에서 낮고 부드럽게 울리는 소리",
+        "example": "창가 햇볕을 쬐던 고양이가 꼬리를 살랑이며 골골댔다."
+      }
+    ],
+    "tags": [
+      "햇볕",
+      "고양이행동",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-079",
+    "rootExpression": "구구대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기들이 모여 앉아 낮고 잔잔하게 구구거리며 우는 소리",
+        "example": "광장 바닥에 모여든 비둘기들이 구구댔다."
+      }
+    ],
+    "tags": [
+      "광장",
+      "비둘기무리",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-080",
+    "rootExpression": "구불구불 이어지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "이어지다",
+        "description": "산길이나 담장, 선로 따위가 굽이치며 길게 뻗어 나가는 모양",
+        "example": "성곽을 따라 구불구불 이어진 돌계단이 보였다."
+      }
+    ],
+    "tags": [
+      "성곽",
+      "돌계단",
+      "형상",
+      "이어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-081",
+    "rootExpression": "구시렁대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "중얼거리다",
+        "description": "불만이나 짜증이 섞인 말소리를 입안에서 작고 낮게 새어 나오게 하는 소리",
+        "example": "비 오는 날 우산을 깜빡한 친구가 구시렁댔다."
+      }
+    ],
+    "tags": [
+      "비오는날",
+      "짜증",
+      "발화",
+      "중얼거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-082",
+    "rootExpression": "궁시렁대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "불평하다",
+        "description": "남몰래 섭섭함이나 불만을 담아 낮고 작게 투덜거리는 소리",
+        "example": "간식 순번이 밀린 동생이 소파 구석에서 궁시렁댔다."
+      }
+    ],
+    "tags": [
+      "간식",
+      "섭섭함",
+      "발화",
+      "불평하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-083",
+    "rootExpression": "굼실거리다",
+    "derivedForms": [
+      "굼실대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "기어가다",
+        "description": "애벌레나 작은 생물, 혹은 몸을 낮춘 채 느릿느릿 기어가는 모양",
+        "example": "나뭇잎 위를 애벌레가 굼실거리며 건넜다."
+      }
+    ],
+    "tags": [
+      "애벌레",
+      "나뭇잎",
+      "보행",
+      "기어가다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-084",
+    "rootExpression": "굼뜨다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "더디다",
+        "description": "상황 변화에 따른 반응이나 행동이 빠르지 않고 느린 모양",
+        "example": "갑작스러운 기습에 경비병의 반응이 굼떴다."
+      }
+    ],
+    "tags": [
+      "기습",
+      "반응속도",
+      "속도",
+      "더디다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-085",
+    "rootExpression": "굽이치다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "출렁이다",
+        "description": "파도나 불길, 물결 따위가 굽이를 그리며 힘차게 일렁이는 모양",
+        "example": "거센 바람에 황금빛 밀밭이 물결치듯 굽이쳤다."
+      }
+    ],
+    "tags": [
+      "밀밭",
+      "물결",
+      "형상",
+      "출렁이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-086",
+    "rootExpression": "그렁그렁 고이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "슬픔이나 감동으로 눈동자 가득 눈물이 차오르는 모양",
+        "example": "재회의 순간에 두 사람의 눈가에 눈물이 그렁그렁 고였다."
+      }
+    ],
+    "tags": [
+      "재회",
+      "감동눈물",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-087",
+    "rootExpression": "글썽거리다",
+    "derivedForms": [
+      "글썽대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "울먹이다",
+        "description": "눈물이 맺혔다 말았다 하며 금방이라도 울음이 터질 듯한 심정",
+        "example": "억울한 누명을 쓴 소년의 눈가가 글썽거렸다."
+      }
+    ],
+    "tags": [
+      "억울함",
+      "눈물참기",
+      "정서",
+      "울먹이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-088",
+    "rootExpression": "기우뚱대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울다",
+        "description": "무게 중심이 한쪽으로 쏠려 물체나 몸이 자꾸 기우뚱하게 기울어지는 모양",
+        "example": "한쪽 바퀴에 바람이 빠진 수레가 기우뚱댔다."
+      }
+    ],
+    "tags": [
+      "수레",
+      "중심쏠림",
+      "자세",
+      "기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-089",
+    "rootExpression": "기웃기웃",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "호기심을 품고 주변이나 안쪽을 연달아 고개를 내밀며 살피는 모양",
+        "example": "새로 문을 연 카페 앞을 지나며 안쪽을 기웃기웃 들여다보았다."
+      }
+    ],
+    "tags": [
+      "카페",
+      "호기심시선",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-090",
+    "rootExpression": "가만히",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "멈추다",
+        "description": "움직임이나 소리 없이 한자리에 조용히 머물러 있는 상태",
+        "example": "나비가 손등에 내려앉자 숨을 죽이고 가만히 있었다."
+      }
+    ],
+    "tags": [
+      "나비",
+      "정지",
+      "자세",
+      "멈추다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-091",
+    "rootExpression": "가물가물 사라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "사라지다",
+        "description": "형체나 자취가 점점 흐려지며 시야에서 멀어져 사라지는 모양",
+        "example": "산길 모퉁이를 돌자 뒷모습이 가물가물 사라졌다."
+      }
+    ],
+    "tags": [
+      "뒷모습",
+      "이별장면",
+      "시각",
+      "사라지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-092",
+    "rootExpression": "간질간질하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "목이나 콧속, 피부 표면에 미세한 자극이 닿아 간지러운 느낌",
+        "example": "꽃가루가 날리는 날에는 콧속이 간질간질하다."
+      }
+    ],
+    "tags": [
+      "꽃가루",
+      "콧속",
+      "감각",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-093",
+    "rootExpression": "갈팡질팡하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "당황하다",
+        "description": "예상치 못한 상황에 처해 갈피를 잡지 못하고 당황스러워하는 모양",
+        "example": "정전이 되자 당황한 사람들이 갈팡질팡했다."
+      }
+    ],
+    "tags": [
+      "정전상황",
+      "당황스러움",
+      "정서",
+      "당황하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-094",
+    "rootExpression": "감질나다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "감각"
+        ],
+        "coreMeaning": "아쉽다",
+        "description": "조금밖에 맛보거나 보지 못해 더 원하게 되고 아쉬운 느낌",
+        "example": "한 입만 맛보게 하니 입맛만 다시고 더 감질났다."
+      }
+    ],
+    "tags": [
+      "맛보기",
+      "아쉬움",
+      "감각",
+      "아쉽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-095",
+    "rootExpression": "개굴개굴 울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리가 물가에서 목을 울리며 연달아 우는 모양",
+        "example": "저녁 무렵 연못가에서 개구리들이 개굴개굴 울었다."
+      }
+    ],
+    "tags": [
+      "저녁무렵",
+      "개구리울음",
+      "행동",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-096",
+    "rootExpression": "개운한 기분",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "상쾌하다",
+        "description": "과제를 끝내거나 목욕을 마친 뒤 마음이 가볍고 맑은 기분",
+        "example": "산책 후 샤워를 하고 나니 개운한 기분이 들었다."
+      }
+    ],
+    "tags": [
+      "산책",
+      "맑은기분",
+      "정서",
+      "상쾌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-097",
+    "rootExpression": "거뜬히 해내다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "해내다",
+        "description": "어려운 미션이나 과제도 막힘 없이 가볍게 완수하는 모양",
+        "example": "제한 시간 안에 퍼즐을 거뜬히 해냈다."
+      }
+    ],
+    "tags": [
+      "퍼즐",
+      "완수",
+      "속도",
+      "해내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-098",
+    "rootExpression": "거렁거렁하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "목소리를 크게 높여 거칠고 요란하게 떠들어 대는 소리",
+        "example": "골목길 끝에서 술에 취한 목소리가 거렁거렁했다."
+      }
+    ],
+    "tags": [
+      "술기운",
+      "골목소리",
+      "발화",
+      "떠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-099",
+    "rootExpression": "거무스름한 그림자",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "어스름한 빛 속에서 형태가 어렴풋이 드러나는 어두운 그림자",
+        "example": "달빛 아래 커다란 나무의 거무스름한 그림자가 길게 늘어진다."
+      }
+    ],
+    "tags": [
+      "달빛",
+      "나무그림자",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-100",
+    "rootExpression": "거뭇거뭇 얼룩지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "얼룩지다",
+        "description": "검은 자국이나 흙탕물, 잉크 등이 여러 곳에 흩어져 얼룩이 지는 모양",
+        "example": "빗길을 달린 바짓단이 진흙으로 거뭇거뭇 얼룩졌다."
+      }
+    ],
+    "tags": [
+      "진흙",
+      "빗길",
+      "색채",
+      "얼룩지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-101",
+    "rootExpression": "거칠거칠한 표면",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "손을 대었을 때 돌이나 거친 직물처럼 울퉁불퉁하고 까끌까끌한 겉면",
+        "example": "오래된 돌담의 거칠거칠한 표면을 손가락으로 쓸어내렸다."
+      }
+    ],
+    "tags": [
+      "돌담",
+      "겉면",
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-102",
+    "rootExpression": "건들건들 움직이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "단단히 고정되지 않거나 힘을 빼고 느슨하게 좌우로 흔들리며 움직이는 모양",
+        "example": "바람이 불자 나뭇가지 끝 매달린 표지판이 건들건들 움직였다."
+      }
+    ],
+    "tags": [
+      "표지판",
+      "흔들림",
+      "속도",
+      "흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-103",
+    "rootExpression": "게슴츠레한 눈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "피곤하거나 나른해 눈꺼풀을 반쯤 감은 채 흐릿하게 바라보는 눈매",
+        "example": "점심식사 후 나른해진 그가 게슴츠레한 눈으로 창밖을 내다봤다."
+      }
+    ],
+    "tags": [
+      "점심후",
+      "눈매",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-104",
+    "rootExpression": "갸우뚱거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울이다",
+        "description": "궁금증이나 의문을 품고 고개를 좌우로 살짝씩 기울이는 모양",
+        "example": "설명서를 읽던 아이가 고개를 갸우뚱거리며 턱을 괴었다."
+      }
+    ],
+    "tags": [
+      "설명서",
+      "턱괴기",
+      "자세",
+      "기울이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-105",
+    "rootExpression": "갸웃거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "의심하다",
+        "description": "상대의 말이 선뜻 믿기지 않아 고개를 갸웃하며 의심스러운 눈빛을 보내는 모양",
+        "example": "진심이냐는 물음에 친구가 고개를 갸웃거리며 웃었다."
+      }
+    ],
+    "tags": [
+      "의심",
+      "눈빛",
+      "정서",
+      "의심하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-106",
+    "rootExpression": "고꾸라뜨리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "넘어뜨리다",
+        "description": "힘이나 충격을 가해 대상의 몸을 앞쪽으로 푹 꺾어 쓰러뜨리는 모양",
+        "example": "거센 파도가 모래성을 단숨에 고꾸라뜨렸다."
+      }
+    ],
+    "tags": [
+      "파도",
+      "쓰러뜨림",
+      "자세",
+      "넘어뜨리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-107",
+    "rootExpression": "고슬고슬 익다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "익다",
+        "description": "밥이나 감자, 밤 따위가 눅눅하지 않고 알맞게 익어 부스러지듯 가벼운 상태",
+        "example": "장작불에 구운 밤이 노릇노릇하고 고슬고슬 익었다."
+      }
+    ],
+    "tags": [
+      "군밤",
+      "장작불",
+      "질감",
+      "익다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-108",
+    "rootExpression": "골골거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "고양이가 눈을 지그시 감고 기분 좋은 울림을 이어 가며 내는 소리",
+        "example": "담요 속에 파고든 고양이가 골골거리며 잠이 들었다."
+      }
+    ],
+    "tags": [
+      "담요",
+      "고양이잠",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-109",
+    "rootExpression": "구구거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기가 목을 흔들며 낮고 잔잔한 소리를 연이어 내는 모양",
+        "example": "지붕 처마 밑에서 비둘기들이 구구거리며 날갯짓했다."
+      }
+    ],
+    "tags": [
+      "처마밑",
+      "날갯짓",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-110",
+    "rootExpression": "구불구불 뻗다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "뻗다",
+        "description": "덩굴이나 뿌리, 전선 따위가 구부러지며 길게 뻗어 나가는 모양",
+        "example": "담벼락을 타고 구불구불 뻗어 오른 담쟁이덩굴이 푸르다."
+      }
+    ],
+    "tags": [
+      "담쟁이덩굴",
+      "담벼락",
+      "형상",
+      "뻗다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-111",
+    "rootExpression": "구시렁거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "투덜거리다",
+        "description": "마음에 들지 않는 상황을 입속말로 낮게 투덜거리며 이어 가는 소리",
+        "example": "가방이 무겁다며 구시렁거리며 계단을 올랐다."
+      }
+    ],
+    "tags": [
+      "무거운가방",
+      "계단",
+      "발화",
+      "투덜거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-112",
+    "rootExpression": "궁시렁거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "중얼거리다",
+        "description": "불만스러운 기색을 감추지 못한 채 작고 낮게 중얼거리는 소리",
+        "example": "정리 정돈을 하던 동생이 궁시렁거리며 장난감을 모았다."
+      }
+    ],
+    "tags": [
+      "정리정돈",
+      "장난감",
+      "발화",
+      "중얼거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-113",
+    "rootExpression": "굼실굼실 피어오르다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "피어오르다",
+        "description": "연기나 안개, 구름 따위가 느릿느릿 뭉게뭉게 피어오르는 모양",
+        "example": "냄비 뚜껑을 열자 뜨거운 김이 굼실굼실 피어올랐다."
+      }
+    ],
+    "tags": [
+      "뜨거운김",
+      "냄비",
+      "형상",
+      "피어오르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-114",
+    "rootExpression": "굼뜬 동작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "느리다",
+        "description": "재빠르지 못하고 무겁게 이어지는 몸짓이나 행동",
+        "example": "갓 태어난 송아지가 굼뜬 동작으로 일어서려 애썼다."
+      }
+    ],
+    "tags": [
+      "송아지",
+      "몸짓",
+      "속도",
+      "느리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-115",
+    "rootExpression": "굽이굽이 흐르다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "흐르다",
+        "description": "시냇물이나 강물이 골짜기와 들판을 따라 굽이를 돌며 흘러가는 모양",
+        "example": "맑은 시냇물이 바위를 돌아 굽이굽이 흘렀다."
+      }
+    ],
+    "tags": [
+      "시냇물",
+      "바위",
+      "물",
+      "흐르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-116",
+    "rootExpression": "그렁그렁한 눈빛",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "울먹이다",
+        "description": "눈물이 그득하게 맺혀 촉촉하고 애틋하게 흔들리는 눈빛",
+        "example": "작별 인사를 건네는 그의 눈빛이 그렁그렁했다."
+      }
+    ],
+    "tags": [
+      "작별",
+      "애틋함",
+      "표정",
+      "울먹이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-117",
+    "rootExpression": "글썽거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "눈가에 눈물이 글썽인 채로 감정을 억누르며 바라보는 모양",
+        "example": "아이는 무릎에 난 상처를 보며 눈가를 글썽거리며 서 있었다."
+      }
+    ],
+    "tags": [
+      "상처",
+      "눈물참기",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-118",
+    "rootExpression": "기우뚱 기울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "기울다",
+        "description": "균형이 맞지 않아 물건이나 구조물이 한쪽으로 기우뚱하게 기운 모양",
+        "example": "바람에 흔들리던 낡은 우체통이 한쪽으로 기우뚱 기울었다."
+      }
+    ],
+    "tags": [
+      "우체통",
+      "기울어짐",
+      "형상",
+      "기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-119",
+    "rootExpression": "기웃거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "문밖이나 모퉁이에서 고개를 빼꼼 내밀며 안쪽을 살피는 모양",
+        "example": "연습실 문틈으로 안을 기웃거리며 차례를 기다렸다."
+      }
+    ],
+    "tags": [
+      "연습실",
+      "문틈",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-120",
+    "rootExpression": "가만가만 걷다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "발소리를 내지 않고 살금살금 조심스럽게 발걸음을 옮기는 모양",
+        "example": "새벽녘 마당을 가로질러 우물가로 가만가만 걸어갔다."
+      }
+    ],
+    "tags": [
+      "새벽녘",
+      "살금살금",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-121",
+    "rootExpression": "가물가물 빛나다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "빛"
+        ],
+        "coreMeaning": "빛나다",
+        "description": "어둠이나 수면 위에서 작은 불빛이나 반딧불이 희미하게 반짝이는 모양",
+        "example": "강변 풀숲에서 반딧불이가 가물가물 빛났다."
+      }
+    ],
+    "tags": [
+      "반딧불이",
+      "강변",
+      "빛",
+      "빛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-122",
+    "rootExpression": "간질간질 울리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "감각"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "기분 좋은 떨림이나 간지러운 감각이 마음이나 몸에 닿는 느낌",
+        "example": "칭찬 한마디에 가슴 한구석이 간질간질하게 울렸다."
+      }
+    ],
+    "tags": [
+      "칭찬",
+      "기분좋은떨림",
+      "감각",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-123",
+    "rootExpression": "갈팡질팡하다가",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "망설이다",
+        "description": "선택의 기로에서 이리저리 갈피를 잡지 못하다가 겨우 결정을 내리는 모양",
+        "example": "메뉴판 앞에서 갈팡질팡하다가 결국 늘 먹던 메뉴를 골랐다."
+      }
+    ],
+    "tags": [
+      "메뉴판",
+      "선택장애",
+      "정서",
+      "망설이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-124",
+    "rootExpression": "감질나는",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "안타깝다",
+        "description": "결정적인 순간에 이야기가 끊겨 더 알고 싶고 안타까운 마음",
+        "example": "승부의 결과를 코앞에 두고 이야기가 끊겨 감질나는 기분이었다."
+      }
+    ],
+    "tags": [
+      "승부",
+      "안타까움",
+      "정서",
+      "안타깝다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-125",
+    "rootExpression": "개굴거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리가 물속이나 둑에서 작고 규칙적인 울음소리를 내는 소리",
+        "example": "개울가 돌틈에서 청개구리가 개굴거렸다."
+      }
+    ],
+    "tags": [
+      "청개구리",
+      "개울가",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-126",
+    "rootExpression": "개운하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "시원하다",
+        "description": "찬물로 세수하거나 목을 축인 뒤 찌뿌드드함이 사라지고 시원한 느낌",
+        "example": "아침에 찬물로 세수하자 잠이 깨며 속이 개운했다."
+      }
+    ],
+    "tags": [
+      "세수",
+      "잠깨기",
+      "감각",
+      "시원하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-127",
+    "rootExpression": "거뜬하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "여유롭다",
+        "description": "어려운 상황 앞에서도 주눅 들지 않고 가뿐하고 여유로운 마음",
+        "example": "위기 상황에서도 그는 거뜬한 표정으로 해결책을 내놓았다."
+      }
+    ],
+    "tags": [
+      "위기대처",
+      "여유표정",
+      "정서",
+      "여유롭다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-128",
+    "rootExpression": "거렁거리며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "목소리를 크게 높여 거칠고 허풍스럽게 이야기하며 떠드는 소리",
+        "example": "장터 한복판에서 덩치 큰 장사꾼이 거렁거리며 호객했다."
+      }
+    ],
+    "tags": [
+      "장터",
+      "호객",
+      "발화",
+      "떠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-129",
+    "rootExpression": "거무스름하게",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "어두운 기운이나 그림자가 옅게 드리워 색이 탁하고 어둑하게 보이는 모양",
+        "example": "동굴 입구 안쪽이 거무스름하게 깊어 보였다."
+      }
+    ],
+    "tags": [
+      "동굴입구",
+      "어둑함",
+      "색채",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-130",
+    "rootExpression": "거뭇거뭇한 자국",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "그을음이나 멍, 흙먼지 등이 남아 눈에 띄는 어두운 흔적",
+        "example": "화롯가 옆 벽에 거뭇거뭇한 그을음 자국이 남았다."
+      }
+    ],
+    "tags": [
+      "화롯가",
+      "흔적",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-131",
+    "rootExpression": "거칠거칠하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "촉감"
+        ],
+        "coreMeaning": "까끌하다",
+        "description": "피부나 헝겊, 바위 등이 닿았을 때 매끄럽지 않고 까끌까끌한 느낌",
+        "example": "오래된 삼베옷을 만지자 손끝에 거칠거칠한 감촉이 닿았다."
+      }
+    ],
+    "tags": [
+      "삼베옷",
+      "손끝",
+      "촉감",
+      "까끌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-132",
+    "rootExpression": "건들건들 흔들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "흔들다",
+        "description": "손이나 몸, 물건 따위를 힘없이 느슨하게 좌우로 흔드는 모양",
+        "example": "지루한 듯 다리를 건들건들 흔들며 앉아 있었다."
+      }
+    ],
+    "tags": [
+      "지루함",
+      "다리흔들기",
+      "자세",
+      "흔들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-133",
+    "rootExpression": "게슴츠레 바라보다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈꺼풀을 반쯤 내리깐 채 졸리거나 나른한 시선으로 바라보는 모양",
+        "example": "따뜻한 이불 속에서 게슴츠레 창밖을 바라보았다."
+      }
+    ],
+    "tags": [
+      "이불속",
+      "나른한시선",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-134",
+    "rootExpression": "갸우뚱하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울이다",
+        "description": "궁금하거나 이해가 되지 않아 고개를 한쪽으로 살짝 기울이는 행동",
+        "example": "새로운 규칙을 들은 신입이 고개를 갸우뚱했다."
+      }
+    ],
+    "tags": [
+      "신입",
+      "규칙",
+      "자세",
+      "기울이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-135",
+    "rootExpression": "갸웃갸웃 기울이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "신기하거나 알쏭달쏭한 대상을 보며 고개를 좌우로 갸웃거리며 살피는 모양",
+        "example": "복잡한 기계를 앞에 두고 고개를 갸웃갸웃 기울였다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "알쏭달쏭",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-136",
+    "rootExpression": "고꾸라지며",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "넘어지다",
+        "description": "발을 헛디디거나 밀려 앞으로 푹 꺾이며 쓰러지는 과정",
+        "example": "문턱에 걸려 앞으로 고꾸라지며 손으로 바닥을 짚었다."
+      }
+    ],
+    "tags": [
+      "문턱",
+      "바닥짚기",
+      "속도",
+      "넘어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-137",
+    "rootExpression": "고슬고슬하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "감촉이 느껴지다",
+        "description": "밥알이나 볶음밥 등을 입에 넣었을 때 서로 붙지 않고 알알이 흩어지는 식감",
+        "example": "잘 볶아진 볶음밥은 입안에서도 고슬고슬한 식감이 살아 있다."
+      }
+    ],
+    "tags": [
+      "식감",
+      "볶음밥맛",
+      "미각",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-138",
+    "rootExpression": "골골거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "가릉거리다",
+        "description": "고양이가 기분 좋은 마음을 담아 목에서 작고 고르게 울리는 소리",
+        "example": "등을 쓰다듬어 주자 고양이가 편안하게 골골거렸다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "쓰다듬기",
+      "울음",
+      "가릉거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-139",
+    "rootExpression": "구구 울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기가 목을 부풀리며 낮고 부드러운 소리를 내며 우는 모양",
+        "example": "창틀에 앉은 비둘기가 아침 햇살을 받으며 구구 울었다."
+      }
+    ],
+    "tags": [
+      "창틀",
+      "아침햇살",
+      "행동",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-140",
+    "rootExpression": "구불구불한 길",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "굽다",
+        "description": "굽이를 돌며 산기슭이나 들판을 따라 이어지는 길의 모양",
+        "example": "구불구불한 길을 따라 올라가자 바다가 내려다보였다."
+      }
+    ],
+    "tags": [
+      "산기슭",
+      "바다전망",
+      "형상",
+      "굽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-141",
+    "rootExpression": "구시렁거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "불만하다",
+        "description": "작은 불만이나 귀찮음을 입속으로 낮게 중얼거리며 내는 소리",
+        "example": "설거지를 미루던 동생이 구시렁거리며 싱크대 앞으로 갔다."
+      }
+    ],
+    "tags": [
+      "싱크대",
+      "귀찮음",
+      "발화",
+      "불만하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-142",
+    "rootExpression": "궁시렁거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "투덜거리다",
+        "description": "입안에서 작고 낮게 불평을 늘어놓는 소리",
+        "example": "짐을 정리하던 친구가 뒤에서 궁시렁거렸다."
+      }
+    ],
+    "tags": [
+      "짐정리",
+      "불평소리",
+      "발화",
+      "투덜거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-143",
+    "rootExpression": "굼실굼실 기어가다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "기어가다",
+        "description": "애벌레나 벌레 따위가 몸을 구부렸다 펴며 느릿느릿 기어가는 모양",
+        "example": "초록 애벌레가 나뭇가지 위를 굼실굼실 기어갔다."
+      }
+    ],
+    "tags": [
+      "초록애벌레",
+      "나뭇가지",
+      "행동",
+      "기어가다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-144",
+    "rootExpression": "굼뜬 걸음",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "피곤하거나 기운이 없어 빠르지 않고 느리게 내딛는 걸음걸이",
+        "example": "하루 종일 서 있던 직원이 굼뜬 걸음으로 퇴근길에 올랐다."
+      }
+    ],
+    "tags": [
+      "퇴근길",
+      "느린걸음",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-145",
+    "rootExpression": "굽이굽이 돌아가다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "돌다",
+        "description": "물줄기나 길 따위가 굽이를 그리며 휘감아 돌아가는 모양",
+        "example": "강물이 넓은 들판을 가로질러 굽이굽이 돌아갔다."
+      }
+    ],
+    "tags": [
+      "들판",
+      "물줄기",
+      "형상",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-146",
+    "rootExpression": "그렁그렁 맺히다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "눈가에 눈물이 그득하게 고여 금방이라도 흘러내릴 듯한 모양",
+        "example": "감동적인 이야기를 들은 관객의 눈가에 눈물이 그렁그렁 맺혔다."
+      }
+    ],
+    "tags": [
+      "관객",
+      "감동",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-147",
+    "rootExpression": "글썽글썽하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "울먹이다",
+        "description": "슬프거나 서러운 마음이 차올라 눈시울이 촉촉하게 젖는 상태",
+        "example": "떠나는 친구를 배웅하는 내내 눈가가 글썽글썽했다."
+      }
+    ],
+    "tags": [
+      "배웅",
+      "이별정서",
+      "정서",
+      "울먹이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-148",
+    "rootExpression": "기우뚱 몸이 기울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울다",
+        "description": "발을 헛디디거나 갑작스러운 움직임으로 중심이 쏠리며 몸이 기우는 모양",
+        "example": "달리던 버스가 급정거하자 승객들의 몸이 기우뚱 기울었다."
+      }
+    ],
+    "tags": [
+      "급정거",
+      "버스",
+      "자세",
+      "기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-149",
+    "rootExpression": "기웃거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "궁금하다",
+        "description": "안쪽 사정이 궁금해 고개를 기웃거리며 호기심을 보이는 모양",
+        "example": "새로 이사 온 이웃집 마당을 보며 아이들이 기웃거렸다."
+      }
+    ],
+    "tags": [
+      "이웃집",
+      "호기심감정",
+      "정서",
+      "궁금하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-150",
+    "rootExpression": "가득 들어차다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "채우다",
+        "description": "방이나 상자, 그릇 안에 물건이나 향기 따위가 빈틈없이 차오르는 모양",
+        "example": "꽃다발을 놓자 거실에 은은한 꽃향기가 가득 들어찼다."
+      }
+    ],
+    "tags": [
+      "꽃향기",
+      "거실",
+      "형상",
+      "채우다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-151",
+    "rootExpression": "가물거리며 보이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "보이다",
+        "description": "안개나 연기 너머로 희미한 형태가 어렴풋이 드러나는 모양",
+        "example": "짙은 해무 사이로 섬의 윤곽이 가물거리며 보였다."
+      }
+    ],
+    "tags": [
+      "해무",
+      "섬윤곽",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-152",
+    "rootExpression": "간질간질 닿다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "촉감"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "가벼운 솜털이나 풀잎 끝이 피부에 스치며 간지럽게 닿는 감촉",
+        "example": "산책길 풀잎 끝이 종아리에 간질간질 닿았다."
+      }
+    ],
+    "tags": [
+      "풀잎",
+      "종아리",
+      "촉감",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-153",
+    "rootExpression": "갈팡질팡 서두르다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "서두르다",
+        "description": "당황하여 갈피를 못 잡으면서도 서둘러 움직이는 모양",
+        "example": "지각할까 봐 현관 앞에서 신발을 찾으며 갈팡질팡 서둘렀다."
+      }
+    ],
+    "tags": [
+      "지각위기",
+      "신발찾기",
+      "속도",
+      "서두르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-154",
+    "rootExpression": "감질나게 기다리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "기다리다",
+        "description": "결과나 소식이 쉽게 나오지 않아 애가 타며 기다리는 마음",
+        "example": "택배 도착 알림을 기다리며 현관문을 바라보느라 감질났다."
+      }
+    ],
+    "tags": [
+      "택배",
+      "기다림",
+      "정서",
+      "기다리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-155",
+    "rootExpression": "개굴개굴 소리내다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리가 물가에서 목울대를 울리며 개굴개굴 내는 울음소리",
+        "example": "논가 수풀 속에서 개구리들이 개굴개굴 소리냈다."
+      }
+    ],
+    "tags": [
+      "논가",
+      "수풀",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-156",
+    "rootExpression": "개운하게 풀리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "풀리다",
+        "description": "뭉친 근육이나 막혔던 기운, 답답함이 시원하게 풀리는 느낌",
+        "example": "스트레칭을 하고 나니 뭉쳤던 어깨가 개운하게 풀렸다."
+      }
+    ],
+    "tags": [
+      "스트레칭",
+      "어깨뭉침",
+      "감각",
+      "풀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-157",
+    "rootExpression": "거뜬히 넘기다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "넘기다",
+        "description": "장애물이나 고비를 힘겹지 않고 가볍고 빠르게 뛰어넘거나 지나치는 모양",
+        "example": "허들을 가볍게 밟고 단숨에 거뜬히 넘겼다."
+      }
+    ],
+    "tags": [
+      "허들",
+      "장애물",
+      "속도",
+      "넘기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-158",
+    "rootExpression": "거렁거렁 떠들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "행동"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "큰 목소리를 내며 거칠고 요란하게 이야기하는 행동",
+        "example": "술자리가 무르익자 한쪽 테이블에서 거렁거렁 떠드는 소리가 커졌다."
+      }
+    ],
+    "tags": [
+      "술자리",
+      "떠듦",
+      "행동",
+      "떠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-159",
+    "rootExpression": "거무스름하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "빛"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "빛이 약해져 사물이나 하늘의 빛깔이 어둡고 탁하게 보이는 상태",
+        "example": "저녁노을이 진 뒤 하늘 끝이 거무스름하게 변했다."
+      }
+    ],
+    "tags": [
+      "저녁노을",
+      "하늘끝",
+      "빛",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-160",
+    "rootExpression": "거뭇거뭇하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "검은 점이나 얼룩이 여러 군데 섞여 색이 어두운 모양",
+        "example": "낡은 벽돌에 이끼와 그을음이 섞여 거뭇거뭇했다."
+      }
+    ],
+    "tags": [
+      "벽돌",
+      "이끼",
+      "색채",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-161",
+    "rootExpression": "거칠거칠한 손",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "촉감"
+        ],
+        "coreMeaning": "까끌하다",
+        "description": "궂은일이나 세월의 흔적으로 굳은살이 박이고 거친 감촉이 느껴지는 손",
+        "example": "농부의 거칠거칠한 손에는 세월의 고단함이 배어 있었다."
+      }
+    ],
+    "tags": [
+      "농부",
+      "굳은살",
+      "촉감",
+      "까끌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-162",
+    "rootExpression": "건들건들 걷다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "걷다",
+        "description": "급하지 않고 느슨하게 몸을 흔들며 여유롭게 걷는 모양",
+        "example": "골목길을 따라 건들건들 걸으며 바람을 쐬었다."
+      }
+    ],
+    "tags": [
+      "골목길",
+      "여유걸음",
+      "속도",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-163",
+    "rootExpression": "게슴츠레 뜨다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "표정을 짓다",
+        "description": "잠에서 깨며 눈꺼풀을 반쯤만 들어 올리는 나른한 표정",
+        "example": "햇살이 얼굴에 비치자 눈을 게슴츠레 뜨며 하품했다."
+      }
+    ],
+    "tags": [
+      "하품",
+      "아침햇살",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-164",
+    "rootExpression": "갸우뚱 기울이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "고개를 한쪽으로 살짝 기울이며 상대나 물건을 유심히 살피는 모양",
+        "example": "그림의 구도를 보며 작가가 고개를 갸우뚱 기울였다."
+      }
+    ],
+    "tags": [
+      "그림구도",
+      "유심히살핌",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-165",
+    "rootExpression": "갸웃거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "기울이다",
+        "description": "의아하거나 궁금할 때 고개를 한쪽으로 기울이며 흔드는 모양",
+        "example": "이상한 소리가 들리자 고개를 갸웃거리며 주변을 둘러봤다."
+      }
+    ],
+    "tags": [
+      "주변둘러봄",
+      "의아함",
+      "자세",
+      "기울이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-166",
+    "rootExpression": "고꾸라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "쓰러지다",
+        "description": "물건이나 나무, 사람이 앞쪽으로 푹 꺾이며 쓰러진 모양",
+        "example": "거센 바람에 꺾인 푯말이 길가에 고꾸라졌다."
+      }
+    ],
+    "tags": [
+      "푯말",
+      "길가",
+      "형상",
+      "쓰러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-167",
+    "rootExpression": "고슬고슬한 밥알",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "짓무르지 않고 알알이 살아 있어 숟가락으로 뜨기 좋은 밥알의 상태",
+        "example": "돌솥 밥의 고슬고슬한 밥알이 윤기를 내며 반짝였다."
+      }
+    ],
+    "tags": [
+      "돌솥밥",
+      "윤기",
+      "질감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-168",
+    "rootExpression": "골골 울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "울다",
+        "description": "고양이가 기분 좋은 기색을 보이며 낮고 고른 소리를 내는 모양",
+        "example": "무릎 위에 올라온 고양이가 눈을 감고 골골 울었다."
+      }
+    ],
+    "tags": [
+      "무릎위",
+      "고양이반응",
+      "행동",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-169",
+    "rootExpression": "구구거리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기가 낮고 잔잔하게 구구 소리를 내며 우는 소리",
+        "example": "나무 그늘 아래에서 비둘기들이 구구거렸다."
+      }
+    ],
+    "tags": [
+      "나무그늘",
+      "비둘기",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-170",
+    "rootExpression": "구불구불 휘다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "휘다",
+        "description": "가지나 줄기, 철사 따위가 여러 차례 휘어지며 구부러진 모양",
+        "example": "오래된 소나무 가지가 바위 위에서 구불구불 휘어 뻗었다."
+      }
+    ],
+    "tags": [
+      "소나무",
+      "바위위",
+      "형상",
+      "휘다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-171",
+    "rootExpression": "구시렁거리며 말하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "행동"
+        ],
+        "coreMeaning": "말하다",
+        "description": "불만스러운 마음을 담아 입속말로 낮고 작게 말하는 모양",
+        "example": "날씨가 덥다며 구시렁거리며 부채질을 했다."
+      }
+    ],
+    "tags": [
+      "부채질",
+      "더위",
+      "행동",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-172",
+    "rootExpression": "궁시렁거리며 걷다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "혼잣말로 불평을 중얼거리며 걸음을 옮기는 모양",
+        "example": "우산을 챙기지 못한 것을 후회하며 궁시렁거리며 걸었다."
+      }
+    ],
+    "tags": [
+      "우산",
+      "혼잣말",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-173",
+    "rootExpression": "굼실굼실 움직이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "연기나 안개, 거대한 물체 따위가 느릿느릿 물결치듯 움직이는 모양",
+        "example": "산골짜기 위로 흰 안개가 굼실굼실 움직였다."
+      }
+    ],
+    "tags": [
+      "산골짜기",
+      "흰안개",
+      "형상",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-174",
+    "rootExpression": "굼뜬 반응",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "느리다",
+        "description": "상황을 파악하고 행동으로 옮기는 속도가 더디고 느린 반응",
+        "example": "갑작스러운 호명에 잠시 굼뜬 반응을 보였다."
+      }
+    ],
+    "tags": [
+      "호명",
+      "더딘반응",
+      "속도",
+      "느리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-175",
+    "rootExpression": "굽이굽이 감돌다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "돌다",
+        "description": "강물이나 시냇물이 산자락과 바위를 따라 구불구불 감아 도는 모양",
+        "example": "강물이 마을 앞 산자락을 굽이굽이 감돌았다."
+      }
+    ],
+    "tags": [
+      "산자락",
+      "강물감돌기",
+      "물",
+      "돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-176",
+    "rootExpression": "그렁그렁 빛나다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "눈물이 그득하게 고인 채 빛을 받아 촉촉하게 반짝이는 눈빛",
+        "example": "재회의 기쁨에 눈물이 그렁그렁 빛났다."
+      }
+    ],
+    "tags": [
+      "재회기쁨",
+      "촉촉한눈빛",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-177",
+    "rootExpression": "글썽글썽 맺히다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "눈가에 눈물이 맺혀 아른거리며 흔들리는 모양",
+        "example": "오랜만의 연락을 받자 눈시울에 눈물이 글썽글썽 맺혔다."
+      }
+    ],
+    "tags": [
+      "연락",
+      "아른거림",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-178",
+    "rootExpression": "기우뚱 흔들리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "균형을 잃어 물체나 구조물이 한쪽으로 기울며 흔들리는 모양",
+        "example": "바람이 세게 불자 가로등 기둥이 기우뚱 흔들렸다."
+      }
+    ],
+    "tags": [
+      "가로등",
+      "바람세게",
+      "형상",
+      "흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-179",
+    "rootExpression": "기웃거리며 살피다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "살피다",
+        "description": "고개를 빼꼼 내밀거나 기울이며 주변이나 안쪽을 살피는 모양",
+        "example": "화단 옆 풀숲을 기웃거리며 숨은 공을 찾았다."
+      }
+    ],
+    "tags": [
+      "화단",
+      "공찾기",
+      "시선",
+      "살피다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-180",
+    "rootExpression": "가만히 기다리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "기다리다",
+        "description": "조급해하지 않고 조용히 차분하게 때를 기다리는 마음가짐",
+        "example": "비가 그치기를 처마 밑에서 가만히 기다렸다."
+      }
+    ],
+    "tags": [
+      "처마밑",
+      "차분함",
+      "정서",
+      "기다리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-181",
+    "rootExpression": "가물가물 아련하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "아련하다",
+        "description": "옛 추억이나 장면이 희미하게 떠오르며 아련한 느낌을 주는 상태",
+        "example": "오래된 골목을 걷자 어린 시절의 풍경이 가물가물 아련했다."
+      }
+    ],
+    "tags": [
+      "추억",
+      "오래된골목",
+      "정서",
+      "아련하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-182",
+    "rootExpression": "간질간질 간지럽다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "간지럽다",
+        "description": "가벼운 바람이나 붓, 손길 등이 스쳐 간지러운 느낌이 드는 상태",
+        "example": "강아지 혀가 손바닥을 핥자 간질간질 간지러웠다."
+      }
+    ],
+    "tags": [
+      "강아지혀",
+      "손바닥",
+      "감각",
+      "간지럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-183",
+    "rootExpression": "갈팡질팡 헤매다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "헤매다",
+        "description": "길을 잃거나 방향을 잡지 못해 이리저리 갈팡질팡하며 헤매는 모양",
+        "example": "안개가 낀 산길에서 갈팡질팡 헤매다 겨우 길을 찾았다."
+      }
+    ],
+    "tags": [
+      "안개산길",
+      "길찾기",
+      "보행",
+      "헤매다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-184",
+    "rootExpression": "감질나다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "더디다",
+        "description": "기다리던 일이 쉽게 진척되지 않아 애가 타는 모양",
+        "example": "기다리는 버스 번호가 좀처럼 보이지 않아 감질났다."
+      }
+    ],
+    "tags": [
+      "버스기다림",
+      "진척더딤",
+      "속도",
+      "더디다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-185",
+    "rootExpression": "개굴거리며 울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "울다",
+        "description": "개구리가 물가에서 개굴거리며 우는 모양",
+        "example": "저녁 바람이 불자 연못가 개구리들이 개굴거리며 울었다."
+      }
+    ],
+    "tags": [
+      "저녁바람",
+      "연못가",
+      "행동",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-186",
+    "rootExpression": "개운하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "가볍다",
+        "description": "걱정이나 피로가 가신 뒤 마음이나 기분이 가볍고 쾌적한 상태",
+        "example": "큰 발표를 마치고 나니 마음이 한결 개운했다."
+      }
+    ],
+    "tags": [
+      "발표후",
+      "쾌적함",
+      "정서",
+      "가볍다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-187",
+    "rootExpression": "거뜬히 옮기다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "옮기다",
+        "description": "무거운 상자나 짐 따위를 힘겹지 않고 가볍게 옮기는 모양",
+        "example": "책이 가득 담긴 상자를 두 팔로 거뜬히 옮겼다."
+      }
+    ],
+    "tags": [
+      "책상자",
+      "짐옮기기",
+      "자세",
+      "옮기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-188",
+    "rootExpression": "거렁거렁하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "행동"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "큰 목소리를 내며 요란하게 말하거나 떠드는 태도",
+        "example": "축제 마당에서 흥이 오른 사람들이 거렁거렁 웃고 떠들었다."
+      }
+    ],
+    "tags": [
+      "축제마당",
+      "흥겨움",
+      "행동",
+      "떠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-189",
+    "rootExpression": "거무스름하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "어둡다",
+        "description": "표면이나 빛깔이 어둡고 탁한 기운을 띠는 상태",
+        "example": "오래된 옹기 표면에 거무스름한 잿빛이 감돌았다."
+      }
+    ],
+    "tags": [
+      "옹기",
+      "잿빛",
+      "질감",
+      "어둡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-190",
+    "rootExpression": "거뭇거뭇한 얼룩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "얼룩지다",
+        "description": "검은빛 자국이 여러 곳에 흩어져 생긴 얼룩",
+        "example": "빗물에 젖은 벽면에 거뭇거뭇한 얼룩이 번졌다."
+      }
+    ],
+    "tags": [
+      "빗물얼룩",
+      "벽면",
+      "색채",
+      "얼룩지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-191",
+    "rootExpression": "거칠거칠한 피부",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "촉감"
+        ],
+        "coreMeaning": "까끌하다",
+        "description": "건조하거나 바람을 맞아 매끄럽지 않고 까칠까칠한 피부 상태",
+        "example": "겨울철 바람에 노출된 볼이 거칠거칠하게 느껴졌다."
+      }
+    ],
+    "tags": [
+      "겨울바람",
+      "피부건조",
+      "촉감",
+      "까끌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-192",
+    "rootExpression": "건들건들 흔들리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "고정이 느슨하거나 힘을 잃어 느슨하게 좌우로 흔들리는 모양",
+        "example": "빠진 젖니가 혀끝에 닿을 때마다 건들건들 흔들렸다."
+      }
+    ],
+    "tags": [
+      "젖니",
+      "흔들림",
+      "형상",
+      "흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-193",
+    "rootExpression": "게슴츠레한 눈빛",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "보다",
+        "description": "눈꺼풀을 반쯤 내리깐 채 나른하거나 졸린 시선으로 보는 모양",
+        "example": "따뜻한 햇살 아래 고양이가 게슴츠레한 눈빛으로 졸았다."
+      }
+    ],
+    "tags": [
+      "고양이졸음",
+      "햇살",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-194",
+    "rootExpression": "갸우뚱거리며 묻다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "행동"
+        ],
+        "coreMeaning": "묻다",
+        "description": "이해가 가지 않아 고개를 갸우뚱거리며 궁금한 점을 묻는 모양",
+        "example": "뜻을 모르는 단어를 발견한 아이가 고개를 갸우뚱거리며 물었다."
+      }
+    ],
+    "tags": [
+      "질문",
+      "궁금증",
+      "행동",
+      "묻다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-195",
+    "rootExpression": "갸웃거리며 생각하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "고민하다",
+        "description": "답이 바로 떠오르지 않아 고개를 갸웃거리며 깊이 생각하는 모양",
+        "example": "퀴즈의 답을 떠올리려 고개를 갸웃거리며 생각했다."
+      }
+    ],
+    "tags": [
+      "퀴즈",
+      "생각중",
+      "정서",
+      "고민하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-196",
+    "rootExpression": "고꾸라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "쓰러지다",
+        "description": "갑자기 힘이 빠지거나 걸려 넘어지며 앞으로 쓰러지는 모양",
+        "example": "장거리 달리기를 마친 선수가 결승선을 지나며 고꾸라졌다."
+      }
+    ],
+    "tags": [
+      "결승선",
+      "달리기",
+      "속도",
+      "쓰러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-197",
+    "rootExpression": "고슬고슬하게 지은 밥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "물 조절이 잘 되어 밥알이 끈적이지 않고 고슬고슬한 상태",
+        "example": "고슬고슬하게 지은 밥에 카레를 부어 한 그릇 뚝딱 비웠다."
+      }
+    ],
+    "tags": [
+      "카레",
+      "한그릇",
+      "질감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-198",
+    "rootExpression": "골골거리며 잠들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동물",
+          "행동"
+        ],
+        "coreMeaning": "잠들다",
+        "description": "고양이가 기분 좋게 골골거리며 편안하게 잠드는 모양",
+        "example": "따뜻한 이불 위에서 고양이가 골골거리며 잠들었다."
+      }
+    ],
+    "tags": [
+      "편안한잠",
+      "이불위",
+      "행동",
+      "잠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-199",
+    "rootExpression": "구구 울다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "비둘기가 목을 부풀리며 낮고 부드럽게 우는 소리",
+        "example": "공원 나무 위에서 비둘기가 구구 울었다."
+      }
+    ],
+    "tags": [
+      "공원나무",
+      "새소리",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-200",
+    "rootExpression": "구불구불 이어진 산길",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "굽다",
+        "description": "산비탈을 따라 여러 굽이를 돌며 구불구불하게 이어진 길",
+        "example": "단풍이 물든 구불구불 이어진 산길을 따라 걸었다."
+      }
+    ],
+    "tags": [
+      "단풍길",
+      "산비탈",
+      "형상",
+      "굽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-201",
+    "rootExpression": "가르랑가르랑",
+    "derivedForms": [
+      "가르랑거리다",
+      "가르랑대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨 쉬다",
+        "description": "목에 가래가 끓거나 숨이 가빠 숨을 쉴 때마다 목구멍에서 거칠게 울리는 소리",
+        "example": "감기에 걸린 아이의 숨소리가 밤새 가르랑가르랑했다."
+      }
+    ],
+    "tags": [
+      "가래",
+      "숨소리",
+      "호흡",
+      "숨 쉬다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-202",
+    "rootExpression": "가뿐가뿐",
+    "derivedForms": [
+      "가뿐하다",
+      "가뿐히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "몸이 가볍고 발걸음에 힘이 들어가지 않아 경쾌하게 걷거나 뛰는 모양",
+        "example": "새 운동화를 신은 아이가 언덕길을 가뿐가뿐 뛰어올랐다."
+      }
+    ],
+    "tags": [
+      "새운동화",
+      "경쾌함",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-203",
+    "rootExpression": "가슴이 철렁하다",
+    "derivedForms": [
+      "가슴이 철렁 내려앉다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "놀라다",
+        "description": "뜻밖의 사고나 불길한 예감으로 가슴이 순간적으로 내려앉듯 몹시 놀라는 느낌",
+        "example": "유리잔이 깨지는 소리에 가슴이 철렁했다."
+      }
+    ],
+    "tags": [
+      "놀람",
+      "불안감",
+      "정서",
+      "놀라다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-204",
+    "rootExpression": "가차없이",
+    "derivedForms": [
+      "가차없다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "단호하다",
+        "description": "조금의 망설임이나 동정심도 없이 냉정하고 매몰차게 행동하는 모양",
+        "example": "심판은 반칙을 범한 선수에게 가차없이 퇴장을 선언했다."
+      }
+    ],
+    "tags": [
+      "냉정함",
+      "단호함",
+      "태도",
+      "단호하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-205",
+    "rootExpression": "각각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "나누다",
+        "description": "여럿이 한데 섞이지 않고 하나하나 따로 떨어져 구분되는 모양",
+        "example": "학생들이 시험지를 한 장씩 각각 받아 들었다."
+      }
+    ],
+    "tags": [
+      "구분",
+      "개별",
+      "형상",
+      "나누다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-206",
+    "rootExpression": "간간이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시간"
+        ],
+        "coreMeaning": "드물다",
+        "description": "시간이나 공간의 사이를 두고 띄엄띄엄 가끔씩 일어나는 모양",
+        "example": "고요한 밤바다 위로 간간이 파도 소리가 들려왔다."
+      }
+    ],
+    "tags": [
+      "띄엄띄엄",
+      "밤바다",
+      "시간",
+      "드물다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-207",
+    "rootExpression": "간드러지다",
+    "derivedForms": [
+      "간드러지게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "목소리나 웃음소리가 애교 있고 가늘게 떨리며 사람의 마음을 끄는 소리",
+        "example": "그녀가 간드러지게 웃으며 인사를 건넸다."
+      }
+    ],
+    "tags": [
+      "애교",
+      "목소리톤",
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-208",
+    "rootExpression": "간질이다",
+    "derivedForms": [
+      "간질이는"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "건드리다",
+        "description": "손끝이나 가벼운 물건으로 살갗을 살짝살짝 건드려 간지럽게 만드는 모양",
+        "example": "강아지 풀로 잠든 친구의 콧등을 살며시 간질였다."
+      }
+    ],
+    "tags": [
+      "강아지풀",
+      "장난",
+      "행동",
+      "건드리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-209",
+    "rootExpression": "갈가리",
+    "derivedForms": [
+      "갈가리 찢기다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "찢어지다",
+        "description": "종이나 천, 마음 따위가 여러 가닥으로 험하게 찢어지고 흩어진 모양",
+        "example": "거센 바람에 낡은 깃발이 갈가리 찢어졌다."
+      }
+    ],
+    "tags": [
+      "깃발",
+      "파손",
+      "형상",
+      "찢어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-210",
+    "rootExpression": "갈급하다",
+    "derivedForms": [
+      "갈급히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "간절하다",
+        "description": "목이 마르듯 무엇인가를 몹시 바라고 애타게 구하는 심정",
+        "example": "사막을 건너는 여행자들은 한 모금의 물이 갈급했다."
+      }
+    ],
+    "tags": [
+      "간절함",
+      "갈증",
+      "정서",
+      "간절하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-211",
+    "rootExpression": "감감무소식",
+    "derivedForms": [
+      "감감하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시간"
+        ],
+        "coreMeaning": "소식없다",
+        "description": "기다리는 연락이나 기별이 오랫동안 전혀 들려오지 않는 상태",
+        "example": "편지를 보낸 지 한 달이 넘도록 감감무소식이었다."
+      }
+    ],
+    "tags": [
+      "연락두절",
+      "기다림",
+      "시간",
+      "소식없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-212",
+    "rootExpression": "감쪽같이",
+    "derivedForms": [
+      "감쪽같다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "완벽하다",
+        "description": "꾸미거나 고친 흔적이 전혀 드러나지 않을 만큼 본래 모습과 똑같은 모양",
+        "example": "깨진 도자기를 감쪽같이 복원해 놓아 금 간 곳을 찾을 수 없었다."
+      }
+    ],
+    "tags": [
+      "복원",
+      "변장",
+      "형상",
+      "완벽하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-213",
+    "rootExpression": "갑갑하다",
+    "derivedForms": [
+      "갑갑히",
+      "갑갑해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "답답하다",
+        "description": "일이 뜻대로 풀리지 않거나 좁은 곳에 갇혀 숨이 막힐 듯 답답한 느낌",
+        "example": "꽉 막힌 고속도로 위에서 몇 시간째 갇혀 있으니 속이 갑갑했다."
+      }
+    ],
+    "tags": [
+      "교통체증",
+      "답답함",
+      "정서",
+      "답답하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-214",
+    "rootExpression": "강렬하다",
+    "derivedForms": [
+      "강렬히",
+      "강렬하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "빛"
+        ],
+        "coreMeaning": "눈부시다",
+        "description": "햇빛이나 조명, 색채 따위가 눈을 뜰 수 없을 만큼 세고 뚜렷한 상태",
+        "example": "한여름 정오의 강렬한 햇빛이 아스팔트 위를 내리쬐었다."
+      }
+    ],
+    "tags": [
+      "한여름",
+      "햇빛",
+      "빛",
+      "눈부시다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-215",
+    "rootExpression": "개구쟁이처럼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "장난스럽다",
+        "description": "장난기가 가득한 어린아이처럼 천진하고 짓궂은 표정을 짓는 모양",
+        "example": "그는 장난감을 숨긴 채 개구쟁이처럼 씨익 웃었다."
+      }
+    ],
+    "tags": [
+      "장난기",
+      "미소",
+      "표정",
+      "장난스럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-216",
+    "rootExpression": "갸름하다",
+    "derivedForms": [
+      "갸름하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "길쭉하다",
+        "description": "얼굴이나 물체의 윤곽이 둥글넓적하지 않고 좁고 길쭉하게 고운 모양",
+        "example": "달빛 아래 비친 그녀의 갸름한 턱선이 돋보였다."
+      }
+    ],
+    "tags": [
+      "윤곽",
+      "턱선",
+      "형상",
+      "길쭉하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-217",
+    "rootExpression": "거드럭거드럭",
+    "derivedForms": [
+      "거드럭거리다",
+      "거드럭대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "잘난 체하며 어깨를 뒤로 젖히고 거만하게 거닐며 걷는 모양",
+        "example": "벼락부자가 된 사내가 시장 바닥을 거드럭거드럭 걸어 다녔다."
+      }
+    ],
+    "tags": [
+      "거만함",
+      "허세",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-218",
+    "rootExpression": "거뜬거뜬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "해내다",
+        "description": "여러 차례 이어지는 힘든 일이나 장애물도 막힘 없이 척척 해내는 모양",
+        "example": "베테랑 선수는 까다로운 코스를 거뜬거뜬 통과했다."
+      }
+    ],
+    "tags": [
+      "베테랑",
+      "통과",
+      "속도",
+      "해내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-219",
+    "rootExpression": "거북하다",
+    "derivedForms": [
+      "거북하게",
+      "거북해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "불편하다",
+        "description": "분위기나 자리가 어색하여 마음이 편하지 않고 껄끄러운 상태",
+        "example": "다툰 뒤라 마주 앉아 식사하는 자리가 몹시 거북했다."
+      }
+    ],
+    "tags": [
+      "어색함",
+      "불편한자리",
+      "정서",
+      "불편하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-220",
+    "rootExpression": "거세다",
+    "derivedForms": [
+      "거세게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "바람"
+        ],
+        "coreMeaning": "불다",
+        "description": "바람이나 비, 물결 따위의 기세가 매우 사납고 힘이 센 상태",
+        "example": "태풍이 북상하면서 바닷바람이 거세게 몰아쳤다."
+      }
+    ],
+    "tags": [
+      "태풍",
+      "바닷바람",
+      "바람",
+      "불다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-221",
+    "rootExpression": "거침없이",
+    "derivedForms": [
+      "거침없다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "나아가다",
+        "description": "중간에 걸리거나 망설이는 기색 없이 시원스럽고 빠르게 진행하는 모양",
+        "example": "화가는 커다란 캔버스 위에 붓을 거침없이 놀렸다."
+      }
+    ],
+    "tags": [
+      "붓질",
+      "막힘없음",
+      "속도",
+      "나아가다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-222",
+    "rootExpression": "걱정스레",
+    "derivedForms": [
+      "걱정스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "근심하다",
+        "description": "미간을 찌푸리며 상대의 안위나 일을 염려하는 눈빛과 표정",
+        "example": "어머니는 밤늦게 귀가한 아들을 걱정스레 바라보셨다."
+      }
+    ],
+    "tags": [
+      "염려",
+      "미간",
+      "표정",
+      "근심하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-223",
+    "rootExpression": "건성건성",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "대충하다",
+        "description": "정성이나 주의를 기울이지 않고 겉치레로 대강대강 해치우는 모양",
+        "example": "다른 생각을 하느라 상대의 말을 건성건성 흘려들었다."
+      }
+    ],
+    "tags": [
+      "무관심",
+      "대충",
+      "태도",
+      "대충하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-224",
+    "rootExpression": "걸걸하다",
+    "derivedForms": [
+      "걸걸하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말하다",
+        "description": "목소리가 굵고 거칠면서도 호탕하고 시원스럽게 울리는 소리",
+        "example": "대장장이 아저씨가 걸걸한 웃음소리를 터뜨리며 반겨 주었다."
+      }
+    ],
+    "tags": [
+      "호탕함",
+      "대장장이",
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-225",
+    "rootExpression": "걸음아 날 살려라",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "도망치다",
+        "description": "몹시 놀라거나 다급하여 뒤도 돌아보지 않고 허겁지겁 달아나는 모양",
+        "example": "사나운 개가 짖으며 쫓아오자 걸음아 날 살려라 하고 도망쳤다."
+      }
+    ],
+    "tags": [
+      "도주",
+      "허겁지겁",
+      "보행",
+      "도망치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-226",
+    "rootExpression": "검붉다",
+    "derivedForms": [
+      "검붉은"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "붉다",
+        "description": "검은빛이 섞여 짙고 어두운 붉은빛을 띠는 색깔",
+        "example": "해 질 녘 구름 끝이 검붉은 빛으로 물들었다."
+      }
+    ],
+    "tags": [
+      "석양",
+      "짙은붉은색",
+      "색채",
+      "붉다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-227",
+    "rootExpression": "겉돌다",
+    "derivedForms": [
+      "겉도는"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "어울리지 못하다",
+        "description": "무리나 분위기에 녹아들지 못하고 바깥에서 따로 노는 상태",
+        "example": "새 직장에 적응하지 못해 회의 시간마다 혼자 겉도는 기분이었다."
+      }
+    ],
+    "tags": [
+      "소외감",
+      "적응",
+      "정서",
+      "어울리지 못하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-228",
+    "rootExpression": "게걸스럽게",
+    "derivedForms": [
+      "게걸스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "먹다",
+        "description": "몹시 굶주린 사람처럼 체면을 차리지 않고 허겁지겁 음식을 탐내어 먹는 모양",
+        "example": "하루 종일 굶은 나그네가 국밥 한 그릇을 게걸스럽게 비웠다."
+      }
+    ],
+    "tags": [
+      "허기",
+      "폭식",
+      "행동",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-229",
+    "rootExpression": "게으름 피우다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "미루다",
+        "description": "해야 할 일을 하지 않고 빈둥거리며 늑장을 부리는 태도",
+        "example": "주말 내내 침대에 누워 게으름 피우며 뒹굴거렸다."
+      }
+    ],
+    "tags": [
+      "빈둥거림",
+      "주말",
+      "태도",
+      "미루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-230",
+    "rootExpression": "겨우겨우",
+    "derivedForms": [
+      "겨우"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "해내다",
+        "description": "온 힘을 다해 간신히, 아주 어렵사리 일을 이루어 내는 모양",
+        "example": "마감 시간을 일 분 남기고 겨우겨우 원고를 전송했다."
+      }
+    ],
+    "tags": [
+      "간신히",
+      "마감직전",
+      "속도",
+      "해내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-231",
+    "rootExpression": "격렬하다",
+    "derivedForms": [
+      "격렬히",
+      "격렬하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "싸우다",
+        "description": "움직임이나 감정, 충돌의 기세가 매우 사납고 세찬 모양",
+        "example": "두 검객이 빗속에서 격렬하게 칼을 맞부딪쳤다."
+      }
+    ],
+    "tags": [
+      "대결",
+      "액션",
+      "속도",
+      "싸우다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-232",
+    "rootExpression": "결연하다",
+    "derivedForms": [
+      "결연히",
+      "결연하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "다짐하다",
+        "description": "어떤 어려움에도 굽히지 않겠다는 굳은 의지가 서린 단호한 표정과 태도",
+        "example": "출정을 앞둔 장수의 눈빛이 그 어느 때보다 결연했다."
+      }
+    ],
+    "tags": [
+      "의지",
+      "출정",
+      "표정",
+      "다짐하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-233",
+    "rootExpression": "겸연쩍다",
+    "derivedForms": [
+      "겸연쩍게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "민망하다",
+        "description": "쑥스럽거나 미안해서 뒤통수를 긁적이며 어색하게 웃는 표정",
+        "example": "칭찬을 받은 그는 겸연쩍게 웃으며 고개를 숙였다."
+      }
+    ],
+    "tags": [
+      "쑥스러움",
+      "뒤통수긁적",
+      "표정",
+      "민망하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-234",
+    "rootExpression": "경쾌하다",
+    "derivedForms": [
+      "경쾌히",
+      "경쾌하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "기분이 상쾌하고 몸놀림이 가벼워 발걸음이 리듬감 있게 나아가는 모양",
+        "example": "선선한 가을바람을 맞으며 경쾌하게 공원을 달렸다."
+      }
+    ],
+    "tags": [
+      "가을바람",
+      "리듬감",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-235",
+    "rootExpression": "고개 끄덕이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "동의하다",
+        "description": "상대의 말에 찬성하거나 이해했다는 뜻으로 턱을 아래위로 가볍게 움직이는 동작",
+        "example": "설명을 다 들은 고객이 만족스러운 듯 고개 끄덕였다."
+      }
+    ],
+    "tags": [
+      "수긍",
+      "이해",
+      "자세",
+      "동의하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-236",
+    "rootExpression": "고고하다",
+    "derivedForms": [
+      "고고히",
+      "고고하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "품위있다",
+        "description": "세속에 물들지 않고 홀로 우뚝 서서 기품 있고 꼿꼿한 자태를 지닌 모양",
+        "example": "눈 속에서도 붉게 핀 동백꽃이 고고한 자태를 뽐냈다."
+      }
+    ],
+    "tags": [
+      "기품",
+      "동백꽃",
+      "자세",
+      "품위있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-237",
+    "rootExpression": "고달프다",
+    "derivedForms": [
+      "고달프게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "지치다",
+        "description": "몸과 마음이 몹시 피곤하고 힘들어 축 처지는 상태",
+        "example": "하루 종일 발품을 팔고 돌아온 날은 몸이 유독 고달팠다."
+      }
+    ],
+    "tags": [
+      "피곤함",
+      "노곤함",
+      "정서",
+      "지치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-238",
+    "rootExpression": "고라니 울음소리",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "야생 고라니가 밤산에서 사람의 비명처럼 날카롭고 거칠게 지르는 울음소리",
+        "example": "적막한 시골 밤길을 걷다 고라니 울음소리에 소스라치게 놀랐다."
+      }
+    ],
+    "tags": [
+      "야생동물",
+      "밤산",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-239",
+    "rootExpression": "고래고래",
+    "derivedForms": [
+      "고래고래 소리치다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "외치다",
+        "description": "화가 나거나 다급하여 목청이 찢어져라 악을 쓰며 크게 외치는 소리",
+        "example": "건물 옥상에서 구조를 요청하며 고래고래 소리를 질렀다."
+      }
+    ],
+    "tags": [
+      "악쓰기",
+      "고함",
+      "발화",
+      "외치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-240",
+    "rootExpression": "고르륵",
+    "derivedForms": [
+      "고르륵거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "소화"
+        ],
+        "coreMeaning": "울리다",
+        "description": "배가 고프거나 소화가 될 때 뱃속에서 물과 공기가 굴러가며 나는 소리",
+        "example": "점심시간이 지나자 조용한 회의실에서 배가 고르륵 울렸다."
+      }
+    ],
+    "tags": [
+      "꼬르륵",
+      "배고픔",
+      "소화",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-241",
+    "rootExpression": "고만고만하다",
+    "derivedForms": [
+      "고만고만하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "비슷하다",
+        "description": "크기나 키, 수준 따위가 서로 큰 차이 없이 비슷비슷하게 모여 있는 모양",
+        "example": "고만고만한 키의 아이들이 나란히 줄을 서서 기다렸다."
+      }
+    ],
+    "tags": [
+      "비슷비슷",
+      "또래",
+      "형상",
+      "비슷하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-242",
+    "rootExpression": "고분고분",
+    "derivedForms": [
+      "고분고분하다",
+      "고분고분히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "순종하다",
+        "description": "거역하거나 맞서지 않고 부드럽고 온순하게 말을 잘 듣는 태도",
+        "example": "평소 고집이 세던 아이가 오늘따라 고분고분 말을 잘 들었다."
+      }
+    ],
+    "tags": [
+      "온순함",
+      "순종",
+      "태도",
+      "순종하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-243",
+    "rootExpression": "고소하다",
+    "derivedForms": [
+      "고소하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "맛나다",
+        "description": "볶은 깨나 견과류, 누룽지처럼 구수하고 향기로운 맛이 입안에 퍼지는 느낌",
+        "example": "갓 볶아 낸 참깨에서 고소한 향과 맛이 진하게 풍겼다."
+      }
+    ],
+    "tags": [
+      "참깨",
+      "누룽지",
+      "미각",
+      "맛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-244",
+    "rootExpression": "고요하다",
+    "derivedForms": [
+      "고요히",
+      "고요하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "조용하다",
+        "description": "아무 소리나 움직임 없이 깊고 평화롭게 가라앉아 있는 상태",
+        "example": "눈이 내린 새벽 산사는 숨소리조차 들릴 듯 고요했다."
+      }
+    ],
+    "tags": [
+      "적막",
+      "새벽산사",
+      "분위기",
+      "조용하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-245",
+    "rootExpression": "고즈넉하다",
+    "derivedForms": [
+      "고즈넉이",
+      "고즈넉하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "그윽하다",
+        "description": "소란스럽지 않고 차분하며 운치 있게 조용한 풍경이나 분위기",
+        "example": "고즈넉한 한옥 마루에 앉아 따뜻한 차를 마셨다."
+      }
+    ],
+    "tags": [
+      "한옥",
+      "운치",
+      "분위기",
+      "그윽하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-246",
+    "rootExpression": "곤두박질",
+    "derivedForms": [
+      "곤두박질치다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "머리를 아래로 향한 채 거꾸로 급격히 떨어지거나 수치가 폭락하는 모양",
+        "example": "날개를 다친 매가 하늘에서 땅으로 곤두박질쳤다."
+      }
+    ],
+    "tags": [
+      "추락",
+      "급락",
+      "속도",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-247",
+    "rootExpression": "곤두서다",
+    "derivedForms": [
+      "곤두선"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "긴장하다",
+        "description": "공포나 분노, 경계심으로 온몸의 털이나 신경이 빳빳하게 솟구치는 모양",
+        "example": "등 뒤에서 느껴지는 서늘한 기운에 온몸의 털이 곤두섰다."
+      }
+    ],
+    "tags": [
+      "소름",
+      "경계태세",
+      "감각",
+      "긴장하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-248",
+    "rootExpression": "곤히",
+    "derivedForms": [
+      "곤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "잠들다",
+        "description": "피로가 풀릴 만큼 아주 깊고 편안하게 잠든 모양",
+        "example": "하루 종일 뛰어논 강아지가 방석 위에서 곤히 잠들었다."
+      }
+    ],
+    "tags": [
+      "숙면",
+      "방석",
+      "자세",
+      "잠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-249",
+    "rootExpression": "골똘히",
+    "derivedForms": [
+      "골똘하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "집중하다",
+        "description": "다른 생각은 전혀 하지 않고 오직 한 가지 문제에만 온 정신을 쏟는 모양",
+        "example": "탐정은 사건 현장 사진을 들여다보며 골똘히 생각에 잠겼다."
+      }
+    ],
+    "tags": [
+      "몰입",
+      "추리",
+      "정서",
+      "집중하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-250",
+    "rootExpression": "골목골목",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "공간"
+        ],
+        "coreMeaning": "퍼지다",
+        "description": "마을의 좁은 길 구석구석마다 빠짐없이 이어지거나 퍼져 있는 모양",
+        "example": "저녁 무렵이 되자 오래된 동네 골목골목마다 밥 짓는 냄새가 퍼졌다."
+      }
+    ],
+    "tags": [
+      "동네",
+      "구석구석",
+      "공간",
+      "퍼지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-251",
+    "rootExpression": "곰곰이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "되새기다",
+        "description": "지나간 일이나 앞날의 계획을 차분하고 깊이 있게 자꾸 되풀이해 생각하는 모양",
+        "example": "스승의 마지막 당부를 밤새 곰곰이 되새겨 보았다."
+      }
+    ],
+    "tags": [
+      "숙고",
+      "회상",
+      "정서",
+      "되새기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-252",
+    "rootExpression": "곱슬곱슬",
+    "derivedForms": [
+      "곱슬거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "말리다",
+        "description": "머리카락이나 털실 따위가 동글동글하게 꼬여 웨이브를 이룬 모양",
+        "example": "비 오는 날이면 곱슬곱슬한 머리카락이 더 부풀어 올랐다."
+      }
+    ],
+    "tags": [
+      "파마머리",
+      "웨이브",
+      "형상",
+      "말리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-253",
+    "rootExpression": "공손히",
+    "derivedForms": [
+      "공손하다",
+      "공손하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "인사하다",
+        "description": "두 손을 모으거나 허리를 굽혀 예의 바르고 정중하게 대하는 자세",
+        "example": "제자는 두 손으로 찻잔을 받쳐 들고 스승께 공손히 올렸다."
+      }
+    ],
+    "tags": [
+      "예의",
+      "정중함",
+      "자세",
+      "인사하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-254",
+    "rootExpression": "과감히",
+    "derivedForms": [
+      "과감하다",
+      "과감하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "결단하다",
+        "description": "두려움이나 주저함 없이 용기 있게 밀고 나가는 대담한 태도",
+        "example": "주인공은 안전한 길을 버리고 미지의 숲으로 과감히 발을 내디뎠다."
+      }
+    ],
+    "tags": [
+      "대담함",
+      "결단력",
+      "태도",
+      "결단하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-255",
+    "rootExpression": "관망하다",
+    "derivedForms": [
+      "관망하는"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "지켜보다",
+        "description": "직접 뛰어들지 않고 한발 물러서서 형세가 돌아가는 모습을 차분히 지켜보는 모양",
+        "example": "책사는 성벽 위에서 적진의 움직임을 조용히 관망했다."
+      }
+    ],
+    "tags": [
+      "책사",
+      "형세판단",
+      "시선",
+      "지켜보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-256",
+    "rootExpression": "광광",
+    "derivedForms": [
+      "광광거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "울리다",
+        "description": "커다란 종이나 쇠북, 텅 빈 드럼통 따위가 연달아 세차게 울리는 소리",
+        "example": "성문이 닫히며 거대한 빗장이 광광 울렸다."
+      }
+    ],
+    "tags": [
+      "성문",
+      "웅장한소리",
+      "사물(기타)",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-257",
+    "rootExpression": "괴괴하다",
+    "derivedForms": [
+      "괴괴히",
+      "괴괴하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "쓸쓸하다",
+        "description": "인기척이 끊기고 소리가 사라져 으스스할 정도로 조용하고 쓸쓸한 분위기",
+        "example": "자정이 넘은 폐교 복도는 숨 막힐 듯 괴괴했다."
+      }
+    ],
+    "tags": [
+      "폐교",
+      "으스스함",
+      "분위기",
+      "쓸쓸하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-258",
+    "rootExpression": "구겨지다",
+    "derivedForms": [
+      "구겨진"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "찌푸리다",
+        "description": "불쾌하거나 고통스러워 얼굴의 미간과 입매가 흉하게 일그러지는 표정",
+        "example": "신 레몬을 한입 베어 문 순간 얼굴이 종이처럼 구겨졌다."
+      }
+    ],
+    "tags": [
+      "레몬",
+      "일그러짐",
+      "표정",
+      "찌푸리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-259",
+    "rootExpression": "구구절절",
+    "derivedForms": [
+      "구구절절하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "옳다",
+        "description": "말이나 글의 한 마디 한 구절마다 사연이 깊고 모두 옳게 와닿는 모양",
+        "example": "친구에게 보낸 사과 편지에는 구구절절 진심이 담겨 있었다."
+      }
+    ],
+    "tags": [
+      "사과편지",
+      "진심",
+      "발화",
+      "옳다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-260",
+    "rootExpression": "구깃구깃",
+    "derivedForms": [
+      "구깃구깃하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "주름지다",
+        "description": "종이나 옷감이 여러 번 접히고 눌려 잔주름이 어지럽게 잡힌 모양",
+        "example": "주머니 속에서 오래 묵힌 영수증이 구깃구깃해졌다."
+      }
+    ],
+    "tags": [
+      "영수증",
+      "주름",
+      "형상",
+      "주름지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-261",
+    "rootExpression": "구르르",
+    "derivedForms": [
+      "구르륵"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "구르다",
+        "description": "둥근 물체나 수레바퀴가 바닥을 따라 가볍고 빠르게 굴러가는 소리",
+        "example": "책상에서 떨어진 연필이 바닥을 구르르 굴러 침대 밑으로 들어갔다."
+      }
+    ],
+    "tags": [
+      "연필",
+      "구름소리",
+      "사물(기타)",
+      "구르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-262",
+    "rootExpression": "구슬피",
+    "derivedForms": [
+      "구슬프다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "악기"
+        ],
+        "coreMeaning": "울리다",
+        "description": "피리나 대금, 바람 소리 따위가 듣는 이의 마음을 애잔하게 울릴 만큼 슬픈 가락",
+        "example": "달빛 아래 대금 소리가 밤공기를 타고 구슬피 울려 퍼졌다."
+      }
+    ],
+    "tags": [
+      "대금",
+      "애잔함",
+      "악기",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-263",
+    "rootExpression": "구수하다",
+    "derivedForms": [
+      "구수하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "맛나다",
+        "description": "된장찌개나 숭늉처럼 깊고 따뜻하며 정겨운 맛이 입안에 감도는 느낌",
+        "example": "가마솥 바닥의 누룽지를 끓여 만든 숭늉이 몹시 구수했다."
+      }
+    ],
+    "tags": [
+      "숭늉",
+      "된장찌개",
+      "미각",
+      "맛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-264",
+    "rootExpression": "구질구질",
+    "derivedForms": [
+      "구질구질하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "흐리다",
+        "description": "비가 시원하게 내리지 않고 칙칙하게 부슬부슬 이어져 지저분하고 눅눅한 날씨",
+        "example": "사흘째 구질구질하게 비가 내려 빨래가 마르지 않았다."
+      }
+    ],
+    "tags": [
+      "부슬비",
+      "장마날씨",
+      "날씨",
+      "흐리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-265",
+    "rootExpression": "굳건히",
+    "derivedForms": [
+      "굳건하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "버티다",
+        "description": "거센 바람이나 공격에도 흔들리지 않고 튼튼하고 꿋꿋하게 버티어 서 있는 모양",
+        "example": "방패를 든 기사가 성문 앞을 굳건히 지켜 냈다."
+      }
+    ],
+    "tags": [
+      "방패",
+      "수호",
+      "자세",
+      "버티다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-266",
+    "rootExpression": "굳세게",
+    "derivedForms": [
+      "굳세다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "강인하다",
+        "description": "시련이나 역경 앞에서도 꺾이지 않고 씩씩하게 이겨 내는 강한 마음",
+        "example": "홀로 남은 소년은 슬픔을 딛고 굳세게 살아가기로 결심했다."
+      }
+    ],
+    "tags": [
+      "역경극복",
+      "씩씩함",
+      "정서",
+      "강인하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-267",
+    "rootExpression": "굴곡지다",
+    "derivedForms": [
+      "굴곡진"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "울퉁불퉁하다",
+        "description": "평평하지 않고 들어가고 나온 부분이 많아 기복이 심한 모양",
+        "example": "굴곡진 산능선 너머로 붉은 해가 떠오르고 있었다."
+      }
+    ],
+    "tags": [
+      "산능선",
+      "일출",
+      "형상",
+      "울퉁불퉁하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-268",
+    "rootExpression": "굵직굵직",
+    "derivedForms": [
+      "굵직하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "내리다",
+        "description": "빗방울이나 눈송이 따위가 알이 크고 묵직하게 떨어지는 모양",
+        "example": "먹구름이 낮게 깔리더니 굵직굵직한 빗방울이 떨어지기 시작했다."
+      }
+    ],
+    "tags": [
+      "빗방울",
+      "소나기전조",
+      "날씨",
+      "내리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-269",
+    "rootExpression": "궁금스레",
+    "derivedForms": [
+      "궁금스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "바라보다",
+        "description": "알고 싶은 호기심에 눈을 반짝이며 상대를 유심히 바라보는 모양",
+        "example": "아이들은 마술사의 손끝을 궁금스레 쳐다보았다."
+      }
+    ],
+    "tags": [
+      "마술사",
+      "호기심눈빛",
+      "시선",
+      "바라보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-270",
+    "rootExpression": "권태로이",
+    "derivedForms": [
+      "권태롭다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "지루하다",
+        "description": "아무런 흥미나 의욕이 생기지 않아 시큰둥하고 나른한 상태",
+        "example": "오후 햇살이 쏟아지는 창가에서 고양이처럼 권태로이 기지개를 켰다."
+      }
+    ],
+    "tags": [
+      "기지개",
+      "무기력",
+      "정서",
+      "지루하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-271",
+    "rootExpression": "귀가 솔깃하다",
+    "derivedForms": [
+      "귀가 솔깃해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "끌리다",
+        "description": "남의 말이나 제안이 꽤 그럴듯하고 구미가 당겨 마음이 움직이는 모양",
+        "example": "보물을 찾을 수 있다는 이야기에 모험가들의 귀가 솔깃해졌다."
+      }
+    ],
+    "tags": [
+      "보물지도",
+      "유혹",
+      "정서",
+      "끌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-272",
+    "rootExpression": "귀기울이다",
+    "derivedForms": [
+      "귀를 기울이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "듣다",
+        "description": "작은 소리도 놓치지 않으려고 숨을 죽이고 온 신경을 집중해 듣는 모양",
+        "example": "문 너머에서 들려오는 발소리에 숨을 죽이고 귀기울였다."
+      }
+    ],
+    "tags": [
+      "청취",
+      "집중",
+      "행동",
+      "듣다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-273",
+    "rootExpression": "귀뚜르르",
+    "derivedForms": [
+      "귀뚤귀뚤"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "가을밤 풀숲에서 귀뚜라미가 맑고 구슬프게 날개를 비벼 내는 울음소리",
+        "example": "선선한 가을밤 창밖 풀숲에서 귀뚜라미가 귀뚜르르 울었다."
+      }
+    ],
+    "tags": [
+      "귀뚜라미",
+      "가을밤",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-274",
+    "rootExpression": "그득그득",
+    "derivedForms": [
+      "그득하다",
+      "그득히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "넘치다",
+        "description": "그릇이나 바구니, 공간에 물건이나 정이 넘칠 듯이 가득 찬 모양",
+        "example": "장바구니에 갓 수확한 햇과일이 그득그득 담겼다."
+      }
+    ],
+    "tags": [
+      "장바구니",
+      "풍성함",
+      "형상",
+      "넘치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-275",
+    "rootExpression": "그라데이션처럼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "번지다",
+        "description": "색깔이나 명암이 경계 없이 자연스럽게 옅어지거나 짙어지며 이어지는 모양",
+        "example": "수평선 위 하늘이 보라빛에서 주황빛으로 그라데이션처럼 물들었다."
+      }
+    ],
+    "tags": [
+      "노을빛",
+      "색번짐",
+      "색채",
+      "번지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-276",
+    "rootExpression": "그르렁",
+    "derivedForms": [
+      "그르렁그르렁",
+      "그르렁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "으르렁거리다",
+        "description": "맹수나 사나운 개가 목구멍 깊은 곳에서 낮고 위협적으로 울리는 소리",
+        "example": "철창 너머 호랑이가 낮은 소리로 그르렁 울었다."
+      }
+    ],
+    "tags": [
+      "호랑이",
+      "저음위협",
+      "울음",
+      "으르렁거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-277",
+    "rootExpression": "그리움에 젖다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "그리워하다",
+        "description": "지나간 시절이나 떠나간 사람을 떠올리며 애틋한 감정에 깊이 잠기는 모양",
+        "example": "옛 사진을 꺼내 보며 한참 동안 그리움에 젖었다."
+      }
+    ],
+    "tags": [
+      "옛사진",
+      "회상",
+      "정서",
+      "그리워하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-278",
+    "rootExpression": "그윽하다",
+    "derivedForms": [
+      "그윽이",
+      "그윽하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "후각"
+        ],
+        "coreMeaning": "향기롭다",
+        "description": "차나 꽃, 먹물 등의 향기가 자극적이지 않고 깊고 은은하게 퍼지는 느낌",
+        "example": "다실 안에 갓 우려낸 녹차의 그윽한 향기가 감돌았다."
+      }
+    ],
+    "tags": [
+      "녹차향",
+      "다실",
+      "후각",
+      "향기롭다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-279",
+    "rootExpression": "근엄하다",
+    "derivedForms": [
+      "근엄히",
+      "근엄하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "엄숙하다",
+        "description": "웃음기 없이 무게 있고 엄격한 위엄이 느껴지는 표정과 태도",
+        "example": "판사는 근엄한 표정으로 법정의 정숙을 요구했다."
+      }
+    ],
+    "tags": [
+      "법정",
+      "위엄표정",
+      "표정",
+      "엄숙하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-280",
+    "rootExpression": "근질근질",
+    "derivedForms": [
+      "근질거리다",
+      "근질대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "들썩이다",
+        "description": "무슨 일을 하고 싶거나 말을 꺼내고 싶어 가만히 있지 못하고 몸이 달아오르는 느낌",
+        "example": "오랜만에 경기장에 들어서자 뛰고 싶어서 발바닥이 근질근질했다."
+      }
+    ],
+    "tags": [
+      "몸풀기",
+      "기대감",
+      "정서",
+      "들썩이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-281",
+    "rootExpression": "글썽이다",
+    "derivedForms": [
+      "글썽이는"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈물짓다",
+        "description": "눈에 눈물이 고여 금방이라도 흘러내릴 듯 반짝이며 흔들리다",
+        "example": "편지의 마지막 문장을 읽던 그녀의 눈시울이 붉게 글썽였다."
+      }
+    ],
+    "tags": [
+      "눈시울",
+      "감동장면",
+      "표정",
+      "눈물짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-282",
+    "rootExpression": "긁적긁적",
+    "derivedForms": [
+      "긁적이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "긁다",
+        "description": "가렵거나 쑥스럽고 난처할 때 손가락 끝으로 머리나 뺨을 가볍게 긁는 모양",
+        "example": "답을 모르는 문제를 보고 뒤통수를 긁적긁적 긁었다."
+      }
+    ],
+    "tags": [
+      "난처함",
+      "뒤통수",
+      "행동",
+      "긁다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-283",
+    "rootExpression": "급작스럽게",
+    "derivedForms": [
+      "급작스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "갑작스럽다",
+        "description": "미리 짐작할 틈도 없이 아주 빠르고 돌발적으로 벌어지는 모양",
+        "example": "급작스럽게 방향을 튼 자전거를 피하느라 옆으로 물러섰다."
+      }
+    ],
+    "tags": [
+      "돌발상황",
+      "회피",
+      "속도",
+      "갑작스럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-284",
+    "rootExpression": "기세등등",
+    "derivedForms": [
+      "기세등등하다",
+      "기세등등히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "당당하다",
+        "description": "승리나 우세를 확신하여 의기양양하고 콧대가 높아진 태도",
+        "example": "연승을 거둔 팀원들이 기세등등한 걸음으로 경기장에 입장했다."
+      }
+    ],
+    "tags": [
+      "의기양양",
+      "연승",
+      "자세",
+      "당당하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-285",
+    "rootExpression": "기어들어가다",
+    "derivedForms": [
+      "기어드는"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "작다",
+        "description": "자신감이 없거나 주눅이 들어 목소리가 겨우 들릴 만큼 작고 힘없이 나오는 소리",
+        "example": "잘못을 들킨 아이는 개미처럼 기어드는 목소리로 대답했다."
+      }
+    ],
+    "tags": [
+      "주눅",
+      "작은목소리",
+      "발화",
+      "작다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-286",
+    "rootExpression": "기진맥진",
+    "derivedForms": [
+      "기진맥진하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "지치다",
+        "description": "기운과 맥이 완전히 다 빠져 손가락 하나 까딱할 힘조차 없이 축 늘어진 모양",
+        "example": "정상을 찍고 하산한 등산객들이 잔디밭에 기진맥진해 주저앉았다."
+      }
+    ],
+    "tags": [
+      "탈진",
+      "하산",
+      "자세",
+      "지치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-287",
+    "rootExpression": "기척없이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "다가오다",
+        "description": "발소리나 숨소리조차 내지 않고 그림자처럼 조용히 다가오는 모양",
+        "example": "고양이가 등 뒤까지 기척없이 다가와 발목을 스쳤다."
+      }
+    ],
+    "tags": [
+      "은신",
+      "무음",
+      "보행",
+      "다가오다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-288",
+    "rootExpression": "긴장감 감돌다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "팽팽하다",
+        "description": "일촉즉발의 대치나 중요한 발표를 앞두고 공기가 얼어붙듯 팽팽한 분위기",
+        "example": "최종 결승전 시작 휘슬 직전 경기장에 팽팽한 긴장감이 감돌았다."
+      }
+    ],
+    "tags": [
+      "일촉즉발",
+      "결승전",
+      "분위기",
+      "팽팽하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-289",
+    "rootExpression": "길길이",
+    "derivedForms": [
+      "길길이 날뛰다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "화내다",
+        "description": "화가 머리끝까지 치밀어 펄쩍펄쩍 뛰며 몹시 성을 내는 모양",
+        "example": "계약이 파기되었다는 소식에 사장이 길길이 날뛰며 화를 냈다."
+      }
+    ],
+    "tags": [
+      "격노",
+      "펄쩍펄쩍",
+      "행동",
+      "화내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-290",
+    "rootExpression": "길쭉길쭉",
+    "derivedForms": [
+      "길쭉하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "길다",
+        "description": "여럿이 모두 가늘고 길게 쭉쭉 뻗어 있는 모양",
+        "example": "숲속에 길쭉길쭉하게 자란 자작나무들이 하늘을 향해 뻗어 있다."
+      }
+    ],
+    "tags": [
+      "자작나무",
+      "장신",
+      "형상",
+      "길다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-291",
+    "rootExpression": "깊숙이",
+    "derivedForms": [
+      "깊숙하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "공간"
+        ],
+        "coreMeaning": "깊다",
+        "description": "겉에서부터 안쪽으로 아주 멀리 들어가 있는 모양",
+        "example": "비밀 상자를 옷장 안쪽 깊숙이 숨겨 두었다."
+      }
+    ],
+    "tags": [
+      "은닉",
+      "안쪽",
+      "공간",
+      "깊다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-292",
+    "rootExpression": "가볍게 톡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "건드리다",
+        "description": "손가락이나 손바닥으로 어깨나 물건을 힘들이지 않고 살짝 치는 모양",
+        "example": "앞서 걷던 친구의 어깨를 뒤에서 가볍게 톡 두드렸다."
+      }
+    ],
+    "tags": [
+      "어깨두드림",
+      "인기척",
+      "행동",
+      "건드리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-293",
+    "rootExpression": "가시방석처럼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "불안하다",
+        "description": "자리가 몹시 불편하고 초조해서 바늘방석에 앉은 듯 안절부절못하는 심정",
+        "example": "거짓말이 들통날까 봐 회식 내내 가시방석처럼 불편했다."
+      }
+    ],
+    "tags": [
+      "불편한자리",
+      "초조감",
+      "정서",
+      "불안하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-294",
+    "rootExpression": "간담이 서늘하다",
+    "derivedForms": [
+      "간담이 서늘해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "섬뜩하다",
+        "description": "아찔한 위기나 무서운 광경을 겪어 가슴속이 차갑게 식을 만큼 몹시 놀라는 느낌",
+        "example": "빗길에 차가 미끄러질 뻔한 순간 간담이 서늘했다."
+      }
+    ],
+    "tags": [
+      "아찔함",
+      "위기순간",
+      "정서",
+      "섬뜩하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-295",
+    "rootExpression": "갈증 나듯",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "목마르다",
+        "description": "입안이 바짝 마르고 시원한 물이 간절히 당기는 듯한 느낌",
+        "example": "뙤약볕 아래서 두 시간을 걷고 나니 갈증 나듯 목이 탔다."
+      }
+    ],
+    "tags": [
+      "뙤약볕",
+      "목마름",
+      "감각",
+      "목마르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-296",
+    "rootExpression": "감격스레",
+    "derivedForms": [
+      "감격스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "감동하다",
+        "description": "가슴이 벅차오르는 기쁨과 고마움을 담아 뭉클한 표정을 짓는 모양",
+        "example": "우승 트로피를 받아 든 주장이 관중석을 감격스레 바라보았다."
+      }
+    ],
+    "tags": [
+      "우승트로피",
+      "벅찬감동",
+      "표정",
+      "감동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-297",
+    "rootExpression": "거침없이 내닫다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "달리다",
+        "description": "앞을 가로막는 것 없이 힘차고 빠른 속도로 거침없이 달려 나가는 모양",
+        "example": "출발 총성이 울리자 주자들이 트랙 위를 거침없이 내달렸다."
+      }
+    ],
+    "tags": [
+      "질주",
+      "트랙",
+      "보행",
+      "달리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-298",
+    "rootExpression": "고개 갸웃하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "의아하다",
+        "description": "뜻밖의 말이나 상황에 고개를 한쪽으로 살짝 기울이며 의문을 나타내는 동작",
+        "example": "편지 봉투에 보낸 이가 적혀 있지 않아 고개 갸웃했다."
+      }
+    ],
+    "tags": [
+      "익명편지",
+      "의문",
+      "자세",
+      "의아하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-299",
+    "rootExpression": "구름 떼처럼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "모이다",
+        "description": "수많은 사람이나 무리가 한꺼번에 몰려들어 빽빽하게 모인 모양",
+        "example": "인기 가수의 공연장 앞에 팬들이 구름 떼처럼 모여들었다."
+      }
+    ],
+    "tags": [
+      "인파",
+      "공연장",
+      "형상",
+      "모이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-g-300",
+    "rootExpression": "그물처럼 얽히다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "얽히다",
+        "description": "골목길이나 전선, 인간관계 따위가 이리저리 복잡하게 교차하여 얽혀 있는 모양",
+        "example": "오래된 구도심의 골목길은 미로처럼, 그물처럼 얽혀 있었다."
+      }
+    ],
+    "tags": [
+      "미로",
+      "구도심",
+      "형상",
+      "얽히다"
+    ]
   }
 ]
