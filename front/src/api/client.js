@@ -1,9 +1,10 @@
 import axios from "axios";
+import { backendUrl } from "./backendUrl.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
 const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", refresh: "/auth/refresh", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
 const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
-const client = axios.create({ baseURL: "/api", timeout: 10000, withCredentials: true });
+const client = axios.create({ baseURL: backendUrl("/api"), timeout: 10000, withCredentials: true });
 let refreshInFlight = null;
 
 // AI작성: 공통 API 응답 봉투에서 data 값을 꺼낸다.

@@ -9,7 +9,8 @@ export default defineConfig({
         target: "http://localhost:8080",
         changeOrigin: true,
       },
-      "/dictionary.json": {
+      // AI작성: 사전 목록과 초성별 JSON 요청을 백엔드로 전달한다.
+      "/dictionary": {
         target: "http://localhost:8080",
         changeOrigin: true,
       },

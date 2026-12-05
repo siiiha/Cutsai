@@ -1,0 +1,2846 @@
+[
+  {
+    "id": "onomatopoeia-tt-001",
+    "rootExpression": "똑딱",
+    "derivedForms": [
+      "똑딱똑딱",
+      "똑딱거리다",
+      "똑딱대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작동하다",
+        "description": "시계 초침이나 스위치 등이 규칙적이고 가볍게 움직이며 내는 소리",
+        "example": "조용한 방 안에서 벽시계가 똑딱똑딱 돌아갔다."
+      }
+    ],
+    "tags": [
+      "시계",
+      "시간",
+      "규칙적소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-002",
+    "rootExpression": "똘망",
+    "derivedForms": [
+      "똘망똘망",
+      "똘망하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "시선"
+        ],
+        "coreMeaning": "빛나다",
+        "description": "눈동자가 맑고 생기 있어 똑똑하고 총명해 보이는 모양",
+        "example": "아이가 똘망똘망한 눈으로 질문을 쏟아냈다."
+      }
+    ],
+    "tags": [
+      "눈빛",
+      "총명함",
+      "맑음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-003",
+    "rootExpression": "또르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "가볍게 구르거나 흐르다",
+        "description": "작고 둥근 것이 가볍게 굴러가거나 방울이 맺혀 흘러내리는 모양.",
+        "example": "볼을 타고 눈물 한 방울이 또르르 흘러내렸다."
+      }
+    ],
+    "tags": [
+      "눈물",
+      "구슬",
+      "가벼움"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-004",
+    "rootExpression": "뚝뚝",
+    "derivedForms": [
+      "뚝뚝하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "물방울이 잇따라 떨어지다",
+        "description": "굵은 물방울이 차례로 단단한 곳에 떨어지는 소리.",
+        "example": "우산 끝에서 빗물이 뚝뚝 떨어졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "물방울이 연달아 떨어지다",
+        "description": "물방울이 굵게 맺혔다가 거듭 떨어지는 모양.",
+        "example": "우산을 접자 끝에서 물기가 뚝뚝 흘렀다."
+      },
+      {
+        "senseId": "s-03",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말투가 살갑지 않다",
+        "description": "말이나 태도가 딱딱하여 살갑게 느껴지지 않는 모양.",
+        "example": "그는 말투가 뚝뚝하지만 동생이 부탁한 일은 챙겼다."
+      }
+    ],
+    "tags": [
+      "물방울",
+      "비",
+      "낙하"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-005",
+    "rootExpression": "땡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "종이 맑게 한 번 울리다",
+        "description": "종이나 금속 물체를 쳤을 때 짧고 또렷하게 울리는 소리.",
+        "example": "수업이 끝나자 종이 땡 울렸다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-006",
+    "rootExpression": "딸랑",
+    "derivedForms": [
+      "딸랑딸랑",
+      "딸랑거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "방울이 울리다",
+        "description": "작은 방울이나 얇은 쇠붙이가 흔들릴 때 맑게 울리는 소리.",
+        "example": "강아지 목의 방울이 딸랑 울렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "가볍게 매달리다",
+        "description": "작은 물체가 한쪽에 매달려 가볍게 흔들리는 모양.",
+        "example": "가방에 단 작은 인형이 걸음마다 딸랑 흔들렸다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "강아지",
+      "금속",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-007",
+    "rootExpression": "띠링",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "전자 알림음이 들리다",
+        "description": "메시지 수신이나 버튼 조작을 알리는 짧고 맑은 전자음.",
+        "example": "새 메시지가 오자 휴대폰이 띠링 울렸다."
+      }
+    ],
+    "tags": [
+      "휴대폰",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-008",
+    "rootExpression": "따르릉",
+    "derivedForms": [
+      "따르릉따르릉",
+      "따르릉거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "벨이 이어서 울리다",
+        "description": "전화기나 자전거 벨이 짧게 떨리며 맑게 울리는 소리.",
+        "example": "책상 위 전화기가 따르릉 울렸다."
+      }
+    ],
+    "tags": [
+      "전화",
+      "책상",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-009",
+    "rootExpression": "따닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "가볍게 잇달아 치다",
+        "description": "작고 단단한 것을 가볍게 여러 번 연달아 칠 때 나는 소리.",
+        "example": "그는 짧은 답장을 키보드로 따닥 쳤다."
+      }
+    ],
+    "tags": [
+      "키보드",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-010",
+    "rootExpression": "딸깍",
+    "derivedForms": [
+      "딸깍딸깍",
+      "딸깍거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "걸쇠나 버튼이 맞물리다",
+        "description": "작은 부품이 서로 걸리거나 버튼이 눌릴 때 나는 짧고 또렷한 소리.",
+        "example": "그녀가 마우스를 딸깍 눌렀다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-011",
+    "rootExpression": "딸각",
+    "derivedForms": [
+      "딸각딸각",
+      "딸각거리다",
+      "딸가닥",
+      "딸가닥거리다",
+      "딸가닥대다",
+      "딸가닥하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작은 단단한 것이 부딪치다",
+        "description": "작고 단단한 물체가 맞닿을 때 한 번 가볍게 울리는 소리.",
+        "example": "고리가 손잡이에 닿자 딸각 소리가 났다."
+      }
+    ],
+    "tags": [
+      "스위치",
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-012",
+    "rootExpression": "뚜뚜",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "연결 상태를 알리다",
+        "description": "전화기에서 연결이 끊겼거나 통화 중임을 알리는 짧고 낮은 음이 거듭 들리는 소리.",
+        "example": "연결이 끊기자 수화기에서 뚜뚜 소리가 났다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-013",
+    "rootExpression": "딱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 것이 짧게 부러지다",
+        "description": "가늘거나 작은 단단한 것이 부러질 때 한 번 짧고 또렷하게 나는 소리.",
+        "example": "분필이 딱 부러졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "빈틈없이 맞다",
+        "description": "크기나 모양이 서로 들어맞아 남거나 모자라는 부분이 없는 모양.",
+        "example": "뚜껑이 그릇에 딱 맞았다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-014",
+    "rootExpression": "똑똑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "단단한 곳을 연달아 두드리다",
+        "description": "손가락 등으로 단단한 문이나 판을 잇달아 두드릴 때 나는 또렷한 소리.",
+        "example": "손님이 방문을 똑똑 두드렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "작은 방울이 이어서 떨어지다",
+        "description": "물방울이 일정한 간격으로 떨어져 가볍게 울리는 소리.",
+        "example": "수도꼭지 끝에서 물이 똑똑 떨어졌다."
+      }
+    ],
+    "tags": [
+      "손님",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-015",
+    "rootExpression": "뚝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 것이 끊어지다",
+        "description": "가지나 막대가 한 번에 부러지며 낮고 짧게 울리는 소리.",
+        "example": "마른 가지가 뚝 부러졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "갑자기 멈추다",
+        "description": "이어지던 소리나 움직임이 한순간에 끊어지는 모양.",
+        "example": "멀리서 들리던 방송이 뚝 끊겼다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-016",
+    "rootExpression": "뚜둑",
+    "derivedForms": [
+      "뚜둑뚜둑"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 것이 힘을 못 이기고 갈라지다",
+        "description": "얼거나 마른 물체가 벌어지거나 꺾일 때 깊고 짧게 울리는 소리.",
+        "example": "나무판이 하중을 못 버티고 뚜둑 갈라졌다."
+      }
+    ],
+    "tags": [
+      "나무",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-017",
+    "rootExpression": "뚜드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "곳곳에서 잇달아 갈라지다",
+        "description": "단단한 표면이 여러 곳에서 꺾이거나 갈라지면서 거듭 나는 거친 소리.",
+        "example": "말라붙은 널빤지가 뚜드득 쪼개졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-018",
+    "rootExpression": "땅",
+    "derivedForms": [
+      "땅땅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "단단한 곳을 세게 치다",
+        "description": "망치처럼 단단한 물체가 바닥이나 판에 세게 부딪치며 한 번 크게 울리는 소리.",
+        "example": "작업실에서 망치가 철판을 땅 쳤다."
+      }
+    ],
+    "tags": [
+      "망치",
+      "나무",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-019",
+    "rootExpression": "띵",
+    "derivedForms": [
+      "띵하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "음악"
+        ],
+        "coreMeaning": "현이나 금속이 맑게 울리다",
+        "description": "현악기의 줄이나 금속이 한 번 울리며 내는 짧고 또렷한 소리.",
+        "example": "기타 줄이 띵 울렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "머리가 울리거나 멍하다",
+        "description": "충격을 받거나 피곤해서 머리 안쪽이 울리듯 멍한 느낌.",
+        "example": "문짝에 이마를 부딪쳐 머리가 한동안 띵했다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-020",
+    "rootExpression": "똑또독",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "처마 끝에서 빗방울이 똑또독 떨어졌다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "빗방울",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-021",
+    "rootExpression": "또독또독",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "떨어지다",
+        "description": "물이 떨어지거나 부딪치며 나는 소리",
+        "example": "빗방울이 천막에 또독또독 떨어졌다."
+      }
+    ],
+    "tags": [
+      "방울",
+      "빗방울",
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-022",
+    "rootExpression": "뚜벅",
+    "derivedForms": [
+      "뚜벅뚜벅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "발을 힘 있게 내디디다",
+        "description": "걸음마다 발을 바닥에 분명히 디디며 걷는 모양.",
+        "example": "그가 복도를 뚜벅뚜벅 걸어왔다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "발걸음이 묵직하게 울리다",
+        "description": "걸을 때 발이 바닥에 닿아 묵직하게 들리는 소리.",
+        "example": "계단 쪽에서 발소리가 뚜벅뚜벅 들렸다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-023",
+    "rootExpression": "뚝딱",
+    "derivedForms": [
+      "뚝딱뚝딱",
+      "뚝딱거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "손쉽게 해치우다",
+        "description": "일을 거침없이 빠르고 수월하게 끝내는 모양.",
+        "example": "그는 남은 재료로 간식을 뚝딱 만들었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "단단한 물건을 가볍게 두드리다",
+        "description": "단단한 물체를 도구 따위로 한 번 가볍게 두드리는 소리.",
+        "example": "창고에서 작은 망치로 판자를 뚝딱 치는 소리가 났다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-024",
+    "rootExpression": "뚱",
+    "derivedForms": [
+      "뚱하다",
+      "뚱하니"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "못마땅한 기색으로 있다",
+        "description": "입을 다문 채 표정이나 말투에서 언짢은 기색이 드러나는 모양.",
+        "example": "그녀가 친구의 변명에 뚱하니 앉아 있었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-025",
+    "rootExpression": "뚫어지게",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "시선을 떼지 않고 응시하다",
+        "description": "눈앞의 한 지점에 시선을 고정하고 유심히 바라보는 모양.",
+        "example": "아이가 수조 속 물고기를 뚫어지게 바라보았다."
+      }
+    ],
+    "tags": [
+      "물고기",
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-026",
+    "rootExpression": "뜨끔",
+    "derivedForms": [
+      "뜨끔뜨끔",
+      "뜨끔하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "찔려서 순간 움찔하다",
+        "description": "자기 일이나 잘못을 들킨 듯해 순간 놀라거나 마음이 찔리는 모양.",
+        "example": "그는 자기 얘기인 줄 알고 뜨끔했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "갑자기 뜨거운 기운을 느끼다",
+        "description": "불에 스치듯 순간적으로 뜨겁거나 화끈한 느낌.",
+        "example": "달아오른 컵에 손끝이 스치자 뜨끔했다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-027",
+    "rootExpression": "또렷",
+    "derivedForms": [
+      "또렷또렷",
+      "또렷하다",
+      "또렷이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "윤곽이 분명하다",
+        "description": "윤곽이나 글씨가 흐릿하지 않아 구별하기 쉬운 모양.",
+        "example": "그림의 윤곽이 또렷했다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-028",
+    "rootExpression": "뚜렷",
+    "derivedForms": [
+      "뚜렷하다",
+      "뚜렷이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "형체가 뚜렷이 드러나다",
+        "description": "주변에 묻히지 않고 형체나 자취가 분명하게 드러나는 모양.",
+        "example": "발자국의 윤곽이 뚜렷했다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-029",
+    "rootExpression": "띄엄띄엄",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "간격을 두고 있다",
+        "description": "여러 물체가 서로 바짝 붙지 않고 성긴 간격을 두고 있는 모양.",
+        "example": "강둑에 가로등이 띄엄띄엄 서 있었다."
+      }
+    ],
+    "tags": [
+      "가로등",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-030",
+    "rootExpression": "따끈",
+    "derivedForms": [
+      "따끈따끈",
+      "따끈하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "따뜻하다",
+        "description": "기분 좋게 은근한 따뜻함이 느껴지는 모양",
+        "example": "아이가 따끈한 붕어빵을 집었다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "따뜻하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-031",
+    "rootExpression": "따끔",
+    "derivedForms": [
+      "따끔따끔",
+      "따끔하다",
+      "따끔거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "찌르듯 아리다",
+        "description": "바늘끝에 닿은 듯 피부가 순간적으로 아리거나 작게 여러 차례 찌르는 듯한 느낌.",
+        "example": "장미 가시에 손끝이 살짝 닿아 따끔했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "쑤시다",
+      "가시",
+      "찌름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-032",
+    "rootExpression": "따갑",
+    "derivedForms": [
+      "따갑다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "찌르듯 아프다",
+        "description": "햇볕이나 거친 물질이 닿아 살갗이 바늘로 찌르는 듯 아린 상태",
+        "example": "강한 햇볕을 오래 쬐었더니 어깨가 따가웠다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "찌르듯 아프다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-033",
+    "rootExpression": "따뜻",
+    "derivedForms": [
+      "따뜻하다",
+      "따뜻이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "온기가 느껴지다",
+        "description": "차갑지 않고 몸이 편안하게 느낄 만큼 온기가 있는 상태",
+        "example": "난로 옆에 놓아둔 담요가 따뜻했다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "온기가 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-034",
+    "rootExpression": "따스",
+    "derivedForms": [
+      "따스하다",
+      "따스히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "포근한 온기가 있다",
+        "description": "빛이나 공기의 온기가 부드럽고 포근하게 느껴지는 상태",
+        "example": "오후의 따스한 햇볕이 마루에 들었다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "포근한 온기가 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-035",
+    "rootExpression": "따사롭다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "볕이 포근하다",
+        "description": "햇볕이나 공기가 강하게 뜨겁지 않으면서 몸을 포근하게 데우는 상태",
+        "example": "봄볕이 따사로워 창문을 열었다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "볕이 포근하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-036",
+    "rootExpression": "따분",
+    "derivedForms": [
+      "따분하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "지루하고 답답하다",
+        "description": "흥미가 생기지 않고 시간이 느리게 흐르는 듯 지루한 상태",
+        "example": "기차를 한참 기다리던 아이는 따분한 표정을 지었다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "지루하고 답답하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-037",
+    "rootExpression": "따박따박",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "발을 또렷하게 딛다",
+        "description": "발을 하나씩 분명하게 디디며 걷는 모양",
+        "example": "아이는 얕은 징검돌을 따박따박 밟아 건넜다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "발을 또렷하게 딛다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-038",
+    "rootExpression": "따글따글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 것이 빽빽하다",
+        "description": "작은 것이 좁은 곳에 아주 많이 들어차 모여 있는 모양",
+        "example": "젖은 돌을 들추니 밑에 작은 벌레가 따글따글했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작은 것이 빽빽하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-039",
+    "rootExpression": "따각",
+    "derivedForms": [
+      "따각따각",
+      "따각거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 것이 짧게 닿다",
+        "description": "가볍고 단단한 물건이 다른 물건에 닿아 짧게 울리는 소리",
+        "example": "주사위가 나무판에 따각 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "단단한 것이 짧게 닿다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-040",
+    "rootExpression": "딱딱",
+    "derivedForms": [
+      "딱딱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "단단하다",
+        "description": "힘을 주어도 잘 눌리거나 휘지 않을 만큼 굳은 상태",
+        "example": "며칠 묵은 빵이 딱딱해졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 것이 연달아 부딪치다",
+        "description": "단단한 물건이 거듭 맞부딪치며 짧고 또렷하게 울리는 소리.",
+        "example": "두 나무 막대가 서로 닿아 딱딱 소리가 났다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "단단하다",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-041",
+    "rootExpression": "딴딴",
+    "derivedForms": [
+      "딴딴하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "쉽게 변형되지 않다",
+        "description": "손으로 눌러도 모양이 잘 변하지 않을 만큼 단단한 상태",
+        "example": "추위에 얼어붙은 땅이 돌처럼 딴딴했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "쉽게 변형되지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-042",
+    "rootExpression": "땡땡",
+    "derivedForms": [
+      "땡땡하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "팽팽하게 부풀다",
+        "description": "속이 가득 차거나 부어 겉이 팽팽하게 당겨 있는 모양",
+        "example": "주머니에 공을 여러 개 넣었더니 땡땡하게 불룩해졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "종이 거듭 울리다",
+        "description": "작은 종이나 쇠붙이가 부딪쳐 짧고 맑은 소리가 잇따라 나는 소리.",
+        "example": "교실 밖에서 수업을 알리는 종이 땡땡 울렸다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "팽팽하게 부풀다",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-043",
+    "rootExpression": "땡그랑",
+    "derivedForms": [
+      "땡그랑땡그랑",
+      "땡그랑거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "작은 쇠붙이가 울리다",
+        "description": "동전이나 얇은 쇠붙이가 단단한 곳에 떨어져 맑게 울리는 소리",
+        "example": "손에서 미끄러진 동전이 바닥에 땡그랑 떨어졌다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "작은 쇠붙이가 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-044",
+    "rootExpression": "땡글땡글",
+    "derivedForms": [
+      "땡글땡글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작고 또렷하게 둥글다",
+        "description": "작은 물체의 윤곽이 팽팽해 보이고 거의 원처럼 둥근 모양",
+        "example": "머리끈 끝에 땡글땡글한 구슬이 달려 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작고 또렷하게 둥글다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-045",
+    "rootExpression": "떠들썩",
+    "derivedForms": [
+      "떠들썩하다",
+      "떠들썩하게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "크고 뒤섞인 소리로 소란스럽다",
+        "description": "여러 사람이 한꺼번에 말하거나 움직여 주변이 몹시 시끄러운 상태",
+        "example": "경기가 끝나자 광장이 한동안 떠들썩했다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "크고 뒤섞인 소리로 소란스럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-046",
+    "rootExpression": "떠듬",
+    "derivedForms": [
+      "떠듬떠듬",
+      "떠듬거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말이 자꾸 끊기다",
+        "description": "말을 자연스럽게 이어 가지 못하고 여러 번 중간에 멈추는 모양",
+        "example": "낯선 단어를 읽는 아이의 목소리가 떠듬거렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말이 자꾸 끊기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-047",
+    "rootExpression": "떨떠름",
+    "derivedForms": [
+      "떨떠름하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "떫은맛이 남다",
+        "description": "입안이 조금 조이는 듯한 떫은맛이 느껴지는 상태",
+        "example": "덜 익은 감을 한 입 베니 떨떠름했다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "떫은맛이 남다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-048",
+    "rootExpression": "떨썩",
+    "derivedForms": [
+      "떨썩떨썩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "무거운 것이 내려앉다",
+        "description": "비교적 무거운 물체가 낮은 곳으로 떨어지며 거칠게 울리는 소리",
+        "example": "무거운 자루가 발판 위로 떨썩 떨어졌다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "무거운 것이 내려앉다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-049",
+    "rootExpression": "떼굴",
+    "derivedForms": [
+      "떼굴떼굴"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "둥근 것이 거듭 구르다",
+        "description": "크고 둥근 것이 여러 번 뒤집히며 바닥을 따라 움직이는 모양",
+        "example": "공이 비탈을 타고 떼굴떼굴 굴러갔다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "둥근 것이 거듭 구르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-050",
+    "rootExpression": "떼구르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "한달음에 굴러가다",
+        "description": "둥근 물체가 한 방향으로 빠르게 이어서 구르는 모양",
+        "example": "밤 한 알이 경사진 마루를 떼구르르 굴러갔다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "한달음에 굴러가다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-051",
+    "rootExpression": "또각",
+    "derivedForms": [
+      "또각또각",
+      "또각거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "굽이나 단단한 것이 닿다",
+        "description": "구두 굽이나 작은 단단한 물건이 단단한 바닥을 짧게 치는 소리",
+        "example": "텅 빈 복도에서 구두가 또각또각 울렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "굽이나 단단한 것이 닿다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-052",
+    "rootExpression": "또박",
+    "derivedForms": [
+      "또박또박"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "한 마디씩 또렷하게 말하다",
+        "description": "말소리가 뭉개지지 않게 음절이나 단어를 분명하게 이어 가는 모양",
+        "example": "아이는 주소를 한 글자씩 또박또박 읽었다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "한 마디씩 또렷하게 말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-053",
+    "rootExpression": "또랑또랑",
+    "derivedForms": [
+      "또랑또랑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "목소리가 맑고 또렷하다",
+        "description": "말소리가 밝고 또렷해 귀에 분명히 들리는 상태",
+        "example": "아이의 또랑또랑한 목소리가 교실에 울렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "목소리가 맑고 또렷하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-054",
+    "rootExpression": "또록또록",
+    "derivedForms": [
+      "또록또록하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "시선"
+        ],
+        "coreMeaning": "눈이 맑고 생기 있다",
+        "description": "눈이 맑고 바라보는 기색이 분명하게 드러나는 모양",
+        "example": "아이는 또록또록한 눈으로 선생님을 바라봤다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "눈이 맑고 생기 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-055",
+    "rootExpression": "똑바로",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "바르고 곧게 있다",
+        "description": "한쪽으로 기울거나 굽지 않고 바로 놓이거나 서는 모양",
+        "example": "아이는 벽에 기대지 않고 똑바로 섰다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "바르고 곧게 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-056",
+    "rootExpression": "똘똘",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "빈틈없이 둥글게 말다",
+        "description": "천이나 종이를 풀어지지 않도록 단단히 둥글게 마는 모양",
+        "example": "그는 여분의 끈을 똘똘 말아 상자에 넣었다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "빈틈없이 둥글게 말다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-057",
+    "rootExpression": "똥글똥글",
+    "derivedForms": [
+      "똥글똥글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작고 동그랗다",
+        "description": "작은 것의 둘레가 모서리 없이 또렷하게 둥근 모양",
+        "example": "아이들이 반죽을 똥글똥글하게 빚었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작고 동그랗다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-058",
+    "rootExpression": "똥똥",
+    "derivedForms": [
+      "똥똥하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 몸이 통통하다",
+        "description": "작은 몸이나 물체가 살이 오른 듯 동그랗고 도톰한 모양",
+        "example": "마당에 새끼 강아지의 똥똥한 몸이 보였다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작은 몸이 통통하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-059",
+    "rootExpression": "뚜뚝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "작은 단단한 것이 끊어지다",
+        "description": "딱딱한 물체가 힘을 받아 짧게 끊어지거나 벌어질 때 나는 소리",
+        "example": "얼어붙은 줄기가 발에 밟혀 뚜뚝 부러졌다."
+      }
+    ],
+    "tags": [
+      "파손",
+      "작은 단단한 것이 끊어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-060",
+    "rootExpression": "뚜득",
+    "derivedForms": [
+      "뚜득뚜득"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 것이 갈라지다",
+        "description": "굳은 물체에 금이 가거나 갈라질 때 한 번 거칠게 나는 소리",
+        "example": "꽁꽁 언 가지가 힘을 이기지 못하고 뚜득 갈라졌다."
+      }
+    ],
+    "tags": [
+      "파손",
+      "단단한 것이 갈라지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-061",
+    "rootExpression": "뚱뚱",
+    "derivedForms": [
+      "뚱뚱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "폭이 넓고 몸집이 크다",
+        "description": "몸이나 물체가 살이 많이 붙은 듯 둥글고 굵은 모양",
+        "example": "강아지 옆에는 뚱뚱한 원통 모양 쿠션이 놓여 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "폭이 넓고 몸집이 크다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-062",
+    "rootExpression": "뜨끈",
+    "derivedForms": [
+      "뜨끈뜨끈",
+      "뜨끈하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "제법 뜨겁다",
+        "description": "손이나 몸에 제법 뜨거운 기운이 전해지는 상태",
+        "example": "아이는 불을 끈 지 얼마 안 된 뜨끈한 솥뚜껑에 손을 댈 뻔했다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "제법 뜨겁다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-063",
+    "rootExpression": "뜨뜻",
+    "derivedForms": [
+      "뜨뜻하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "은근한 온기가 돌다",
+        "description": "뜨겁게 달아오르지는 않았지만 제법 따뜻한 기운이 남은 상태",
+        "example": "저녁이 지나도 아랫목은 뜨뜻했다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "은근한 온기가 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-064",
+    "rootExpression": "뜨뜻미지근",
+    "derivedForms": [
+      "뜨뜻미지근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "어중간하게 미지근하다",
+        "description": "뜨겁지도 차갑지도 않고 어중간하게 온기가 남은 상태",
+        "example": "탁자에 오래 둔 차가 뜨뜻미지근해졌다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "어중간하게 미지근하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-065",
+    "rootExpression": "뜨악",
+    "derivedForms": [
+      "뜨악하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "마음이 내키지 않다",
+        "description": "무엇을 반갑게 받아들이기 어려워 표정이나 마음이 어색하게 굳는 상태",
+        "example": "뜻밖의 부탁을 들은 그는 뜨악한 표정을 지었다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "마음이 내키지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-066",
+    "rootExpression": "뜨문뜨문",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "사이를 두고 띄엄띄엄 있다",
+        "description": "여럿이 빽빽하게 붙지 않고 이따금 떨어져 있는 모양",
+        "example": "논두렁에 가로등이 뜨문뜨문 서 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "사이를 두고 띄엄띄엄 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-067",
+    "rootExpression": "띠용",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "음이 튕기듯 울리다",
+        "description": "장난감이나 전자음이 짧게 튕겨 올라가는 것처럼 들리는 소리",
+        "example": "버튼을 누르니 장난감에서 띠용 하는 소리가 났다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "음이 튕기듯 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-068",
+    "rootExpression": "띵동",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "알림음이 두 번 울리다",
+        "description": "높낮이가 다른 짧은 두 음이 잇달아 나는 소리",
+        "example": "택배 기사가 벨을 누르자 띵동 소리가 났다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "알림음이 두 번 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-069",
+    "rootExpression": "딸그락",
+    "derivedForms": [
+      "딸그락딸그락",
+      "딸그락거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작은 단단한 물건이 충돌하다",
+        "description": "작은 그릇이나 쇠붙이 따위가 닿아 가볍고 또렷하게 나는 소리",
+        "example": "설거지통에서 그릇이 딸그락거렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "작은 단단한 물건이 충돌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-070",
+    "rootExpression": "딸그랑",
+    "derivedForms": [
+      "딸그랑딸그랑",
+      "딸그랑거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "얇은 쇠붙이가 잇달아 울리다",
+        "description": "작은 쇠붙이가 서로 맞닿아 맑은 울림을 내는 소리",
+        "example": "주머니 속 동전이 걸음마다 딸그랑거렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "얇은 쇠붙이가 잇달아 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-071",
+    "rootExpression": "떳떳",
+    "derivedForms": [
+      "떳떳하다",
+      "떳떳이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "거리낌이 없다",
+        "description": "자기 행동에 꺼릴 점이 없어 당당한 상태",
+        "example": "그는 잘못을 숨기지 않고 떳떳하게 설명했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "거리낌이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-072",
+    "rootExpression": "딸막",
+    "derivedForms": [
+      "딸막딸막",
+      "딸막거리다",
+      "딸막이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "작게 들렸다 가라앉다",
+        "description": "붙어 있거나 낮게 놓인 것이 힘을 받아 작게 들렸다 내려오는 모양",
+        "example": "바람이 스치자 종이 가장자리가 딸막거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "작게 들렸다 가라앉다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-073",
+    "rootExpression": "딸싹",
+    "derivedForms": [
+      "딸싹딸싹",
+      "딸싹거리다",
+      "딸싹이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "살짝 들렸다 놓이다",
+        "description": "입술이나 어깨 따위가 순간적으로 조금 들렸다 가라앉는 모양",
+        "example": "아이는 대답하려다 입술을 딸싹였다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "살짝 들렸다 놓이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-074",
+    "rootExpression": "딸카닥",
+    "derivedForms": [
+      "딸카닥딸카닥",
+      "딸카닥거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 부품이 맞닿다",
+        "description": "작고 단단한 부품이 흔들리거나 맞물리면서 짤막하게 울리는 소리",
+        "example": "문을 밀자 걸쇠가 딸카닥 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "단단한 부품이 맞닿다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-075",
+    "rootExpression": "딸카당",
+    "derivedForms": [
+      "딸카당딸카당",
+      "딸카당거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 물건이 부딪치다",
+        "description": "작고 단단한 물건이 다른 표면에 닿을 때 또렷하게 울리는 소리",
+        "example": "빈 주전자가 선반 모서리에 딸카당 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "단단한 물건이 부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-076",
+    "rootExpression": "딸칵",
+    "derivedForms": [
+      "딸칵딸칵",
+      "딸칵거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "부품이 맞물리다",
+        "description": "스위치나 걸쇠가 짧고 단단하게 맞물리며 나는 소리",
+        "example": "그가 버튼을 누르자 장치 안에서 딸칵 소리가 났다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "부품이 맞물리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-077",
+    "rootExpression": "딸캉",
+    "derivedForms": [
+      "딸캉딸캉",
+      "딸캉거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "작은 쇠붙이가 울리다",
+        "description": "얇고 단단한 쇠붙이가 부딪치며 맑게 울리는 소리",
+        "example": "선반 위에 놓인 빈 양철통이 딸캉거렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "작은 쇠붙이가 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-078",
+    "rootExpression": "때가닥",
+    "derivedForms": [
+      "때가닥때가닥",
+      "때가닥거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "가볍고 단단한 것이 부딪치다",
+        "description": "작고 단단한 것끼리 맞닿으며 또렷하게 나는 소리",
+        "example": "작업대 위의 쇠못이 떨어지며 때가닥 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "가볍고 단단한 것이 부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-079",
+    "rootExpression": "때각",
+    "derivedForms": [
+      "때각때각",
+      "때각거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작은 물체가 짧게 맞닿다",
+        "description": "가볍고 단단한 물체가 단단한 바닥에 닿아 짧게 나는 소리",
+        "example": "나무 패를 책상에 놓자 때각 소리가 났다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "작은 물체가 짧게 맞닿다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-080",
+    "rootExpression": "때굴",
+    "derivedForms": [
+      "때굴때굴",
+      "때굴거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "둥근 물체가 구르다",
+        "description": "둥근 물체가 바닥을 따라 잇달아 뒤집히며 구르는 모양",
+        "example": "주운 밤이 손에서 빠져나와 때굴때굴 굴렀다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "둥근 물체가 구르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-081",
+    "rootExpression": "때그락",
+    "derivedForms": [
+      "때그락때그락",
+      "때그락거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작은 단단한 것이 울리다",
+        "description": "그릇이나 쇠붙이처럼 단단한 것들이 닿아 짧고 또렷하게 울리는 소리",
+        "example": "상자를 들자 안의 작은 그릇이 때그락거렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "작은 단단한 것이 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-082",
+    "rootExpression": "때깍",
+    "derivedForms": [
+      "때깍때깍",
+      "때깍거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "가볍게 걸리거나 맞물리다",
+        "description": "작은 장치가 한 번 돌아가거나 단단하게 맞물릴 때 나는 짧은 소리",
+        "example": "오래된 시계가 방 한가운데서 때깍때깍 울렸다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "가볍게 걸리거나 맞물리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-083",
+    "rootExpression": "때꾼",
+    "derivedForms": [
+      "때꾼하다",
+      "때꾼히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "시선"
+        ],
+        "coreMeaning": "눈에 기운이 없다",
+        "description": "피곤하거나 앓은 뒤 눈이 조금 들어가고 생기가 줄어든 모양",
+        "example": "밤을 새운 동생이 때꾼한 눈으로 나를 보았다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "눈에 기운이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-084",
+    "rootExpression": "때끔",
+    "derivedForms": [
+      "때끔때끔",
+      "때끔거리다",
+      "때끔하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "작고 날카롭게 찌르다",
+        "description": "살갗에 뾰족한 것이 닿을 때 짧고 따갑게 찌르는 느낌",
+        "example": "거친 솔이 손을 스치자 손등이 때끔했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "작고 날카롭게 찌르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-085",
+    "rootExpression": "땡가당",
+    "derivedForms": [
+      "땡가당땡가당",
+      "땡가당거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "쇠붙이가 크게 울리다",
+        "description": "금속 물체가 바닥에 떨어지거나 다른 물체와 맞닿아 울리는 소리",
+        "example": "양철 대야가 돌바닥에 땡가당 떨어졌다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "쇠붙이가 크게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-086",
+    "rootExpression": "땡강",
+    "derivedForms": [
+      "땡강땡강",
+      "땡강거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "쇠붙이가 짧게 울리다",
+        "description": "단단한 금속이 부딪칠 때 맑고 날카롭게 울리는 소리",
+        "example": "떨어진 쇠뚜껑이 바닥에서 땡강 울렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "쇠붙이가 짧게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-087",
+    "rootExpression": "떠거덕",
+    "derivedForms": [
+      "떠거덕떠거덕",
+      "떠거덕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 것이 크게 부딪치다",
+        "description": "비교적 크고 단단한 물체가 움직이며 맞닿아 거칠게 울리는 소리",
+        "example": "바퀴가 돌을 밟자 수레가 떠거덕거렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "단단한 것이 크게 부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-088",
+    "rootExpression": "떠듬적",
+    "derivedForms": [
+      "떠듬적떠듬적",
+      "떠듬적거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "손으로 서툴게 짚다",
+        "description": "손으로 이리저리 짚어 가며 물건을 찾거나 살피는 모양",
+        "example": "불을 끈 방에서 그는 벽을 떠듬적거리며 스위치를 찾았다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "손으로 서툴게 짚다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-089",
+    "rootExpression": "떡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "크고 버티듯 자리 잡다",
+        "description": "큰 몸이나 물체가 눈에 띄게 버티고 있는 모양",
+        "example": "커다란 개가 문 앞에 떡 버티고 있었다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "크고 버티듯 자리 잡다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-090",
+    "rootExpression": "떠죽",
+    "derivedForms": [
+      "떠죽떠죽",
+      "떠죽거리다",
+      "떠죽대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "젠체하며 지껄이다",
+        "description": "잘난 체하며 분수에 맞지 않는 말을 자꾸 늘어놓는 모양",
+        "example": "그가 제 공을 떠죽거리며 자랑하자 사람들이 고개를 돌렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "젠체하며 지껄이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-091",
+    "rootExpression": "떨떨",
+    "derivedForms": [
+      "떨떨거리다",
+      "떨떨대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "몸이나 물체가 크게 떨리다",
+        "description": "추위나 충격으로 몸이나 물체가 떨림을 거듭하는 모양",
+        "example": "찬물에서 나온 아이가 어깨를 떨떨 떨었다."
+      }
+    ],
+    "tags": [
+      "떨림",
+      "몸이나 물체가 크게 떨리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-092",
+    "rootExpression": "뗑그렁",
+    "derivedForms": [
+      "뗑그렁뗑그렁",
+      "뗑그렁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "큰 종이나 방울이 울리다",
+        "description": "큰 종이나 방울이 흔들리거나 부딪쳐 낮고 또렷하게 울리는 소리",
+        "example": "돌풍이 불자 처마 밑 풍경이 뗑그렁 울렸다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "큰 종이나 방울이 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-093",
+    "rootExpression": "똥그랗다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작고 또렷하게 둥글다",
+        "description": "작은 얼굴이나 물체의 윤곽이 모서리 없이 또렷하게 둥근 상태",
+        "example": "아이는 똥그란 안경 너머로 달을 바라보았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작고 또렷하게 둥글다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-094",
+    "rootExpression": "뛰뚱",
+    "derivedForms": [
+      "뛰뚱뛰뚱",
+      "뛰뚱거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "육중하게 기울다",
+        "description": "큰 몸이나 묵직한 물체가 중심을 잃고 위태롭게 한쪽으로 기우는 모양",
+        "example": "무거운 짐을 얹은 수레가 턱에서 뛰뚱거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "육중하게 기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-095",
+    "rootExpression": "뜸하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "간격이 넓어지다",
+        "description": "이어지던 출입, 연락 따위가 드물어져 사이가 벌어진 상태",
+        "example": "저녁이 되자 가게를 찾는 발길이 뜸했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "간격이 넓어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-096",
+    "rootExpression": "떼꾼",
+    "derivedForms": [
+      "떼꾼하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "시선"
+        ],
+        "coreMeaning": "눈이 퀭하고 생기가 약하다",
+        "description": "기운이 없어 눈이 조금 들어가 보이고 생기가 덜한 모양",
+        "example": "오래 앓은 그는 떼꾼한 눈으로 창밖을 보았다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "눈이 퀭하고 생기가 약하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-097",
+    "rootExpression": "땍땍",
+    "derivedForms": [
+      "땍땍거리다",
+      "땍땍대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "날카로운 목소리로 자꾸 말하다",
+        "description": "말이나 고함이 높고 모나게 반복해서 튀어나오는 모양",
+        "example": "두 사람은 길 한복판에서 땍땍 소리를 높였다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "날카로운 목소리로 자꾸 말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-098",
+    "rootExpression": "떨거덕",
+    "derivedForms": [
+      "떨거덕떨거덕",
+      "떨거덕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "크고 단단한 것이 맞부딪치다",
+        "description": "크고 단단한 장치나 물건이 흔들리다가 맞부딪치며 내는 거친 소리",
+        "example": "수레가 바닥의 홈을 지나며 떨거덕거렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "크고 단단한 것이 맞부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-099",
+    "rootExpression": "떨그럭",
+    "derivedForms": [
+      "떨그럭떨그럭",
+      "떨그럭거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 물건이 흔들려 울리다",
+        "description": "단단하고 제법 큰 물건이 잇따라 부딪치며 나는 거친 소리",
+        "example": "뒷좌석의 냄비들이 커브를 돌 때 떨그럭거렸다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "단단한 물건이 흔들려 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-100",
+    "rootExpression": "뚜르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "얇은 것을 빠르게 말다",
+        "description": "종이처럼 얇고 폭이 넓은 것을 힘 있게 감아 마는 모양",
+        "example": "그는 펼쳐 둔 포스터를 뚜르르 말아 통에 넣었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "큰 물체가 굴러가다",
+        "description": "둥글고 제법 큰 물체가 돌아가며 계속 움직이는 모양.",
+        "example": "축구공이 잔디밭을 가로질러 뚜르르 굴러갔다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "얇은 것을 빠르게 말다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-101",
+    "rootExpression": "딸가당",
+    "derivedForms": [
+      "딸가당딸가당",
+      "딸가당거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작고 단단한 물건이 부딪치다",
+        "description": "그릇처럼 작고 단단한 물건이 바닥이나 다른 물체에 닿으며 울리는 소리.",
+        "example": "손에서 놓친 접시가 싱크대 바닥에 딸가당 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "그릇",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-102",
+    "rootExpression": "떨거덩",
+    "derivedForms": [
+      "떨거덩떨거덩",
+      "떨거덩거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "크고 단단한 물건이 부딪치다",
+        "description": "두껍고 묵직한 물체가 세게 맞부딪치며 울리는 소리.",
+        "example": "내려놓은 쇠판이 받침대에 닿아 떨거덩 울렸다."
+      }
+    ],
+    "tags": [
+      "쇠판",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-103",
+    "rootExpression": "떵떵",
+    "derivedForms": [
+      "떵떵거리다",
+      "떵떵대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "큰소리로 장담하다",
+        "description": "자기 말을 자신하는 기색을 보이며 큰소리로 약속하거나 장담하는 모양.",
+        "example": "형은 혼자서도 해낼 수 있다고 큰소리를 떵떵 쳤다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "재산이나 권세를 뽐내다",
+        "description": "재산이나 권력을 널리 드러내며 위세를 부리는 모양.",
+        "example": "그는 가게가 크게 성공하자 온 동네에서 재력을 떵떵 과시했다."
+      }
+    ],
+    "tags": [
+      "장담",
+      "권세",
+      "과시"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-104",
+    "rootExpression": "떠덕떠덕",
+    "derivedForms": [
+      "떠덕떠덕하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "작은 것이 여기저기 붙다",
+        "description": "작은 물체가 어느 한쪽에만 모이지 않고 여러 곳에 많이 들러붙은 모양.",
+        "example": "오래된 화분 겉면에는 마른 흙 조각이 떠덕떠덕 붙어 있었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "여러 곳을 지저분하게 깁다",
+        "description": "해진 곳마다 천 조각을 덧대어 깁고 나서 겉모습이 몹시 어수선한 모양.",
+        "example": "작업복의 무릎과 팔꿈치를 자투리 천으로 떠덕떠덕 기웠다."
+      }
+    ],
+    "tags": [
+      "붙다",
+      "덧대다",
+      "기우다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-tt-105",
+    "rootExpression": "땀직하다",
+    "derivedForms": [
+      "땀직",
+      "땀직이",
+      "땀직땀직"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말과 행동에 무게가 있다",
+        "description": "말이나 행동이 가볍지 않고 생각이 깊어 믿음직하게 느껴지는 상태.",
+        "example": "어린 나이에도 상황을 짚는 말이 땀직했다."
+      }
+    ],
+    "tags": [
+      "말투",
+      "몸가짐",
+      "신중함"
+    ]
+  }
+]

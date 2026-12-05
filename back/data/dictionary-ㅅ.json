@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "onomatopoeia-s-001",
+    "rootExpression": "살랑",
+    "derivedForms": [
+      "살랑살랑",
+      "살랑거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "바람"
+        ],
+        "coreMeaning": "불다",
+        "description": "바람이 부드럽고 가볍게 스치는 모양",
+        "example": "봄바람이 살랑 불었다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "불다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-002",
+    "rootExpression": "사뿐",
+    "derivedForms": [
+      "사뿐사뿐"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "딛다",
+        "description": "소리가 거의 나지 않도록 가볍게 발을 딛는 모양",
+        "example": "고양이가 담장 위에 사뿐 내려앉았다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "담장",
+      "보행",
+      "딛다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-003",
+    "rootExpression": "실룩",
+    "derivedForms": [
+      "실룩거리다",
+      "실룩실룩"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "입가 따위가 한쪽으로 조금 움직이는 모양",
+        "example": "웃음을 참던 그의 입꼬리가 실룩 움직였다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "표정",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-004",
+    "rootExpression": "수군",
+    "derivedForms": [
+      "수군수군",
+      "수군거리다",
+      "수군대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "속삭이다",
+        "description": "남이 듣지 못하게 낮은 목소리로 여럿이 이야기하며 내는 소리",
+        "example": "뒤쪽 자리에서 학생들이 수군거리는 소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "속삭임",
+      "비밀",
+      "소문"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-005",
+    "rootExpression": "소곤",
+    "derivedForms": [
+      "소곤소곤",
+      "소곤거리다",
+      "소곤대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "속삭이다",
+        "description": "다정하거나 조심스럽게 나직하고 부드러운 목소리로 이야기하는 소리",
+        "example": "조용한 도서관에서 소곤소곤 이야기를 나눴다."
+      }
+    ],
+    "tags": [
+      "속삭임",
+      "다정함",
+      "정숙"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-006",
+    "rootExpression": "서늘",
+    "derivedForms": [
+      "서늘하다",
+      "서늘해지다",
+      "서늘서늘"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "시원하다",
+        "description": "살짝 차가운 기운이 돌아 상쾌하거나 오싹한 느낌",
+        "example": "숲속 그늘에 들어서자 서늘한 바람이 불어왔다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "시원함",
+      "오싹함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-007",
+    "rootExpression": "산들",
+    "derivedForms": [
+      "산들산들",
+      "산들거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "바람"
+        ],
+        "coreMeaning": "불다",
+        "description": "선선하고 부드러운 바람이 가볍게 기분 좋게 부는 모양",
+        "example": "창문 틈으로 산들바람이 불어 들어왔다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "산책",
+      "상쾌함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-008",
+    "rootExpression": "솔솔",
+    "derivedForms": [
+      "솔솔불다",
+      "솔솔오다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "바람"
+        ],
+        "coreMeaning": "불다",
+        "description": "바람이나 냄새, 잠기운 등이 끊이지 않고 가늘고 부드럽게 스며드는 모양",
+        "example": "나른한 오후에 솔솔 부는 바람을 맞으며 졸았다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "졸음",
+      "나른함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-009",
+    "rootExpression": "싱긋",
+    "derivedForms": [
+      "싱긋싱긋",
+      "싱긋웃다",
+      "싱긋거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "웃다",
+        "description": "소리 없이 입꼬리를 살짝 올리며 부드럽고 가볍게 웃는 모양",
+        "example": "눈이 마주치자 싱긋 웃으며 인사했다."
+      }
+    ],
+    "tags": [
+      "미소",
+      "표정",
+      "호감"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-010",
+    "rootExpression": "성큼",
+    "derivedForms": [
+      "성큼성큼",
+      "성큼다가서다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "보폭을 넓고 힘 있게 떼며 성큼성큼 걸어가는 모양",
+        "example": "문 앞까지 성큼성큼 걸어와 인사를 건넸다."
+      }
+    ],
+    "tags": [
+      "보폭",
+      "걸음",
+      "활기참"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-011",
+    "rootExpression": "선명",
+    "derivedForms": [
+      "선명하다",
+      "선명해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "뚜렷하다",
+        "description": "색이나 형태, 기억 등이 흐리지 않고 아주 뚜렷한 모양",
+        "example": "비 온 뒤 하늘의 무지개가 선명하게 떠올랐다."
+      }
+    ],
+    "tags": [
+      "뚜렷함",
+      "시각",
+      "명료함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-012",
+    "rootExpression": "새하얗다",
+    "derivedForms": [
+      "새하얗게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "밝다",
+        "description": "아주 맑고 깨끗하게 하얀 빛깔을 띠는 모양",
+        "example": "밤새 내린 눈으로 세상이 새하얗게 변했다."
+      }
+    ],
+    "tags": [
+      "눈",
+      "흰색",
+      "겨울"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-013",
+    "rootExpression": "산뜻",
+    "derivedForms": [
+      "산뜻하다",
+      "산뜻해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "깔끔하다",
+        "description": "불필요한 것이 없이 깔끔하고 상쾌하여 기분이 좋아지는 모양",
+        "example": "방 청소를 끝내고 나니 공기가 한결 산뜻했다."
+      }
+    ],
+    "tags": [
+      "깔끔함",
+      "정리",
+      "상쾌함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-014",
+    "rootExpression": "쉬익",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "공기나 증기가 세게 새다",
+        "description": "좁은 틈을 통과한 공기나 증기가 길고 날카롭게 새는 소리",
+        "example": "증기 밸브가 열리며 쉬익 소리가 났다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-015",
+    "rootExpression": "솨",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "센 물줄기가 한꺼번에 흐르다",
+        "description": "많은 물이 세차게 한 방향으로 뿜어지거나 흐르며 울리는 소리",
+        "example": "거센 물줄기가 솨 뿜어져 나왔다."
+      }
+    ],
+    "tags": [
+      "물",
+      "떨어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-016",
+    "rootExpression": "새근새근",
+    "derivedForms": [
+      "새근",
+      "새근거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "잠든 숨이 가늘게 이어지다",
+        "description": "잠든 사람이 작고 고르게 숨 쉬는 소리",
+        "example": "아이가 이불 속에서 새근새근 숨을 쉬었다."
+      }
+    ],
+    "tags": [
+      "이불",
+      "호흡",
+      "숨 쉬다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-017",
+    "rootExpression": "속닥속닥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "작은 목소리로 잇달아 속삭이다",
+        "description": "남에게 들리지 않으려고 낮춘 말소리가 연이어 들리는 소리",
+        "example": "짝꿍 둘이 귓가에 속닥속닥 속삭였다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-018",
+    "rootExpression": "사각사각",
+    "derivedForms": [
+      "사각",
+      "사각사각하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "가볍고 단단한 것이 씹히다",
+        "description": "배나 오이처럼 단단하고 물기 있는 재료를 잇달아 씹을 때 나는 또렷하고 가벼운 소리",
+        "example": "그녀가 배를 사각사각 씹었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "얇고 빳빳한 것이 자꾸 스치다",
+        "description": "종이나 풀 먹인 천 등이 서로 자꾸 닿거나 긁히면서 내는 가벼운 소리.",
+        "example": "연필로 종이 위를 쓰는 사각사각 소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-019",
+    "rootExpression": "서걱",
+    "derivedForms": [
+      "서걱서걱"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "단단한 것을 베거나 자르다",
+        "description": "칼날이나 도구가 제법 단단한 물체를 가르며 내는 거친 소리",
+        "example": "칼끝이 양배추를 서걱 갈랐다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-020",
+    "rootExpression": "사박",
+    "derivedForms": [
+      "사박사박"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "가볍게 밟는 소리가 나다",
+        "description": "마른 눈이나 낙엽을 가볍게 밟을 때 나는 작고 부드러운 소리",
+        "example": "발끝이 마른 눈을 사박 밟았다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-021",
+    "rootExpression": "사부작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "얇은 것이 가볍게 스치다",
+        "description": "천이나 종이처럼 가벼운 것이 조용히 움직이며 내는 낮고 잔잔한 소리",
+        "example": "이불이 사부작 움직였다."
+      }
+    ],
+    "tags": [
+      "이불",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-022",
+    "rootExpression": "사사삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "얇은 잎이 여럿 스치다",
+        "description": "덤불 잎이나 마른 종이가 잇달아 스칠 때 나는 작고 연속적인 효과음",
+        "example": "덤불이 사사삭 흔들렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-023",
+    "rootExpression": "삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "날카로운 것으로 한 번 가르다",
+        "description": "얇은 물체가 날에 잘리며 한 번 가볍게 스치는 소리",
+        "example": "날카로운 날이 종이를 삭 갈랐다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-024",
+    "rootExpression": "슥",
+    "derivedForms": [
+      "슥슥",
+      "스윽"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "가볍게 한 번 스치다",
+        "description": "펜이나 가벼운 물체가 표면을 빠르고 가볍게 지날 때 나는 소리",
+        "example": "그가 연필을 종이 위에 슥 그었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "조용하고 매끄럽게 움직이다",
+        "description": "한 번에 부드럽게 미끄러지듯 움직이는 모양. 웹툰에서는 동작을 길게 강조해 ‘스윽’으로도 표현한다.",
+        "example": "고양이가 반쯤 열린 문 사이로 스윽 들어왔다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "현상",
+      "스치다",
+      "부드러운 움직임"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-025",
+    "rootExpression": "슥삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "표면을 밀어 문지르다",
+        "description": "칼이나 단단한 물체를 바닥에 대고 밀 때 나는 부드러운 마찰음",
+        "example": "칼을 숫돌에 슥삭 갈았다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-026",
+    "rootExpression": "싱글벙글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "기분 좋게 입가를 움직여 웃다",
+        "description": "기분이 좋거나 만족해 소리 없이 웃음이 얼굴에 거듭 번지는 모양",
+        "example": "그녀는 합격 문자를 읽고 싱글벙글 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-027",
+    "rootExpression": "싱글싱글",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈과 입가에 웃음이 퍼지다",
+        "description": "눈이나 입가에 기분 좋은 미소를 자꾸 드러내는 모양",
+        "example": "아이가 케이크를 보며 싱글싱글 웃었다."
+      }
+    ],
+    "tags": [
+      "케이크",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-028",
+    "rootExpression": "실실",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "힘없이 가볍게 웃다",
+        "description": "멋쩍거나 눈치를 보며 소리 없이 자꾸 가볍게 웃는 모양",
+        "example": "그는 장난이 성공할 생각에 실실 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-029",
+    "rootExpression": "솟구치다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "힘차게 위로 튀어 오르다",
+        "description": "물이나 물체가 아래에서 위로 세차게 올라가는 움직임",
+        "example": "분수대의 물줄기가 위로 솟구쳤다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-030",
+    "rootExpression": "싱숭생숭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "마음이 어수선하고 들뜨다",
+        "description": "이 일 저 일이 마음에 걸려 생각이 가라앉지 않고 어수선한 모양",
+        "example": "전학을 앞둔 그녀는 마음이 싱숭생숭했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-031",
+    "rootExpression": "시무룩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "기운이 빠져 표정이 가라앉다",
+        "description": "실망하거나 마음에 들지 않아 얼굴에 풀이 죽은 기색이 나타나는 모양",
+        "example": "간식이 다 떨어졌다는 말에 아이가 시무룩해졌다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-032",
+    "rootExpression": "시큰둥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "관심이 없어 반응이 미지근하다",
+        "description": "듣거나 본 일에 별 흥미를 보이지 않아 태도가 무덤덤한 모양",
+        "example": "그는 새 제안에 시큰둥하게 반응했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-033",
+    "rootExpression": "시퍼렇다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "푸른빛이 매우 짙다",
+        "description": "멍이나 물체가 푸른 기운을 짙고 강하게 띠는 모양",
+        "example": "멍이 든 자리가 시퍼렜다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "물들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-034",
+    "rootExpression": "새빨갛다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "매우 선명한 붉은빛을 띠다",
+        "description": "얼굴이나 물체가 흐리지 않고 아주 밝고 짙게 붉은 상태",
+        "example": "그는 귀 끝까지 새빨개졌다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "붉어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-036",
+    "rootExpression": "사근",
+    "derivedForms": [
+      "사근사근",
+      "사근거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "부드럽고 친근하게 대하다",
+        "description": "말이나 행동이 상냥해 더 가까이 다가가기 쉬운 모양",
+        "example": "직원이 손님에게 사근사근 말을 걸었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "부드럽고 친근하게 대하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-037",
+    "rootExpression": "사그라들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "점차 잦아들다",
+        "description": "불길이나 기세가 처음보다 작아지며 차츰 가라앉는 모양",
+        "example": "바람이 멎자 화롯불이 사그라들었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "점차 잦아들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-038",
+    "rootExpression": "사그락",
+    "derivedForms": [
+      "사그락사그락",
+      "사그락거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "마른 것이 가볍게 스치다",
+        "description": "가볍고 마른 물체가 서로 부딪치거나 스치며 내는 잔 소리",
+        "example": "창가의 갈대가 사그락거렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "마른 것이 가볍게 스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-039",
+    "rootExpression": "사락",
+    "derivedForms": [
+      "사락사락"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "얇은 것이 스치다",
+        "description": "종이나 천처럼 가벼운 것이 스치며 나는 잔잔한 소리",
+        "example": "책장을 넘기자 종이가 사락 울렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "얇은 것이 스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-040",
+    "rootExpression": "사르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "부드럽게 녹거나 풀리다",
+        "description": "굳었던 것이 거의 저항 없이 조용히 녹거나 풀리는 모양",
+        "example": "혀 위의 솜사탕이 사르르 녹았다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "부드럽게 녹거나 풀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-041",
+    "rootExpression": "사르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "얇은 것이 낮게 스치다",
+        "description": "가벼운 천이나 잎이 움직이며 낮고 잔잔하게 내는 소리",
+        "example": "얇은 커튼이 사르륵 움직였다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "얇은 것이 낮게 스치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-042",
+    "rootExpression": "사붓",
+    "derivedForms": [
+      "사붓사붓"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "조용히 가볍게 걷다",
+        "description": "발을 무겁게 디디지 않고 소리가 거의 나지 않도록 걷는 모양",
+        "example": "그녀는 자는 아이 곁을 사붓사붓 지나갔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "조용히 가볍게 걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-043",
+    "rootExpression": "살금살금",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "남몰래 조용히 걷다",
+        "description": "들키지 않으려고 발을 조심스레 옮기는 모양",
+        "example": "아이는 부모님을 깨우지 않으려 살금살금 나왔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "남몰래 조용히 걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-044",
+    "rootExpression": "살며시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "가볍고 조심스럽게 하다",
+        "description": "소리나 움직임이 두드러지지 않도록 조심해서 행동하는 모양",
+        "example": "형은 잠든 동생에게 이불을 살며시 덮었다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "가볍고 조심스럽게 하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-045",
+    "rootExpression": "살짝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "힘을 빼고 가볍게 하다",
+        "description": "크게 움직이거나 힘주지 않고 아주 조금 행동하는 모양",
+        "example": "그는 꼭 닫힌 창문을 살짝 열었다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "힘을 빼고 가볍게 하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-046",
+    "rootExpression": "살포시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "가볍게 안착하다",
+        "description": "소리나 충격이 거의 없도록 몸이나 물건을 가볍게 놓는 모양",
+        "example": "아이는 손에 든 새끼 고양이를 쿠션 위에 살포시 놓았다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "가볍게 안착하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-047",
+    "rootExpression": "상냥",
+    "derivedForms": [
+      "상냥하다",
+      "상냥히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말과 행동이 친절하다",
+        "description": "상대가 편하게 느끼도록 말과 표정이 부드럽고 다정한 태도",
+        "example": "직원이 아이에게 상냥하게 길을 알려 주었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "말과 행동이 친절하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-048",
+    "rootExpression": "상큼",
+    "derivedForms": [
+      "상큼하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "새콤하고 신선하다",
+        "description": "입안에 산뜻한 신맛이 가볍게 퍼지는 느낌",
+        "example": "갓 자른 귤의 맛이 상큼했다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "새콤하고 신선하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-049",
+    "rootExpression": "상쾌",
+    "derivedForms": [
+      "상쾌하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "기분이 개운하다",
+        "description": "몸이나 마음이 답답하지 않고 가뿐한 기분",
+        "example": "아침 공기를 마시니 기분이 상쾌했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "기분이 개운하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-050",
+    "rootExpression": "새록새록",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "기억"
+        ],
+        "coreMeaning": "기억이 자꾸 떠오르다",
+        "description": "오래전 기억이나 느낌이 차례로 새롭게 되살아나는 모양",
+        "example": "낡은 사진첩을 보니 어린 시절이 새록새록 떠올랐다."
+      }
+    ],
+    "tags": [
+      "기억",
+      "기억이 자꾸 떠오르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-051",
+    "rootExpression": "새콤",
+    "derivedForms": [
+      "새콤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "조금 시다",
+        "description": "혀에 가볍고 산뜻한 신맛이 느껴지는 상태",
+        "example": "새콤한 사과 한 조각을 베어 물었다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "조금 시다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-052",
+    "rootExpression": "새콤달콤",
+    "derivedForms": [
+      "새콤달콤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "시고 달다",
+        "description": "거슬리지 않을 만큼 신맛과 단맛이 함께 느껴지는 상태",
+        "example": "요구르트에 넣은 딸기가 새콤달콤했다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "시고 달다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-053",
+    "rootExpression": "새파랗다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "매우 파랗다",
+        "description": "흐릿한 기색 없이 짙고 선명하게 파란빛을 띠는 모양",
+        "example": "구름이 걷히자 새파란 하늘이 드러났다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "매우 파랗다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-054",
+    "rootExpression": "색색",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 가볍게 거듭 들리다",
+        "description": "가늘고 고른 숨이 자는 사람에게서 이어지는 소리",
+        "example": "고양이가 방석 위에서 색색 숨 쉬었다."
+      }
+    ],
+    "tags": [
+      "호흡",
+      "숨이 가볍게 거듭 들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-055",
+    "rootExpression": "서근서근",
+    "derivedForms": [
+      "서근서근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "싹싹하고 붙임성 있다",
+        "description": "말과 행동이 자연스럽고 부드러워 사람을 편하게 대하는 모양",
+        "example": "그는 낯선 손님에게도 서근서근 이야기를 건넸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "싹싹하고 붙임성 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-056",
+    "rootExpression": "서글서글",
+    "derivedForms": [
+      "서글서글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "눈과 표정에 부드러운 기색이 있다",
+        "description": "눈매나 얼굴이 순하고 편안해 보여 다가가기 좋은 모양",
+        "example": "그녀는 서글서글한 눈으로 낯선 사람을 맞았다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "눈과 표정에 부드러운 기색이 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-057",
+    "rootExpression": "서먹",
+    "derivedForms": [
+      "서먹서먹",
+      "서먹하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "낯설고 어색하다",
+        "description": "아직 가까워지지 않아 말이나 행동이 조심스러운 상태",
+        "example": "처음 만난 사람들 사이에 서먹한 기운이 돌았다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "낯설고 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-058",
+    "rootExpression": "선들",
+    "derivedForms": [
+      "선들선들",
+      "선들거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "자연현상",
+          "바람"
+        ],
+        "coreMeaning": "가볍고 서늘하게 불다",
+        "description": "바람이 세지 않으면서도 서늘하게 피부를 스치며 부는 모양",
+        "example": "해가 진 뒤 바람이 선들선들 불었다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "가볍고 서늘하게 불다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-059",
+    "rootExpression": "선선",
+    "derivedForms": [
+      "선선하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "조금 시원하다",
+        "description": "덥거나 차갑지 않고 서늘한 기운이 기분 좋게 느껴지는 상태",
+        "example": "비가 지난 뒤 공기가 선선했다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "조금 시원하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-060",
+    "rootExpression": "설렁",
+    "derivedForms": [
+      "설렁설렁"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "정성을 크게 들이지 않다",
+        "description": "꼼꼼하게 살피기보다 힘을 덜 들여 일하는 모양",
+        "example": "그는 서류를 설렁설렁 훑고 자리를 떴다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "정성을 크게 들이지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-061",
+    "rootExpression": "설핏",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "잠깐 흐릿하게 보이다",
+        "description": "빛이나 형체가 분명하지 않은 채 잠깐 비치거나 스치는 모양",
+        "example": "커튼 너머로 사람 그림자가 설핏 보였다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "잠깐 흐릿하게 보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-062",
+    "rootExpression": "섬뜩",
+    "derivedForms": [
+      "섬뜩하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "갑자기 무섭고 오싹하다",
+        "description": "뜻밖의 일에 몸이 서늘해지고 마음이 크게 놀라는 느낌",
+        "example": "계단 아래서 갑자기 들린 발소리가 섬뜩했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "갑자기 무섭고 오싹하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-063",
+    "rootExpression": "섬찟",
+    "derivedForms": [
+      "섬찟하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "반응"
+        ],
+        "coreMeaning": "몸이 움찔하면서 오싹하다",
+        "description": "갑자기 놀라 몸을 조금 움츠릴 만큼 오싹한 느낌",
+        "example": "날카로운 소리가 귓가를 스쳐 섬찟했다."
+      }
+    ],
+    "tags": [
+      "반응",
+      "몸이 움찔하면서 오싹하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-064",
+    "rootExpression": "성글",
+    "derivedForms": [
+      "성글다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "틈이 있고 성기다",
+        "description": "털이나 잎, 배열된 것이 촘촘하지 않고 사이사이가 벌어진 모양",
+        "example": "성글게 짠 천 사이로 빛이 들어왔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "틈이 있고 성기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-065",
+    "rootExpression": "성성",
+    "derivedForms": [
+      "성성하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "털이 군데군데 희다",
+        "description": "머리털이나 수염에 희끗한 흰빛이 곳곳에 나타나는 상태",
+        "example": "할아버지의 수염이 성성했다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "털이 군데군데 희다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-066",
+    "rootExpression": "소복",
+    "derivedForms": [
+      "소복이",
+      "소복하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "둥글게 위로 쌓이다",
+        "description": "가볍고 작은 것이 한자리에서 볼록하도록 차츰 쌓인 모양",
+        "example": "장독대 위에 눈이 소복이 쌓였다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "둥글게 위로 쌓이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-067",
+    "rootExpression": "소르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "의식"
+        ],
+        "coreMeaning": "조용히 잠들거나 풀리다",
+        "description": "눈꺼풀이 힘을 잃어 조용히 닫히거나 잠에 접어드는 모양",
+        "example": "기차가 움직이자 아이가 소르르 잠들었다."
+      }
+    ],
+    "tags": [
+      "의식",
+      "조용히 잠들거나 풀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-068",
+    "rootExpression": "속삭이다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "남이 듣지 못하도록 작게 말하다",
+        "description": "가까운 사람에게만 들리도록 목소리를 낮춰 말하는 모양",
+        "example": "그는 책장을 넘기며 친구 귓가에 속삭였다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "남이 듣지 못하도록 작게 말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-069",
+    "rootExpression": "솔깃",
+    "derivedForms": [
+      "솔깃하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "마음이 끌리다",
+        "description": "들어 본 말이 마음에 들어 주의가 자연스레 쏠리는 상태",
+        "example": "그는 무료 공연 소식에 귀가 솔깃했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "마음이 끌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-070",
+    "rootExpression": "송글",
+    "derivedForms": [
+      "송글송글"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 방울이 둥글게 맺히다",
+        "description": "물기나 땀이 작고 동그란 방울을 이루어 여러 곳에 맺히는 모양",
+        "example": "달리기를 멈추자 이마에 땀이 송글송글 맺혔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작은 방울이 둥글게 맺히다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-071",
+    "rootExpression": "송송",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 구멍이 잇달아 나다",
+        "description": "작은 구멍이 여러 곳에 비슷한 간격으로 뚫려 있는 모양",
+        "example": "아이는 종이 가장자리에 구멍을 송송 뚫었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "작은 구멍이 잇달아 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-072",
+    "rootExpression": "수줍다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "부끄러워 태도가 어색하다",
+        "description": "남의 관심을 받으면 조용히 웃거나 고개를 숙이게 되는 모양",
+        "example": "아이는 박수를 받자 수줍게 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "부끄러워 태도가 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-073",
+    "rootExpression": "수북",
+    "derivedForms": [
+      "수북이",
+      "수북하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "한곳에 도톰하게 많이 쌓이다",
+        "description": "작은 물건이나 가루가 여럿 모여 수북하게 쌓인 모양",
+        "example": "헝겊 아래에서 먼지가 수북하게 나왔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "한곳에 도톰하게 많이 쌓이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-074",
+    "rootExpression": "수런",
+    "derivedForms": [
+      "수런수런",
+      "수런거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "여럿이 낮게 웅성거리다",
+        "description": "사람들이 낮고 잦은 목소리로 떠들어 주변이 작게 소란스러운 소리",
+        "example": "갑자기 안내 방송이 끊기자 대기실이 수런거렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "여럿이 낮게 웅성거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-075",
+    "rootExpression": "술렁",
+    "derivedForms": [
+      "술렁술렁",
+      "술렁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "여럿의 마음이 서서히 흔들리다",
+        "description": "뜻밖의 일에 사람들이 동요하여 주변이 가라앉지 않는 모양",
+        "example": "공연이 늦어진다는 말에 객석이 술렁거렸다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "여럿의 마음이 서서히 흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-076",
+    "rootExpression": "술술",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "막힘없이 가볍게 이어지다",
+        "description": "걸리는 데 없이 빠르고 부드럽게 잇달아 진행되는 모양",
+        "example": "연습한 내용을 첫 문장부터 술술 말했다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "막힘없이 가볍게 이어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-077",
+    "rootExpression": "숨가쁘다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 차다",
+        "description": "몸을 세게 움직여 짧게 숨을 쉬어야 할 만큼 숨이 벅찬 상태",
+        "example": "계단을 한달음에 뛰었더니 숨가빴다."
+      }
+    ],
+    "tags": [
+      "호흡",
+      "숨이 차다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-078",
+    "rootExpression": "숭숭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "큰 구멍이 듬성듬성 나 있다",
+        "description": "제법 큰 구멍이 이곳저곳 떨어져서 뚫려 있는 모양",
+        "example": "오래된 천막에 구멍이 숭숭 나 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "큰 구멍이 듬성듬성 나 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-079",
+    "rootExpression": "스르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "조용히 미끄러지듯 움직이다",
+        "description": "갑작스러운 충격 없이 무엇이 부드럽게 풀리거나 움직이는 모양",
+        "example": "기울어진 책이 책장에서 스르르 미끄러졌다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "조용히 미끄러지듯 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-080",
+    "rootExpression": "스르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "물체가 낮게 마찰하다",
+        "description": "물체가 천천히 미끄러지며 내는 낮고 부드러운 마찰음",
+        "example": "종이가 책상 위를 스르륵 스쳐 지나갔다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "물체가 낮게 마찰하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-081",
+    "rootExpression": "스산",
+    "derivedForms": [
+      "스산하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "쓸쓸하고 차갑다",
+        "description": "기운이 가라앉고 서늘해 주변이 쓸쓸하게 느껴지는 상태",
+        "example": "닫힌 가게들이 늘어선 골목이 스산했다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "쓸쓸하고 차갑다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-082",
+    "rootExpression": "슬그머니",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "눈에 띄지 않게 움직이다",
+        "description": "남이 알아채기 어렵도록 조용하고 눈치 있게 움직이는 모양",
+        "example": "아무도 보지 않을 때 고양이가 슬그머니 주방으로 들어왔다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "눈에 띄지 않게 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-083",
+    "rootExpression": "슬금슬금",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "눈치 보며 조금씩 걷다",
+        "description": "들키지 않도록 몸을 조금씩 옮기며 자꾸 나아가는 모양",
+        "example": "두 사람은 경비의 눈치를 보며 슬금슬금 문으로 갔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "눈치 보며 조금씩 걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-084",
+    "rootExpression": "슬쩍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "눈에 띄지 않게 가볍게 하다",
+        "description": "크게 힘주지 않고 남이 알아채기 어렵게 한번 행동하는 모양",
+        "example": "그는 책상 위에 선물을 슬쩍 두고 나왔다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "눈에 띄지 않게 가볍게 하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-085",
+    "rootExpression": "슬슬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "힘들이지 않고 천천히 움직이다",
+        "description": "속도를 내지 않고 느긋하게 조금씩 움직이는 모양",
+        "example": "해가 저물자 우리는 슬슬 집으로 향했다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "힘들이지 않고 천천히 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-086",
+    "rootExpression": "시끌",
+    "derivedForms": [
+      "시끌시끌",
+      "시끌하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "여러 소리가 뒤섞여 시끄럽다",
+        "description": "사람이 모여 말하거나 움직이면서 주변이 소란스러운 상태",
+        "example": "쉬는 시간이 되자 복도가 시끌시끌했다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "여러 소리가 뒤섞여 시끄럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-087",
+    "rootExpression": "시들",
+    "derivedForms": [
+      "시들시들",
+      "시들하다",
+      "시들다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "시들해져 대수롭지 않다",
+        "description": "특별하게 주목할 점이 없어 흥미가 일지 않는 상태.",
+        "example": "그는 그 이야기를 시들하게 여겨 오래 듣지 않았다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "식물이 생기를 잃다",
+        "description": "풀이나 꽃이 물기를 잃어 줄기와 잎이 축 늘어지는 모양.",
+        "example": "햇볕 아래 두었던 꽃이 금세 시들었다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "기운이나 흥미가 줄다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-088",
+    "rootExpression": "시름시름",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "오래 약하게 앓다",
+        "description": "병이 낫지 않아 기운이 빠진 채 오랫동안 앓는 모양",
+        "example": "아이는 감기로 며칠 동안 시름시름 앓았다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "오래 약하게 앓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-089",
+    "rootExpression": "시시덕",
+    "derivedForms": [
+      "시시덕거리다",
+      "시시덕대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "실없이 농담하며 웃다",
+        "description": "가벼운 이야기를 주고받으며 웃고 떠드는 모양",
+        "example": "친구들은 쉬는 시간에 복도에서 시시덕거렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "실없이 농담하며 웃다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-090",
+    "rootExpression": "시큼",
+    "derivedForms": [
+      "시큼하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "신맛이 뚜렷하다",
+        "description": "맛이나 냄새에서 톡 쏘는 신 기운이 느껴지는 상태",
+        "example": "발효가 더 되자 국물에서 시큼한 맛이 났다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "신맛이 뚜렷하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-091",
+    "rootExpression": "시큰",
+    "derivedForms": [
+      "시큰시큰",
+      "시큰하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "은근하게 저리거나 아프다",
+        "description": "관절이나 몸의 한 부분이 저릿하고 은근히 아픈 느낌",
+        "example": "오래 걷고 나니 무릎이 시큰했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "은근하게 저리거나 아프다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-092",
+    "rootExpression": "실룩샐룩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "작은 움직임이 자꾸 엇갈리다",
+        "description": "입가나 몸 일부가 가볍고 불규칙하게 실룩거리는 모양",
+        "example": "웃음을 참던 아이의 입술이 실룩샐룩 움직였다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "작은 움직임이 자꾸 엇갈리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-093",
+    "rootExpression": "실쭉",
+    "derivedForms": [
+      "실쭉실쭉",
+      "실쭉하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "못마땅해 입을 삐죽이다",
+        "description": "서운하거나 마음에 들지 않아 입끝을 조금 내민 모양",
+        "example": "약속을 잊었다는 말에 아이가 실쭉한 표정을 지었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "못마땅해 입을 삐죽이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-094",
+    "rootExpression": "싱겁다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "간이 부족하다",
+        "description": "소금이나 양념의 맛이 약하게 느껴지는 상태",
+        "example": "물을 너무 넣어 국이 싱거웠다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "간이 부족하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-095",
+    "rootExpression": "싱그럽다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "신선하고 생기가 느껴지다",
+        "description": "빛깔이나 향, 기운이 생생해 상쾌함이 느껴지는 모양",
+        "example": "비를 맞은 풀잎이 싱그러웠다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "신선하고 생기가 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-096",
+    "rootExpression": "심드렁",
+    "derivedForms": [
+      "심드렁하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "흥미 없고 시큰둥하다",
+        "description": "별다른 관심을 두지 않아 태도나 말투에 힘이 없는 상태",
+        "example": "그는 새 소식에도 심드렁한 얼굴이었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "흥미 없고 시큰둥하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-097",
+    "rootExpression": "산산이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "여러 조각으로 갈라지다",
+        "description": "하나로 이루어진 것이 깨지거나 부서져 수많은 조각으로 흩어진 모양",
+        "example": "빈 화분이 바닥에 떨어져 산산이 부서졌다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "여러 조각으로 갈라지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-098",
+    "rootExpression": "샐룩",
+    "derivedForms": [
+      "샐룩샐룩",
+      "샐룩거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "몸의 작은 부위가 움직이다",
+        "description": "입가나 근육의 일부가 가볍게 들썩이거나 비뚤어지는 모양",
+        "example": "웃음을 참자 아이의 입꼬리가 샐룩거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "몸의 작은 부위가 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-099",
+    "rootExpression": "살살",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "힘을 빼고 부드럽게 하다",
+        "description": "대상을 다치거나 놀라게 하지 않도록 아주 부드럽게 움직이는 모양",
+        "example": "고양이 등을 손으로 살살 쓰다듬었다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "힘을 빼고 부드럽게 하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-100",
+    "rootExpression": "서서히",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "천천히 변화하다",
+        "description": "한꺼번에 이루어지지 않고 시간에 따라 점차 바뀌는 모양",
+        "example": "날이 저물며 거리가 서서히 어두워졌다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "천천히 변화하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-101",
+    "rootExpression": "시원",
+    "derivedForms": [
+      "시원하다",
+      "시원스레"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "서늘하고 상쾌하다",
+        "description": "열기가 가라앉고 몸에 기분 좋은 서늘함이 느껴지는 상태",
+        "example": "그늘의 공기가 한결 시원했다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "서늘하고 상쾌하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-102",
+    "rootExpression": "사악",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "길고 가볍게 스치거나 가르다",
+        "description": "날이나 얇은 물체가 한 번 매끄럽게 지나갈 때의 가볍고 길게 이어지는 소리를 나타내는 웹툰 효과음 표기.",
+        "example": "종이칼이 얇은 포장지를 사악 갈랐다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "마찰",
+      "자르기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-s-103",
+    "rootExpression": "샤샥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "가볍고 빠르게 잇달아 스치다",
+        "description": "가벼운 물체나 도구가 잇따라 재빨리 움직일 때 나는 짧고 경쾌한 스침을 나타내는 웹툰 효과음 표기.",
+        "example": "붓끝이 스케치북 위를 샤샥 오갔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "스침",
+      "빠른 움직임"
+    ]
+  }
+]

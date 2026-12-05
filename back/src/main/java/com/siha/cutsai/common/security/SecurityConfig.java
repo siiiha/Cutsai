@@ -2,9 +2,11 @@ package com.siha.cutsai.common.security;
 
 import com.siha.cutsai.common.jwt.JwtProvider;
 import com.siha.cutsai.member.mapper.MemberMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -12,6 +14,12 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.util.StringUtils;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 public class SecurityConfig {
@@ -26,6 +34,7 @@ public class SecurityConfig {
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtProvider jwtProvider, MemberMapper memberMapper) throws Exception {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
+                .cors(Customizer.withDefaults())
                 .formLogin(AbstractHttpConfigurer::disable)
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .logout(AbstractHttpConfigurer::disable)
@@ -42,7 +51,7 @@ public class SecurityConfig {
                         // AI작성: 초대 미리보기만 공개하며 참여 요청과 작업방 API는 인증을 요구한다.
                         .requestMatchers(HttpMethod.GET, "/api/team-invitations/*").permitAll()
                         // AI작성: 사전 JSON은 비회원 화면이 읽는 공개 정적 파일이다.
-                        .requestMatchers(HttpMethod.GET, "/dictionary.json").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/dictionary.json", "/dictionary-*.json").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(authenticationEntryPoint))
                 .addFilterBefore(new JwtAuthenticationFilter(jwtProvider, memberMapper), UsernamePasswordAuthenticationFilter.class)
@@ -53,5 +62,23 @@ public class SecurityConfig {
     @Bean
     PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    /** AI작성: 운영 프런트 주소에서 보낸 인증 쿠키와 API 요청을 허용한다. */
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${cutsai.cors.allowed-origins:${CUTSAI_CORS_ALLOWED_ORIGINS:}}") String origins) {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(List.of(StringUtils.tokenizeToStringArray(origins, ",")));
+        configuration.setAllowedMethods(List.of("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"));
+        configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Refresh-Transport", "Cache-Control"));
+        configuration.setExposedHeaders(List.of("Content-Disposition"));
+        configuration.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", configuration);
+        source.registerCorsConfiguration("/dictionary.json", configuration);
+        source.registerCorsConfiguration("/dictionary-*.json", configuration);
+        return source;
     }
 }

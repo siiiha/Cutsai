@@ -1,0 +1,2671 @@
+[
+  {
+    "id": "onomatopoeia-n-001",
+    "rootExpression": "너울",
+    "derivedForms": [
+      "너울너울",
+      "너울거리다",
+      "너울대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "물결이나 춤사위, 옷자락 등이 크고 유연하게 넘실거리며 움직이는 모양",
+        "example": "긴 치맛자락이 바람에 너울너울 춤추듯 흔들렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "파도",
+      "유연함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-002",
+    "rootExpression": "느릿",
+    "derivedForms": [
+      "느릿느릿",
+      "느릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "움직이다",
+        "description": "급하지 않고 여유 있거나 힘없이 느리게 움직이는 모양",
+        "example": "일요일 아침 공기를 즐기며 느릿느릿 걸었다."
+      }
+    ],
+    "tags": [
+      "여유",
+      "느림",
+      "산책"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-003",
+    "rootExpression": "냐옹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "고양이가 울다",
+        "description": "고양이가 우는 소리를 흉내 낸 표현.",
+        "example": "새끼 고양이가 상자 안에서 냐옹 울었다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "울음",
+      "야옹"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-004",
+    "rootExpression": "냅다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "갑작스럽고 세차게 행동하다",
+        "description": "예고 없이 동작을 빠르고 힘차게 하는 모양.",
+        "example": "문이 열리자 강아지가 냅다 뛰어나갔다."
+      }
+    ],
+    "tags": [
+      "갑자기",
+      "속도",
+      "돌진"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-005",
+    "rootExpression": "나동그라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "움직임"
+        ],
+        "coreMeaning": "뒤로 넘어져 구르다",
+        "description": "균형을 잃거나 충격을 받아 몸이 뒤로 넘어가 구르는 동작.",
+        "example": "아이는 공을 피하려다 뒤로 나동그라졌다."
+      }
+    ],
+    "tags": [
+      "넘어짐",
+      "충격",
+      "구르기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-006",
+    "rootExpression": "냉큼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "머뭇거림 없이 움직이다",
+        "description": "망설일 틈을 두지 않고 바로 행동하는 모양.",
+        "example": "아이는 바닥의 동전을 냉큼 주웠다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "재빠름",
+      "즉시"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-007",
+    "rootExpression": "넙죽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "재빨리 엎드리다",
+        "description": "몸을 낮춰 바닥에 길게 붙이듯 얼른 엎드리는 모양.",
+        "example": "아이는 할머니 앞에 넙죽 엎드려 절했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "섭식"
+        ],
+        "coreMeaning": "입을 재빨리 벌렸다 닫다",
+        "description": "무언가를 받아먹거나 대꾸할 때 입을 얼른 열었다 닫는 모양.",
+        "example": "오리가 던져 준 먹이를 넙죽 받아먹었다."
+      },
+      {
+        "senseId": "s-03",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "주저 없이 받아들이다",
+        "description": "제안이나 물건을 마주하고 망설임 없이 곧바로 행동하는 모양.",
+        "example": "그는 친구가 내민 일거리를 넙죽 받아들였다."
+      }
+    ],
+    "tags": [
+      "엎드리기",
+      "절",
+      "받아먹기",
+      "대꾸",
+      "재빠름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-008",
+    "rootExpression": "납작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "몸을 바짝 붙이다",
+        "description": "바닥이나 벽에 몸을 가까이 붙여 낮고 평평하게 있는 모양.",
+        "example": "고양이는 소파 밑을 지나려고 바닥에 납작 엎드렸다."
+      }
+    ],
+    "tags": [
+      "엎드리기",
+      "바닥",
+      "벽",
+      "자세"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-009",
+    "rootExpression": "나풀",
+    "derivedForms": [
+      "나풀나풀"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "가볍게 한 번 흔들리다",
+        "description": "얇고 가벼운 것이 바람을 받거나 떠오르며 가볍게 한 번 흔들리는 모양.",
+        "example": "창문을 열자 커튼 끝이 나풀 흔들렸다."
+      }
+    ],
+    "tags": [
+      "종이",
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-010",
+    "rootExpression": "눅눅",
+    "derivedForms": [
+      "눅눅하다",
+      "눅눅히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "습기를 머금다",
+        "description": "옷이나 방 따위가 습기를 머금어 살짝 젖은 듯한 상태.",
+        "example": "문을 닫아 둔 방 안이 눅눅했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "바삭함을 잃다",
+        "description": "음식에 물기나 기름기가 배어 본래의 단단하거나 바삭한 느낌이 사라진 상태.",
+        "example": "봉지를 열어 둔 과자가 하루 만에 눅눅해졌다."
+      }
+    ],
+    "tags": [
+      "습기",
+      "식감",
+      "과자",
+      "바삭함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-011",
+    "rootExpression": "나긋",
+    "derivedForms": [
+      "나긋나긋",
+      "나긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "가늘고 부드러운 것이 힘을 받으면 유연하게 휘는 모양",
+        "example": "버들가지가 바람에 나긋나긋 휘었다."
+      }
+    ],
+    "tags": [
+      "버들가지",
+      "유연함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-012",
+    "rootExpression": "나직",
+    "derivedForms": [
+      "나직이",
+      "나직하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "낮게 말하다",
+        "description": "목소리를 낮추어 가까운 곳에만 들리게 말하는 모양",
+        "example": "그가 문밖을 살피며 나직이 말했다."
+      }
+    ],
+    "tags": [
+      "낮은 목소리",
+      "비밀"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-013",
+    "rootExpression": "나른",
+    "derivedForms": [
+      "나른하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "힘이 풀리다",
+        "description": "몸에 힘이 빠지고 움직이기 싫을 만큼 느슨해진 상태",
+        "example": "햇볕이 드는 자리에 앉으니 몸이 나른해졌다."
+      }
+    ],
+    "tags": [
+      "피로",
+      "졸음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-014",
+    "rootExpression": "나불",
+    "derivedForms": [
+      "나불나불",
+      "나불거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "흔들리다",
+        "description": "얇고 가벼운 것이 바람을 받아 자꾸 가볍게 흔들리는 모양",
+        "example": "창문에 매단 종이 깃발이 나불나불 흔들렸다."
+      }
+    ],
+    "tags": [
+      "깃발",
+      "바람"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-015",
+    "rootExpression": "나붓",
+    "derivedForms": [
+      "나붓나붓",
+      "나붓거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "가볍게 흔들리다",
+        "description": "얇고 부드러운 것이 작게 흔들리며 움직이는 모양",
+        "example": "리본 끝이 바람에 나붓나붓 흔들렸다."
+      }
+    ],
+    "tags": [
+      "리본",
+      "옷자락"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-016",
+    "rootExpression": "낙낙",
+    "derivedForms": [
+      "낙낙하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "여유가 있다",
+        "description": "옷이나 신발의 크기가 몸에 딱 붙지 않고 여유가 있는 상태",
+        "example": "빌린 셔츠는 어깨와 소매가 낙낙했다."
+      }
+    ],
+    "tags": [
+      "옷",
+      "핏"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-017",
+    "rootExpression": "낭창",
+    "derivedForms": [
+      "낭창낭창",
+      "낭창거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "탄력"
+        ],
+        "coreMeaning": "탄력 있게 휘다",
+        "description": "가늘고 긴 것이 탄력을 받아 휘었다 돌아오는 모양",
+        "example": "낚싯대 끝이 낭창낭창 흔들렸다."
+      }
+    ],
+    "tags": [
+      "낚싯대",
+      "탄력"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-018",
+    "rootExpression": "너덜",
+    "derivedForms": [
+      "너덜너덜",
+      "너덜거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "해져 늘어지다",
+        "description": "해지거나 찢긴 천 따위의 끝이 늘어져 자꾸 흔들리는 모양",
+        "example": "찢어진 소매가 손목 아래에서 너덜너덜 흔들렸다."
+      }
+    ],
+    "tags": [
+      "찢어진 옷",
+      "천"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-019",
+    "rootExpression": "너풀",
+    "derivedForms": [
+      "너풀너풀",
+      "너풀거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "펄럭이다",
+        "description": "폭이 있는 천 따위가 바람을 받아 느슨하게 펄럭이는 모양",
+        "example": "빨랫줄에 널린 이불 끝이 너풀너풀 움직였다."
+      }
+    ],
+    "tags": [
+      "이불",
+      "빨래"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-020",
+    "rootExpression": "넌지시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "슬쩍 내비치다",
+        "description": "말이나 행동으로 속뜻을 은근히 드러내는 모양",
+        "example": "그는 모임에 올 건지 친구에게 넌지시 물었다."
+      }
+    ],
+    "tags": [
+      "눈치",
+      "질문"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-021",
+    "rootExpression": "넙데데",
+    "derivedForms": [
+      "넙데데하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "넓적하다",
+        "description": "얼굴이 폭이 넓고 평평해 보이는 모양",
+        "example": "화가는 등장인물의 얼굴을 넙데데하게 그렸다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "생김새"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-022",
+    "rootExpression": "넝실",
+    "derivedForms": [
+      "넝실넝실",
+      "넝실거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "물결치다",
+        "description": "물이나 물 위에 뜬 것이 물결을 따라 크게 오르내리는 모양",
+        "example": "정박한 배가 물결에 넝실넝실 흔들렸다."
+      }
+    ],
+    "tags": [
+      "파도",
+      "배"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-023",
+    "rootExpression": "노릇",
+    "derivedForms": [
+      "노릇노릇",
+      "노릇하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "노란빛을 띠다",
+        "description": "음식 표면 따위가 먹음직스러운 노란빛을 띠는 모양",
+        "example": "팬에 올린 만두가 노릇노릇하게 익었다."
+      }
+    ],
+    "tags": [
+      "만두",
+      "굽기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-024",
+    "rootExpression": "노곤",
+    "derivedForms": [
+      "노곤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "지치다",
+        "description": "일이나 움직임을 마친 뒤 몸이 풀리고 기운이 가라앉은 상태",
+        "example": "종일 짐을 옮긴 그는 노곤한 몸을 소파에 기댔다."
+      }
+    ],
+    "tags": [
+      "피로",
+      "휴식"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-025",
+    "rootExpression": "눅진",
+    "derivedForms": [
+      "눅진하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "축축하고 끈기 있다",
+        "description": "물기를 머금어 손에 닿으면 끈기가 느껴지는 상태",
+        "example": "비를 머금은 흙이 눅진하게 손에 묻었다."
+      }
+    ],
+    "tags": [
+      "흙",
+      "습기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-026",
+    "rootExpression": "느글",
+    "derivedForms": [
+      "느글느글",
+      "느글거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "속이 울렁거리다",
+        "description": "속이 느끼하고 불편해 자꾸 울렁거리는 모양",
+        "example": "기름 냄새를 오래 맡았더니 속이 느글거렸다."
+      }
+    ],
+    "tags": [
+      "구역질",
+      "속쓰림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-027",
+    "rootExpression": "늘씬",
+    "derivedForms": [
+      "늘씬하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "길고 가늘다",
+        "description": "몸이나 팔다리 따위가 길고 가늘게 뻗은 모양",
+        "example": "캐릭터의 늘씬한 팔다리가 동작을 더 크게 보이게 했다."
+      }
+    ],
+    "tags": [
+      "팔다리",
+      "실루엣"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-028",
+    "rootExpression": "능청",
+    "derivedForms": [
+      "능청능청",
+      "능청거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "탄력"
+        ],
+        "coreMeaning": "휘청거리다",
+        "description": "긴 물체가 무게를 받아 탄력 있게 휘며 흔들리는 모양",
+        "example": "긴 장대 끝이 바람을 맞아 능청능청 흔들렸다."
+      }
+    ],
+    "tags": [
+      "장대",
+      "흔들림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-029",
+    "rootExpression": "냠냠",
+    "derivedForms": [
+      "냠",
+      "냠냠거리다",
+      "냠냠대다",
+      "냠냠하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "먹는 소리를 흉내 내다",
+        "description": "아이가 음식을 맛있게 먹을 때의 소리를 흉내 낸 표현.",
+        "example": "아이는 냠냠 소리를 내며 빵을 먹었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "섭식"
+        ],
+        "coreMeaning": "음식을 맛있게 먹다",
+        "description": "아이가 음식을 맛있게 먹는 모습을 나타낸 표현.",
+        "example": "아이는 자리에 앉아 간식을 냠냠 먹었다."
+      }
+    ],
+    "tags": [
+      "먹는 소리",
+      "간식",
+      "아기",
+      "먹기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-030",
+    "rootExpression": "나근나근",
+    "derivedForms": [
+      "나근거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "탄력"
+        ],
+        "coreMeaning": "부드럽게 휘다",
+        "description": "가늘고 부드러운 것이 힘을 받을 때마다 유연하게 휘는 모양",
+        "example": "어린 가지가 나근나근 휘었다."
+      }
+    ],
+    "tags": [
+      "탄력",
+      "부드럽게 휘다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-031",
+    "rootExpression": "나닥나닥",
+    "derivedForms": [
+      "나닥나닥하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "달라붙다",
+        "description": "작은 조각들이 넓은 표면에 여기저기 붙어 있는 모양",
+        "example": "벽에 작은 종이쪽지가 나닥나닥 붙어 있었다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "달라붙다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-032",
+    "rootExpression": "나달",
+    "derivedForms": [
+      "나달나달",
+      "나달거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "해져 흔들리다",
+        "description": "해진 천의 가느다란 끝이 늘어져 자꾸 움직이는 모양",
+        "example": "낡은 깃발 끝의 실밥이 나달거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "해져 흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-033",
+    "rootExpression": "나릿",
+    "derivedForms": [
+      "나릿나릿",
+      "나릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "느리다",
+        "description": "동작의 흐름이 급하지 않고 느린 모양",
+        "example": "아이가 남은 계단을 나릿나릿 올라갔다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "느리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-034",
+    "rootExpression": "나박나박",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "얇고 네모지게 썰다",
+        "description": "재료를 작고 얇은 네모꼴로 써는 모양",
+        "example": "무를 나박나박 썰어 물김치에 넣었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "얇고 네모지게 썰다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-035",
+    "rootExpression": "나부시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "가볍게 숙이다",
+        "description": "몸을 가볍고 부드럽게 숙이거나 낮추는 모양",
+        "example": "아이가 선생님 앞에서 나부시 고개를 숙였다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "가볍게 숙이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-036",
+    "rootExpression": "나부죽",
+    "derivedForms": [
+      "나부죽이",
+      "나부죽하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "낮게 엎드리다",
+        "description": "몸을 낮고 평평하게 붙이는 모양",
+        "example": "고양이가 화단 가장자리에 나부죽 엎드렸다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "낮게 엎드리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-037",
+    "rootExpression": "나슨",
+    "derivedForms": [
+      "나슨하다",
+      "나슨히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "조임이 약하다",
+        "description": "매인 것이 꼭 조이지 않고 조금 여유가 있는 모양",
+        "example": "아이의 허리끈을 나슨하게 묶었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "조임이 약하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-038",
+    "rootExpression": "나울",
+    "derivedForms": [
+      "나울나울",
+      "나울거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "부드럽게 움직이다",
+        "description": "가벼운 물체가 작은 폭으로 부드럽게 흔들리는 모양",
+        "example": "깃이 물 위에서 나울나울 움직였다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "부드럽게 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-039",
+    "rootExpression": "날름",
+    "derivedForms": [
+      "날름날름",
+      "날름거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "혀를 빠르게 내밀다",
+        "description": "혀를 밖으로 재빨리 내밀었다가 도로 넣는 모양. 큰말은 ‘널름’.",
+        "example": "도마뱀이 혀를 날름 내밀었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "섭식"
+        ],
+        "coreMeaning": "빠르게 입에 넣거나 가로채다",
+        "description": "음식을 얼른 입에 넣거나 물건을 재빠르게 챙기는 모양.",
+        "example": "고양이가 바닥에 떨어진 생선 조각을 날름 먹었다."
+      },
+      {
+        "senseId": "s-03",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "불길이 빠르게 솟다",
+        "description": "불길이 바깥으로 튀어나왔다가 재빨리 들어가는 모양.",
+        "example": "촛불이 바람을 타고 날름 솟았다가 가라앉았다."
+      }
+    ],
+    "tags": [
+      "혀",
+      "가로채기",
+      "불길",
+      "널름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-040",
+    "rootExpression": "날씬",
+    "derivedForms": [
+      "날씬날씬",
+      "날씬하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "가늘고 맵시 있다",
+        "description": "몸매가 가늘고 길며 맵시가 있는 모양",
+        "example": "마네킹은 허리가 날씬하고 팔이 길었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "가늘고 맵시 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-041",
+    "rootExpression": "날캉",
+    "derivedForms": [
+      "날캉날캉",
+      "날캉하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "무르게 눌리다",
+        "description": "만졌을 때 힘없이 말랑하게 눌리는 모양",
+        "example": "잘 익은 과육이 손끝에 날캉하게 눌렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "무르게 눌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-042",
+    "rootExpression": "남실",
+    "derivedForms": [
+      "남실남실",
+      "남실거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "잔잔히 일렁이다",
+        "description": "가득 찬 물이 가장자리 가까이에서 가볍게 일렁이는 모양",
+        "example": "옮기는 대야 안에서 물이 남실거렸다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "잔잔히 일렁이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-043",
+    "rootExpression": "납신",
+    "derivedForms": [
+      "납신납신",
+      "납신거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "거듭 숙이다",
+        "description": "상대에게 공손하거나 굽실대듯 몸을 낮추는 모양",
+        "example": "아이는 선물을 받자 납신 고개를 숙였다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "거듭 숙이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-044",
+    "rootExpression": "납죽",
+    "derivedForms": [
+      "납죽납죽",
+      "납죽거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "바닥 가까이 엎드리다",
+        "description": "몸을 재빨리 낮추어 바닥에 가까이 붙이는 모양",
+        "example": "병사가 신호를 듣고 풀숲에 납죽 엎드렸다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "바닥 가까이 엎드리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-045",
+    "rootExpression": "너덕너덕",
+    "derivedForms": [
+      "너덕너덕하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "여기저기 붙다",
+        "description": "천 조각 따위가 군데군데 덧붙어 있는 모양",
+        "example": "작업복 무릎에 헝겊이 너덕너덕 붙어 있었다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "여기저기 붙다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-046",
+    "rootExpression": "너부시",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "느긋하게 숙이다",
+        "description": "큰 몸을 천천히 낮추거나 가만히 숙이는 모양",
+        "example": "사내가 마당에 들어서며 허리를 너부시 굽혔다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "느긋하게 숙이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-047",
+    "rootExpression": "너부죽",
+    "derivedForms": [
+      "너부죽이",
+      "너부죽하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "넓고 평평하다",
+        "description": "넓은 면이 높낮이 없이 평평한 모양",
+        "example": "물이 빠지자 너부죽한 바위가 드러났다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "넓고 평평하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-048",
+    "rootExpression": "너불",
+    "derivedForms": [
+      "너불너불",
+      "너불거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "크게 나부끼다",
+        "description": "폭이 있는 얇은 물체가 바람 속에서 넓게 흔들리는 모양",
+        "example": "빨랫줄에 매달린 홑이불이 너불거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "크게 나부끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-049",
+    "rootExpression": "너펄",
+    "derivedForms": [
+      "너펄너펄",
+      "너펄거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "크게 펄럭이다",
+        "description": "넓고 가벼운 것이 큰 폭으로 펄럭이는 모양",
+        "example": "커다란 현수막이 돌풍에 너펄너펄 흔들렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "크게 펄럭이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-050",
+    "rootExpression": "널름",
+    "derivedForms": [
+      "널름널름",
+      "널름거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "불길이 빠르게 솟다",
+        "description": "불길이 바깥으로 세차게 솟았다가 들어가는 모양.",
+        "example": "창문 너머로 붉은 불길이 널름거렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "혀를 빠르게 내밀다",
+        "description": "혀를 밖으로 재빨리 내밀었다가 도로 넣는 모양. 작은말은 ‘날름’.",
+        "example": "개가 혀를 널름 내밀었다가 도로 넣었다."
+      }
+    ],
+    "tags": [
+      "불길",
+      "혀",
+      "날름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-051",
+    "rootExpression": "널찍",
+    "derivedForms": [
+      "널찍이",
+      "널찍하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "꽤 넓다",
+        "description": "공간이 제법 넓어 여유가 느껴지는 모양",
+        "example": "긴 책상을 놓고도 작업실이 널찍했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "꽤 넓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-052",
+    "rootExpression": "넓적",
+    "derivedForms": [
+      "넓적넓적",
+      "넓적하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "넓고 평평하다",
+        "description": "물체의 한 면이 넓게 퍼져 있고 두드러지게 솟은 데가 없는 모양",
+        "example": "아이는 넓적한 돌을 골라 물가에 놓았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "넓고 평평하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-053",
+    "rootExpression": "넓죽",
+    "derivedForms": [
+      "넓죽넓죽",
+      "넓죽하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "너비가 넉넉하고 평평하다",
+        "description": "폭이 제법 넓고 표면이 평평한 모양",
+        "example": "넓죽한 나무판에 반죽을 펼쳤다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "너비가 넉넉하고 평평하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-054",
+    "rootExpression": "넘실",
+    "derivedForms": [
+      "넘실넘실",
+      "넘실거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "크게 출렁이다",
+        "description": "물이 가장자리를 넘을 듯 크게 일렁이는 모양",
+        "example": "바람이 일자 강물이 둑 가까이서 넘실거렸다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "크게 출렁이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-055",
+    "rootExpression": "넙신",
+    "derivedForms": [
+      "넙신넙신",
+      "넙신거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "굽실대다",
+        "description": "남 앞에서 고개나 허리를 자꾸 숙이는 모양",
+        "example": "그는 문 앞에서 주인에게 넙신거리며 부탁했다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "굽실대다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-056",
+    "rootExpression": "노근노근",
+    "derivedForms": [
+      "노근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "몸이 풀리다",
+        "description": "몸에 힘이 풀리고 졸음이 올 듯 느슨해진 상태",
+        "example": "목욕을 마치자 온몸이 노근노근했다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "몸이 풀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-057",
+    "rootExpression": "노글노글",
+    "derivedForms": [
+      "노글노글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "속이 메스껍다",
+        "description": "속이 느끼하고 메스꺼운 느낌이 잇따라 드는 상태",
+        "example": "기름진 음식을 먹고 속이 노글노글했다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "속이 메스껍다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-058",
+    "rootExpression": "노긋",
+    "derivedForms": [
+      "노긋노긋",
+      "노긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽다",
+        "description": "굳거나 뻣뻣했던 것이 한결 부드럽고 유연해진 상태",
+        "example": "물에 불린 잎이 노긋하게 휘어졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-059",
+    "rootExpression": "노닥",
+    "derivedForms": [
+      "노닥거리다",
+      "노닥노닥"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "한가롭게 이야기하다",
+        "description": "서두르지 않고 자잘한 이야기를 주고받는 모양",
+        "example": "친구들이 마루에 앉아 해 질 때까지 노닥거렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "한가롭게 이야기하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-060",
+    "rootExpression": "노릿",
+    "derivedForms": [
+      "노릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "노린 냄새가 나다",
+        "description": "짐승의 지방 따위에서 나는 특유의 냄새가 조금 느껴지는 상태",
+        "example": "뚜껑을 열자 국물에서 노릿한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "노린 냄새가 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-061",
+    "rootExpression": "녹신",
+    "derivedForms": [
+      "녹신녹신",
+      "녹신하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽게 눌리다",
+        "description": "누르면 힘없이 들어갈 만큼 부드럽고 말랑한 모양",
+        "example": "푹 익은 감자가 숟가락 아래에서 녹신하게 눌렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "부드럽게 눌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-062",
+    "rootExpression": "녹진",
+    "derivedForms": [
+      "녹진녹진",
+      "녹진하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "끈기가 있다",
+        "description": "묽게 흐르지 않고 진득한 느낌이 드는 상태",
+        "example": "졸인 소스가 녹진하게 주걱에 묻었다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "끈기가 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-063",
+    "rootExpression": "높으락낮으락",
+    "derivedForms": [
+      "높으락낮으락하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "높낮이가 번갈아 바뀌다",
+        "description": "높아졌다 낮아졌다 하는 일이 거듭되는 모양",
+        "example": "바람이 불 때마다 연이 높으락낮으락 움직였다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "높낮이가 번갈아 바뀌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-064",
+    "rootExpression": "누덕누덕",
+    "derivedForms": [
+      "누덕누덕하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "여러 곳에 덧대다",
+        "description": "해진 곳 등에 천 조각을 여기저기 덧댄 모양",
+        "example": "할아버지의 작업복은 무릎에 천이 누덕누덕 기워져 있었다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "여러 곳에 덧대다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-065",
+    "rootExpression": "누글누글",
+    "derivedForms": [
+      "누글누글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "속이 울렁거리다",
+        "description": "속이 가라앉지 않고 자꾸 느끼하고 메스꺼운 상태",
+        "example": "배가 높은 파도를 만나자 속이 누글누글했다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "속이 울렁거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-066",
+    "rootExpression": "누긋",
+    "derivedForms": [
+      "누긋누긋",
+      "누긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽고 유연하다",
+        "description": "물기를 머금거나 힘이 풀려 부드럽게 휘는 모양",
+        "example": "불린 가죽이 누긋해져 손으로 접을 수 있었다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "부드럽고 유연하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-067",
+    "rootExpression": "누릿",
+    "derivedForms": [
+      "누릿누릿",
+      "누릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "옅게 누렇다",
+        "description": "색이 맑은 노랑보다 탁하고 약간 누런 모양",
+        "example": "오래된 지도 가장자리가 누릿하게 변했다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "옅게 누렇다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-068",
+    "rootExpression": "눅신",
+    "derivedForms": [
+      "눅신눅신",
+      "눅신하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "물러지다",
+        "description": "물기를 머금거나 익어서 한결 부드럽고 무른 상태",
+        "example": "오래 익힌 채소는 젓가락으로 눌러도 눅신했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "물러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-069",
+    "rootExpression": "뉘엿",
+    "derivedForms": [
+      "뉘엿뉘엿",
+      "뉘엿거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "해가 기울다",
+        "description": "해가 지평선 쪽으로 점차 기우는 모양",
+        "example": "해가 뉘엿뉘엿 산 너머로 넘어갔다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "해가 기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-070",
+    "rootExpression": "느근",
+    "derivedForms": [
+      "느근느근",
+      "느근거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "메스껍다",
+        "description": "속이 자꾸 메스껍고 불편한 상태",
+        "example": "차가 급히 방향을 틀자 속이 느근거렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "메스껍다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-071",
+    "rootExpression": "느긋",
+    "derivedForms": [
+      "느긋느긋",
+      "느긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "마음이 여유롭다",
+        "description": "마음에 조급함이 없어 느슨하고 여유 있는 모양",
+        "example": "일찍 도착한 그는 의자에 기대 느긋하게 기다렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "마음이 여유롭다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-072",
+    "rootExpression": "느럭느럭",
+    "derivedForms": [
+      "느럭느럭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "더디다",
+        "description": "서두름 없이 동작이 자꾸 느리게 이어지는 모양",
+        "example": "그는 남은 짐을 느럭느럭 날랐다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "더디다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-073",
+    "rootExpression": "느물",
+    "derivedForms": [
+      "느물느물",
+      "느물거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "능글맞게 굴다",
+        "description": "속내를 감춘 채 웃거나 말하며 슬며시 원하는 쪽으로 이끄는 모양",
+        "example": "그는 사과 대신 느물느물 웃으며 화제를 돌렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "능글맞게 굴다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-074",
+    "rootExpression": "느슨",
+    "derivedForms": [
+      "느슨느슨",
+      "느슨하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "팽팽하지 않다",
+        "description": "매듭이나 줄이 단단히 조여 있지 않은 모양",
+        "example": "젖은 끈이 마르면서 고리가 느슨해졌다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "팽팽하지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-075",
+    "rootExpression": "느적느적",
+    "derivedForms": [
+      "느적느적하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "느릿하게 걷다",
+        "description": "발걸음이나 동작을 더디게 이어 가는 모양",
+        "example": "낮잠에서 깬 아이가 마루를 느적느적 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "느릿하게 걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-076",
+    "rootExpression": "느직",
+    "derivedForms": [
+      "느직느직",
+      "느직하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "때가 조금 늦다",
+        "description": "예상하거나 평소에 하는 시각보다 조금 늦은 상태.",
+        "example": "휴일이라 아침을 느직하게 먹었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "기한에 여유가 있다",
+        "description": "예정한 때나 기한까지 시간이 비교적 넉넉한 상태.",
+        "example": "작업 기한을 느직하게 잡았다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "늦음",
+      "기한",
+      "여유"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-077",
+    "rootExpression": "늠실",
+    "derivedForms": [
+      "늠실늠실",
+      "늠실거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "큰 물결이 넘실대다",
+        "description": "물결이 크게 일며 물이 가장자리 가까이까지 차오르는 모양",
+        "example": "강물이 큰비에 불어 둑 아래에서 늠실거렸다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "큰 물결이 넘실대다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-078",
+    "rootExpression": "능글",
+    "derivedForms": [
+      "능글능글",
+      "능글거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "뻔뻔하게 굴다",
+        "description": "상대의 반응을 살피며 조금도 멋쩍어하지 않고 웃거나 말하는 모양",
+        "example": "자기 잘못을 들킨 그가 능글능글 웃었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "뻔뻔하게 굴다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-079",
+    "rootExpression": "니글",
+    "derivedForms": [
+      "니글니글",
+      "니글거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "느끼하고 메스껍다",
+        "description": "속이 느끼하여 토할 듯한 느낌이 자꾸 드는 모양",
+        "example": "진한 크림을 너무 많이 먹어 속이 니글거렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "느끼하고 메스껍다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-080",
+    "rootExpression": "나볏",
+    "derivedForms": [
+      "나볏이",
+      "나볏하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "의젓하다",
+        "description": "몸가짐이 반듯하고 행동이 침착한 모양",
+        "example": "아이는 손님 앞에서도 나볏하게 인사했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "의젓하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-081",
+    "rootExpression": "나뱃뱃",
+    "derivedForms": [
+      "나뱃뱃이",
+      "나뱃뱃하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "얼굴이 넓적하고 온화하다",
+        "description": "작고 넓적한 얼굴에서 후덕한 인상이 느껴지는 모양",
+        "example": "할머니는 나뱃뱃한 얼굴로 손님을 맞았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "얼굴이 넓적하고 온화하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-082",
+    "rootExpression": "나부대다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "부산하게 움직이다",
+        "description": "얌전히 가만있지 못하고 이리저리 가볍게 움직이는 모양",
+        "example": "강아지가 한참을 마당에서 나부대다가 그늘에 누웠다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "부산하게 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-083",
+    "rootExpression": "나부대대",
+    "derivedForms": [
+      "나부대대하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "얼굴이 납작하다",
+        "description": "얼굴이 다소 넓고 편평해 보이는 모양",
+        "example": "그는 나부대대한 얼굴에 작은 안경을 썼다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "얼굴이 납작하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-084",
+    "rootExpression": "난지락",
+    "derivedForms": [
+      "난지락난지락",
+      "난지락거리다",
+      "난지락대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "겉이 물크러지다",
+        "description": "속에는 단단한 기운이 남아 있지만 겉이 뭉그러질 듯 무른 모양",
+        "example": "상자에 눌린 자두가 겉부터 난지락거렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "겉이 물크러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-085",
+    "rootExpression": "낙실낙실",
+    "derivedForms": [
+      "낙실낙실하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "매우 무르고 부드럽다",
+        "description": "질기거나 차지던 것이 무르고 부드럽게 풀린 모양",
+        "example": "얇게 저민 고기를 푹 삶자 낙실낙실해졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "매우 무르고 부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-086",
+    "rootExpression": "너부데데",
+    "derivedForms": [
+      "너부데데하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "얼굴이 넓고 납작하다",
+        "description": "얼굴이 넓고 납작해 다소 둔해 보이는 모양",
+        "example": "화가는 너부데데한 얼굴 아래에 두툼한 턱을 그렸다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "얼굴이 넓고 납작하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-087",
+    "rootExpression": "너슬너슬",
+    "derivedForms": [
+      "너슬거리다",
+      "너슬너슬하다",
+      "너슬대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "성기고 부드럽다",
+        "description": "길고 굵은 털이나 풀이 촘촘하지 않고 부드러운 모양",
+        "example": "낡은 붓 끝에 긴 털이 너슬너슬하게 남아 있었다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "성기고 부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-088",
+    "rootExpression": "노리착지근",
+    "derivedForms": [
+      "노리착지근하다",
+      "노리착지근히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "노린 냄새가 은근히 나다",
+        "description": "고기나 기름의 노린 냄새가 썩 산뜻하지 않게 감도는 상태",
+        "example": "고기를 굽고 난 석쇠에 노리착지근한 냄새가 남았다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "노린 냄새가 은근히 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-089",
+    "rootExpression": "누리척지근",
+    "derivedForms": [
+      "누리척지근하다",
+      "누리척지근히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "누린 냄새가 나다",
+        "description": "짐승이나 기름에서 나는 누린내가 은근히 배어 있는 상태",
+        "example": "오래된 기름통 뚜껑을 열자 누리척지근한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "누린 냄새가 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-090",
+    "rootExpression": "늘컹",
+    "derivedForms": [
+      "늘컹늘컹",
+      "늘컹하다",
+      "늘컹거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "지나치게 무르다",
+        "description": "무른 물체가 힘을 받으면 형태를 지탱하지 못하고 늘어지는 모양",
+        "example": "한참 익힌 과육을 집었더니 늘컹하게 무너졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "지나치게 무르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-091",
+    "rootExpression": "늘쩡늘쩡",
+    "derivedForms": [
+      "늘쩡거리다",
+      "늘쩡늘쩡하다",
+      "늘쩡대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "쉬엄쉬엄 움직이다",
+        "description": "느슨한 태도로 서두르지 않고 쉬엄쉬엄 행동하는 모양",
+        "example": "그는 남은 상자를 늘쩡늘쩡 옮겼다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "쉬엄쉬엄 움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-092",
+    "rootExpression": "느실느실",
+    "derivedForms": [
+      "느실거리다",
+      "느실느실하다",
+      "느실대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "느리게 걷다",
+        "description": "걸음이나 몸짓이 눈에 띄게 느린 모양",
+        "example": "염소 한 마리가 울타리를 따라 느실느실 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "느리게 걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-093",
+    "rootExpression": "는지럭",
+    "derivedForms": [
+      "는지럭는지럭",
+      "는지럭거리다",
+      "는지럭대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "겉이 뭉클거리다",
+        "description": "속은 굳은 데 비해 겉이 물러서 누르면 뭉클하게 움직이는 모양",
+        "example": "덜 녹은 냉동 과일의 겉면이 는지럭거렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "겉이 뭉클거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-094",
+    "rootExpression": "는질",
+    "derivedForms": [
+      "는질는질",
+      "는질거리다",
+      "는질대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "물러 으깨질 듯하다",
+        "description": "만지면 형태를 유지하기 어려울 만큼 물러진 모양",
+        "example": "한동안 물에 잠겨 있던 종이가 는질거렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "물러 으깨질 듯하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-095",
+    "rootExpression": "는실난실",
+    "derivedForms": [
+      "는실난실하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "야릇하고 경박하게 굴다",
+        "description": "이성적 끌림을 드러내면서 태도가 점잖지 못한 모양",
+        "example": "그가 손님 앞에서 는실난실 구는 모습에 동료가 눈살을 찌푸렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "야릇하고 경박하게 굴다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-096",
+    "rootExpression": "네모반듯",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "네모지고 반듯하다",
+        "description": "네모꼴의 변과 모서리가 가지런한 모양",
+        "example": "아이는 색종이를 네모반듯하게 잘랐다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "네모지고 반듯하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-097",
+    "rootExpression": "높직",
+    "derivedForms": [
+      "높직높직",
+      "높직이",
+      "높직하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "제법 높다",
+        "description": "높이나 위치가 기준보다 꽤 높은 모양",
+        "example": "그릇을 아이 손이 닿지 않는 높직한 선반에 올렸다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "제법 높다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-098",
+    "rootExpression": "눌눌",
+    "derivedForms": [
+      "눌눌하다",
+      "눌눌히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "말이 더디다",
+        "description": "말이 입에서 매끄럽게 나오지 않고 더디게 이어지는 모양",
+        "example": "그는 낯선 사람 앞에서 눌눌하게 대답했다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말이 더디다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-099",
+    "rootExpression": "느른",
+    "derivedForms": [
+      "느른하다",
+      "느른히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "기운이 풀리다",
+        "description": "몸에 힘이 빠져 축 처지는 느낌이 드는 상태",
+        "example": "따뜻한 방에 들어오자 온몸이 느른해졌다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "기운이 풀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-n-100",
+    "rootExpression": "닁큼",
+    "derivedForms": [
+      "닁큼닁큼"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "한 번에 재빨리 움직이다",
+        "description": "머뭇거림 없이 얼른 몸을 움직이거나 일을 해치우는 모양",
+        "example": "부르는 소리를 듣자 아이가 닁큼 마당으로 나갔다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "한 번에 재빨리 움직이다"
+    ]
+  }
+]
