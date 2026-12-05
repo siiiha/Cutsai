@@ -26,7 +26,12 @@
     "id": "onomatopoeia-pp-002",
     "rootExpression": "삐걱",
     "derivedForms": [
-      "삐걱거리다"
+      "삐걱거리다",
+      "삐걱삐걱",
+      "삐걱대다",
+      "삐거덕",
+      "삐거덕삐거덕",
+      "삐거덕거리다"
     ],
     "senses": [
       {
@@ -142,8 +147,8 @@
           "사물",
           "기계"
         ],
-        "coreMeaning": "작동하다",
-        "description": "기계나 도구가 작동하면서 나는 소리",
+        "coreMeaning": "전자음이 짧게 울리다",
+        "description": "단말기 등이 입력을 확인하거나 오류를 알릴 때 순간적으로 내는 높은 소리",
         "example": "카드 단말기가 삑 울렸다."
       }
     ],
@@ -167,8 +172,8 @@
           "사물",
           "기계"
         ],
-        "coreMeaning": "작동하다",
-        "description": "기계나 도구가 작동하면서 나는 소리",
+        "coreMeaning": "높은 알림음이 울리다",
+        "description": "기기가 일정하고 높은 음을 한 번 길게 내는 소리",
         "example": "타이머가 삐 울렸다."
       }
     ],
@@ -191,8 +196,8 @@
           "사물",
           "기계"
         ],
-        "coreMeaning": "작동하다",
-        "description": "기계나 도구가 작동하면서 나는 소리",
+        "coreMeaning": "전자음이 짧게 두 번 이어지다",
+        "description": "인식기나 전자 장치에서 높이가 비슷한 짧은 신호가 붙어서 나는 소리",
         "example": "인식기가 삐빅 울리고 문이 열렸다."
       }
     ],
@@ -214,32 +219,9 @@
           "사물",
           "기계"
         ],
-        "coreMeaning": "작동하다",
-        "description": "기계나 도구가 작동하면서 나는 소리",
+        "coreMeaning": "짧은 전자음이 몇 음 이어지다",
+        "description": "호출기 따위의 작은 기기에서 짧고 높은 음이 재빨리 이어지는 소리",
         "example": "호출기가 삐리릭 울렸다."
-      }
-    ],
-    "tags": [
-      "기계",
-      "작동하다"
-    ]
-  },
-  {
-    "id": "onomatopoeia-pp-010",
-    "rootExpression": "삐걱삐걱",
-    "derivedForms": [],
-    "senses": [
-      {
-        "senseId": "s-01",
-        "type": "의성어",
-        "semanticPath": [
-          "의성어",
-          "사물",
-          "기계"
-        ],
-        "coreMeaning": "작동하다",
-        "description": "기계나 도구가 작동하면서 나는 소리",
-        "example": "낡은 회전문이 삐걱삐걱 돌아갔다."
       }
     ],
     "tags": [
@@ -260,8 +242,8 @@
           "사물",
           "사물(기타)"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "갑자기 터지다",
+        "description": "팽팽하거나 막혀 있던 것이 갑자기 터지면서 크게 내는 소리",
         "example": "빵 봉지가 뻥 터졌다."
       }
     ],
@@ -281,10 +263,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "기계"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "경적이나 폭음이 나다",
+        "description": "경적 따위가 한 번 크고 또렷하게 울리는 소리",
         "example": "카트 경적이 빵 울렸다."
       }
     ],
@@ -303,11 +285,11 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사물",
-          "사물(기타)"
+          "상태현상",
+          "현상"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "큰 물체가 비틀려 울리다",
+        "description": "힘을 받은 마른 나무나 단단한 판이 비틀리면서 거칠게 울리는 소리",
         "example": "휘어진 판자가 뻐걱 소리를 냈다."
       }
     ],
@@ -326,11 +308,11 @@
         "type": "의성어",
         "semanticPath": [
           "의성어",
-          "사물",
-          "사물(기타)"
+          "상태현상",
+          "현상"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "마찰음이 높고 거칠게 울리다",
+        "description": "낡은 마루나 나무 연결부가 움직이며 높고 길게 마찰하는 소리",
         "example": "낡은 마룻장이 삐그덕 울렸다."
       }
     ],
@@ -350,10 +332,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "단단한 것이 짧게 부러지다",
+        "description": "마른 막대나 플라스틱이 힘을 받아 단번에 부러질 때 나는 짧은 소리",
         "example": "플라스틱 자가 빠각 부러졌다."
       }
     ],
@@ -373,10 +355,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "단단한 것이 여러 곳에서 갈라지다",
+        "description": "마른 나무나 단단한 표면에 갈라짐이 이어질 때 나는 길고 거친 소리",
         "example": "굵은 나뭇가지가 빠지직 갈라졌다."
       }
     ],
@@ -396,10 +378,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "짧고 선명하게 금이 가다",
+        "description": "얇은 얼음이나 딱딱한 재료가 짧게 갈라질 때 나는 소리",
         "example": "얇은 얼음판이 빠직 금 갔다."
       }
     ],
@@ -420,10 +402,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "마른 것이 눌려 부서지다",
+        "description": "작고 마른 물체가 힘을 받아 한 번에 바스러지거나 구겨질 때 나는 소리",
         "example": "종이컵이 발밑에서 빠작 구겨졌다."
       }
     ],
@@ -447,10 +429,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "작은 공기방울이 터지다",
+        "description": "얇은 막에 갇힌 공기가 짧고 가볍게 터지는 소리",
         "example": "포장 완충재의 공기방울을 뽁 터뜨렸다."
       }
     ],
@@ -472,10 +454,10 @@
         "semanticPath": [
           "의성어",
           "사물",
-          "사물(기타)"
+          "파손"
         ],
-        "coreMeaning": "부딪치다",
-        "description": "물체가 떨어지거나 다른 물체에 부딪칠 때 나는 소리",
+        "coreMeaning": "가는 것이 딱 부러지다",
+        "description": "얇은 나뭇가지처럼 작은 물체가 짧고 또렷하게 부러지는 소리",
         "example": "얇은 나뭇가지가 뽀각 부러졌다."
       }
     ],
@@ -487,7 +469,10 @@
   {
     "id": "onomatopoeia-pp-021",
     "rootExpression": "삐약",
-    "derivedForms": [],
+    "derivedForms": [
+      "삐약삐약",
+      "삐약거리다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
@@ -497,8 +482,8 @@
           "동물",
           "울음"
         ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
+        "coreMeaning": "병아리가 울다",
+        "description": "병아리가 짧고 높게 지저귀는 울음소리",
         "example": "병아리가 어미 뒤에서 삐약 울었다."
       }
     ],
@@ -521,8 +506,8 @@
           "상태현상",
           "현상"
         ],
-        "coreMeaning": "스치다",
-        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "coreMeaning": "이를 힘주어 갈다",
+        "description": "단단한 이를 맞대고 세게 갈 때 짧고 거칠게 나는 소리",
         "example": "그는 분을 참으며 이를 빠득 갈았다."
       }
     ],
@@ -544,8 +529,8 @@
           "상태현상",
           "현상"
         ],
-        "coreMeaning": "스치다",
-        "description": "표면이 스치거나 마찰할 때 나는 소리",
+        "coreMeaning": "단단한 것이 마찰해 크게 울리다",
+        "description": "단단한 재료나 다져진 눈이 세게 눌리거나 서로 스칠 때 나는 거친 소리",
         "example": "발밑의 눈이 뿌드득 뭉개졌다."
       }
     ],
@@ -567,8 +552,8 @@
           "신체반응",
           "표정"
         ],
-        "coreMeaning": "표정을 짓다",
-        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "coreMeaning": "입술을 앞으로 내밀다",
+        "description": "불만이나 서운함이 드러나게 입술을 앞으로 내미는 모양",
         "example": "아이는 간식을 못 받자 입술을 삐죽 내밀었다."
       }
     ],
@@ -591,8 +576,8 @@
           "신체반응",
           "표정"
         ],
-        "coreMeaning": "표정을 짓다",
-        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "coreMeaning": "입술 끝을 좁게 내밀다",
+        "description": "입술을 모아 끝이 뾰족해 보이도록 앞으로 내미는 모양",
         "example": "동생이 토라져 입술을 뾰죽 내밀었다."
       }
     ],
@@ -615,8 +600,8 @@
           "신체반응",
           "표정"
         ],
-        "coreMeaning": "표정을 짓다",
-        "description": "감정이 입이나 눈, 얼굴에 드러나는 모양",
+        "coreMeaning": "토라진 기색이 드러나다",
+        "description": "마음에 들지 않아 입을 내밀거나 얼굴에 못마땅한 기색을 띠는 모양",
         "example": "답을 못 들은 아이는 뿌루퉁한 표정이었다."
       }
     ],
@@ -638,8 +623,8 @@
           "신체행동",
           "시선"
         ],
-        "coreMeaning": "보다",
-        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "coreMeaning": "한곳을 눈을 떼지 않고 보다",
+        "description": "눈길을 다른 곳으로 돌리지 않고 상대나 물체를 오랫동안 바라보는 모양",
         "example": "고양이가 빈 그릇을 빤히 보았다."
       }
     ],
@@ -663,8 +648,8 @@
           "신체행동",
           "자세"
         ],
-        "coreMeaning": "자세를 바꾸다",
-        "description": "몸을 세우거나 굽히거나 기대는 모양",
+        "coreMeaning": "한쪽으로 기울이다",
+        "description": "몸이나 물체가 반듯하지 않고 한쪽으로 비스듬한 모양",
         "example": "그는 난간에 몸을 삐딱하게 기댔다."
       }
     ],
@@ -686,8 +671,8 @@
           "상태현상",
           "시각"
         ],
-        "coreMeaning": "보이다",
-        "description": "빛의 세기나 형태의 드러남이 눈에 띄는 모양",
+        "coreMeaning": "빛이 강하고 짧게 나타나다",
+        "description": "빛이 한순간 또렷하게 비치고 사라지는 모양",
         "example": "작은 별 하나가 빤짝 빛났다."
       }
     ],
@@ -709,8 +694,8 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "한쪽 끝이 날카롭게 솟다",
+        "description": "물체의 한쪽 끝이 좁고 날카롭게 돌출된 모양",
         "example": "고양이의 귀가 뾰족하게 솟았다."
       }
     ],
@@ -733,8 +718,8 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "한쪽씩 자꾸 고르지 않게 기울다",
+        "description": "글씨나 선들이 일정하지 않게 여러 방향으로 기울어진 모양",
         "example": "아이가 이름을 삐뚤빼뚤 썼다."
       }
     ],
@@ -756,14 +741,1760 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "틈 없이 꽉 들어차다",
+        "description": "좁은 공간에 여러 물체가 사이를 거의 두지 않고 들어찬 모양",
         "example": "서랍 안에 서류가 빽빽하게 들어 있었다."
       }
     ],
     "tags": [
       "형상",
       "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-033",
+    "rootExpression": "빠끔",
+    "derivedForms": [
+      "빠끔빠끔",
+      "빠끔하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "살며시 조금 열다",
+        "description": "문이나 뚜껑 따위를 조금만 열어 좁은 틈이 생기는 모양",
+        "example": "아이는 방문을 빠끔 열어 복도를 살폈다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "살며시 조금 열다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-034",
+    "rootExpression": "뻐꺽",
+    "derivedForms": [
+      "뻐꺽뻐꺽",
+      "뻐꺽거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "딱딱한 것이 비틀리며 짧게 울리다",
+        "description": "닫혀 있거나 끼인 단단한 부분을 움직일 때 굵고 거칠게 나는 소리",
+        "example": "무거운 덮개가 뻐꺽 소리를 내며 열렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "딱딱한 것이 비틀리며 짧게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-035",
+    "rootExpression": "빠듯",
+    "derivedForms": [
+      "빠듯하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "여유가 없다",
+        "description": "크기가 아슬아슬하게 들어맞아 남는 자리가 거의 없는 상태",
+        "example": "상자에 마지막 책을 넣으니 공간이 빠듯했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "여유가 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-036",
+    "rootExpression": "빠릿",
+    "derivedForms": [
+      "빠릿빠릿",
+      "빠릿하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "동작이 빠르고 야무지다",
+        "description": "몸이나 손이 지체 없이 반응하고 부산하게 움직이지 않는 모양",
+        "example": "직원이 빠릿빠릿하게 손님을 안내했다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "동작이 빠르고 야무지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-037",
+    "rootExpression": "빠삭",
+    "derivedForms": [
+      "빠삭빠삭",
+      "빠삭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "잘 말라 쉽게 부서지다",
+        "description": "잘 마르거나 익혀서 씹거나 누르면 쉽게 부서지는 모양",
+        "example": "갓 구운 과자가 빠삭했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "잘 말라 쉽게 부서지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-038",
+    "rootExpression": "빡",
+    "derivedForms": [
+      "빠악"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "힘을 주어 세게 움직이다",
+        "description": "한 번에 힘을 주어 아주 세게 누르거나 움직이는 모양",
+        "example": "아이는 뻣뻣해진 뚜껑을 빡 눌렀다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "세게 때리거나 부딪치다",
+        "description": "무언가를 힘껏 때리거나 단단한 면에 세게 부딪칠 때 짧고 날카롭게 나는 소리. ‘빠악’은 이 소리를 길게 강조한 효과음 표기다.",
+        "example": "공이 철문에 세게 부딪쳐 빡 소리가 났다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "힘을 주어 세게 움직이다",
+      "충격음",
+      "타격",
+      "부딪침"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-039",
+    "rootExpression": "빡빡",
+    "derivedForms": [
+      "빡빡하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "틈이나 여유가 거의 없다",
+        "description": "가득 차서 물건이나 일이 빠듯하게 이어지는 상태",
+        "example": "책장에 책을 빡빡하게 꽂았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "틈이나 여유가 거의 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-040",
+    "rootExpression": "빤",
+    "derivedForms": [
+      "빤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "가려진 데 없이 밝다",
+        "description": "빛이 들어와 앞이나 속이 비교적 훤하게 드러나는 상태",
+        "example": "불을 켜자 구석까지 빤했다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "가려진 데 없이 밝다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-041",
+    "rootExpression": "빤빤",
+    "derivedForms": [
+      "빤빤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "평평하고 거친 데가 없다",
+        "description": "표면에 굴곡이나 거친 결이 없이 말끔한 상태",
+        "example": "오래 문지른 돌의 겉면이 빤빤했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "평평하고 거친 데가 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-042",
+    "rootExpression": "빤드르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "반들한 윤이 돌다",
+        "description": "매끈한 표면에서 빛이 고르게 반사되어 윤이 나는 모양",
+        "example": "기름칠을 마친 마루에 빤드르르 윤이 났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "반들한 윤이 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-043",
+    "rootExpression": "빨긋빨긋",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "붉은 기운이 군데군데 돌다",
+        "description": "빨간빛이 여러 곳에 작게 나뉘어 드러나는 모양",
+        "example": "찬 바람에 아이 볼이 빨긋빨긋해졌다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "붉은 기운이 군데군데 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-044",
+    "rootExpression": "빨딱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "몸을 빠르게 일으키다",
+        "description": "누웠거나 앉아 있던 몸을 단번에 빠르고 힘 있게 세우는 모양",
+        "example": "아이는 전화벨이 울리자 빨딱 일어났다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "몸을 빠르게 일으키다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-045",
+    "rootExpression": "빨끈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "화가 솟다",
+        "description": "마음속에서 분하거나 성난 기색이 갑자기 솟는 모양",
+        "example": "그는 놀리는 말에 빨끈 화를 냈다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "화가 솟다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-046",
+    "rootExpression": "빵긋",
+    "derivedForms": [
+      "빵긋빵긋",
+      "빵긋거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "밝게 한번 웃다",
+        "description": "입가가 짧게 열렸다 닫히며 소리 없이 밝은 미소가 드러나는 모양",
+        "example": "아기가 장난감을 보고 빵긋 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "밝게 한번 웃다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-047",
+    "rootExpression": "빵끗",
+    "derivedForms": [
+      "빵끗빵끗"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "입을 잠깐 크게 벌리다",
+        "description": "입술이 가볍고 빠르게 열리며 웃는 기색이 나타나는 모양",
+        "example": "언니가 아이와 눈을 맞추며 빵끗 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "입을 잠깐 크게 벌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-048",
+    "rootExpression": "빵빵",
+    "derivedForms": [
+      "빵빵하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "속이 가득 차 팽팽하다",
+        "description": "공기나 물건이 속에 가득 차 겉이 팽팽하게 부푼 모양",
+        "example": "공기를 더 넣자 튜브가 빵빵해졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "경적이 여러 번 울리다",
+        "description": "경적이나 작은 나팔이 짧고 힘찬 소리로 잇달아 울리는 소리.",
+        "example": "차가 골목 입구에서 빵빵 경적을 울렸다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "속이 가득 차 팽팽하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-049",
+    "rootExpression": "빼곡",
+    "derivedForms": [
+      "빼곡하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "틈새 없이 들어차다",
+        "description": "작은 물건이나 글자가 좁은 곳에 빈틈없이 모여 있는 상태",
+        "example": "수첩에 글자가 빼곡하게 적혀 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "틈새 없이 들어차다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-050",
+    "rootExpression": "빼꼼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "가려진 곳에서 조금 드러나다",
+        "description": "문이나 모서리 같은 것 뒤에서 얼굴 따위를 살짝 내미는 모양",
+        "example": "아이가 문 뒤로 얼굴을 빼꼼 내밀었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "가려진 곳에서 조금 드러나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-051",
+    "rootExpression": "빼뚤",
+    "derivedForms": [
+      "빼뚤빼뚤",
+      "빼뚤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "한쪽으로 틀어지다",
+        "description": "반듯하지 않고 한쪽으로 약간 기울거나 틀어진 모양",
+        "example": "유리병의 그림이 빼뚤하게 붙었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "한쪽으로 틀어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-052",
+    "rootExpression": "빼딱",
+    "derivedForms": [
+      "빼딱빼딱",
+      "빼딱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "삐딱하게 기울다",
+        "description": "곧게 서 있지 않고 한쪽으로 조금 도드라지게 기운 모양",
+        "example": "우편함이 한쪽으로 빼딱하게 기울었다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "삐딱하게 기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-053",
+    "rootExpression": "빽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "높고 날카롭게 소리치다",
+        "description": "놀라거나 화가 나 목청을 높여 한 번 날카롭게 내지르는 소리",
+        "example": "아이가 놀라 빽 소리를 질렀다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "높고 날카롭게 소리치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-054",
+    "rootExpression": "뺑",
+    "derivedForms": [
+      "뺑뺑"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "원을 그리며 돌다",
+        "description": "제자리나 일정한 곳을 중심으로 작고 빠르게 한 바퀴 도는 모양",
+        "example": "작은 바퀴가 제자리에서 뺑뺑 돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "원을 그리며 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-055",
+    "rootExpression": "뺑그르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "재빨리 한 바퀴 돌다",
+        "description": "몸이나 물체가 한바퀴 둥글고 빠르게 돌아가는 모양",
+        "example": "회전의자가 밀리며 뺑그르르 돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "재빨리 한 바퀴 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-056",
+    "rootExpression": "뺑글",
+    "derivedForms": [
+      "뺑글뺑글"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "빠르게 동그랗게 돌다",
+        "description": "한 곳을 중심으로 작고 빠르게 여러 번 돌아가는 모양",
+        "example": "아이는 장난감 팽이를 뺑글 돌렸다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "빠르게 동그랗게 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-057",
+    "rootExpression": "뻐끔",
+    "derivedForms": [
+      "뻐끔뻐끔",
+      "뻐끔거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "입을 크고 느리게 여닫다",
+        "description": "입을 크게 벌렸다가 닫는 동작을 반복하는 모양",
+        "example": "어항의 붕어가 입을 뻐끔거렸다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "입을 크고 느리게 여닫다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-058",
+    "rootExpression": "뻐근",
+    "derivedForms": [
+      "뻐근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "몸이 결리고 묵직하다",
+        "description": "근육이나 관절을 움직일 때 굳고 불편하게 당기는 느낌",
+        "example": "오랫동안 앉아 있었더니 허리가 뻐근했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "몸이 결리고 묵직하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-059",
+    "rootExpression": "뻐드러지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "곧게 바깥을 향해 벌어지다",
+        "description": "끝부분이 안으로 접히지 않고 바깥쪽으로 뻗어 있는 모양",
+        "example": "빗질을 했는데도 머리끝이 바깥으로 뻐드러졌다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "곧게 바깥을 향해 벌어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-060",
+    "rootExpression": "뻑뻑",
+    "derivedForms": [
+      "뻑뻑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "매끄럽게 움직이지 않다",
+        "description": "마찰이 있어 움직임이 원활하지 않고 덜 부드러운 느낌",
+        "example": "녹슨 열쇠가 자물쇠에서 뻑뻑하게 돌아갔다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "매끄럽게 움직이지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-061",
+    "rootExpression": "뻔뻔",
+    "derivedForms": [
+      "뻔뻔하다",
+      "뻔뻔스럽다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "부끄러워하는 기색이 없다",
+        "description": "잘못을 하고도 민망해하거나 부끄러워하지 않는 태도",
+        "example": "그는 거짓말이 들통났는데도 뻔뻔하게 둘러댔다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "부끄러워하는 기색이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-062",
+    "rootExpression": "뻘뻘",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "땀을 많이 흘리다",
+        "description": "몸에서 땀이 눈에 띄게 많이 흘러내리는 모양",
+        "example": "친구는 계단을 오르며 땀을 뻘뻘 흘렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "땀을 많이 흘리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-063",
+    "rootExpression": "뻘쭘",
+    "derivedForms": [
+      "뻘쭘하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "멋쩍고 어색하다",
+        "description": "사람들 앞에서 어떻게 해야 할지 몰라 멋쩍게 있는 상태",
+        "example": "혼자 일찍 도착한 그는 입구에 뻘쭘하게 서 있었다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "멋쩍고 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-064",
+    "rootExpression": "뻣뻣",
+    "derivedForms": [
+      "뻣뻣하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "굽히기 어렵다",
+        "description": "굳거나 힘이 들어 부드럽게 구부러지지 않는 상태",
+        "example": "풀 먹인 천이 마르자 뻣뻣해졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "굽히기 어렵다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-065",
+    "rootExpression": "뻥긋",
+    "derivedForms": [
+      "뻥긋뻥긋"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "입을 조금 벌리다",
+        "description": "말하거나 웃으려는 듯 입술을 한 번 움직이는 모양",
+        "example": "그는 말하려다 입만 뻥긋했다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "입을 조금 벌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-066",
+    "rootExpression": "뻥끗",
+    "derivedForms": [
+      "뻥끗하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "입을 조금 열었다 닫다",
+        "description": "입이 한 번 가볍게 열렸다 닫히는 모양",
+        "example": "아이는 입을 뻥끗하고는 다시 조용해졌다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "입을 조금 열었다 닫다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-067",
+    "rootExpression": "뽀얗다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "희고 맑게 보이다",
+        "description": "희게 빛나되 조금 흐려 속이 또렷하게 보이지 않는 모양",
+        "example": "젖은 창문이 이내 뽀얗게 흐려졌다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "희고 맑게 보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-068",
+    "rootExpression": "뽈록",
+    "derivedForms": [
+      "뽈록뽈록",
+      "뽈록하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "둥글게 튀어나오다",
+        "description": "겉면이 둥그스름하게 작고 두드러지게 솟은 모양",
+        "example": "주머니 한쪽이 공 때문에 뽈록했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "둥글게 튀어나오다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-069",
+    "rootExpression": "뽈뽈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "작게 부산하게 돌아다니다",
+        "description": "몸집이 작은 것이 발걸음을 재게 옮기며 이리저리 돌아다니는 모양",
+        "example": "아기 오리가 연못 가장자리를 뽈뽈 돌아다녔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "작게 부산하게 돌아다니다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-070",
+    "rootExpression": "뽕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "압력이 빠지며 소리 나다",
+        "description": "병마개가 빠지거나 작은 공기 주머니가 터지며 나는 가벼운 소리",
+        "example": "병에서 마개가 뽕 하고 빠졌다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "압력이 빠지며 소리 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-071",
+    "rootExpression": "뿌옇다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "흰 기운으로 흐려지다",
+        "description": "안개나 먼지에 싸여 앞이나 윤곽이 흐리게 보이는 모양",
+        "example": "차가운 유리창이 김으로 뿌옇게 변했다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "흰 기운으로 흐려지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-072",
+    "rootExpression": "뿌우",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "음악"
+        ],
+        "coreMeaning": "관악기가 낮게 울리다",
+        "description": "속이 빈 관이나 나팔에 바람을 불어 넣었을 때 길게 이어지는 낮은 소리",
+        "example": "작은 나팔에서 뿌우 하는 소리가 났다."
+      }
+    ],
+    "tags": [
+      "음악",
+      "관악기가 낮게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-073",
+    "rootExpression": "뿡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "소화"
+        ],
+        "coreMeaning": "방귀가 짧게 나오다",
+        "description": "몸속에 찬 가스가 한 번 빠져나갈 때 짧고 낮게 울리는 소리",
+        "example": "아이는 방귀를 뿡 뀌고 웃음을 터뜨렸다."
+      }
+    ],
+    "tags": [
+      "소화",
+      "방귀가 짧게 나오다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-074",
+    "rootExpression": "삐끗",
+    "derivedForms": [
+      "삐끗삐끗",
+      "삐끗하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "몸이 잠깐 비틀리다",
+        "description": "균형을 잃고 몸이나 관절이 순간적으로 한쪽으로 어긋나는 모양",
+        "example": "계단을 내려가다 발목을 삐끗했다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "몸이 잠깐 비틀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-075",
+    "rootExpression": "삐뚤",
+    "derivedForms": [
+      "삐뚤삐뚤",
+      "삐뚤어지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "곧지 않고 기울다",
+        "description": "물체나 선이 반듯한 방향에서 벗어나 비스듬히 틀어진 모양",
+        "example": "공책에 그은 선이 삐뚤하게 기울었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "곧지 않고 기울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-076",
+    "rootExpression": "삐쭉",
+    "derivedForms": [
+      "삐쭉삐쭉",
+      "삐쭉하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 뾰족하게 나오다",
+        "description": "가는 끝이 주변보다 두드러지게 밖으로 나와 있는 모양",
+        "example": "나무판 틈에서 못이 삐쭉 튀어나왔다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "끝이 뾰족하게 나오다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-077",
+    "rootExpression": "삐쭉빼쭉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "여러 끝이 어긋나서 튀어나오다",
+        "description": "물체의 가장자리나 여러 끝이 일정하지 않게 제각각 튀어나온 모양",
+        "example": "아이가 종이를 삐쭉빼쭉 오려 붙였다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "여러 끝이 어긋나서 튀어나오다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-078",
+    "rootExpression": "삐질",
+    "derivedForms": [
+      "삐질삐질",
+      "삐질거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "잔땀을 흘리다",
+        "description": "당황하거나 힘이 들어 온몸이나 얼굴에 땀이 조금씩 계속 맺히는 모양",
+        "example": "갑작스러운 질문에 아이가 땀을 삐질삐질 흘렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "잔땀을 흘리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-079",
+    "rootExpression": "빳빳",
+    "derivedForms": [
+      "빳빳하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "힘이 있어 쉽게 휘지 않다",
+        "description": "천이나 종이가 탄탄하게 굳어 손으로 굽히기 어려운 상태",
+        "example": "상자를 새 빳빳한 종이로 감쌌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "힘이 있어 쉽게 휘지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-080",
+    "rootExpression": "빼빼",
+    "derivedForms": [
+      "빼빼하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "살이 없어 매우 가늘다",
+        "description": "몸에 살집이 거의 없어 앙상하게 보이는 모양",
+        "example": "오래 앓은 강아지는 다리가 빼빼 말랐다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "살이 없어 매우 가늘다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-081",
+    "rootExpression": "뽀득",
+    "derivedForms": [
+      "뽀득뽀득",
+      "뽀득거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "매끈한 표면이 문질러지다",
+        "description": "물기 없는 매끄러운 물체가 마찰할 때 짧게 나는 소리",
+        "example": "깨끗이 닦인 컵 표면에서 뽀득 소리가 났다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "매끈한 표면이 문질러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-082",
+    "rootExpression": "뿔뿔이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "각기 다른 방향으로 흩어지다",
+        "description": "함께 있던 것들이 제각각 다른 곳으로 흩어지는 모양",
+        "example": "비가 쏟아지자 마당의 사람들이 뿔뿔이 흩어졌다."
+      }
+    ],
+    "tags": [
+      "이동",
+      "각기 다른 방향으로 흩어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-083",
+    "rootExpression": "뻑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "심하게 넋을 잃다",
+        "description": "마음이 대상에 얽매여 몹시 반하거나 몰입하는 모양",
+        "example": "그는 작은 공연의 노랫소리에 뻑 갔다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "둔하고 묵직하게 부딪치다",
+        "description": "단단한 물체가 다른 것에 세게 부딪치거나 무언가를 때릴 때 나는 짧고 둔탁한 소리.",
+        "example": "나무 막대가 두꺼운 고무판을 때리자 뻑 소리가 났다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "심하게 넋을 잃다",
+      "충격음",
+      "타격",
+      "부딪침"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-084",
+    "rootExpression": "뾰로롱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "음악"
+        ],
+        "coreMeaning": "짧은 음이 가볍게 울리다",
+        "description": "작은 악기나 전자 장치에서 음이 가볍게 올라갔다 끝나는 소리",
+        "example": "기기가 켜지며 뾰로롱 하는 소리가 났다."
+      }
+    ],
+    "tags": [
+      "음악",
+      "짧은 음이 가볍게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-085",
+    "rootExpression": "뺀질",
+    "derivedForms": [
+      "뺀질뺀질",
+      "뺀질거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "일을 피하며 능청스럽게 굴다",
+        "description": "시킨 일을 얼른 하지 않고 슬그머니 피하며 태연하게 구는 모양",
+        "example": "동생은 청소할 차례가 되어도 뺀질거렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "일을 피하며 능청스럽게 굴다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-086",
+    "rootExpression": "뻘겋다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "짙고 세게 붉다",
+        "description": "바탕에 진하고 선명한 붉은빛이 도는 모양",
+        "example": "저녁노을이 강물 위를 뻘겋게 물들였다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "짙고 세게 붉다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-087",
+    "rootExpression": "빨갛다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "선명한 붉은빛을 띠다",
+        "description": "색이 연하지 않고 또렷한 붉은 기운을 띠는 상태",
+        "example": "잘 익은 열매가 빨갛게 빛났다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "선명한 붉은빛을 띠다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-088",
+    "rootExpression": "뺑긋",
+    "derivedForms": [
+      "뺑긋뺑긋",
+      "뺑긋거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "입가가 살짝 열리며 웃다",
+        "description": "입꼬리를 올려 작고 가벼운 미소를 한 번 짓는 모양",
+        "example": "사진을 찍자 아이가 뺑긋 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "입가가 살짝 열리며 웃다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-089",
+    "rootExpression": "뺑실",
+    "derivedForms": [
+      "뺑실뺑실",
+      "뺑실거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "입가에 가벼운 웃음이 돌다",
+        "description": "입가를 가볍게 움직이며 밝고 소리 없는 웃음을 짓는 모양",
+        "example": "아기는 엄마를 보자 뺑실뺑실 웃었다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "입가에 가벼운 웃음이 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-090",
+    "rootExpression": "뻐거덕",
+    "derivedForms": [
+      "뻐거덕뻐거덕",
+      "뻐거덕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "단단한 것이 비틀려 울리다",
+        "description": "크고 단단한 물체가 힘을 받아 비틀릴 때 마찰이 크게 울리는 소리",
+        "example": "짐을 더 얹자 낡은 나무 선반이 뻐거덕거렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "단단한 것이 비틀려 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-091",
+    "rootExpression": "뻐그덕",
+    "derivedForms": [
+      "뻐그덕뻐그덕",
+      "뻐그덕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "단단한 면이 거칠게 비틀리다",
+        "description": "잘 움직이지 않던 단단한 부분이 억지로 움직이며 거칠게 내는 소리",
+        "example": "서랍이 뻐그덕 소리를 내며 조금씩 열렸다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "단단한 면이 거칠게 비틀리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-092",
+    "rootExpression": "뻐꾹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "뻐꾸기가 울다",
+        "description": "뻐꾸기가 목을 울려 두 음처럼 짧게 끊어 내는 소리",
+        "example": "숲 안쪽에서 뻐꾸기가 뻐꾹 울었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "뻐꾸기가 울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-093",
+    "rootExpression": "뻐기다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "잘난 체하며 자랑하다",
+        "description": "자기 능력이나 가진 것을 내세워 으스대는 태도",
+        "example": "그는 누구보다 먼저 달려왔다고 뻐겼다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "잘난 체하며 자랑하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-094",
+    "rootExpression": "뻐그러지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "각이나 면이 이지러지다",
+        "description": "힘을 받아 한쪽이 휘거나 우그러져 처음의 형태를 잃는 모양",
+        "example": "뜨거운 곳에 두었던 얇은 플라스틱 판이 뻐그러졌다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "각이나 면이 이지러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-095",
+    "rootExpression": "뻐글",
+    "derivedForms": [
+      "뻐글뻐글",
+      "뻐글거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "액체"
+        ],
+        "coreMeaning": "큰 거품이 잇달아 일다",
+        "description": "거품이 크게 솟아오르며 자꾸 터지는 모양",
+        "example": "큰 냄비 속 된장국이 뻐글뻐글 끓었다."
+      }
+    ],
+    "tags": [
+      "액체",
+      "큰 거품이 잇달아 일다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-096",
+    "rootExpression": "삐뚝",
+    "derivedForms": [
+      "삐뚝삐뚝",
+      "삐뚝하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "한쪽이 뚜렷이 비뚤어지다",
+        "description": "똑바로 이어지지 않고 끝이나 방향이 한쪽으로 틀어진 모양",
+        "example": "나무 기둥 한쪽이 바깥으로 삐뚝 기울었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "한쪽이 뚜렷이 비뚤어지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-097",
+    "rootExpression": "삐꺼덕",
+    "derivedForms": [
+      "삐꺼덕삐꺼덕",
+      "삐꺼덕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "맞물린 부분이 거칠게 울리다",
+        "description": "닫혀 있던 단단한 물체가 움직이면서 높고 거친 마찰음을 내는 소리",
+        "example": "녹슨 창틀이 삐꺼덕 소리를 내며 움직였다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "맞물린 부분이 거칠게 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-098",
+    "rootExpression": "삐드득",
+    "derivedForms": [
+      "삐드득삐드득",
+      "삐드득거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "세게 비벼져 울리다",
+        "description": "맞닿은 단단한 물체가 힘을 받아 긁히며 길게 이어 내는 소리",
+        "example": "판자를 밀자 쇠 틀과 닿으며 삐드득 소리가 났다."
+      }
+    ],
+    "tags": [
+      "현상",
+      "세게 비벼져 울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-099",
+    "rootExpression": "삐뚜름",
+    "derivedForms": [
+      "삐뚜름하다",
+      "삐뚜름히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "한쪽으로 비스듬하다",
+        "description": "반듯하게 놓이지 않고 어느 한쪽으로 도드라지게 기운 모양",
+        "example": "액자 한쪽이 내려가 삐뚜름하게 걸려 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "한쪽으로 비스듬하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-100",
+    "rootExpression": "뿔룩",
+    "derivedForms": [
+      "뿔룩뿔룩",
+      "뿔룩하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "바깥으로 둥글게 부풀다",
+        "description": "겉면 일부가 둥글고 도드라지게 밀려 나오는 모양",
+        "example": "짐을 채운 가방 옆면이 뿔룩하게 부풀었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "바깥으로 둥글게 부풀다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-pp-101",
+    "rootExpression": "삐주룩",
+    "derivedForms": [
+      "삐주룩삐주룩",
+      "삐주룩하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 길고 뾰족하게 나오다",
+        "description": "가는 끝이 주변의 테두리보다 조금 길게 솟거나 나와 있는 모양",
+        "example": "책장 위로 낡은 종이 끝이 삐주룩 나와 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "끝이 길고 뾰족하게 나오다"
     ]
   }
 ]

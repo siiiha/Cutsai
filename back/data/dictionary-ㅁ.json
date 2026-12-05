@@ -3,7 +3,9 @@
     "id": "onomatopoeia-m-001",
     "rootExpression": "말랑",
     "derivedForms": [
-      "말랑하다"
+      "말랑말랑",
+      "말랑하다",
+      "말랑말랑하다"
     ],
     "senses": [
       {
@@ -117,8 +119,8 @@
           "동물",
           "울음"
         ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
+        "coreMeaning": "개가 짖다",
+        "description": "개가 짧게 여러 번 짖는 소리.",
         "example": "마당의 개가 멍멍 짖었다."
       }
     ],
@@ -140,8 +142,8 @@
           "동물",
           "울음"
         ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
+        "coreMeaning": "염소가 울다",
+        "description": "염소나 양이 목을 울려 길게 내는 울음소리.",
         "example": "염소가 울타리 곁에서 메에 울었다."
       }
     ],
@@ -164,8 +166,8 @@
           "동물",
           "울음"
         ],
-        "coreMeaning": "울다",
-        "description": "동물이 내는 울음소리",
+        "coreMeaning": "매미가 울다",
+        "description": "매미가 한낮에 반복해서 내는 높고 이어지는 울음소리.",
         "example": "매미가 한낮에 맴맴 울었다."
       }
     ],
@@ -178,7 +180,9 @@
   {
     "id": "onomatopoeia-m-008",
     "rootExpression": "말똥말똥",
-    "derivedForms": [],
+    "derivedForms": [
+      "말똥말똥하다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
@@ -188,8 +192,8 @@
           "신체행동",
           "시선"
         ],
-        "coreMeaning": "보다",
-        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "coreMeaning": "눈을 또렷하게 뜨다",
+        "description": "졸음이나 흐릿한 기색이 없이 눈을 또렷이 뜬 모양.",
         "example": "아이의 눈이 늦은 시간에도 말똥말똥 빛났다."
       }
     ],
@@ -211,8 +215,8 @@
           "신체행동",
           "시선"
         ],
-        "coreMeaning": "보다",
-        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "coreMeaning": "가만히 응시하다",
+        "description": "말이나 움직임 없이 한곳에 눈길을 두고 바라보는 모양.",
         "example": "그녀는 닫힌 문을 물끄러미 보았다."
       }
     ],
@@ -234,8 +238,8 @@
           "신체행동",
           "시선"
         ],
-        "coreMeaning": "보다",
-        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "coreMeaning": "한동안 멍하게 바라보다",
+        "description": "별다른 반응 없이 시선을 한곳에 둔 모양.",
         "example": "아이는 떠나는 버스를 멀거니 바라봤다."
       }
     ],
@@ -248,7 +252,10 @@
   {
     "id": "onomatopoeia-m-011",
     "rootExpression": "멀뚱멀뚱",
-    "derivedForms": [],
+    "derivedForms": [
+      "멀뚱",
+      "멀뚱하다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
@@ -258,8 +265,8 @@
           "신체행동",
           "시선"
         ],
-        "coreMeaning": "보다",
-        "description": "눈이나 고개를 움직여 보거나 시선을 두는 모양",
+        "coreMeaning": "눈을 멀건 채 바라보다",
+        "description": "당황하거나 할 말을 잃어 눈만 뜬 채 상대나 주변을 바라보는 모양.",
         "example": "둘은 할 말을 잃고 서로를 멀뚱멀뚱 바라봤다."
       }
     ],
@@ -281,8 +288,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "가볍게 눌리다",
+        "description": "작고 부드러운 것이 손가락에 가볍게 눌리며 변형되는 모양.",
         "example": "젤리를 누르자 몰캉 들어갔다."
       }
     ],
@@ -306,8 +313,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "무르고 탄력 있게 눌리다",
+        "description": "힘을 주면 속까지 물러 손 안에서 크게 들어가는 모양.",
         "example": "잘 익은 복숭아가 손 안에서 물컹 눌렸다."
       }
     ],
@@ -329,8 +336,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "부드럽고 무르다",
+        "description": "세게 누르지 않아도 쉽게 눌리고 모양이 변하는 상태.",
         "example": "따뜻한 떡이 손에 물렁하게 잡혔다."
       }
     ],
@@ -352,8 +359,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "매끄럽게 미끄러지다",
+        "description": "표면이 매끄러워 닿은 물건이 걸리지 않고 한 번 미끄러지는 모양.",
         "example": "젖은 돌이 미끈했다."
       }
     ],
@@ -375,8 +382,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "유난히 미끄럽다",
+        "description": "물기나 기름기 때문에 손으로 잡아도 쉽게 미끄러지는 느낌.",
         "example": "비누를 쥐니 손이 미끌미끌했다."
       }
     ],
@@ -396,10 +403,10 @@
         "semanticPath": [
           "의태어",
           "상태현상",
-          "질감"
+          "움직임"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "한 번 크게 미끄러지다",
+        "description": "미끄러운 것이 손이나 바닥에서 갑자기 빠져나가듯 움직이는 모양.",
         "example": "물 묻은 생선이 손에서 미끈덩 빠졌다."
       }
     ],
@@ -411,7 +418,11 @@
   {
     "id": "onomatopoeia-m-018",
     "rootExpression": "매끈매끈",
-    "derivedForms": [],
+    "derivedForms": [
+      "매끈",
+      "매끈하다",
+      "매끈매끈하다"
+    ],
     "senses": [
       {
         "senseId": "s-01",
@@ -421,8 +432,8 @@
           "상태현상",
           "질감"
         ],
-        "coreMeaning": "감촉이 느껴지다",
-        "description": "손이나 입으로 느끼는 표면과 재질의 상태",
+        "coreMeaning": "표면이 매끄럽다",
+        "description": "거친 결이나 울퉁불퉁한 곳 없이 표면이 고른 모양.",
         "example": "잘 다듬은 돌 표면이 매끈매끈했다."
       }
     ],
@@ -443,10 +454,10 @@
         "semanticPath": [
           "의태어",
           "상태현상",
-          "형상"
+          "움직임"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "둥근 구름 덩이가 자꾸 일다",
+        "description": "구름처럼 크고 부드러운 덩이가 여럿 뭉쳐 일어나는 모양.",
         "example": "구름이 뭉실뭉실 피어올랐다."
       }
     ],
@@ -469,8 +480,8 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "작고 부드러운 덩이가 뭉치다",
+        "description": "털이나 구름이 작고 폭신한 덩이로 뭉쳐 있는 모양.",
         "example": "어린 양의 털이 몽실몽실했다."
       }
     ],
@@ -490,10 +501,10 @@
         "semanticPath": [
           "의태어",
           "상태현상",
-          "형상"
+          "움직임"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "구름이나 연기가 한껏 솟다",
+        "description": "구름이나 연기가 덩이를 이루며 끊임없이 크게 피어나는 모양.",
         "example": "산등성이에 구름이 뭉게뭉게 피어올랐다."
       }
     ],
@@ -518,8 +529,8 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
+        "coreMeaning": "한 덩어리가 크게 떨어지다",
+        "description": "잘라 내거나 뜯은 것이 작은 조각으로 흩어지지 않고 큰 덩어리째 떨어지는 모양.",
         "example": "실뭉치가 뭉텅 잘려 나갔다."
       }
     ],
@@ -541,14 +552,1914 @@
           "상태현상",
           "형상"
         ],
-        "coreMeaning": "모양을 이루다",
-        "description": "물체의 윤곽이나 모여 있는 형태가 드러나는 모양",
-        "example": "낡은 연필 끝이 뭉뚝했다."
+        "coreMeaning": "굵은 물체의 끝이 무디다",
+        "description": "굵은 물체의 끝이 짧고 둥글거나 무뎌 뾰족하지 않은 모양.",
+        "example": "굵은 막대 끝이 오래 닳아 뭉뚝했다."
       }
     ],
     "tags": [
       "형상",
       "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-024",
+    "rootExpression": "만작",
+    "derivedForms": [
+      "만작만작",
+      "만작거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "자꾸 만지다",
+        "description": "손으로 가볍게 만지는 일을 자꾸 되풀이하는 모양",
+        "example": "그는 돌 표면을 손끝으로 만작거렸다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "자꾸 만지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-025",
+    "rootExpression": "만지작",
+    "derivedForms": [
+      "만지작만지작",
+      "만지작거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "손에 대고 계속 만지다",
+        "description": "손을 떼지 못하고 무엇을 이리저리 되풀이해 만지는 모양",
+        "example": "아이는 낯을 가리며 단추를 만지작거렸다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "손에 대고 계속 만지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-026",
+    "rootExpression": "말갛다",
+    "derivedForms": [
+      "말개지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "투명하고 맑다",
+        "description": "빛이나 물이 흐리지 않고 맑게 비치는 상태",
+        "example": "잔에 담긴 물이 말갰다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "투명하고 맑다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-027",
+    "rootExpression": "말그스름",
+    "derivedForms": [
+      "말그스름하다",
+      "말그스름히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "조금 맑아 보이다",
+        "description": "빛깔이 흐릿하지 않고 어느 정도 맑아 보이는 모양",
+        "example": "새벽 하늘이 말그스름하게 밝아 왔다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "조금 맑아 보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-028",
+    "rootExpression": "말끄러미",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "가만히 오래 바라보다",
+        "description": "눈길을 거두지 않고 조용히 오래 바라보는 모양",
+        "example": "아이는 창 밖의 눈을 말끄러미 바라봤다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "가만히 오래 바라보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-029",
+    "rootExpression": "말끔",
+    "derivedForms": [
+      "말끔하다",
+      "말끔히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "표면"
+        ],
+        "coreMeaning": "깨끗하게 정돈되다",
+        "description": "지저분한 자국이나 걸리는 것이 없어 깨끗한 모습",
+        "example": "그녀는 쏟은 가루를 말끔히 닦아 냈다."
+      }
+    ],
+    "tags": [
+      "표면",
+      "깨끗하게 정돈되다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-030",
+    "rootExpression": "말뚱",
+    "derivedForms": [
+      "말뚱말뚱",
+      "말뚱거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "정신이 또렷한 채 바라보다",
+        "description": "졸지 않고 눈을 또렷하게 뜬 채 보는 모양",
+        "example": "새벽까지 아이가 눈을 말뚱말뚱 뜨고 있었다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "정신이 또렷한 채 바라보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-031",
+    "rootExpression": "말캉",
+    "derivedForms": [
+      "말캉말캉",
+      "말캉하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "부드럽게 눌리다",
+        "description": "부드럽고 탄력이 적어 손끝에 가볍게 눌리는 모양",
+        "example": "막 식힌 양갱이 손끝에 말캉하게 눌렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "부드럽게 눌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-032",
+    "rootExpression": "말짱",
+    "derivedForms": [
+      "말짱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "기운이나 정신이 온전하다",
+        "description": "몸이 이상 없이 온전하거나 정신이 또렷한 상태",
+        "example": "한숨 자고 나니 정신이 말짱했다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "기운이나 정신이 온전하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-033",
+    "rootExpression": "막막",
+    "derivedForms": [
+      "막막하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "갈피를 잡기 어렵다",
+        "description": "앞일을 어떻게 해야 할지 몰라 길이 막힌 듯 답답한 상태",
+        "example": "갑자기 낯선 곳에 혼자 남으니 막막했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "갈피를 잡기 어렵다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-034",
+    "rootExpression": "매몰차다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "차갑게 대하다",
+        "description": "상대의 마음을 헤아리는 기색 없이 단호하고 냉정한 태도",
+        "example": "그는 부탁을 매몰차게 거절했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "차갑게 대하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-035",
+    "rootExpression": "매섭다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "마주하기 두려울 만큼 날카롭다",
+        "description": "눈길이나 기세가 세고 날카로워 움츠러들게 만드는 모양",
+        "example": "그는 아이의 매서운 눈빛에 말을 멈췄다."
+      }
+    ],
+    "tags": [
+      "표정",
+      "마주하기 두려울 만큼 날카롭다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-036",
+    "rootExpression": "맹맹",
+    "derivedForms": [
+      "맹맹하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "맛이 싱겁다",
+        "description": "맛이나 풍미가 약해 입에 분명한 맛이 남지 않는 상태",
+        "example": "물을 너무 넣어서 국 맛이 맹맹했다."
+      }
+    ],
+    "tags": [
+      "식감",
+      "맛이 싱겁다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-037",
+    "rootExpression": "매슥",
+    "derivedForms": [
+      "매슥매슥",
+      "매슥거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "속이 거북하다",
+        "description": "속이 불편해서 조금 토할 듯한 느낌이 거듭 드는 상태",
+        "example": "멀미가 나서 속이 매슥거렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "속이 거북하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-038",
+    "rootExpression": "머슥",
+    "derivedForms": [
+      "머슥하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "민망하고 어색하다",
+        "description": "말이나 행동이 어긋나 멋쩍고 어색한 상태",
+        "example": "정답인 줄 알았던 답이 틀려 머슥했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "민망하고 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-039",
+    "rootExpression": "멈칫",
+    "derivedForms": [
+      "멈칫멈칫",
+      "멈칫거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "잠깐 동작을 멈추다",
+        "description": "하던 행동이 놀람이나 망설임 때문에 순간 끊기는 모양",
+        "example": "문 뒤의 소리를 듣고 발걸음이 멈칫했다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "잠깐 동작을 멈추다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-040",
+    "rootExpression": "멍",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "의식"
+        ],
+        "coreMeaning": "정신이 아득하다",
+        "description": "생각이나 정신이 또렷하지 않아 한동안 반응이 없는 듯한 상태",
+        "example": "아이는 한동안 멍하니 창밖을 보았다."
+      }
+    ],
+    "tags": [
+      "의식",
+      "정신이 아득하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-041",
+    "rootExpression": "멍청",
+    "derivedForms": [
+      "멍청하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "의식"
+        ],
+        "coreMeaning": "정신이 흐리다",
+        "description": "충격이나 피로로 정신이 흐리고 반응이 둔한 상태",
+        "example": "머리를 가볍게 부딪친 뒤 잠깐 멍청한 기분이 들었다."
+      }
+    ],
+    "tags": [
+      "의식",
+      "정신이 흐리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-042",
+    "rootExpression": "멍울멍울",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "덩이가 여기저기 뭉치다",
+        "description": "작은 덩이들이 따로 떨어져 둥글게 뭉쳐 있는 모양",
+        "example": "반죽에 가루가 멍울멍울 뭉쳐 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "덩이가 여기저기 뭉치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-043",
+    "rootExpression": "멋쩍다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "어색하고 부끄럽다",
+        "description": "남 앞에서 행동이나 상황이 어색해 얼굴을 들기 어려운 느낌",
+        "example": "뒤늦게 상황을 알아차린 그는 멋쩍게 웃었다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "어색하고 부끄럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-044",
+    "rootExpression": "메슥",
+    "derivedForms": [
+      "메슥메슥",
+      "메슥거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "속이 울렁거리다",
+        "description": "속이 거북해 토할 듯한 기분이 드는 상태",
+        "example": "더운 차에 오래 탔더니 속이 메슥거렸다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "속이 울렁거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-045",
+    "rootExpression": "메케",
+    "derivedForms": [
+      "메케하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "독한 냄새가 나다",
+        "description": "연기나 오래 탄 물질처럼 코를 찌르는 냄새가 나는 상태",
+        "example": "난롯불이 꺼지자 방 안에 메케한 냄새가 남았다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "독한 냄새가 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-046",
+    "rootExpression": "매캐",
+    "derivedForms": [
+      "매캐하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "자극적인 연기 냄새가 나다",
+        "description": "연기나 먼지 냄새가 코와 목을 따갑게 자극하는 상태",
+        "example": "아궁이에 불을 피우자 매캐한 연기가 퍼졌다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "자극적인 연기 냄새가 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-047",
+    "rootExpression": "메마르다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "물기 없이 마르다",
+        "description": "흙이나 표면에 물기가 없어 바싹 마른 상태",
+        "example": "가뭄으로 논바닥이 메말랐다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "물기 없이 마르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-048",
+    "rootExpression": "모락",
+    "derivedForms": [
+      "모락모락"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "김이나 연기가 피어오르다",
+        "description": "김이나 연기가 부드럽게 피어 위로 퍼지는 모양",
+        "example": "그릇에 담긴 만두에서 김이 모락모락 올랐다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "김이나 연기가 피어오르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-049",
+    "rootExpression": "목메다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "목이 막혀 말이 잘 나오지 않다",
+        "description": "울음이나 감정이 올라와 목이 잠겨 소리가 잘 나지 않는 상태",
+        "example": "편지를 읽던 그는 잠깐 목이 메었다."
+      }
+    ],
+    "tags": [
+      "호흡",
+      "목이 막혀 말이 잘 나오지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-050",
+    "rootExpression": "몰랑",
+    "derivedForms": [
+      "몰랑몰랑",
+      "몰랑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "말캉하고 부드럽다",
+        "description": "젤리처럼 힘을 크게 주지 않아도 부드럽게 눌리는 상태",
+        "example": "몰랑한 젤리가 손바닥 위에서 흔들렸다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "말캉하고 부드럽다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-051",
+    "rootExpression": "몽땅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "남김없이 모두",
+        "description": "남는 것 없이 전부 한꺼번에 거두거나 움직이는 모양",
+        "example": "아이는 남은 조각을 몽땅 상자에 담았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "남김없이 모두"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-052",
+    "rootExpression": "몽땅하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 짧고 뭉툭하다",
+        "description": "길이가 짧아지고 끝이 두툼하고 무뎌진 모양",
+        "example": "오래 깎아 쓴 연필이 몽땅해졌다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "끝이 짧고 뭉툭하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-053",
+    "rootExpression": "몽톡",
+    "derivedForms": [
+      "몽톡하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 짧고 둥글다",
+        "description": "끝이 뾰족하지 않고 도톰하며 짧은 모양",
+        "example": "아이는 몽톡한 막대로 점토를 눌렀다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "끝이 짧고 둥글다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-054",
+    "rootExpression": "무덤덤",
+    "derivedForms": [
+      "무덤덤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정이 크게 드러나지 않다",
+        "description": "일을 겪고도 기쁨이나 놀람이 표정에 거의 드러나지 않는 상태",
+        "example": "그는 상을 받았다는 연락에도 무덤덤했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정이 크게 드러나지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-055",
+    "rootExpression": "무럭",
+    "derivedForms": [
+      "무럭무럭"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "한창 잘 자라다",
+        "description": "사람이나 생물이 힘을 받아 눈에 띄게 계속 자라는 모양",
+        "example": "베란다의 새싹이 봄볕을 받아 무럭무럭 자랐다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "한창 잘 자라다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-056",
+    "rootExpression": "무르다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "단단하지 않고 쉽게 눌리다",
+        "description": "힘을 조금만 주어도 물체가 눌리거나 형태가 변하는 상태",
+        "example": "충분히 익은 감이 무르게 익었다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "단단하지 않고 쉽게 눌리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-057",
+    "rootExpression": "무성",
+    "derivedForms": [
+      "무성하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "빽빽이 자라다",
+        "description": "풀이나 잎이 빈틈없이 많이 자라 우거진 모양",
+        "example": "울타리 위로 덩굴이 무성했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "빽빽이 자라다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-058",
+    "rootExpression": "무심",
+    "derivedForms": [
+      "무심하다",
+      "무심히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "특별히 관심을 두지 않다",
+        "description": "대상에 별다른 생각이나 감정을 기울이지 않는 상태",
+        "example": "그는 담벼락의 그림을 무심히 지나쳤다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "특별히 관심을 두지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-059",
+    "rootExpression": "무뚝뚝",
+    "derivedForms": [
+      "무뚝뚝하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말이나 행동이 딱딱하다",
+        "description": "다정한 기색이 드러나지 않고 말이나 행동이 짧고 무딘 태도",
+        "example": "아버지는 무뚝뚝한 말투로 안부를 물었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "말이나 행동이 딱딱하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-060",
+    "rootExpression": "무시무시",
+    "derivedForms": [
+      "무시무시하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "몹시 무서운 기세다",
+        "description": "보기만 해도 공포가 느껴질 만큼 두렵고 사나운 분위기",
+        "example": "폭우 속에서 무시무시한 천둥이 울렸다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "몹시 무서운 기세다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-061",
+    "rootExpression": "묵묵",
+    "derivedForms": [
+      "묵묵하다",
+      "묵묵히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말없이 행동하다",
+        "description": "따로 말하거나 내색하지 않고 주어진 행동을 이어 가는 모양",
+        "example": "그는 망가진 울타리를 묵묵히 고쳤다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "말없이 행동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-062",
+    "rootExpression": "묵직",
+    "derivedForms": [
+      "묵직하다",
+      "묵직이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "제법 무게가 느껴지다",
+        "description": "들거나 닿았을 때 무게가 꽤 나가는 듯한 느낌",
+        "example": "젖은 담요가 손에 묵직했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "제법 무게가 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-063",
+    "rootExpression": "문득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "인지"
+        ],
+        "coreMeaning": "갑자기 생각나다",
+        "description": "예상하지 못한 순간 생각이나 느낌이 불시에 드는 모양",
+        "example": "낯익은 냄새를 맡자 문득 옛집이 생각났다."
+      }
+    ],
+    "tags": [
+      "인지",
+      "갑자기 생각나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-064",
+    "rootExpression": "매끄럽다",
+    "derivedForms": [
+      "매끄럽게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "표면에 거친 결이 없다",
+        "description": "손이나 물체가 닿아도 거슬리거나 걸리는 데 없이 표면이 고른 상태",
+        "example": "여러 번 사포질을 하자 나무판이 매끄러워졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "표면에 거친 결이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-065",
+    "rootExpression": "문지럭",
+    "derivedForms": [
+      "문지럭문지럭",
+      "문지럭거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "느릿하게 문지르다",
+        "description": "무엇을 느리게 자꾸 문지르는 모양",
+        "example": "그는 마른 수건으로 책상 자국을 문지럭거렸다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "느릿하게 문지르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-066",
+    "rootExpression": "뭉근",
+    "derivedForms": [
+      "뭉근하다",
+      "뭉근히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "열기가 세지 않고 오래가다",
+        "description": "불이나 열기가 세게 치솟지 않고 약하게 이어지는 상태",
+        "example": "국을 뭉근한 불에서 오래 끓였다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "열기가 세지 않고 오래가다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-067",
+    "rootExpression": "뭉그적",
+    "derivedForms": [
+      "뭉그적뭉그적",
+      "뭉그적거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "느리게 미적거리다",
+        "description": "일을 바로 시작하지 않고 느릿하게 시간을 끄는 모양",
+        "example": "동생은 출발하자는데도 신발을 신으며 뭉그적거렸다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "느리게 미적거리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-068",
+    "rootExpression": "뭉클",
+    "derivedForms": [
+      "뭉클하다",
+      "뭉클뭉클"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "가슴이 갑자기 벅차다",
+        "description": "감정이 솟아 가슴에 무엇이 얹힌 듯 울컥하는 느낌",
+        "example": "친구의 편지를 읽자 가슴이 뭉클했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "가슴이 갑자기 벅차다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-069",
+    "rootExpression": "뭉툭",
+    "derivedForms": [
+      "뭉툭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 무디고 두껍다",
+        "description": "끝부분이 날카롭거나 뾰족하지 않고 둥글거나 도톰한 모양",
+        "example": "나무 막대 끝을 갈아서 뭉툭하게 만들었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "끝이 무디고 두껍다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-070",
+    "rootExpression": "미적",
+    "derivedForms": [
+      "미적미적",
+      "미적거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "속도"
+        ],
+        "coreMeaning": "결단 없이 미루다",
+        "description": "시작하거나 움직여야 할 때 결단을 내리지 않고 느릿하게 시간을 끄는 모양",
+        "example": "아이는 집에 가자는 말에도 놀이터에서 미적거렸다."
+      }
+    ],
+    "tags": [
+      "속도",
+      "결단 없이 미루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-071",
+    "rootExpression": "미적지근",
+    "derivedForms": [
+      "미적지근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "조금 미지근하다",
+        "description": "시원하지도 뜨겁지도 않은 어정쩡한 온기가 있는 상태",
+        "example": "미적지근한 물로 컵을 헹궜다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "조금 미지근하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-072",
+    "rootExpression": "미지근",
+    "derivedForms": [
+      "미지근하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "온도"
+        ],
+        "coreMeaning": "덥지도 차갑지도 않다",
+        "description": "차가움이 가시고 약한 온기만 느껴지는 상태",
+        "example": "물을 식혀 미지근해진 뒤 아이에게 주었다."
+      }
+    ],
+    "tags": [
+      "온도",
+      "덥지도 차갑지도 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-073",
+    "rootExpression": "미끄덩",
+    "derivedForms": [
+      "미끄덩미끄덩",
+      "미끄덩거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "크게 미끄러지다",
+        "description": "붙잡거나 디딘 것이 버티지 못하고 빠르게 미끄러지는 모양",
+        "example": "젖은 돌을 밟자 한 발이 옆으로 미끄덩 미끄러졌다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "크게 미끄러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-074",
+    "rootExpression": "민둥",
+    "derivedForms": [
+      "민둥민둥",
+      "민둥하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "덮인 것이 없이 드러나다",
+        "description": "털이나 풀 따위가 거의 없어 바탕이 그대로 드러난 모양",
+        "example": "나무가 없는 언덕이 민둥하게 드러났다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "덮인 것이 없이 드러나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-075",
+    "rootExpression": "밋밋",
+    "derivedForms": [
+      "밋밋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "뚜렷한 굴곡이 없다",
+        "description": "눈에 띄게 튀어나오거나 꺼진 데가 없이 평평한 모양",
+        "example": "그는 밋밋한 벽에 작은 그림을 걸었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "뚜렷한 굴곡이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-076",
+    "rootExpression": "맑디맑다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "아주 맑다",
+        "description": "물이나 빛이 매우 깨끗해 속까지 비쳐 보이는 상태",
+        "example": "샘물은 바닥 돌이 보일 만큼 맑디맑았다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "아주 맑다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-077",
+    "rootExpression": "멀끔",
+    "derivedForms": [
+      "멀끔하다",
+      "멀끔히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "겉모양이 단정하다",
+        "description": "때가 있거나 흐트러진 데가 없이 겉이 깨끗하고 단정한 모양",
+        "example": "그는 먼지 묻은 구두를 멀끔하게 닦았다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "겉모양이 단정하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-078",
+    "rootExpression": "멀겋다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "빛깔이 연하고 맑다",
+        "description": "액체의 색이나 농도가 짙지 않아 맑아 보이는 모양",
+        "example": "물을 많이 부으니 국물이 멀게졌다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "빛깔이 연하고 맑다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-079",
+    "rootExpression": "멀쩡",
+    "derivedForms": [
+      "멀쩡하다",
+      "멀쩡히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "신체상태"
+        ],
+        "coreMeaning": "상처나 이상이 없다",
+        "description": "몸이나 물건에 손상이나 문제가 없어 온전한 상태",
+        "example": "떨어뜨린 컵이 생각보다 멀쩡했다."
+      }
+    ],
+    "tags": [
+      "신체상태",
+      "상처나 이상이 없다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-080",
+    "rootExpression": "머쓱",
+    "derivedForms": [
+      "머쓱하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "창피하거나 조금 어색하다",
+        "description": "예상과 일이 달라져 어찌할 바를 모르고 어색해하는 상태",
+        "example": "바로 옆 사람에게 엉뚱한 이름을 불러 머쓱했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "창피하거나 조금 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-081",
+    "rootExpression": "물씬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "냄새가 한꺼번에 짙게 나다",
+        "description": "향이나 냄새가 갑작스럽고 짙게 느껴지는 모양",
+        "example": "창을 여니 흙냄새가 물씬 들어왔다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "냄새가 한꺼번에 짙게 나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-082",
+    "rootExpression": "먹먹",
+    "derivedForms": [
+      "먹먹하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "귀가 막힌 듯하다",
+        "description": "소리가 선명하게 들리지 않고 귀가 막힌 듯 답답한 느낌",
+        "example": "기차가 터널에 들어가자 귀가 먹먹했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "귀가 막힌 듯하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-083",
+    "rootExpression": "미주알고주알",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "자잘한 사정까지 따지다",
+        "description": "작은 사정까지 빼놓지 않고 세세하게 따지거나 이야기하는 모양",
+        "example": "친구는 행사에서 있었던 일을 미주알고주알 들려줬다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "자잘한 사정까지 따지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-084",
+    "rootExpression": "맹숭맹숭",
+    "derivedForms": [
+      "맹숭맹숭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "맛이 싱겁고 밋밋하다",
+        "description": "맵거나 짠 맛 등이 두드러지지 않고 전반적으로 밋밋한 상태",
+        "example": "양념을 깜빡해서 볶음이 맹숭맹숭했다."
+      }
+    ],
+    "tags": [
+      "식감",
+      "맛이 싱겁고 밋밋하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-085",
+    "rootExpression": "매콤",
+    "derivedForms": [
+      "매콤하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "조금 맵다",
+        "description": "코끝이나 혀에 맵지만 먹기 좋은 자극이 느껴지는 상태",
+        "example": "방금 지은 밥 위에 매콤한 양념을 얹었다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "조금 맵다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-086",
+    "rootExpression": "매큼",
+    "derivedForms": [
+      "매큼하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "알싸한 매운맛이 돌다",
+        "description": "혀와 입안에 매운 기운이 뚜렷하게 느껴지는 상태",
+        "example": "고추를 넣은 국이 한결 매큼했다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "알싸한 매운맛이 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-087",
+    "rootExpression": "맵싸",
+    "derivedForms": [
+      "맵싸하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "미각"
+        ],
+        "coreMeaning": "입안이 알싸하게 맵다",
+        "description": "입안에 잠시 쏘는 듯한 매운맛이 느껴지는 상태",
+        "example": "생강을 씹으니 혀끝이 맵싸했다."
+      }
+    ],
+    "tags": [
+      "미각",
+      "입안이 알싸하게 맵다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-088",
+    "rootExpression": "묽다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "농도가 낮다",
+        "description": "액체나 반죽이 되직하지 않고 물기가 많아 쉽게 흐르는 상태",
+        "example": "물을 더 넣었더니 반죽이 묽어졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "농도가 낮다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-089",
+    "rootExpression": "말긋말긋",
+    "derivedForms": [
+      "말긋말긋하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "생기 있게 바라보다",
+        "description": "눈을 초롱초롱하게 뜬 채 뚜렷하게 바라보는 모양",
+        "example": "아기는 새 장난감을 말긋말긋 쳐다봤다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "생기 있게 바라보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-090",
+    "rootExpression": "맴돌다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "회전"
+        ],
+        "coreMeaning": "주변을 거듭 돌다",
+        "description": "한 지점에서 멀리 벗어나지 않고 주위만 잇달아 도는 모양",
+        "example": "나뭇잎 하나가 소용돌이 안을 맴돌았다."
+      }
+    ],
+    "tags": [
+      "회전",
+      "주변을 거듭 돌다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-091",
+    "rootExpression": "멀찍이",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "어느 정도 먼 곳에 있다",
+        "description": "대상과 꽤 거리를 두고 떨어져 있는 모양",
+        "example": "고양이는 소란스러운 사람들을 멀찍이 피했다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "어느 정도 먼 곳에 있다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-092",
+    "rootExpression": "멀찌감치",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "넉넉하게 거리를 두다",
+        "description": "두 대상 사이에 충분한 틈이 생기도록 멀리 떨어진 모양",
+        "example": "그는 젖은 벽에서 멀찌감치 물러섰다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "넉넉하게 거리를 두다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-093",
+    "rootExpression": "몽똑",
+    "derivedForms": [
+      "몽똑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "가는 물건 끝이 짧고 무디다",
+        "description": "끝이 길거나 뾰족하지 않고 짧고 둥글게 닳은 모양",
+        "example": "필통에는 끝이 몽똑해진 연필이 들어 있었다."
+      }
+    ],
+    "tags": [
+      "형상",
+      "가는 물건 끝이 짧고 무디다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-094",
+    "rootExpression": "미끄럽다",
+    "derivedForms": [
+      "미끄럽게"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "질감"
+        ],
+        "coreMeaning": "마찰이 적어 쉽게 미끄러지다",
+        "description": "표면에 물기나 기름기 따위가 있어 디디거나 쥐면 쉽게 미끄러지는 상태",
+        "example": "물기가 남은 타일이 미끄러웠다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "마찰이 적어 쉽게 미끄러지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-095",
+    "rootExpression": "마뜩하다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "마음에 들다",
+        "description": "조건이나 상황이 생각했던 바에 맞아 마음이 편한 상태",
+        "example": "그는 새로 받은 제안이 마뜩하지 않았다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "마음에 들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-096",
+    "rootExpression": "매정",
+    "derivedForms": [
+      "매정하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "정이 느껴지지 않게 대하다",
+        "description": "상대를 향한 인정이나 배려가 드러나지 않는 차가운 태도",
+        "example": "동생은 매정하게 들린다는 말을 듣고 말을 고쳐 했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "정이 느껴지지 않게 대하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-097",
+    "rootExpression": "모질다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "가혹하고 독하다",
+        "description": "상대에게 가하는 말이나 행동이 매섭고 가혹한 모양",
+        "example": "그는 실수한 동료에게 모질게 말했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "가혹하고 독하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-098",
+    "rootExpression": "무던",
+    "derivedForms": [
+      "무던하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "까다롭게 굴지 않다",
+        "description": "마음에 들지 않는 일이 있어도 모나거나 까다롭게 굴지 않는 태도",
+        "example": "그는 무던한 성격이라 자리 배치에도 토를 달지 않았다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "까다롭게 굴지 않다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-099",
+    "rootExpression": "미련스럽다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "판단과 행동이 답답하다",
+        "description": "상황에 맞게 판단하거나 행동하지 못해 어리석고 답답해 보이는 태도",
+        "example": "그는 도움을 청하지 않고 미련스럽게 혼자 버텼다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "판단과 행동이 답답하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-m-100",
+    "rootExpression": "모지라지다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "끝이 닳아 없어지다",
+        "description": "끝이나 가장자리가 닳거나 잘려 나가 본래보다 짧아진 상태.",
+        "example": "연필은 너무 오래 써서 끝만 모지라진 채 남아 있었다."
+      }
+    ],
+    "tags": [
+      "마모",
+      "끝",
+      "닳다"
     ]
   }
 ]
