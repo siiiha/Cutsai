@@ -1,7 +1,7 @@
 import client from "./client.js";
 
 // AI작성: 회원의 회차 목록을 조회한다.
-export function getEpisodes() { return client.get("/episodes"); }
+export function getEpisodes(params) { return client.get("/episodes", { params }); }
 
 // AI작성: 새 회차를 등록한다.
 export function createEpisode(values) { return client.post("/episodes", values); }
@@ -30,7 +30,7 @@ export function updateWorkspaceStages(id, values) { return client.patch(`/team-w
 export function teamEpisodeApi(workspaceId) {
   const base = `/team-workspaces/${workspaceId}/episodes`;
   return {
-    getEpisodes: () => client.get(base),
+    getEpisodes: params => client.get(base, { params }),
     createEpisode: values => client.post(base, values),
     updateEpisode: (id, values) => client.patch(`${base}/${id}`, values),
     updateEpisodeCompletion: (id, isCompleted) => client.patch(`${base}/${id}/completion`, { isCompleted }),

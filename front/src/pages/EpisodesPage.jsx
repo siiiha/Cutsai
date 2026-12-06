@@ -6,7 +6,7 @@ import ConfirmModal from "../components/ConfirmModal.jsx";
 import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages } from "../api/episodeApi.js";
 import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
-import EpisodeCreate from "./EpisodeCreatePage.jsx";
+import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
 import { daysUntil, formatDDay } from "./dashboardModel.js";
@@ -284,6 +284,40 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   }
   useEffect(() => { load(); }, []);
 
+  // AI작성: 단건 조회 API가 없어 전체 페이지를 순회해 해당 회차의 최신 버전을 찾는다.
+  async function getLatestEpisode(episodeId) {
+    let pageNumber = 1;
+    let totalPages = 1;
+    do {
+      const data = (await api.getEpisodes({ page: pageNumber, size: 100 })).data.data;
+      const found = data.items.find(item => item.episodeId === episodeId);
+      if (found) return found;
+      totalPages = data.totalPages;
+      pageNumber += 1;
+    } while (pageNumber <= totalPages);
+    throw new Error("episode not found");
+  }
+
+  // AI작성: 개인 기본값과 선택한 방 기본값을 서버에서 조회한다.
+  async function loadEpisodeDefaults() {
+    if (workspace) return (await getWorkspaceStages(workspace.workspaceId)).data.data.stages.map(stage => stage.name);
+    return (await getDefaultWorkspaceStages()).data.data;
+  }
+
+  // AI작성: 편집을 열 때 최신 회차와 버전을 조회한다.
+  async function openEpisodeStages(item) {
+    setSaving(true); setError("");
+    try { setSelected(await getLatestEpisode(item.episodeId)); setModal("stages"); }
+    catch { setError("회차 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
+    finally { setSaving(false); }
+  }
+
+  // AI작성: 단계 저장 성공 후 회차 목록을 새로 고친다.
+  async function saveEpisodeStages(episodeId, values) {
+    await api.updateEpisode(episodeId, values);
+    setModal(""); setSelected(null); await load();
+  }
+
   // AI작성: 저장 성공 후 목록을 새로 조회한다.
   async function save(values) {
     setSaving(true); setError("");
@@ -341,15 +375,15 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     if (!label || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
     if (label === item.episodeLabel) { setEditingId(null); return; }
     setLabelSaving(true); setError("");
-    try { await api.updateEpisode(item.episodeId, { episodeLabel: label, stage: item.stage, dueDate: item.dueDate || null }); setEditingId(null); await load(); }
-    catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
+    try { await api.updateEpisode(item.episodeId, { version: item.version, episodeLabel: label }); setEditingId(null); await load(); }
+    catch (e) { if (e.response?.data?.error?.code === "STAGE-409") { setEditingId(null); await load(); setError("다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요."); } else setError(e.response?.data?.error?.code === "RESOURCE-002" ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setLabelSaving(false); }
   }
   // AI작성: 선택한 마감일을 저장하고 목록을 갱신한다.
   async function saveDate(item, date) {
     setDateSaving(true); setError("");
-    try { await api.updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage: item.stage, dueDate: date || null }); setEditingDateId(null); await load(); }
-    catch { setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
+    try { await api.updateEpisode(item.episodeId, { version: item.version, dueDate: date || null }); setEditingDateId(null); await load(); }
+    catch (e) { if (e.response?.data?.error?.code === "STAGE-409") { setEditingDateId(null); await load(); setError("다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요."); } else setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
     finally { setDateSaving(false); }
   }
   // AI작성: 사용자가 확인한 회차만 삭제한다.
@@ -413,7 +447,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
             </span>
           )}</td>
           <td>{deadline(item).remaining}</td>
-          <td><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td>
+          <td><button type="button" disabled={saving} onClick={() => openEpisodeStages(item)}>단계 편집</button><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td>
         </tr>
       ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
@@ -422,7 +456,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
     {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
     {bulkDeleteTargets && <ConfirmModal title="완료 회차 삭제 확인" confirmLabel="삭제" onConfirm={removeCompleted} onClose={() => setBulkDeleteTargets(null)} busy={bulkSaving} danger><p>완료된 회차 <b>{bulkDeleteTargets.length}개</b>를 모두 삭제합니다.</p></ConfirmModal>}
-    {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} />}
+    {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} loadDefaults={loadEpisodeDefaults} />}
+    {modal === "stages" && selected && <EpisodeStageEditor episode={selected} onSave={saveEpisodeStages} onReload={getLatestEpisode} onClose={close} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
 }

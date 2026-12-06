@@ -1,32 +1,82 @@
 import { useState } from "react";
 import Episodes from "./EpisodesPage.jsx";
-import { EPISODE_STAGES, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
+import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
+import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 
 // AI작성: 등록과 수정에 동일한 입력 모달을 사용한다.
-export default function EpisodeCreate({ episode, onSave, onClose, saving }) {
+export default function EpisodeCreate({ episode, onSave, onClose, saving, loadDefaults }) {
   if (!onSave) return <Episodes initialMode="create" />;
-  return <EpisodeForm episode={episode} onSave={onSave} onClose={onClose} saving={saving} />;
+  return <EpisodeForm episode={episode} onSave={onSave} onClose={onClose} saving={saving} loadDefaults={loadDefaults} />;
 }
 
 // AI작성: 회차명·단계·선택 마감일을 검증하고 저장한다.
-function EpisodeForm({ episode, onSave, onClose, saving }) {
+function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   const [label, setLabel] = useState(episode?.episodeLabel || "");
-  const [stage, setStage] = useState(episode?.stage || EPISODE_STAGES[0]);
+  const [stages, setStages] = useState(null);
+  const [loadingStages, setLoadingStages] = useState(false);
   const [date, setDate] = useState(episode?.dueDate || "");
   const [error, setError] = useState("");
   async function submit(event) {
     event.preventDefault(); setError("");
     if (!label.trim() || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
-    try { await onSave({ episodeLabel: label.trim(), stage, dueDate: date || null }); }
-    catch (e) { setError(e.response?.status === 409 ? "이미 존재하는 회차명입니다." : "저장하지 못했습니다. 다시 시도해 주세요."); }
+    if (stages) { const validation = validateStages(stages); if (validation) { setError(validation); return; } }
+    try { await onSave({ episodeLabel: label.trim(), dueDate: date || null, ...(stages ? { stages: stages.map(stage => stage.name.trim()) } : {}) }); }
+    catch (e) { setError(e.response?.data?.error?.code === "RESOURCE-002" ? "이미 존재하는 회차명입니다." : "저장하지 못했습니다. 다시 시도해 주세요."); }
+  }
+  // AI작성: 사용자가 편집을 선택한 경우에만 서버 기본 단계 목록을 불러온다.
+  async function openStages() {
+    setLoadingStages(true); setError("");
+    try { setStages((await loadDefaults()).map(name => ({ key: crypto.randomUUID(), name }))); }
+    catch { setError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
+    finally { setLoadingStages(false); }
   }
   return <div className="modalshade"><form className="card modal episode-form" onSubmit={submit}><h2>{episode ? "회차 수정" : "회차 등록"}</h2><div className="stack">
     {/* AI작성: 입력란 안에 현재 글자 수와 최대 글자 수를 표시한다. */}
     <label className="field">회차명<span className="episode-form-label-field"><input value={label} maxLength={MAX_EPISODE_LABEL_LENGTH} onChange={e => setLabel(e.target.value)} placeholder="예: 14화 - 돌아온 편지" aria-describedby="episode-label-count" required /><small id="episode-label-count" className="episode-form-label-count">{label.length} / {MAX_EPISODE_LABEL_LENGTH}</small></span></label>
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" className="episode-form-error">{error}</small>}
-    {/* AI작성: 작업 단계를 한눈에 선택할 수 있도록 버튼으로 표시한다. */}
-    <div className="field episode-form-stage-field">작업 단계<div role="group" aria-label="작업 단계" className="episode-form-stages">{EPISODE_STAGES.map(s => <button key={s} type="button" className={stage === s ? "soft" : ""} aria-pressed={stage === s} onClick={() => setStage(s)}>{s}</button>)}</div></div>
+    {/* AI작성: 편집하지 않으면 서버가 기본 단계로 회차를 등록한다. */}
+    {stages ? <><StageEditor stages={stages} onChange={setStages} disabled={saving} /><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중..." : "이 회차의 단계 편집"}</button>}
     <label className="field">마감일(선택)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
+}
+
+// AI작성: 기존 회차의 단계와 버전을 편집하고 충돌 시 최신 회차를 다시 확인한다.
+export function EpisodeStageEditor({ episode, onSave, onReload, onClose }) {
+  const [current, setCurrent] = useState(episode);
+  const [stages, setStages] = useState(() => episode.stages.map(stage => ({ ...stage, key: crypto.randomUUID() })));
+  const [targetKey, setTargetKey] = useState("");
+  const [error, setError] = useState("");
+  const [conflict, setConflict] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const currentRemoved = !stages.some(stage => stage.stageId === current.currentStageId);
+
+  // AI작성: 기존 단계가 삭제됐을 때 사용자가 선택한 남은 단계로 현재 위치를 이동한다.
+  async function submit(event) {
+    event.preventDefault();
+    const validation = validateStages(stages);
+    if (validation) { setError(validation); return; }
+    const target = stages.find(stage => stage.key === targetKey);
+    if (currentRemoved && !target) { setError("현재 단계를 삭제하려면 이동할 단계를 선택해 주세요."); return; }
+    const values = { version: current.version, stages: stages.map(({ stageId, name }) => ({ ...(stageId != null ? { stageId } : {}), name: name.trim() })) };
+    if (currentRemoved) {
+      if (target.stageId != null) values.currentStageId = target.stageId;
+      else values.currentStagePosition = stages.indexOf(target);
+    }
+    setBusy(true); setError("");
+    try { await onSave(current.episodeId, values); }
+    catch (exception) {
+      if (exception.response?.data?.error?.code === "STAGE-409") { setConflict(true); setError("다른 곳에서 먼저 수정했어요. 최신 회차를 불러와 확인해 주세요."); }
+      else setError(exception.response?.data?.error?.message || "단계를 저장하지 못했어요.");
+    } finally { setBusy(false); }
+  }
+
+  // AI작성: 사용자가 요청한 경우에만 최신 목록과 버전으로 편집 내용을 교체한다.
+  async function reload() {
+    setBusy(true); setError("");
+    try { const latest = await onReload(current.episodeId); setCurrent(latest); setStages(latest.stages.map(stage => ({ ...stage, key: crypto.randomUUID() }))); setTargetKey(""); setConflict(false); }
+    catch { setError("최신 회차를 불러오지 못했어요. 다시 시도해 주세요."); }
+    finally { setBusy(false); }
+  }
+  return <div className="modalshade"><form className="card modal episode-form" role="dialog" aria-modal="true" aria-label="회차 단계 편집" onSubmit={submit}><h2>{current.episodeLabel} 단계 편집</h2><StageEditor stages={stages} onChange={setStages} disabled={busy || conflict} />{currentRemoved && <label className="field">현재 단계를 삭제했어요. 이동할 단계<select value={targetKey} onChange={event => setTargetKey(event.target.value)} disabled={busy || conflict}><option value="">단계 선택</option>{stages.map((stage, index) => <option key={stage.key} value={stage.key}>{index + 1}. {stage.name || "이름 없는 단계"}</option>)}</select></label>}{error && <p role="alert">{error}</p>}{conflict && <><p>최신 회차를 불러오면 작성 중인 변경 내용은 사라져요.</p><button type="button" onClick={reload} disabled={busy}>최신 회차 불러오기</button></>}<div className="actions"><button type="button" onClick={onClose} disabled={busy}>취소</button><button className="primary" disabled={busy || conflict}>저장</button></div></form></div>;
 }
