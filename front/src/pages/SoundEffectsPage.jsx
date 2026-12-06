@@ -118,7 +118,8 @@ export default function SoundEffects() {
         <div className="sound-search-field"><Search aria-hidden="true" size={18} /><input aria-label="검색어" placeholder="소재 이름 또는 태그 검색" value={query} onChange={e => setQuery(e.target.value)} /></div>
         <button className="primary" type="submit">검색</button><button ref={dictionaryButtonRef} type="button" className="sound-dictionary-link" aria-expanded={dictionaryOpen} aria-controls="expression-dictionary" onClick={() => { setDictionaryMounted(true); setDictionaryOpen(true); }}>표현 사전 ›</button>
       </form>
-      <nav className="sound-categories" aria-label="소재 분류">{["전체", "움직임", "충격", "감정", "일상"].map(category => <button key={category} type="button" aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
+      {/* AI작성: 전체와 승인된 여섯 분류를 지정 순서로 표시한다. */}
+      <nav className="sound-categories" aria-label="소재 분류">{["전체", "동작", "충격", "감정·반응", "목소리·신체음", "사물·환경음", "연출"].map(category => <button key={category} type="button" aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
     </section>
     <div ref={resultsRef} />
     {status === "loading" && <p role="status">소재를 불러오는 중입니다.</p>}

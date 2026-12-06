@@ -121,6 +121,11 @@ createRoot(document.getElementById("root")).render(
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    {/* AI작성: 모든 화면에서 저작권과 문의 이메일을 확인할 수 있도록 공통 후터를 표시한다. */}
+    <footer style={{ padding: "24px", textAlign: "center", color: "#666", fontSize: "14px" }}>
+      <span>© 2026 Cutsai. All rights reserved.</span>{" · "}
+      <a href="mailto:project.cutsai@gmail.com" style={{ color: "inherit" }}>project.cutsai@gmail.com</a>
+    </footer>
     </SessionInitializer>
   </BrowserRouter>
 );

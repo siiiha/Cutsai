@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS sound_effect_tag (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- AI작성: 현재 화면에서 사용하는 기본 분류를 중복 없이 등록한다.
-INSERT INTO sound_effect_category (name) VALUES ('움직임'), ('충격'), ('감정'), ('일상')
+INSERT INTO sound_effect_category (name) VALUES ('동작'), ('충격'), ('감정·반응'), ('목소리·신체음'), ('사물·환경음'), ('연출')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 CREATE TABLE IF NOT EXISTS episode_schedule (
