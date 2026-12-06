@@ -3,7 +3,6 @@ package com.siha.cutsai.episode.service;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.StageMapper;
 import com.siha.cutsai.episode.mapper.StageMapper.Stage;
-import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import java.util.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -24,12 +23,12 @@ public class StageServiceImpl implements StageService {
     private static final String EPISODE_ID_COLUMN = "episode_id";
 
     private final StageMapper mapper;
-    private final TeamWorkspaceMapper workspaces;
+    private final WorkspaceAccessService access;
 
     /** AI작성: 단계 저장과 기존 작업방 권한 조회를 연결한다. */
-    public StageServiceImpl(StageMapper mapper, TeamWorkspaceMapper workspaces) {
+    public StageServiceImpl(StageMapper mapper, WorkspaceAccessService access) {
         this.mapper = mapper;
-        this.workspaces = workspaces;
+        this.access = access;
     }
 
     /** AI작성: 기존 초기화 호출도 공통 단계 결정 및 저장 흐름을 사용한다. */
@@ -81,7 +80,7 @@ public class StageServiceImpl implements StageService {
 
     /** AI작성: 참여자에게 방 기본 단계와 편집 버전을 함께 반환한다. */
     public StageList workspace(long memberId, long id) {
-        requireWorkspace(memberId, id, false);
+        access.requireMember(memberId, id);
         var state = mapper.lockWorkspace(id);
         return new StageList(state.version, workspaceStages(id));
     }
@@ -92,7 +91,7 @@ public class StageServiceImpl implements StageService {
         if (state == null) {
             throw EpisodeServiceImpl.missing();
         }
-        requireWorkspace(memberId, id, true);
+        access.requireOwner(memberId, id);
         checkVersion(changes, state.version);
         List<Stage> updated = replace(
                 WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
@@ -256,14 +255,6 @@ public class StageServiceImpl implements StageService {
     private void checkVersion(Map<String, Object> changes, long actual) {
         if (number(changes.get("version")) != actual) {
             throw new ApiException(HttpStatus.CONFLICT, "STAGE-409", "다른 요청이 먼저 변경했습니다. 다시 조회해 주세요.");
-        }
-    }
-
-    /** AI작성: 방 참여 여부와 기본 단계 수정에 필요한 생성자 권한을 확인한다. */
-    private void requireWorkspace(long memberId, long id, boolean owner) {
-        var row = workspaces.findWorkspace(id, memberId).orElseThrow(EpisodeServiceImpl::missing);
-        if (owner && row.ownerId != memberId) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "AUTH-403", "작업방 생성자만 기본 단계를 수정할 수 있습니다.");
         }
     }
 

@@ -31,7 +31,7 @@ class TeamWorkspaceServiceImplTest {
     private static final String TOKEN = "a".repeat(64);
 
     private final TeamWorkspaceMapper mapper = mock(TeamWorkspaceMapper.class);
-    private final TeamWorkspaceServiceImpl service = new TeamWorkspaceServiceImpl(mapper,mock(com.siha.cutsai.episode.service.StageService.class));
+    private final TeamWorkspaceServiceImpl service = new TeamWorkspaceServiceImpl(mapper, mock(com.siha.cutsai.episode.service.StageService.class), new com.siha.cutsai.episode.service.WorkspaceAccessServiceImpl(mapper));
 
     /** AI작성: 작업방 이름은 10자까지 허용하고 11자는 저장 전에 거절한다. */
     @Test

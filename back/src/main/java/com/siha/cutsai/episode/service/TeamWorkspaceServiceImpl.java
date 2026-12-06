@@ -25,11 +25,13 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
     private final StageService stages;
+    private final WorkspaceAccessService access;
 
     /** AI작성: 작업방 데이터 접근을 연결한다. */
-    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages) {
+    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages, WorkspaceAccessService access) {
         this.mapper = mapper;
         this.stages = stages;
+        this.access = access;
     }
 
     /** AI작성: 로그인 회원의 작업방과 방별 생성자 여부를 반환한다. */
@@ -214,16 +216,12 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 참여 중인 작업방을 확인한다. */
     private WorkspaceRow requireWorkspace(long memberId, long workspaceId) {
-        return mapper.findWorkspace(workspaceId, memberId).orElseThrow(TeamWorkspaceServiceImpl::missingWorkspace);
+        return access.requireMember(memberId, workspaceId);
     }
 
     /** AI작성: 생성자 권한을 확인한 방 정보를 반환해 호출자가 중복 조회하지 않게 한다. */
     private WorkspaceRow requireOwner(long memberId, long workspaceId) {
-        WorkspaceRow workspace = requireWorkspace(memberId, workspaceId);
-        if (workspace.ownerId.longValue() != memberId) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "AUTH-403", "작업방 생성자만 사용할 수 있습니다.");
-        }
-        return workspace;
+        return access.requireOwner(memberId, workspaceId);
     }
 
     /** AI작성: 참여 여부와 회차의 작업방 소속을 함께 확인한다. */

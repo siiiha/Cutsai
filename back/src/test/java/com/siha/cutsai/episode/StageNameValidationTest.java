@@ -4,7 +4,7 @@ import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.controller.EpisodeController.CreateRequest;
 import com.siha.cutsai.episode.mapper.StageMapper;
 import com.siha.cutsai.episode.mapper.StageMapper.Stage;
-import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
+import com.siha.cutsai.episode.service.WorkspaceAccessService;
 import com.siha.cutsai.episode.service.StageServiceImpl;
 import jakarta.validation.Validation;
 import java.util.List;
@@ -16,7 +16,7 @@ import static org.mockito.Mockito.*;
 /** AI작성: 등록 DTO와 단계 등록·편집의 8자 경계를 함께 검증한다. */
 class StageNameValidationTest {
     private final StageMapper mapper = mock(StageMapper.class);
-    private final StageServiceImpl service = new StageServiceImpl(mapper, mock(TeamWorkspaceMapper.class));
+    private final StageServiceImpl service = new StageServiceImpl(mapper, mock(WorkspaceAccessService.class));
 
     /** AI작성: 개인·팀이 공유하는 등록 요청의 단계명은 8자를 허용하고 9자를 거절한다. */
     @Test void validatesRequestBoundary() {
