@@ -52,6 +52,8 @@ export default function Dashboard() {
   return <div className="workspace dashboard-workspace"><main className="main dashboard-main">
     {/* AI작성: 프로필 바와 캐릭터 배너를 본문 너비에 맞춰 배치한다. */}
     <style>{`
+      /* AI작성: 다른 작업 화면과 같은 헤더 아래 여백을 적용한다. */
+      .workspace.dashboard-workspace{padding-top:36px}@media(max-width:700px){.workspace.dashboard-workspace{padding-top:26px}}
       /* AI작성: 회차 관리와 같은 단계와 표 행 여백을 적용한다. */
       .dashboard-main .dashboard-list{padding:12px 16px}.dashboard-main .dashboard-list-heading{margin-bottom:6px}.dashboard-list .episode-list-table{min-width:600px;table-layout:fixed}.dashboard-list .episode-list-table th{font-size:13px}.dashboard-list .episode-list-table tbody td{padding:9px 17px;font-size:13px}.dashboard-list .episode-stage-button{cursor:default}
       /* AI작성: 요약 네 항목의 세로 여백과 글자 크기를 줄인다. */
