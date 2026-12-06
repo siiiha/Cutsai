@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="쾅 효과음">
+  <!-- AI작성: 직접 그린 충돌 소재이며 외부 이미지나 글꼴 파일을 포함하지 않는다. -->
+  <path fill="#ffe56d" stroke="#17251e" stroke-width="14" stroke-linejoin="round" d="M300 30 335 119 407 61 402 145 509 123 457 188 568 218 465 247 512 319 409 292 396 375 326 315 281 382 257 309 167 351 184 278 73 282 141 224 37 183 149 174 114 99 207 127 220 48 274 112Z"/>
+  <text x="300" y="255" text-anchor="middle" font-family="sans-serif" font-size="145" font-weight="900" fill="#e13d3d" stroke="#17251e" stroke-width="7" paint-order="stroke">쾅!</text>
+</svg>

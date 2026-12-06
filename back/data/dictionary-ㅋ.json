@@ -1,0 +1,3763 @@
+[
+  {
+    "id": "onomatopoeia-k-001",
+    "rootExpression": "카랑카랑",
+    "derivedForms": [
+      "카랑카랑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "목소리"
+        ],
+        "coreMeaning": "높고 맑게 울리다",
+        "description": "목소리나 금속음이 맑고 높아 먼 곳에서도 또렷하게 들리는 소리.",
+        "example": "교실 뒤편에서도 선생님의 카랑카랑한 목소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "목소리",
+      "울림",
+      "높은음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-002",
+    "rootExpression": "카악",
+    "derivedForms": [
+      "카악카악"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "가래"
+        ],
+        "coreMeaning": "가래를 뱉다",
+        "description": "목에 걸린 가래를 뱉으려고 목구멍에서 거칠게 내는 소리.",
+        "example": "그는 길가에 침을 뱉으며 카악 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "가래",
+      "목",
+      "침"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-003",
+    "rootExpression": "칼칼",
+    "derivedForms": [
+      "칼칼하다",
+      "칼칼히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "목"
+        ],
+        "coreMeaning": "목이 마르고 거칠다",
+        "description": "목 안이 말라 따갑거나 매운맛이 강해 목에 자극이 느껴지는 상태.",
+        "example": "먼지를 많이 마셔 목이 칼칼했다."
+      }
+    ],
+    "tags": [
+      "목",
+      "건조",
+      "매운맛"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-004",
+    "rootExpression": "캄캄",
+    "derivedForms": [
+      "캄캄하다",
+      "캄캄히",
+      "캄캄해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태",
+          "어둠"
+        ],
+        "coreMeaning": "아주 어둡다",
+        "description": "빛이 거의 없어 사물의 윤곽조차 알아보기 어려운 상태.",
+        "example": "정전이 되자 방 안이 캄캄해졌다."
+      }
+    ],
+    "tags": [
+      "어둠",
+      "밤",
+      "정전"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-005",
+    "rootExpression": "캉캉",
+    "derivedForms": [
+      "캉캉거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "단단한 것이 연달아 울리다",
+        "description": "단단한 물체가 부딪치거나 두드려져 맑고 단단하게 연달아 울리는 소리.",
+        "example": "공사장 안쪽에서 금속을 치는 캉캉 소리가 났다."
+      }
+    ],
+    "tags": [
+      "금속",
+      "두드림",
+      "울림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-006",
+    "rootExpression": "캐득",
+    "derivedForms": [
+      "캐득캐득",
+      "캐득거리다",
+      "캐득대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "참지 못하고 웃다",
+        "description": "웃음을 억누르지 못하고 짧고 가볍게 터뜨리는 소리.",
+        "example": "친구의 장난에 아이들이 캐득 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "장난",
+      "아이"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-007",
+    "rootExpression": "캥캥",
+    "derivedForms": [
+      "캥캥거리다",
+      "캥캥대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "날카롭게 울다",
+        "description": "개나 작은 동물이 놀라거나 아플 때 날카롭게 내는 울음소리.",
+        "example": "강아지가 발을 밟히자 캥캥 울었다."
+      }
+    ],
+    "tags": [
+      "동물",
+      "울음",
+      "통증"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-008",
+    "rootExpression": "컥",
+    "derivedForms": [
+      "컥컥",
+      "컥컥거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 막히다",
+        "description": "숨이 갑자기 막히거나 목에 무언가 걸렸을 때 짧게 터지는 소리.",
+        "example": "물을 급히 마시다 컥 하고 사레가 들렸다."
+      }
+    ],
+    "tags": [
+      "사레",
+      "호흡",
+      "목"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-009",
+    "rootExpression": "컬컬",
+    "derivedForms": [
+      "컬컬하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "목"
+        ],
+        "coreMeaning": "목이 몹시 마르다",
+        "description": "목 안이 말라 물을 마시고 싶을 만큼 칼칼하고 텁텁한 상태.",
+        "example": "오래 말했더니 목이 컬컬해졌다."
+      }
+    ],
+    "tags": [
+      "갈증",
+      "목",
+      "건조"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-010",
+    "rootExpression": "컴컴",
+    "derivedForms": [
+      "컴컴하다",
+      "컴컴히",
+      "컴컴해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태",
+          "어둠"
+        ],
+        "coreMeaning": "어둑하고 어둡다",
+        "description": "빛이 부족해 주변이 어둡고 침침하게 보이는 상태.",
+        "example": "해가 지자 골목이 컴컴해졌다."
+      }
+    ],
+    "tags": [
+      "어둠",
+      "골목",
+      "밤"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-011",
+    "rootExpression": "컹컹",
+    "derivedForms": [
+      "컹컹거리다",
+      "컹컹대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "개"
+        ],
+        "coreMeaning": "개가 짖다",
+        "description": "개가 굵고 거친 목소리로 연달아 짖는 소리.",
+        "example": "낯선 발소리에 개가 컹컹 짖었다."
+      }
+    ],
+    "tags": [
+      "개",
+      "짖음",
+      "경계"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-012",
+    "rootExpression": "켁",
+    "derivedForms": [
+      "켁켁",
+      "켁켁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "기침"
+        ],
+        "coreMeaning": "사레가 들리다",
+        "description": "목에 걸린 것을 뱉어 내거나 사레가 들렸을 때 거칠게 나는 소리.",
+        "example": "매운 연기에 켁 소리가 절로 났다."
+      }
+    ],
+    "tags": [
+      "사레",
+      "기침",
+      "목"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-013",
+    "rootExpression": "켜켜이",
+    "derivedForms": [
+      "켜켜"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "모양",
+          "겹"
+        ],
+        "coreMeaning": "여러 겹으로 쌓이다",
+        "description": "물건이나 층이 여러 겹으로 포개져 쌓인 모양.",
+        "example": "책상 위에 먼지가 켜켜이 쌓여 있었다."
+      }
+    ],
+    "tags": [
+      "겹",
+      "층",
+      "쌓임"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-014",
+    "rootExpression": "콕",
+    "derivedForms": [
+      "콕콕",
+      "콕콕거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "찌르기"
+        ],
+        "coreMeaning": "작고 날카롭게 찌르다",
+        "description": "끝이 뾰족한 것으로 한 지점을 가볍고 날카롭게 찌르는 모양.",
+        "example": "그는 손가락으로 지도 위 한 곳을 콕 짚었다."
+      }
+    ],
+    "tags": [
+      "찌르기",
+      "손가락",
+      "지목"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-015",
+    "rootExpression": "콜록",
+    "derivedForms": [
+      "콜록콜록",
+      "콜록거리다",
+      "콜록대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "기침"
+        ],
+        "coreMeaning": "기침하다",
+        "description": "목에 자극이 생기거나 숨길이 막힐 때 짧게 터져 나오는 기침 소리.",
+        "example": "먼지가 날리자 그가 콜록 기침했다."
+      }
+    ],
+    "tags": [
+      "기침",
+      "목",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-016",
+    "rootExpression": "콜콜",
+    "derivedForms": [
+      "콜콜거리다",
+      "콜콜대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "수면"
+        ],
+        "coreMeaning": "잠든 숨이 가볍게 이어지다",
+        "description": "깊이 자는 사람이 코로 일정하고 작은 숨을 내는 소리.",
+        "example": "옆방에서 아버지가 콜콜 코를 골았다."
+      }
+    ],
+    "tags": [
+      "잠",
+      "코골이",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-017",
+    "rootExpression": "콤콤",
+    "derivedForms": [
+      "콤콤하다",
+      "콤콤히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "퀴퀴한 냄새가 은근히 나다",
+        "description": "오래 둔 물건이나 습기가 밴 곳에서 불쾌한 냄새가 약하게 도는 상태.",
+        "example": "방 안에 젓갈 냄새가 콤콤하게 배어 있었다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "발효",
+      "음식"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-018",
+    "rootExpression": "콩",
+    "derivedForms": [
+      "콩콩",
+      "콩콩거리다",
+      "콩콩대다",
+      "콩콩이다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작게 부딪치다",
+        "description": "작고 단단한 물체가 다른 곳에 가볍게 부딪칠 때 나는 소리.",
+        "example": "도토리 하나가 지붕에 콩 떨어졌다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "작은물체",
+      "낙하"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-019",
+    "rootExpression": "콩닥",
+    "derivedForms": [
+      "콩닥콩닥",
+      "콩닥거리다",
+      "콩닥대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "심장"
+        ],
+        "coreMeaning": "심장이 뛰다",
+        "description": "긴장하거나 설렐 때 심장이 빠르고 가볍게 뛰는 소리.",
+        "example": "발표 차례가 다가오자 가슴이 콩닥거렸다."
+      }
+    ],
+    "tags": [
+      "심장",
+      "두근거림",
+      "긴장"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-020",
+    "rootExpression": "콩당",
+    "derivedForms": [
+      "콩당콩당",
+      "콩당거리다",
+      "콩당대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "심장"
+        ],
+        "coreMeaning": "굵은 심장음이 거듭 들리다",
+        "description": "놀라거나 긴장해 가슴이 콩닥보다 조금 크게 울리는 소리.",
+        "example": "놀란 가슴이 한동안 콩당거렸다."
+      }
+    ],
+    "tags": [
+      "심장",
+      "박동",
+      "충격"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-021",
+    "rootExpression": "콰광",
+    "derivedForms": [
+      "콰광쾅"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "폭발"
+        ],
+        "coreMeaning": "큰 폭발음이 나다",
+        "description": "폭발이나 큰 충격으로 매우 크고 요란하게 울리는 소리.",
+        "example": "멀리서 콰광 하는 폭발음이 들렸다."
+      }
+    ],
+    "tags": [
+      "폭발",
+      "충격",
+      "큰소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-022",
+    "rootExpression": "콰당",
+    "derivedForms": [
+      "콰당탕",
+      "콰당거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동작",
+          "넘어짐"
+        ],
+        "coreMeaning": "큰 소리를 내며 넘어지다",
+        "description": "사람이나 물체가 무겁게 쓰러지거나 바닥에 부딪칠 때 나는 소리.",
+        "example": "의자가 뒤로 넘어지며 콰당 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "넘어짐",
+      "충돌",
+      "소란"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-023",
+    "rootExpression": "콰르르",
+    "derivedForms": [
+      "콰르르하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "쏟아짐"
+        ],
+        "coreMeaning": "한꺼번에 쏟아지다",
+        "description": "많은 물건이나 물이 한꺼번에 세차게 쏟아지거나 무너져 내리는 소리.",
+        "example": "쌓아 둔 상자가 콰르르 무너졌다."
+      }
+    ],
+    "tags": [
+      "쏟아짐",
+      "무너짐",
+      "물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-024",
+    "rootExpression": "콰직",
+    "derivedForms": [
+      "콰직콰직",
+      "콰지직"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "세게 부서지다",
+        "description": "단단한 물체가 강한 힘에 눌리거나 깨질 때 나는 거친 소리.",
+        "example": "발밑에서 마른 나뭇가지가 콰직 부러졌다."
+      }
+    ],
+    "tags": [
+      "파손",
+      "부러짐",
+      "압력"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-025",
+    "rootExpression": "콱",
+    "derivedForms": [
+      "콱콱"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "힘"
+        ],
+        "coreMeaning": "세차게 움켜잡다",
+        "description": "무엇을 갑자기 힘주어 잡거나 막아 버리는 모양.",
+        "example": "그는 문고리를 콱 움켜쥐었다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "힘"
+        ],
+        "coreMeaning": "기세 있게 눌러 자리를 잡다",
+        "description": "물체를 갑자기 힘주어 한 곳에 눌러 고정하는 모양.",
+        "example": "그는 날아가려는 천 조각을 손으로 콱 눌렀다."
+      }
+    ],
+    "tags": [
+      "움켜쥠",
+      "힘",
+      "갑작스러움",
+      "액션",
+      "붙잡기",
+      "누르기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-026",
+    "rootExpression": "콸콸",
+    "derivedForms": [
+      "콸콸콸",
+      "콸콸거리다",
+      "콸콸대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "물흐름"
+        ],
+        "coreMeaning": "물이 세차게 흐르다",
+        "description": "물이나 액체가 많은 양으로 힘차게 흘러나오는 소리.",
+        "example": "수도꼭지에서 물이 콸콸 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "물",
+      "흐름",
+      "수도"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-027",
+    "rootExpression": "쾅",
+    "derivedForms": [
+      "쾅쾅",
+      "쾅쾅거리다",
+      "쾅쾅대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "세게 부딪치다",
+        "description": "무거운 문이나 물체가 세게 부딪치거나 닫힐 때 나는 크고 울리는 소리.",
+        "example": "바람에 현관문이 쾅 닫혔다."
+      }
+    ],
+    "tags": [
+      "충돌",
+      "문",
+      "큰소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-028",
+    "rootExpression": "쾌쾌",
+    "derivedForms": [
+      "쾌쾌하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "오래 묵어 퀴퀴한 냄새가 나다",
+        "description": "오래 묵은 물건이나 닫힌 공간에서 나는 불쾌하고 답답한 냄새의 상태.",
+        "example": "오랫동안 비워 둔 방에서 쾌쾌한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "묵은공기",
+      "오래됨"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-029",
+    "rootExpression": "쿠궁",
+    "derivedForms": [
+      "쿠궁쿠궁"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충격"
+        ],
+        "coreMeaning": "무겁게 울리다",
+        "description": "크고 무거운 물체가 떨어지거나 부딪치며 낮게 울리는 소리.",
+        "example": "지하에서 쿠궁 하는 진동이 전해졌다."
+      }
+    ],
+    "tags": [
+      "진동",
+      "충격",
+      "낙하"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-030",
+    "rootExpression": "쿠르르",
+    "derivedForms": [
+      "쿠르르거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "흐름"
+        ],
+        "coreMeaning": "무언가가 구르거나 무너지다",
+        "description": "물체가 여러 개 움직이거나 무너질 때 낮게 이어지는 소리.",
+        "example": "자갈이 비탈길을 쿠르르 굴러 내려갔다."
+      }
+    ],
+    "tags": [
+      "구름",
+      "자갈",
+      "흐름"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-031",
+    "rootExpression": "쿠르릉",
+    "derivedForms": [
+      "쿠르릉거리다",
+      "쿠르릉대다",
+      "쿠르릉쿠르릉"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "천둥"
+        ],
+        "coreMeaning": "천둥이 울리다",
+        "description": "천둥이나 땅속의 큰 움직임처럼 낮고 묵직하게 울리는 소리.",
+        "example": "먹구름 사이로 천둥이 쿠르릉 울렸다."
+      }
+    ],
+    "tags": [
+      "천둥",
+      "우레",
+      "울림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-032",
+    "rootExpression": "쿠웅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충격"
+        ],
+        "coreMeaning": "둔중하게 울리다",
+        "description": "큰 물체가 부딪치거나 떨어질 때 낮고 길게 퍼지는 소리.",
+        "example": "거대한 문이 쿠웅 닫혔다."
+      }
+    ],
+    "tags": [
+      "충격",
+      "문",
+      "저음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-033",
+    "rootExpression": "쿡",
+    "derivedForms": [
+      "쿡쿡",
+      "쿡쿡거리다",
+      "쿡쿡대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "찌르기"
+        ],
+        "coreMeaning": "깊숙이 찌르다",
+        "description": "뾰족한 것으로 살이나 물체를 안쪽으로 찌르는 모양.",
+        "example": "옆구리를 쿡 찌르자 그가 돌아봤다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "동작",
+          "찌르기"
+        ],
+        "coreMeaning": "깊게 찌르거나 안으로 박다",
+        "description": "끝이 있는 도구나 손가락을 안쪽으로 힘 있게 밀어 넣는 모양.",
+        "example": "그는 도구 끝을 말랑한 점토에 쿡 눌러 넣었다."
+      }
+    ],
+    "tags": [
+      "찌르기",
+      "통증",
+      "접촉",
+      "액션",
+      "찌르기",
+      "접촉"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-034",
+    "rootExpression": "쿨럭",
+    "derivedForms": [
+      "쿨럭쿨럭",
+      "쿨럭거리다",
+      "쿨럭대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "기침"
+        ],
+        "coreMeaning": "거칠게 기침하다",
+        "description": "목이나 가슴에 걸린 듯 숨을 거칠게 내뱉으며 기침하는 소리.",
+        "example": "그는 연기를 마시고 쿨럭 기침했다."
+      }
+    ],
+    "tags": [
+      "기침",
+      "호흡",
+      "연기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-035",
+    "rootExpression": "쿨쿨",
+    "derivedForms": [
+      "쿨쿨거리다",
+      "쿨쿨대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "수면"
+        ],
+        "coreMeaning": "깊이 잠들다",
+        "description": "사람이 깊이 잠들어 숨을 고르게 쉬거나 코를 골 때 나는 소리.",
+        "example": "아이는 소파에서 쿨쿨 잠들었다."
+      }
+    ],
+    "tags": [
+      "잠",
+      "수면",
+      "코골이"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-036",
+    "rootExpression": "쿵",
+    "derivedForms": [
+      "쿵쿵",
+      "쿵쿵거리다",
+      "쿵쿵대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충격"
+        ],
+        "coreMeaning": "무겁게 부딪치다",
+        "description": "무거운 물체가 떨어지거나 바닥을 내리칠 때 나는 둔하고 묵직한 소리.",
+        "example": "상자가 바닥에 쿵 떨어졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "놀라 가슴이 크게 내려앉다",
+        "description": "뜻밖의 일을 마주하고 가슴이 갑자기 낮게 떨어지는 듯 놀라는 모양.",
+        "example": "문 앞에 큰 그림자가 비치자 가슴이 쿵 내려앉았다."
+      }
+    ],
+    "tags": [
+      "충격",
+      "발소리",
+      "무거운물체"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-037",
+    "rootExpression": "쿵더쿵",
+    "derivedForms": [
+      "쿵더쿵거리다",
+      "쿵더쿵대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "굵은 장단이 잇따라 울리다",
+        "description": "북의 낮은 소리가 박자를 이루며 차례로 이어지는 소리.",
+        "example": "풍물패의 장단이 쿵더쿵 울렸다."
+      }
+    ],
+    "tags": [
+      "장단",
+      "북",
+      "풍물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-038",
+    "rootExpression": "쿵덕",
+    "derivedForms": [
+      "쿵덕쿵덕",
+      "쿵덕거리다",
+      "쿵덕대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "두드림"
+        ],
+        "coreMeaning": "둔탁하게 두드리다",
+        "description": "북이나 단단한 물체를 둔탁한 박자로 두드릴 때 나는 소리.",
+        "example": "북소리가 쿵덕쿵덕 마당에 퍼졌다."
+      }
+    ],
+    "tags": [
+      "북",
+      "박자",
+      "두드림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-039",
+    "rootExpression": "쿵짝",
+    "derivedForms": [
+      "쿵짝쿵짝",
+      "쿵짝거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "음악"
+        ],
+        "coreMeaning": "장단을 맞추다",
+        "description": "북이나 악기가 일정한 박자로 울리는 소리를 나타내는 말.",
+        "example": "스피커에서 쿵짝쿵짝 음악이 흘러나왔다."
+      }
+    ],
+    "tags": [
+      "음악",
+      "박자",
+      "장단"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-040",
+    "rootExpression": "쿵쾅",
+    "derivedForms": [
+      "쿵쾅쿵쾅",
+      "쿵쾅거리다",
+      "쿵쾅대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "진동"
+        ],
+        "coreMeaning": "요란하게 울리다",
+        "description": "무거운 물체가 연달아 부딪치거나 큰 소리가 잇따라 울리는 소리.",
+        "example": "윗집에서 밤새 쿵쾅 소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "소란",
+      "진동",
+      "발소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-041",
+    "rootExpression": "퀭",
+    "derivedForms": [
+      "퀭하다",
+      "퀭하니"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "표정",
+          "피로"
+        ],
+        "coreMeaning": "눈이 움푹하고 핼쑥하다",
+        "description": "피곤하거나 수척해 눈가가 움푹 들어가고 얼굴빛이 핼쑥한 모양.",
+        "example": "밤을 새운 그의 눈이 퀭했다."
+      }
+    ],
+    "tags": [
+      "피로",
+      "눈",
+      "수척"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-042",
+    "rootExpression": "퀴퀴",
+    "derivedForms": [
+      "퀴퀴하다",
+      "퀴퀴히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "고약하고 묵은 냄새가 나다",
+        "description": "오래 묵은 물건이나 습한 곳에서 나는 불쾌하고 탁한 냄새의 상태.",
+        "example": "닫아 둔 창고에서 퀴퀴한 냄새가 났다."
+      }
+    ],
+    "tags": [
+      "냄새",
+      "습기",
+      "묵은공기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-043",
+    "rootExpression": "크르르",
+    "derivedForms": [
+      "크르르거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "목 안쪽에서 거칠게 소리 내다",
+        "description": "짐승이 낮고 거친 목소리로 길게 으르렁거릴 때 들리는 소리.",
+        "example": "사슬에 묶인 짐승이 크르르 으르렁거렸다."
+      }
+    ],
+    "tags": [
+      "으르렁",
+      "위협",
+      "동물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-044",
+    "rootExpression": "크르릉",
+    "derivedForms": [
+      "크르릉거리다",
+      "크르릉대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "으르렁거리다",
+        "description": "짐승이 목 안쪽에서 낮고 거칠게 내는 위협적인 소리.",
+        "example": "문 앞의 개가 낯선 사람을 보고 크르릉거렸다."
+      }
+    ],
+    "tags": [
+      "으르렁",
+      "위협",
+      "동물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-045",
+    "rootExpression": "크륵",
+    "derivedForms": [
+      "크륵크륵",
+      "크륵거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "목소리"
+        ],
+        "coreMeaning": "목에서 짧고 거친 소리가 나다",
+        "description": "숨이 막혔다가 목 안에서 짧고 거칠게 새는 소리.",
+        "example": "괴물은 목 안에서 크륵 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "목소리",
+      "거친숨",
+      "괴물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-046",
+    "rootExpression": "크크",
+    "derivedForms": [
+      "크크크",
+      "크크거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "낮게 웃다",
+        "description": "입을 다문 채 목 안쪽으로 작고 낮게 웃는 소리.",
+        "example": "그는 혼자 생각하다가 크크 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "낮은웃음",
+      "장난"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-047",
+    "rootExpression": "클클",
+    "derivedForms": [
+      "클클거리다",
+      "클클대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "느긋하게 웃다",
+        "description": "나직하고 느슨하게 이어지는 웃음소리.",
+        "example": "할아버지는 옛날이야기를 하며 클클 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "노인",
+      "여유"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-048",
+    "rootExpression": "킁",
+    "derivedForms": [
+      "킁킁",
+      "킁킁거리다",
+      "킁킁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "후각"
+        ],
+        "coreMeaning": "코로 냄새를 들이마시다",
+        "description": "냄새를 맡으려고 코로 짧게 숨을 들이마시는 소리.",
+        "example": "강아지가 바닥에 코를 대고 킁 냄새를 맡았다."
+      }
+    ],
+    "tags": [
+      "후각",
+      "냄새",
+      "코"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-049",
+    "rootExpression": "키득",
+    "derivedForms": [
+      "키득키득",
+      "키득거리다",
+      "키득대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "소리 죽여 웃다",
+        "description": "웃음을 참으면서 입안으로 가볍고 짧게 웃는 소리.",
+        "example": "둘은 선생님 몰래 키득 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "장난",
+      "참는웃음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-050",
+    "rootExpression": "킥",
+    "derivedForms": [
+      "킥킥",
+      "킥킥거리다",
+      "킥킥대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "짧게 웃다",
+        "description": "갑자기 터져 나오는 짧고 날카로운 웃음소리.",
+        "example": "그의 엉뚱한 말에 나도 모르게 킥 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "폭소",
+      "반응"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-051",
+    "rootExpression": "킬킬",
+    "derivedForms": [
+      "킬킬거리다",
+      "킬킬대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "얄밉게 웃다",
+        "description": "남을 놀리거나 재미있어하며 가볍고 반복적으로 웃는 소리.",
+        "example": "아이들은 장난을 성공시키고 킬킬 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "장난",
+      "놀림"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-052",
+    "rootExpression": "카랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "맑고 높은 울림이 짧게 튀는 소리",
+        "description": "맑고 높은 울림이 짧게 튀는 소리.",
+        "example": "얇은 쇠고리 두 개가 카랑 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-053",
+    "rootExpression": "캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "딱딱한 금속이 한 번 높게 울리는",
+        "description": "딱딱한 금속이 한 번 높게 울리는 소리.",
+        "example": "연습용 방패에 금속 고리가 닿아 캉 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-054",
+    "rootExpression": "캉그랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "쇠붙이가 닿아 맑고 긴 울림이 뒤따르는",
+        "description": "쇠붙이가 닿아 맑고 긴 울림이 뒤따르는 소리.",
+        "example": "철제 덮개가 바닥에 떨어지며 캉그랑 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-055",
+    "rootExpression": "캉그렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "큰 쇠고리가 맞닿아 굵은 여운이 남는",
+        "description": "큰 쇠고리가 맞닿아 굵은 여운이 남는 소리.",
+        "example": "사슬 끝이 돌벽의 고리에 맞아 캉그렁 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-056",
+    "rootExpression": "카각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 가장자리가 한 번 긁히거나 이가",
+        "description": "단단한 가장자리가 한 번 긁히거나 이가 맞물리는 소리.",
+        "example": "부러진 기어가 다른 톱니에 걸리며 카각 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-057",
+    "rootExpression": "카가각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "거친 면이 연달아 긁히는 날카로운 소리",
+        "description": "거친 면이 연달아 긁히는 날카로운 소리.",
+        "example": "끌려가던 철 상자가 바닥을 카가각 긁었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-058",
+    "rootExpression": "카드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "거친 면이 힘을 받아 계속 긁히는",
+        "description": "거친 면이 힘을 받아 계속 긁히는 소리.",
+        "example": "문 아래의 쇠판이 돌바닥에서 카드득 끌렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-059",
+    "rootExpression": "카직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "딱딱하고 얇은 것이 한 번에 갈라지는",
+        "description": "딱딱하고 얇은 것이 한 번에 갈라지는 소리.",
+        "example": "말라 있던 판의 귀퉁이가 카직 부러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-060",
+    "rootExpression": "카자작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "바싹 마른 것이 가볍고 거칠게 부스러지는",
+        "description": "바싹 마른 것이 가볍고 거칠게 부스러지는 소리.",
+        "example": "얇게 언 물웅덩이를 밟자 카자작 깨졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-061",
+    "rootExpression": "캐각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "작고 단단한 것이 짧게 걸려 부러지는",
+        "description": "작고 단단한 것이 짧게 걸려 부러지는 소리.",
+        "example": "고정용 플라스틱 핀이 캐각 부러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-062",
+    "rootExpression": "캑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 턱 걸린 듯 갑자기 짧게",
+        "description": "숨이 턱 걸린 듯 갑자기 짧게 새는 소리.",
+        "example": "갑자기 먼지가 일자 아이가 캑 기침을 했다."
+      }
+    ],
+    "tags": [
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-063",
+    "rootExpression": "캑캑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "목에 자극이 있어 기침이 거듭 터지는",
+        "description": "목에 자극이 있어 기침이 거듭 터지는 소리.",
+        "example": "뿌연 먼지 속에서 몇 사람이 캑캑 기침했다."
+      }
+    ],
+    "tags": [
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-064",
+    "rootExpression": "컹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "개"
+        ],
+        "coreMeaning": "개의 짖는 소리처럼 한 번 굵게",
+        "description": "개의 짖는 소리처럼 한 번 굵게 터지는 소리.",
+        "example": "울타리 뒤에서 개가 컹 짖었다."
+      }
+    ],
+    "tags": [
+      "개"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-065",
+    "rootExpression": "컬럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "목 안이 시원하지 않아 숨을 거칠게",
+        "description": "목 안이 시원하지 않아 숨을 거칠게 내뱉는 기침 소리.",
+        "example": "그는 바람이 차가운지 몇 번 컬럭 기침했다."
+      }
+    ],
+    "tags": [
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-066",
+    "rootExpression": "케케묵다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "오래되어 눅눅하고 묵은 기운이 도는 상태",
+        "description": "오래되어 눅눅하고 묵은 기운이 도는 상태.",
+        "example": "창고에는 케케묵은 책이 쌓여 있었다."
+      }
+    ],
+    "tags": [
+      "냄새"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-067",
+    "rootExpression": "켕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "금속이나 단단한 물체가 한 번 얇게",
+        "description": "금속이나 단단한 물체가 한 번 얇게 울리는 소리를 나타내는 표기.",
+        "example": "떠는 손에서 떨어진 쇠단추가 켕 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-068",
+    "rootExpression": "코르릉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "수면"
+        ],
+        "coreMeaning": "코 안이 떨리며 길게 이어지는 숨소리",
+        "description": "코 안이 떨리며 길게 이어지는 숨소리.",
+        "example": "고양이가 잠들더니 코르릉 숨을 쉬었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "수면"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-069",
+    "rootExpression": "코옥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "수면"
+        ],
+        "coreMeaning": "숨이나 코 고는 소리를 한 번",
+        "description": "숨이나 코 고는 소리를 한 번 길게 늘여 적는 효과음.",
+        "example": "잠든 강아지가 코옥 하고 숨을 내쉬었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "수면"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-070",
+    "rootExpression": "코오",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "수면"
+        ],
+        "coreMeaning": "잠든 사람의 가볍고 긴 숨소리를 나타내는",
+        "description": "잠든 사람의 가볍고 긴 숨소리를 나타내는 표기.",
+        "example": "아기가 이불 속에서 코오 숨을 쉬었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "수면"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-071",
+    "rootExpression": "콕쿡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "가벼운 찌름 뒤에 좀 더 깊은",
+        "description": "가벼운 찌름 뒤에 좀 더 깊은 동작이 이어지는 소리를 나타낸 웹툰 표기.",
+        "example": "도구가 점토 표면을 콕쿡 눌렀다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-072",
+    "rootExpression": "콰드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 것이 힘을 못 견뎌 연달아",
+        "description": "단단한 것이 힘을 못 견뎌 연달아 거칠게 으깨지는 소리.",
+        "example": "기둥에 끼인 두꺼운 판자가 콰드득 갈라졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-073",
+    "rootExpression": "콰득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 물체가 한 번에 맹렬하게 부서지는",
+        "description": "단단한 물체가 한 번에 맹렬하게 부서지는 소리.",
+        "example": "돌 틈에 낀 마른 가지가 콰득 부러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-074",
+    "rootExpression": "콰아앙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "크고 강한 폭음이 길게 터지는 것을",
+        "description": "크고 강한 폭음이 길게 터지는 것을 강조한 표기.",
+        "example": "멀리서 돌기둥이 무너지며 콰아앙 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-075",
+    "rootExpression": "콰앙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "갑작스럽고 큰 충돌이나 폭음을 길게 강조한",
+        "description": "갑작스럽고 큰 충돌이나 폭음을 길게 강조한 표기.",
+        "example": "무거운 철문이 기둥을 치며 콰앙 닫혔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-076",
+    "rootExpression": "콰르릉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연",
+          "천둥"
+        ],
+        "coreMeaning": "천둥처럼 웅장한 소리가 거칠게 굴러가며 울리는",
+        "description": "천둥처럼 웅장한 소리가 거칠게 굴러가며 울리는 모습의 소리.",
+        "example": "먹구름 속에서 천둥이 콰르릉 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "천둥"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-077",
+    "rootExpression": "콰르륵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "작은 물체 여러 개가 한꺼번에 거칠게",
+        "description": "작은 물체 여러 개가 한꺼번에 거칠게 쏟아지는 소리.",
+        "example": "상자가 뒤집혀 안의 돌이 콰르륵 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-078",
+    "rootExpression": "콰지끈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "여러 부분이 한꺼번에 뜯기거나 부러지는 강한",
+        "description": "여러 부분이 한꺼번에 뜯기거나 부러지는 강한 소리.",
+        "example": "비어 있는 구조물의 받침이 콰지끈 꺾였다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-079",
+    "rootExpression": "콸",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "갑자기 많은 물이 한 차례 쏟아지는",
+        "description": "갑자기 많은 물이 한 차례 쏟아지는 소리.",
+        "example": "뚜껑이 벌어지자 물이 바깥으로 콸 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-080",
+    "rootExpression": "콸르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "물"
+        ],
+        "coreMeaning": "큰 물줄기가 부딪치며 연달아 쏟아지는 웹툰",
+        "description": "큰 물줄기가 부딪치며 연달아 쏟아지는 웹툰 효과음.",
+        "example": "기운 물통에서 물이 콸르르 흘러나왔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "물"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-081",
+    "rootExpression": "쾅탕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "세게 부딪친 뒤 그보다 얇은 충돌음이",
+        "description": "세게 부딪친 뒤 그보다 얇은 충돌음이 뒤따르는 웹툰 효과음.",
+        "example": "큰 상자가 쾅탕 넘어지며 빈 통을 쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-082",
+    "rootExpression": "쾅쾅쿵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "울림이 큰 충돌 뒤에 둔한 소리가",
+        "description": "울림이 큰 충돌 뒤에 둔한 소리가 이어지는 웹툰 효과음.",
+        "example": "무너지는 칸막이 두 장이 쾅쾅쿵 쓰러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-083",
+    "rootExpression": "쾅쿠궁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "가까운 타격 뒤에 낮은 울림이 멀리",
+        "description": "가까운 타격 뒤에 낮은 울림이 멀리 이어지는 웹툰 효과음.",
+        "example": "문이 쾅쿠궁 닫힌 뒤 복도에 진동이 남았다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-084",
+    "rootExpression": "쾅그랑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "큰 타격음 뒤에 금속성이 이어지는 웹툰",
+        "description": "큰 타격음 뒤에 금속성이 이어지는 웹툰 효과음.",
+        "example": "쇠통 뚜껑이 쾅그랑 바닥에 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-085",
+    "rootExpression": "쿠당탕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "큰 물건이 여러 차례 넘어지거나 부딪치는",
+        "description": "큰 물건이 여러 차례 넘어지거나 부딪치는 소리.",
+        "example": "빈 수레가 계단을 쿠당탕 굴러 떨어졌다."
+      }
+    ],
+    "tags": [
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-086",
+    "rootExpression": "쿠두둑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 물체가 굵고 짧게 여러 곳에서",
+        "description": "단단한 물체가 굵고 짧게 여러 곳에서 갈리는 소리.",
+        "example": "나무 틀이 비틀리자 쿠두둑 갈라졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-087",
+    "rootExpression": "쿠드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "묵직한 힘 때문에 단단한 재료가 마찰하며",
+        "description": "묵직한 힘 때문에 단단한 재료가 마찰하며 깨지는 소리.",
+        "example": "문틀 사이 나무쐐기가 쿠드득 으깨졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-088",
+    "rootExpression": "쿠둑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "무게를 견디지 못한 부품이 한 번",
+        "description": "무게를 견디지 못한 부품이 한 번 둔하게 갈라지는 소리.",
+        "example": "밟은 마른 나뭇조각이 쿠둑 부러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-089",
+    "rootExpression": "쿠르쾅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮게 이어진 진동 끝에 큰 충돌음이",
+        "description": "낮게 이어진 진동 끝에 큰 충돌음이 터지는 효과음.",
+        "example": "바깥에서 쿠르쾅 소리와 함께 쌓인 상자가 쓰러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-090",
+    "rootExpression": "쿵쾅콰당",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "묵직한 충돌 여럿 뒤에 쓰러지는 소리가",
+        "description": "묵직한 충돌 여럿 뒤에 쓰러지는 소리가 이어지는 효과음.",
+        "example": "빈 수레가 쿵쾅콰당 언덕 아래에 쓰러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-091",
+    "rootExpression": "쿵쿠궁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "한 번 낮게 부딪친 뒤 굵은",
+        "description": "한 번 낮게 부딪친 뒤 굵은 울림이 길게 겹치는 효과음.",
+        "example": "돌 블록이 쿵쿠궁 바닥에 내려앉았다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-092",
+    "rootExpression": "쿵콰직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "묵직한 충돌에 이어 단단한 부분이 깨지는",
+        "description": "묵직한 충돌에 이어 단단한 부분이 깨지는 효과음.",
+        "example": "쓰러진 바위가 쿵콰직 소리를 내며 얇은 돌판을 부쉈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-093",
+    "rootExpression": "쿵캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "둔한 타격에 짧은 금속 울림이 뒤따르는",
+        "description": "둔한 타격에 짧은 금속 울림이 뒤따르는 효과음.",
+        "example": "무거운 공이 바닥을 튕겨 금속 울타리에 쿵캉 닿았다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-094",
+    "rootExpression": "쿵탕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "둔하게 닿은 뒤 더 가벼운 것이",
+        "description": "둔하게 닿은 뒤 더 가벼운 것이 연달아 부딪치는 소리.",
+        "example": "선반 한쪽이 쿵탕 벽을 때리며 쓰러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-095",
+    "rootExpression": "쿵탁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "무거운 발걸음 뒤에 날카로운 접촉음이 겹치는",
+        "description": "무거운 발걸음 뒤에 날카로운 접촉음이 겹치는 효과음.",
+        "example": "그가 쿵탁 한 발을 디디자 바닥의 나무 판이 움직였다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-096",
+    "rootExpression": "쿵텅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "속이 빈 물체가 무겁게 부딪치며 울리는",
+        "description": "속이 빈 물체가 무겁게 부딪치며 울리는 소리.",
+        "example": "빈 나무통이 계단 아래에서 쿵텅 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-097",
+    "rootExpression": "쿵툭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "묵직한 충돌 뒤 작은 것이 한",
+        "description": "묵직한 충돌 뒤 작은 것이 한 번 떨어지는 효과음.",
+        "example": "작업대가 쿵툭 흔들리며 위의 나무 토막을 떨어뜨렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-098",
+    "rootExpression": "쿵덩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "큰 물체가 속이 빈 곳에 닿아",
+        "description": "큰 물체가 속이 빈 곳에 닿아 둔하고 깊게 울리는 소리.",
+        "example": "빈 창고에 쿵덩 소리가 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-099",
+    "rootExpression": "쿵더덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "묵직한 타격에 뒤이어 단단한 조각들이 달달거리며",
+        "description": "묵직한 타격에 뒤이어 단단한 조각들이 달달거리며 흔들리는 소리.",
+        "example": "수레가 낮은 턱을 넘으며 쿵더덕 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-100",
+    "rootExpression": "쿵더덩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "굵게 둔한 충돌에 깊은 울림이 뒤따르는",
+        "description": "굵게 둔한 충돌에 깊은 울림이 뒤따르는 효과음.",
+        "example": "빈 철제 상자가 쿵더덩 울리며 멈췄다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-101",
+    "rootExpression": "큭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "웃음이나 목소리를 참다가 짧게 새는 소리",
+        "description": "웃음이나 목소리를 참다가 짧게 새는 소리.",
+        "example": "그는 들킬까 봐 웃음을 삼키다 큭 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "웃음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-102",
+    "rootExpression": "큭큭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "억누르던 웃음이 짧게 잇달아 새는 소리",
+        "description": "억누르던 웃음이 짧게 잇달아 새는 소리.",
+        "example": "두 사람은 문 뒤에서 큭큭 웃었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "웃음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-103",
+    "rootExpression": "크허헉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "거칠게 숨을 들이켰다가 짧게 뱉는 효과음",
+        "description": "거칠게 숨을 들이켰다가 짧게 뱉는 효과음.",
+        "example": "찬물을 마신 그는 크허헉 하고 숨을 골랐다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-104",
+    "rootExpression": "크흑",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "울음이나 숨이 목구멍에 한 번 막히면서",
+        "description": "울음이나 숨이 목구멍에 한 번 막히면서 나는 효과음.",
+        "example": "그는 웃음을 꾹 참느라 크흑 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-105",
+    "rootExpression": "크흡",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨을 갑자기 크게 들이켜 목 안에서",
+        "description": "숨을 갑자기 크게 들이켜 목 안에서 끊기는 효과음.",
+        "example": "차가운 물에 발이 들어가자 그는 크흡 숨을 들이켰다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-106",
+    "rootExpression": "크앙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "큰 짐승이 입을 크게 벌려 울부짖는",
+        "description": "큰 짐승이 입을 크게 벌려 울부짖는 효과음.",
+        "example": "그림 속 괴물이 문 앞에서 크앙 울었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "위협"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-107",
+    "rootExpression": "크오오",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "짐승이나 괴물의 낮고 긴 울음소리를 적은",
+        "description": "짐승이나 괴물의 낮고 긴 울음소리를 적은 효과음.",
+        "example": "동굴 깊은 곳에서 크오오 울음이 들렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "위협"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-108",
+    "rootExpression": "크르렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "위협"
+        ],
+        "coreMeaning": "큰 짐승이 목을 울려 거칠게 내는",
+        "description": "큰 짐승이 목을 울려 거칠게 내는 위협적인 소리.",
+        "example": "동굴 안에서 짐승이 크르렁 울었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "위협"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-109",
+    "rootExpression": "크아악",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "놀라거나 겁먹어 크고 거칠게 소리 내지르는",
+        "description": "놀라거나 겁먹어 크고 거칠게 소리 내지르는 효과음.",
+        "example": "손에 든 조명이 꺼지자 누군가 크아악 소리쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-110",
+    "rootExpression": "크어억",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "갑자기 숨을 몰아쉬거나 목소리가 끊기는 효과음",
+        "description": "갑자기 숨을 몰아쉬거나 목소리가 끊기는 효과음.",
+        "example": "달려온 사람은 크어억 소리를 내며 숨을 골랐다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-111",
+    "rootExpression": "크헉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 막히거나 놀라서 목에서 터져 나오는",
+        "description": "숨이 막히거나 놀라서 목에서 터져 나오는 짧은 효과음.",
+        "example": "찬 바람이 얼굴에 닿자 아이가 크헉 숨을 들이켰다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-112",
+    "rootExpression": "크킥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "웃음을 누르고 있다가 목에서 짧게 새는",
+        "description": "웃음을 누르고 있다가 목에서 짧게 새는 효과음.",
+        "example": "웃기지 않은 척하던 그는 결국 크킥 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "웃음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-113",
+    "rootExpression": "큼직",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "크기가 제법 커 눈에 띄는 모양",
+        "description": "크기가 제법 커 눈에 띄는 모양.",
+        "example": "상자 옆에 큼직한 글씨로 이름을 썼다."
+      }
+    ],
+    "tags": [
+      "형상"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-114",
+    "rootExpression": "큼큼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "목을 가다듬기 위해 가볍게 연달아 내는",
+        "description": "목을 가다듬기 위해 가볍게 연달아 내는 소리.",
+        "example": "그는 말을 꺼내기 전에 큼큼 헛기침을 했다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-115",
+    "rootExpression": "키들",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "입을 살짝 벌려 가볍고 낮게 웃는",
+        "description": "입을 살짝 벌려 가볍고 낮게 웃는 소리.",
+        "example": "그들은 작은 실수를 보고 뒤에서 키들 웃었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "웃음"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-116",
+    "rootExpression": "캬",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "감탄하거나 강한 맛에 반응할 때 나오는",
+        "description": "감탄하거나 강한 맛에 반응할 때 나오는 짧은 소리.",
+        "example": "시원한 물을 마신 그는 캬 하고 숨을 내쉬었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "발화"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-117",
+    "rootExpression": "캬아",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "갑작스러운 감탄이나 비명을 길게 늘인 효과음",
+        "description": "갑작스러운 감탄이나 비명을 길게 늘인 효과음.",
+        "example": "높이 올라간 그네에서 아이가 캬아 외쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "발화"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-118",
+    "rootExpression": "캭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "목소리나 숨이 갑자기 짧고 높게 터지는",
+        "description": "목소리나 숨이 갑자기 짧고 높게 터지는 효과음.",
+        "example": "찬물이 손에 닿자 동생이 캭 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-119",
+    "rootExpression": "컥헉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "숨이 갑자기 걸린 뒤 거칠게 이어지는",
+        "description": "숨이 갑자기 걸린 뒤 거칠게 이어지는 효과음.",
+        "example": "급히 달린 그는 멈춰 서서 컥헉 숨을 골랐다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-120",
+    "rootExpression": "켁쿨럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "짧고 높은 기침 뒤에 깊은 기침이",
+        "description": "짧고 높은 기침 뒤에 깊은 기침이 이어지는 효과음.",
+        "example": "먼지를 들이마신 그는 켁쿨럭 기침을 했다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "호흡"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-121",
+    "rootExpression": "쿠쾅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮은 울림 속에서 큰 충격음이 갑자기",
+        "description": "낮은 울림 속에서 큰 충격음이 갑자기 터지는 효과음.",
+        "example": "멀리서 닫힌 격납고 문이 쿠쾅 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-122",
+    "rootExpression": "쿠콰쾅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮은 진동 뒤에 큰 충돌음이 한꺼번에",
+        "description": "낮은 진동 뒤에 큰 충돌음이 한꺼번에 터지는 효과음.",
+        "example": "커다란 쌓개가 쿠콰쾅 무너졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-123",
+    "rootExpression": "쿠과광",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "먼 데서 시작된 큰 소리가 빠르게",
+        "description": "먼 데서 시작된 큰 소리가 빠르게 가까워지는 효과음.",
+        "example": "굴 끝에서 돌들이 쿠과광 굴러 내려왔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-124",
+    "rootExpression": "쿠구궁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮고 굵은 충격음이 연속해서 멀리 퍼지는",
+        "description": "낮고 굵은 충격음이 연속해서 멀리 퍼지는 효과음.",
+        "example": "무거운 바퀴가 돌담을 지나며 쿠구궁 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-125",
+    "rootExpression": "쿠우웅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮고 묵직한 소리가 천천히 가라앉는 효과음",
+        "description": "낮고 묵직한 소리가 천천히 가라앉는 효과음.",
+        "example": "엄청난 크기의 바위가 쿠우웅 내려앉았다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-126",
+    "rootExpression": "쿠쿵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "낮은 예비 울림 뒤 둔한 타격이",
+        "description": "낮은 예비 울림 뒤 둔한 타격이 바로 이어지는 효과음.",
+        "example": "뒷문 쪽에서 쿠쿵 소리가 한 번 났다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-127",
+    "rootExpression": "쿵당",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "묵직한 물체가 닿은 뒤 속 빈",
+        "description": "묵직한 물체가 닿은 뒤 속 빈 것이 울리는 소리.",
+        "example": "쓰러진 책장이 빈 통을 건드려 쿵당 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-128",
+    "rootExpression": "쿵덜컹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "무거운 충돌과 덜컹거리는 흔들림이 연달아 나는",
+        "description": "무거운 충돌과 덜컹거리는 흔들림이 연달아 나는 효과음.",
+        "example": "기울어진 사다리가 난간을 쿵덜컹 쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-129",
+    "rootExpression": "쿵덜그럭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "둔탁한 소리 뒤 금속 부품들이 흔들리는",
+        "description": "둔탁한 소리 뒤 금속 부품들이 흔들리는 효과음.",
+        "example": "작업대가 기울며 쇠 부품들이 쿵덜그럭 굴렀다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-130",
+    "rootExpression": "쿵뚝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "몸통 같은 육중한 물체가 닿자 작은",
+        "description": "몸통 같은 육중한 물체가 닿자 작은 부분이 부러지는 효과음.",
+        "example": "나무 받침이 쓰러져 그 아래 가지가 쿵뚝 부러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-131",
+    "rootExpression": "쿵퍼덕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "묵직한 충돌이 먼저 울리고 넓은 물체가",
+        "description": "묵직한 충돌이 먼저 울리고 넓은 물체가 바닥에 덮이는 효과음.",
+        "example": "기둥과 연결된 천막이 쿵퍼덕 내려앉았다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-132",
+    "rootExpression": "쿵퍽",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "무거운 타격 뒤 넓고 무른 표면에",
+        "description": "무거운 타격 뒤 넓고 무른 표면에 닿는 소리가 이어지는 효과음.",
+        "example": "무거운 가방이 선반에 걸렸다가 쿠션 위에 쿵퍽 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-133",
+    "rootExpression": "콰쾅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "큰 충돌이나 폭음이 한꺼번에 세게 울리는",
+        "description": "큰 충돌이나 폭음이 한꺼번에 세게 울리는 효과음.",
+        "example": "비바람에 창고 문이 콰쾅 닫혔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-134",
+    "rootExpression": "콰작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "부서지기 쉬운 큰 물체가 세게 으스러지는",
+        "description": "부서지기 쉬운 큰 물체가 세게 으스러지는 효과음.",
+        "example": "낡은 상자 위에 짐을 싣자 상자가 콰작 으스러졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-135",
+    "rootExpression": "콰삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "건조하고 단단한 것이 갑자기 거칠게 부스러지는",
+        "description": "건조하고 단단한 것이 갑자기 거칠게 부스러지는 효과음.",
+        "example": "얼음 조각이 바닥에 떨어져 콰삭 부서졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-136",
+    "rootExpression": "콰르락",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "여러 작은 물체가 한꺼번에 거칠게 떨어져",
+        "description": "여러 작은 물체가 한꺼번에 거칠게 떨어져 내리는 효과음.",
+        "example": "봉투가 터져 자갈이 계단으로 콰르락 흘렀다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "충돌"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-137",
+    "rootExpression": "캉탁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "선명한 쇠붙이의 울림 뒤 짧은 접촉음이",
+        "description": "선명한 쇠붙이의 울림 뒤 짧은 접촉음이 이어지는 효과음.",
+        "example": "빈 철제 바구니에 공이 맞아 캉탁 튕겼다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-138",
+    "rootExpression": "캉카각",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "맑은 금속성 충돌 뒤 마찰음이 여러",
+        "description": "맑은 금속성 충돌 뒤 마찰음이 여러 번 이어지는 효과음.",
+        "example": "철문 바퀴가 멈추지 않아 레일 끝에서 캉카각 울렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-139",
+    "rootExpression": "카칵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "작은 부품이 힘 있게 맞물리는 소리를",
+        "description": "작은 부품이 힘 있게 맞물리는 소리를 적은 효과음.",
+        "example": "오래된 스위치가 카칵 걸렸다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-140",
+    "rootExpression": "카캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "가볍게 접촉한 뒤 단단하게 울리는 소리를",
+        "description": "가볍게 접촉한 뒤 단단하게 울리는 소리를 짧게 적은 효과음.",
+        "example": "금속 보관통 뚜껑이 바닥에 카캉 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-141",
+    "rootExpression": "크드득",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "힘을 받은 딱딱한 물체가 낮고 거칠게",
+        "description": "힘을 받은 딱딱한 물체가 낮고 거칠게 긁히는 효과음.",
+        "example": "통나무가 돌 틈에 끼어 크드득 움직였다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-142",
+    "rootExpression": "쿵쿵캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "낮은 충돌이 연달아 들린 뒤 금속음이",
+        "description": "낮은 충돌이 연달아 들린 뒤 금속음이 크게 남는 효과음.",
+        "example": "움직이던 상자가 연이어 닿다가 철제 난간에 쿵쿵캉 부딪쳤다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-143",
+    "rootExpression": "콰작쿵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "단단한 구조물이 먼저 깨지고 무거운 것이",
+        "description": "단단한 구조물이 먼저 깨지고 무거운 것이 뒤이어 내려앉는 효과음.",
+        "example": "부서진 받침 위에서 빈 돌통이 콰작쿵 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-144",
+    "rootExpression": "캉쿵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "금속"
+        ],
+        "coreMeaning": "금속성 접촉 뒤보다 낮은 낙하 충격이",
+        "description": "금속성 접촉 뒤보다 낮은 낙하 충격이 이어지는 효과음.",
+        "example": "기둥에 걸렸던 쇠판이 캉쿵 울리며 바닥에 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "금속"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-145",
+    "rootExpression": "카락",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "얇은 단단한 물체가 거친 표면을 한번",
+        "description": "얇은 단단한 물체가 거친 표면을 한번 긁는 효과음.",
+        "example": "마른 가지가 창틀을 카락 긁고 지나갔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-146",
+    "rootExpression": "카가락",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "여러 날카로운 면이 짧은 간격으로 마찰하는",
+        "description": "여러 날카로운 면이 짧은 간격으로 마찰하는 효과음.",
+        "example": "거꾸러진 철제 울타리가 아스팔트를 카가락 긁었다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-147",
+    "rootExpression": "쿠후",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "갑자기 무거운 바람이 몰아 나오는 효과음",
+        "description": "갑자기 무거운 바람이 몰아 나오는 효과음.",
+        "example": "닫혀 있던 큰 문이 열리자 찬 공기가 쿠후 밀려 나왔다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "날씨"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-148",
+    "rootExpression": "콰직캉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "부서지는 거친 소리 뒤에 짧은 금속음이",
+        "description": "부서지는 거친 소리 뒤에 짧은 금속음이 이어지는 효과음.",
+        "example": "나무받침이 부러지며 얹혀 있던 쇠고리가 콰직캉 떨어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-149",
+    "rootExpression": "쿠득쿵",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "물체 일부가 뭉개지고 남은 덩어리가 이어서",
+        "description": "물체 일부가 뭉개지고 남은 덩어리가 이어서 쓰러지는 효과음.",
+        "example": "무너진 돌받침이 쿠득쿵 바닥에 엎어졌다."
+      }
+    ],
+    "tags": [
+      "웹툰 효과음",
+      "액션",
+      "파손"
+    ]
+  },
+  {
+    "id": "onomatopoeia-k-150",
+    "rootExpression": "캐캐",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "감각",
+          "냄새"
+        ],
+        "coreMeaning": "코끝에 맵고 탁한 냄새가 남는 상태",
+        "description": "코끝에 맵고 탁한 냄새가 남는 상태.",
+        "example": "오래 닫혀 있던 창고에 캐캐한 냄새가 남아 있었다."
+      }
+    ],
+    "tags": [
+      "냄새"
+    ]
+  }
+]

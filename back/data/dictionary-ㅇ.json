@@ -1,0 +1,2511 @@
+[
+  {
+    "id": "onomatopoeia-ng-001",
+    "rootExpression": "웅성",
+    "derivedForms": [
+      "웅성거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "여러 사람의 말소리가 섞여 낮게 들리는 소리",
+        "example": "복도 쪽에서 웅성 소리가 들렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "떠들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-002",
+    "rootExpression": "오들",
+    "derivedForms": [
+      "오들오들"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "떨다",
+        "description": "추위나 두려움으로 몸이 작게 떨리는 모양",
+        "example": "아이는 얇은 옷을 입고 오들오들 떨었다."
+      }
+    ],
+    "tags": [
+      "떨림",
+      "떨다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-003",
+    "rootExpression": "아장",
+    "derivedForms": [
+      "아장아장"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "어린아이가 작고 서툰 걸음을 떼는 모양",
+        "example": "아기가 엄마에게 아장아장 걸어왔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-004",
+    "rootExpression": "울긋불긋",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "물들다",
+        "description": "붉은빛을 비롯한 여러 색이 뒤섞여 드러난 모양",
+        "example": "산비탈이 울긋불긋 물들었다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "물들다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-005",
+    "rootExpression": "얼렁뚱땅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "넘기다",
+        "description": "일을 대강 처리하거나 말로 얼버무리는 모양",
+        "example": "그는 확인도 없이 얼렁뚱땅 일을 넘겼다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "넘기다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-006",
+    "rootExpression": "어슬렁",
+    "derivedForms": [
+      "어슬렁거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "걷다",
+        "description": "뚜렷한 목적 없이 느긋하게 거니는 모양",
+        "example": "고양이가 빈 골목을 어슬렁거렸다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "골목",
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-007",
+    "rootExpression": "웅웅",
+    "derivedForms": [
+      "웅웅거리다",
+      "웅웅대다",
+      "웅웅울리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "울리다",
+        "description": "낮고 무거운 소리나 기계음, 멀리서 들리는 소리가 길게 울리는 소리",
+        "example": "멀리서 지하철이 지나가는 소리가 웅웅 울렸다."
+      }
+    ],
+    "tags": [
+      "저음",
+      "울림",
+      "진동"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-008",
+    "rootExpression": "윙윙",
+    "derivedForms": [
+      "윙윙거리다",
+      "윙윙대다",
+      "윙윙돌다",
+      "윙"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "현상"
+        ],
+        "coreMeaning": "울리다",
+        "description": "모기나 벌이 날갯짓을 하거나 바람·모터가 빠르게 돌며 내는 소리",
+        "example": "귀가에서 모기가 윙윙거려 잠을 설쳤다."
+      }
+    ],
+    "tags": [
+      "벌레",
+      "모터",
+      "바람소리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-009",
+    "rootExpression": "아삭",
+    "derivedForms": [
+      "아삭아삭",
+      "아삭거리다",
+      "아삭하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "상태현상",
+          "식감"
+        ],
+        "coreMeaning": "씹히다",
+        "description": "싱싱한 채소나 과일 등을 베어 물거나 씹을 때 상쾌하게 나는 소리",
+        "example": "잘 익은 사과를 한 입 베어 물자 아삭 소리가 났다."
+      }
+    ],
+    "tags": [
+      "과일",
+      "채소",
+      "식감"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-010",
+    "rootExpression": "우지끈",
+    "derivedForms": [
+      "우지끈우지끈",
+      "우지끈거리다",
+      "우지끈하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "부러지다",
+        "description": "단단하거나 질긴 물체가 큰 힘을 받아 부러지거나 꺾이며 내는 소리",
+        "example": "두꺼운 나뭇가지가 눈 무게를 이기지 못하고 우지끈 부러졌다."
+      }
+    ],
+    "tags": [
+      "파손",
+      "부러짐",
+      "큰충격"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-011",
+    "rootExpression": "엉엉",
+    "derivedForms": [
+      "엉엉울다",
+      "엉엉소리내다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "울음"
+        ],
+        "coreMeaning": "울다",
+        "description": "서러움이나 아픔이 북받쳐 목 놓아 크게 우는 소리",
+        "example": "아이를 잃어버린 줄 알고 엉엉 울었다."
+      }
+    ],
+    "tags": [
+      "큰울음",
+      "서러움",
+      "감정"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-012",
+    "rootExpression": "왈칵",
+    "derivedForms": [
+      "왈칵쏟아지다",
+      "왈칵치밀다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "치밀다",
+        "description": "눈물이나 감정, 화 등이 갑자기 한꺼번에 북받쳐 오르는 모양",
+        "example": "따뜻한 격려 한마디에 눈물이 왈칵 쏟아졌다."
+      }
+    ],
+    "tags": [
+      "감정폭발",
+      "눈물",
+      "격정"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-013",
+    "rootExpression": "아찔",
+    "derivedForms": [
+      "아찔하다",
+      "아찔아찔하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "어지럽다",
+        "description": "높은 곳을 보거나 충격을 받아 순간적으로 정신이 아득하고 어지러운 모양",
+        "example": "옥상 난간에서 아래를 내려다보자 아찔했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "놀라다",
+        "description": "위험하거나 아슬아슬한 상황에 직면해 가슴이 철렁 내려앉는 모양",
+        "example": "중요한 파일을 저장하지 않은 걸 깨닫고 아찔했다."
+      }
+    ],
+    "tags": [
+      "현기증",
+      "아슬아슬",
+      "위기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-014",
+    "rootExpression": "울렁",
+    "derivedForms": [
+      "울렁울렁",
+      "울렁거리다",
+      "울렁대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "메스껍다",
+        "description": "멀미나 속이 좋지 않아 속이 뒤집히듯 출렁거리는 모양",
+        "example": "꼬불꼬불한 산길을 달리자 속이 울렁거렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "설레다",
+        "description": "긴장이나 기대, 설렘 등으로 가슴이 두근거리며 흔들리는 모양",
+        "example": "첫 무대를 앞두고 가슴이 울렁거렸다."
+      }
+    ],
+    "tags": [
+      "멀미",
+      "설렘",
+      "긴장"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-015",
+    "rootExpression": "우물쭈물",
+    "derivedForms": [
+      "우물쭈물하다",
+      "우물쭈물대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "망설이다",
+        "description": "말이나 행동을 분명하게 하지 못하고 어물거리며 망설이는 모양",
+        "example": "변명할 말이 마땅치 않아 우물쭈물했다."
+      }
+    ],
+    "tags": [
+      "어물거림",
+      "망설임",
+      "태도"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-016",
+    "rootExpression": "아련",
+    "derivedForms": [
+      "아련하다",
+      "아련해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "기억"
+        ],
+        "coreMeaning": "흐릿하다",
+        "description": "기억이나 풍경, 느낌 등이 희미하고 아득하게 떠오르는 모양",
+        "example": "오래된 사진첩을 보니 어린 시절 기억이 아련해졌다."
+      }
+    ],
+    "tags": [
+      "기억",
+      "추억",
+      "희미함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-017",
+    "rootExpression": "알록달록",
+    "derivedForms": [
+      "알록달록하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "색채"
+        ],
+        "coreMeaning": "어울리다",
+        "description": "여러 가지 빛깔이 고루 섞여 곱고 산뜻하게 보이는 모양",
+        "example": "화단 곳곳에 알록달록한 꽃들이 피어 있었다."
+      }
+    ],
+    "tags": [
+      "색채",
+      "꽃",
+      "화사함"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-018",
+    "rootExpression": "오글",
+    "derivedForms": [
+      "오글오글",
+      "오글거리다",
+      "오글대다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "움츠러들다",
+        "description": "지나치게 달콤하거나 민망한 말·행동을 보고 손발이 오그라들 듯 민망한 모양",
+        "example": "직접 쓴 옛날 일기를 다시 읽자 손발이 오글거렸다."
+      }
+    ],
+    "tags": [
+      "민망함",
+      "감정",
+      "일상"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-019",
+    "rootExpression": "움찔",
+    "derivedForms": [
+      "움찔움찔",
+      "움찔거리다",
+      "움찔하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "반응"
+        ],
+        "coreMeaning": "놀라서 몸이 순간 움직이다",
+        "description": "뜻밖의 자극을 받아 몸이나 근육이 재빨리 조금 움직이는 모양",
+        "example": "뒤에서 갑자기 이름을 부르자 어깨가 움찔했다."
+      }
+    ],
+    "tags": [
+      "놀람",
+      "반사반응",
+      "긴장"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-020",
+    "rootExpression": "왁자지껄",
+    "derivedForms": [
+      "왁자지껄하다",
+      "왁자지껄떠들다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "떠들다",
+        "description": "여럿이 한데 어울려 시끌벅적하고 흥겹게 떠드는 소리·모양",
+        "example": "회식 자리가 무르익자 분위기가 왁자지껄해졌다."
+      }
+    ],
+    "tags": [
+      "시끌벅적",
+      "모임",
+      "활기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-021",
+    "rootExpression": "어리둥절",
+    "derivedForms": [
+      "어리둥절하다",
+      "어리둥절해지다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "인지"
+        ],
+        "coreMeaning": "당황하다",
+        "description": "갑작스러운 상황이나 말에 영문을 몰라 어리벙벙해하는 모양",
+        "example": "일정 변경 소식을 듣고 어리둥절한 표정을 지었다."
+      }
+    ],
+    "tags": [
+      "당황",
+      "혼란",
+      "심리"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-022",
+    "rootExpression": "위잉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "모터가 빠르게 돌아 길게 울리다",
+        "description": "기계의 회전부가 움직이면서 비교적 높고 길게 이어 내는 소리",
+        "example": "스캐너가 위잉 움직였다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-024",
+    "rootExpression": "잉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "기계"
+        ],
+        "coreMeaning": "작은 기기가 높게 울리다",
+        "description": "작은 전동 기기나 날개 따위가 빠르게 움직이며 순간적으로 내는 높은 진동음",
+        "example": "전동 드릴이 잉 돌았다."
+      }
+    ],
+    "tags": [
+      "기계",
+      "작동하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-025",
+    "rootExpression": "와장창",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "파손"
+        ],
+        "coreMeaning": "유리 따위가 요란하게 깨지다",
+        "description": "깨지기 쉬운 큰 물체가 부서지며 여러 조각이 한꺼번에 요란하게 흩어지는 소리",
+        "example": "유리 진열장이 와장창 무너졌다."
+      }
+    ],
+    "tags": [
+      "유리",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-026",
+    "rootExpression": "와르르",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "사물(기타)"
+        ],
+        "coreMeaning": "쌓인 것이 갑자기 무너지다",
+        "description": "쌓여 있던 물건 따위가 한꺼번에 무너지며 내는 요란한 소리",
+        "example": "쌓여 있던 그릇이 와르르 떨어졌다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "여럿이 한꺼번에 몰리다",
+        "description": "사람들이 한꺼번에 한 방향으로 분주하게 몰려 움직이는 모양.",
+        "example": "문이 열리자 아이들이 마당으로 와르르 달려나왔다."
+      }
+    ],
+    "tags": [
+      "그릇",
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-027",
+    "rootExpression": "우당탕",
+    "derivedForms": [
+      "우당탕탕"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사물",
+          "충돌"
+        ],
+        "coreMeaning": "바닥에 물건이 요란하게 떨어지다",
+        "description": "묵직한 것이 바닥이나 주변 물체에 잇달아 닿아 큰 소리를 내는 소리",
+        "example": "복도에서 의자가 우당탕 넘어졌다."
+      }
+    ],
+    "tags": [
+      "사물(기타)",
+      "부딪치다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-029",
+    "rootExpression": "우르릉",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "천둥이 낮게 길게 울리다",
+        "description": "멀거나 가까운 곳에서 천둥이 굵게 울며 여운을 남기는 소리",
+        "example": "먹구름 속에서 천둥이 우르릉 울렸다."
+      }
+    ],
+    "tags": [
+      "천둥",
+      "구름",
+      "날씨",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-030",
+    "rootExpression": "우르릉쾅쾅",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "자연현상",
+          "날씨"
+        ],
+        "coreMeaning": "천둥이 낮게 울린 뒤 큰 소리가 이어지다",
+        "description": "천둥이 길게 울다가 큰 굉음이 연이어 터지는 소리",
+        "example": "머리 위에서 천둥이 우르릉쾅쾅 울렸다."
+      }
+    ],
+    "tags": [
+      "천둥",
+      "날씨",
+      "울리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-031",
+    "rootExpression": "왈왈",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "개가 힘차게 짖다",
+        "description": "개가 크고 거친 소리를 여러 차례 잇달아 내는 소리",
+        "example": "개가 낯선 발소리에 왈왈 짖었다."
+      }
+    ],
+    "tags": [
+      "발소리",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-032",
+    "rootExpression": "으르렁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "으르다",
+        "description": "개나 짐승이 위협하며 목 안에서 낮게 내는 소리",
+        "example": "개가 낯선 발소리에 으르렁 소리를 냈다."
+      }
+    ],
+    "tags": [
+      "발소리",
+      "울음",
+      "으르다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-033",
+    "rootExpression": "야옹",
+    "derivedForms": [
+      "애옹"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "고양이가 울다",
+        "description": "고양이가 입을 열고 늘여 내는 울음소리",
+        "example": "고양이가 창턱에서 야옹 울었다."
+      }
+    ],
+    "tags": [
+      "고양이",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-035",
+    "rootExpression": "음매",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "소가 낮고 길게 울다",
+        "description": "소가 목을 울려 길고 낮게 내는 울음소리",
+        "example": "풀밭에서 소가 음매 울었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-036",
+    "rootExpression": "이히힝",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "말이 높게 울다",
+        "description": "말이 목을 울려 내는 길고 비교적 높은 울음소리를 흉내 낸 표기",
+        "example": "마구간의 말이 이히힝 울었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-037",
+    "rootExpression": "어흥",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "호랑이가 사납게 울다",
+        "description": "호랑이가 목구멍 깊은 곳에서 한꺼번에 터뜨리는 굵은 울음소리",
+        "example": "호랑이가 굴 안에서 어흥 울었다."
+      }
+    ],
+    "tags": [
+      "호랑이",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-038",
+    "rootExpression": "아우우",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "늑대 따위가 길게 울다",
+        "description": "늑대나 개 따위가 머리를 들어 길고 높게 늘여 우는 소리",
+        "example": "늑대가 달빛 아래서 아우우 울었다."
+      }
+    ],
+    "tags": [
+      "늑대",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-039",
+    "rootExpression": "우끼끼",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "동물",
+          "울음"
+        ],
+        "coreMeaning": "원숭이가 짧게 여러 번 울다",
+        "description": "원숭이가 높은 음으로 끊어 연달아 내는 울음소리를 흉내 낸 표기",
+        "example": "원숭이가 나뭇가지에서 우끼끼 울었다."
+      }
+    ],
+    "tags": [
+      "원숭이",
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-040",
+    "rootExpression": "오호호",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "웃음"
+        ],
+        "coreMeaning": "소리 높여 웃다",
+        "description": "입을 벌리고 높은 소리로 여러 번 이어서 웃는 소리",
+        "example": "부인이 부채 뒤에서 오호호 웃었다."
+      }
+    ],
+    "tags": [
+      "웃음",
+      "웃다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-041",
+    "rootExpression": "으앙",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "울음"
+        ],
+        "coreMeaning": "울음을 크게 터뜨리다",
+        "description": "갑자기 울기 시작할 때 열린 입에서 크고 높은 소리가 터지는 울음소리",
+        "example": "아이가 넘어지자 으앙 울었다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-042",
+    "rootExpression": "응애",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "울음"
+        ],
+        "coreMeaning": "어린아이가 울다",
+        "description": "갓난아이가 입과 목을 크게 열어 한 번 내는 울음소리",
+        "example": "신생아가 응애 울음을 터뜨렸다."
+      }
+    ],
+    "tags": [
+      "울음",
+      "울다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-043",
+    "rootExpression": "에취",
+    "derivedForms": [
+      "에이취"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "재채기하다",
+        "description": "코와 입을 통해 공기가 갑자기 빠져나갈 때 나는 재채기 소리",
+        "example": "그가 꽃가루에 에취 재채기했다."
+      }
+    ],
+    "tags": [
+      "재채기",
+      "호흡",
+      "숨 쉬다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-045",
+    "rootExpression": "웅얼",
+    "derivedForms": [
+      "웅얼웅얼"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "입 안에서 작게 중얼거리다",
+        "description": "입을 크게 벌리지 않아 말이 또렷하게 들리지 않는 나지막한 소리",
+        "example": "그는 입 안에서 웅얼 말을 흘렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-046",
+    "rootExpression": "아악",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "놀라 높게 비명을 지르다",
+        "description": "크게 놀라거나 아플 때 한순간에 높게 튀어나오는 비명 소리",
+        "example": "아이가 벌레를 보고 아악 소리쳤다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-047",
+    "rootExpression": "으악",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "놀라거나 겁이 나 소리치다",
+        "description": "갑자기 무서운 것을 보거나 놀랐을 때 저절로 크게 나오는 소리",
+        "example": "그는 어깨에 벌레가 앉자 으악 외쳤다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "말하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-048",
+    "rootExpression": "에헴",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체반응",
+          "호흡"
+        ],
+        "coreMeaning": "헛기침하다",
+        "description": "주의를 끌거나 목을 가다듬으려고 일부러 내는 기침 소리",
+        "example": "그가 에헴 헛기침을 하고 말을 꺼냈다."
+      }
+    ],
+    "tags": [
+      "기침",
+      "호흡",
+      "헛기침하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-049",
+    "rootExpression": "우적우적",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "단단한 음식을 거듭 씹다",
+        "description": "음식을 힘주어 씹을 때 굵고 거친 소리가 이어지는 소리",
+        "example": "배고픈 아이가 과자를 우적우적 씹었다."
+      }
+    ],
+    "tags": [
+      "과자",
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-050",
+    "rootExpression": "와삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "얇고 마른 음식을 깨뜨리다",
+        "description": "잘 마른 음식이 입에서 한 번 크고 짧게 부서지는 소리",
+        "example": "얇은 과자가 이 사이에서 와삭 부서졌다."
+      }
+    ],
+    "tags": [
+      "과자",
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-051",
+    "rootExpression": "와사삭",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "얇은 음식이 여러 조각으로 부서지다",
+        "description": "바삭한 음식이 깨물리는 순간 잘게 갈라지며 잠깐 이어지는 소리",
+        "example": "웨이퍼를 깨물자 와사삭 부서졌다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-052",
+    "rootExpression": "아그작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "단단한 것을 거칠게 씹다",
+        "description": "작고 단단한 음식이 이 사이에서 꺾이거나 크게 으깨지는 소리",
+        "example": "그녀가 얼음 조각을 아그작 씹었다."
+      }
+    ],
+    "tags": [
+      "얼음",
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-053",
+    "rootExpression": "아작",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "단단한 것을 짧게 깨물다",
+        "description": "단단한 음식이 이 사이에서 한 번 힘 있게 부서지는 소리",
+        "example": "단단한 얼음을 아작 깨물었다."
+      }
+    ],
+    "tags": [
+      "얼음",
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-054",
+    "rootExpression": "오독",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "작고 단단한 것을 깨물다",
+        "description": "비교적 작은 단단한 것이 이 사이에서 짧고 날카롭게 부서지는 소리",
+        "example": "사탕이 이 사이에서 오독 깨졌다."
+      }
+    ],
+    "tags": [
+      "사탕",
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-055",
+    "rootExpression": "오도독",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "단단한 것을 잘게 씹다",
+        "description": "견과 따위를 씹어 자잘한 조각으로 부술 때 나는 경쾌한 소리",
+        "example": "호두를 씹을 때마다 오도독 소리가 났다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-056",
+    "rootExpression": "으적으적",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "질긴 것을 거듭 씹다",
+        "description": "질기거나 단단한 음식을 반복해서 씹을 때 이어지는 거친 소리",
+        "example": "그는 질긴 육포를 으적으적 씹었다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "먹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-057",
+    "rootExpression": "어기적어기적",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "힘겹게 발을 옮기다",
+        "description": "기운이 없거나 움직이기 불편해 몸을 흔들며 힘겹게 걷는 모양",
+        "example": "아이는 큰 장화를 신고 어기적어기적 걸었다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-058",
+    "rootExpression": "엉금엉금",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "보행"
+        ],
+        "coreMeaning": "몸을 낮추고 느리게 기다",
+        "description": "손과 무릎을 번갈아 옮기며 바닥을 천천히 기어가는 모양",
+        "example": "아기가 마룻바닥을 엉금엉금 기어갔다."
+      }
+    ],
+    "tags": [
+      "보행",
+      "걷다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-059",
+    "rootExpression": "울먹",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "울음이 터질 듯 말하다",
+        "description": "말하는 중 울음이 북받쳐 목소리나 표정이 금세 울 듯해지는 모양",
+        "example": "그는 울먹하며 사과했다."
+      }
+    ],
+    "tags": [
+      "사과",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-060",
+    "rootExpression": "얼떨떨",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "표정"
+        ],
+        "coreMeaning": "뜻밖의 일에 멍해지다",
+        "description": "뜻밖의 일이 벌어져 한동안 영문을 모르고 얼빠진 듯 있는 모양",
+        "example": "갑자기 상을 받은 그는 얼떨떨한 얼굴이었다."
+      }
+    ],
+    "tags": [
+      "얼굴",
+      "표정",
+      "표정을 짓다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-061",
+    "rootExpression": "이리저리",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "시선"
+        ],
+        "coreMeaning": "여러 방향으로 움직이거나 살피다",
+        "description": "한쪽으로만 가지 않고 이 방향 저 방향을 번갈아 살피거나 옮겨 다니는 모양",
+        "example": "아이는 떨어진 구슬을 찾으려 이리저리 살폈다."
+      }
+    ],
+    "tags": [
+      "시선",
+      "보다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-062",
+    "rootExpression": "엎치락뒤치락",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "서로 위아래로 뒤집히다",
+        "description": "둘이 뒤엉켜 서로 위아래 자리를 바꾸며 거듭 구르는 모양",
+        "example": "두 아이가 매트 위에서 엎치락뒤치락 구르며 놀았다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-063",
+    "rootExpression": "웅크리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "몸을 작게 굽히다",
+        "description": "몸과 팔다리를 안쪽으로 모아 몸집이 작아지도록 굽히는 동작",
+        "example": "그녀는 추위를 피해 구석에 웅크렸다."
+      }
+    ],
+    "tags": [
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-064",
+    "rootExpression": "오그라들다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "안쪽으로 굽거나 움츠러들다",
+        "description": "몸이나 물체에 힘이 들어 길이가 줄거나 끝이 안쪽으로 굽는 모양",
+        "example": "그는 찬바람에 저절로 몸이 오그라들었다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "자세",
+      "자세를 바꾸다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-065",
+    "rootExpression": "오물오물",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "섭취"
+        ],
+        "coreMeaning": "씹다",
+        "description": "입을 작게 움직이면서 음식물을 여러 번 씹는 모양",
+        "example": "아기가 빵을 오물오물 씹었다."
+      }
+    ],
+    "tags": [
+      "섭취",
+      "씹다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-066",
+    "rootExpression": "와들와들",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "온몸을 세차게 떨다",
+        "description": "몹시 춥거나 무서워 몸이 크게 자꾸 떨리는 모양",
+        "example": "그는 찬물에서 나와 온몸을 와들와들 떨었다."
+      }
+    ],
+    "tags": [
+      "움직임",
+      "움직이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-067",
+    "rootExpression": "울퉁불퉁",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "표면이 크게 패이거나 솟다",
+        "description": "표면 여러 곳이 큰 폭으로 솟거나 들어가 높낮이가 고르지 않은 모양",
+        "example": "돌담이 고르지 않아 울퉁불퉁했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-068",
+    "rootExpression": "올록볼록",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 곳들이 번갈아 패이고 솟다",
+        "description": "볼록한 곳과 오목한 곳이 비교적 작은 폭으로 이어지는 모양",
+        "example": "오래된 벽면이 올록볼록했다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-069",
+    "rootExpression": "오돌토돌",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "작은 돌기가 빽빽하게 솟다",
+        "description": "표면에 작고 둥근 돌기가 여기저기 돋은 모양",
+        "example": "차가운 공기에 피부가 오돌토돌해졌다."
+      }
+    ],
+    "tags": [
+      "질감",
+      "감촉이 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-070",
+    "rootExpression": "어슴푸레",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "빛이 약하고 흐리게 비치다",
+        "description": "빛이나 물체가 아주 분명하지 않고 희미하게 드러나는 모양",
+        "example": "옅은 새벽빛이 어슴푸레 비쳤다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-071",
+    "rootExpression": "아른아른",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "희미한 형상이 보였다 사라지다",
+        "description": "빛이나 윤곽이 뚜렷하게 고정되지 않고 가늘게 출렁이듯 되풀이되는 모양",
+        "example": "물결에 비친 달이 아른아른 흔들렸다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-072",
+    "rootExpression": "어른어른",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "형체가 흐리게 자꾸 움직이다",
+        "description": "윤곽이 분명하지 않은 빛이나 그림자가 눈앞에서 자꾸 흔들리는 모양",
+        "example": "불빛에 그림자가 벽 위로 어른어른 지나갔다."
+      }
+    ],
+    "tags": [
+      "그림자",
+      "불빛",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-073",
+    "rootExpression": "일렁",
+    "derivedForms": [
+      "일렁일렁"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "움직임"
+        ],
+        "coreMeaning": "물결이나 불길이 잔잔하게 오르내리다",
+        "description": "표면이나 불꽃이 한쪽으로 고정되지 않고 물결치듯 가볍게 움직이는 모양",
+        "example": "촛불 끝이 바람에 일렁 움직였다."
+      }
+    ],
+    "tags": [
+      "바람",
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-074",
+    "rootExpression": "아물아물",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "멀리 있는 것이 희미하게 보이다",
+        "description": "형체를 자세히 가리기 어려울 만큼 희미하게 자꾸 보이는 모양",
+        "example": "멀리 떠나는 배가 아물아물 보였다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "보이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-075",
+    "rootExpression": "울룩불룩",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "크고 작은 돌출부가 섞여 고르지 않다",
+        "description": "표면의 여러 곳이 울퉁하거나 불룩하게 솟아 평평하지 않은 모양",
+        "example": "뿌리가 드러나 바닥이 울룩불룩했다."
+      }
+    ],
+    "tags": [
+      "뿌리",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-076",
+    "rootExpression": "오목",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "중앙이 낮게 들어가다",
+        "description": "표면의 한 부분이 주변보다 낮게 안쪽으로 둥글게 들어간 모양",
+        "example": "그릇 안쪽이 오목하게 파여 있었다."
+      }
+    ],
+    "tags": [
+      "그릇",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-077",
+    "rootExpression": "옹기종기",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "형상"
+        ],
+        "coreMeaning": "여럿이 작게 모여 있다",
+        "description": "사람이나 작은 물체가 가까운 곳마다 자리를 잡아 조용하고 다정하게 모인 모양",
+        "example": "가족들이 모닥불 곁에 옹기종기 모였다."
+      }
+    ],
+    "tags": [
+      "모닥불",
+      "형상",
+      "모양을 이루다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-078",
+    "rootExpression": "안절부절",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "불안해 가만히 있지 못하다",
+        "description": "마음이 초조하여 어떻게 해야 할지 몰라 자꾸 서성이는 모양",
+        "example": "발표를 앞둔 그는 자리에서 안절부절 어쩔 줄 몰랐다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-079",
+    "rootExpression": "울컥",
+    "derivedForms": [
+      "울컥울컥"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "감정이 갑자기 북받치다",
+        "description": "울음이나 화 같은 감정이 안에서 갑자기 솟구쳐 올라오는 모양",
+        "example": "옛 편지를 읽다가 감정이 울컥 올라왔다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-080",
+    "rootExpression": "어영부영",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "분명히 하지 못한 채 넘기다",
+        "description": "해야 할 일을 어물쩍 미루거나 대강 넘기는 사이 시간만 흐르는 모양",
+        "example": "대답을 미루다 어영부영 하루가 지났다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-081",
+    "rootExpression": "우왕좌왕",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "어디로 가야 할지 몰라 부산스럽다",
+        "description": "갑작스러운 상황에 방향이나 할 일을 정하지 못하고 여기저기 왔다 갔다 하는 모양",
+        "example": "갑자기 정전이 되자 손님들이 우왕좌왕했다."
+      }
+    ],
+    "tags": [
+      "손님",
+      "정전",
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-082",
+    "rootExpression": "엉거주춤",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "자세"
+        ],
+        "coreMeaning": "자세를 어정쩡하게 굽히다",
+        "description": "앉지도 바로 서지도 않고 허리나 무릎을 애매하게 굽힌 모양",
+        "example": "아이는 앉을 자리를 못 정해 엉거주춤 서 있었다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-083",
+    "rootExpression": "오락가락",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "이동"
+        ],
+        "coreMeaning": "이리 갔다가 저리 가다",
+        "description": "사람이나 물체가 한 방향에 머무르지 않고 몇 차례 방향을 바꾸는 모양",
+        "example": "손님들이 가게 문 앞을 한동안 오락가락했다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "정서"
+        ],
+        "coreMeaning": "마음이나 생각이 자꾸 바뀌다",
+        "description": "결정이나 기분이 한쪽에 머물지 못하고 거듭 바뀌는 모양.",
+        "example": "그녀의 마음은 두 결정 사이에서 오락가락했다."
+      }
+    ],
+    "tags": [
+      "정서",
+      "감정을 느끼다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-084",
+    "rootExpression": "은은",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "빛나다",
+        "description": "여린 빛이 부드럽게 감도는 모양",
+        "example": "작은 조명이 은은하게 빛났다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "빛나다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-085",
+    "rootExpression": "으쓱",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "태도"
+        ],
+        "coreMeaning": "의기양양하다",
+        "description": "자기 성과가 자랑스러워 잘난 체하는 모양",
+        "example": "칭찬을 들은 아이가 어깨를 으쓱 올렸다."
+      },
+      {
+        "senseId": "s-02",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "움직임"
+        ],
+        "coreMeaning": "어깨를 올렸다 내리다",
+        "description": "어깨를 한 번 추켜올렸다가 내리는 모양.",
+        "example": "그는 잘 모르겠다며 어깨를 으쓱했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "의기양양하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-086",
+    "rootExpression": "움츠리다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "반응"
+        ],
+        "coreMeaning": "자극에 몸이나 어깨를 오므리다",
+        "description": "추위나 놀람으로 몸이나 어깨를 작게 모으고 긴장시키는 동작",
+        "example": "커다란 소리에 아이는 어깨를 움츠렸다."
+      }
+    ],
+    "tags": [
+      "반응",
+      "놀라다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-087",
+    "rootExpression": "아슬",
+    "derivedForms": [
+      "아슬아슬",
+      "아슬하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "위태롭거나 조마조마하다",
+        "description": "떨어지거나 어긋나기 직전처럼 위태로운 모양",
+        "example": "컵이 선반 끝에 아슬아슬하게 걸쳐 있었다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "위태롭거나 조마조마하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-088",
+    "rootExpression": "아득",
+    "derivedForms": [
+      "아득하다",
+      "아득히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "시각"
+        ],
+        "coreMeaning": "멀거나 희미하다",
+        "description": "거리가 너무 멀어 끝이나 형체가 뚜렷이 잡히지 않는 모습",
+        "example": "바다 건너 섬이 아득하게 보였다."
+      }
+    ],
+    "tags": [
+      "시각",
+      "멀거나 희미하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-089",
+    "rootExpression": "아옹다옹",
+    "derivedForms": [
+      "아옹다옹하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "사소한 일로 다투다",
+        "description": "작은 일을 두고 자꾸 서로 따지며 다투는 모양",
+        "example": "두 아이가 누가 먼저 앉을지를 두고 아옹다옹했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "사소한 일로 다투다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-090",
+    "rootExpression": "아등바등",
+    "derivedForms": [
+      "아등바등하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "힘에 부치는 일을 애써 해내려 하다",
+        "description": "일이 여의치 않아도 있는 힘을 다해 애쓰고 버티는 모양.",
+        "example": "그는 뒤처진 일정을 맞추려고 아등바등 애썼다."
+      }
+    ],
+    "tags": [
+      "애씀",
+      "버티기"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-091",
+    "rootExpression": "아늑",
+    "derivedForms": [
+      "아늑하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "포근하고 편안하다",
+        "description": "공간이 외풍 없이 포근하고 마음이 편안해지는 상태",
+        "example": "작은 방에 조명을 켜니 한결 아늑했다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "포근하고 편안하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-092",
+    "rootExpression": "얌전",
+    "derivedForms": [
+      "얌전하다",
+      "얌전히"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "행동이 조용하고 단정하다",
+        "description": "부산하게 움직이거나 떠들지 않고 얌전히 자리하는 모양",
+        "example": "아이는 차례가 올 때까지 얌전히 앉아 있었다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "행동이 조용하고 단정하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-093",
+    "rootExpression": "어기차다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "꿋꿋하고 힘차다",
+        "description": "힘과 기운이 또렷하고 쉽게 굽히지 않는 기세",
+        "example": "그는 어기찬 목소리로 자기 의견을 전했다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "꿋꿋하고 힘차다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-094",
+    "rootExpression": "어렴풋",
+    "derivedForms": [
+      "어렴풋하다",
+      "어렴풋이"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "심리상태",
+          "기억"
+        ],
+        "coreMeaning": "뚜렷하지 않고 희미하다",
+        "description": "기억이나 모습이 분명하지 않으나 어느 정도 떠오르는 모양",
+        "example": "낯익은 냄새에 어린 시절이 어렴풋이 떠올랐다."
+      }
+    ],
+    "tags": [
+      "기억",
+      "뚜렷하지 않고 희미하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-095",
+    "rootExpression": "어물",
+    "derivedForms": [
+      "어물어물",
+      "어물거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "말이나 행동을 얼버무리다",
+        "description": "말이나 행동을 확실히 정하지 않고 미적거리는 모양",
+        "example": "그는 왜 늦었냐는 물음에 어물거렸다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "말이나 행동을 얼버무리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-096",
+    "rootExpression": "어설프다",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "행동양상",
+          "태도"
+        ],
+        "coreMeaning": "익숙하지 않아 어색하다",
+        "description": "하는 일이 손에 익지 않아 빈틈이 보이고 다소 어색한 모양",
+        "example": "처음 배운 춤이라 발동작이 조금 어설펐다."
+      }
+    ],
+    "tags": [
+      "태도",
+      "익숙하지 않아 어색하다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-097",
+    "rootExpression": "어질",
+    "derivedForms": [
+      "어질어질",
+      "어질하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "어지럽게 느껴지다",
+        "description": "머리가 돌거나 발밑이 흔들리는 듯한 느낌",
+        "example": "앉았다 갑자기 일어서니 눈앞이 어질어질했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "어지럽게 느껴지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-098",
+    "rootExpression": "오도방정",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "행동"
+        ],
+        "coreMeaning": "가볍고 방정맞게 굴다",
+        "description": "몸짓이나 말이 커지고 태도가 부산한 모양",
+        "example": "아이는 여행 소식에 동네가 떠나갈 듯 오도방정을 떨었다."
+      }
+    ],
+    "tags": [
+      "행동",
+      "가볍고 방정맞게 굴다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-099",
+    "rootExpression": "오돌오돌",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "떨림"
+        ],
+        "coreMeaning": "잘게 반복해 흔들리다",
+        "description": "추위나 긴장으로 몸이 잘고 빠르게 떨리는 모양",
+        "example": "찬 바람을 오래 맞으니 몸이 오돌오돌 떨렸다."
+      }
+    ],
+    "tags": [
+      "떨림",
+      "잘게 반복해 흔들리다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-100",
+    "rootExpression": "오순도순",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "다정하게 지내다",
+        "description": "여럿이 가까이 어울려 정답게 말하거나 지내는 모양",
+        "example": "가족이 식탁에 모여 오순도순 이야기를 나눴다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "다정하게 지내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-101",
+    "rootExpression": "오싹",
+    "derivedForms": [
+      "오싹오싹",
+      "오싹하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체반응",
+          "감각"
+        ],
+        "coreMeaning": "등줄기가 서늘해지다",
+        "description": "무섭거나 차가운 자극으로 몸에 순간 서늘한 느낌이 드는 모양",
+        "example": "어두운 방에서 큰 소리가 나자 등골이 오싹했다."
+      }
+    ],
+    "tags": [
+      "감각",
+      "등줄기가 서늘해지다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-102",
+    "rootExpression": "오손도손",
+    "derivedForms": [],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "상태현상",
+          "분위기"
+        ],
+        "coreMeaning": "가까이 모여 정답게 지내다",
+        "description": "몇 사람이 가까이 둘러앉아 다정하게 이야기하거나 지내는 모양",
+        "example": "친구들은 모닥불 주변에 오손도손 앉았다."
+      }
+    ],
+    "tags": [
+      "분위기",
+      "가까이 모여 정답게 지내다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-103",
+    "rootExpression": "와글와글",
+    "derivedForms": [
+      "와글와글하다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의성어",
+        "semanticPath": [
+          "의성어",
+          "사람",
+          "발화"
+        ],
+        "coreMeaning": "여러 목소리가 한꺼번에 섞이다",
+        "description": "사람이 한곳에 모여 여러 목소리가 요란하게 겹치는 소리",
+        "example": "안내판 앞에서 사람들의 말소리가 와글와글 들렸다."
+      }
+    ],
+    "tags": [
+      "발화",
+      "여러 목소리가 한꺼번에 섞이다"
+    ]
+  },
+  {
+    "id": "onomatopoeia-ng-104",
+    "rootExpression": "우물우물",
+    "derivedForms": [
+      "우물거리다"
+    ],
+    "senses": [
+      {
+        "senseId": "s-01",
+        "type": "의태어",
+        "semanticPath": [
+          "의태어",
+          "신체행동",
+          "섭식"
+        ],
+        "coreMeaning": "입 안에서 자꾸 씹다",
+        "description": "먹을 것을 삼키지 않고 입 안에서 여러 차례 움직이는 모양",
+        "example": "아이는 입에 든 떡을 우물우물 씹었다."
+      }
+    ],
+    "tags": [
+      "섭식",
+      "입 안에서 자꾸 씹다"
+    ]
+  }
+]

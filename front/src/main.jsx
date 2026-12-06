@@ -1,12 +1,25 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Navigate, Route, Routes, useNavigate, useLocation } from "react-router-dom";
+import WorkLayout from "./components/WorkLayout.jsx";
+import NotFound from "./pages/NotFoundPage.jsx";
+import TeamInvitation from "./pages/TeamInvitationPage.jsx";
 import { screens } from "./screens.js";
-import "./styles.css";
+import { restoreSession } from "./api/authApi.js";
+import { useAuthStore } from "./stores/useAuthStore.js";
+import { DialogueProvider } from "./pages/DialoguePage.jsx";
+import { ManuscriptProvider } from "./pages/ManuscriptUploadPage.jsx";
+import "./styles/styles.css";
 
-const menu = {
-  "대시보드": 5, "회차 관리": 11, "대사 점검": 15,
-  "효과음 소재": 20, "원고 미리보기": 17, "설정": 9
-};
+const workScreenIds = new Set([
+  "Dashboard",
+  "DashboardAgain",
+  "Settings",
+  "Withdrawal",
+  "Episodes",
+  "EpisodeCreate",
+  "EpisodeDelete",
+]);
 
 const transitions = {
   1: { "로그인": 4, "회원가입": 2, "시작하기 →": 2 },
@@ -21,57 +34,93 @@ const transitions = {
   12: { "취소": 11, "등록": 11 },
   13: { "취소": 11, "삭제": 11 },
   14: { "로그인": 4, "회원가입": 2, "시작하기 →": 2 },
-  15: { "점검하기": 16 },
-  16: { "취소": 15, "점검 시작": 19 },
-  17: { "모바일로 미리보기 →": 18 },
-  18: { "← 파일과 순서 수정": 17 },
-  19: { "다시 점검": 15 }
 };
 
-function readPage() {
-  const raw = new URLSearchParams(window.location.search).get("page");
-  const number = Number(raw);
-  return Number.isInteger(number) && number >= 1 && number <= screens.length ? number : 1;
-}
+// AI작성: 화면 메타데이터를 사용해 공통 클릭 전환과 문서 제목을 적용한다.
+function ScreenApp({ screen }) {
+  const navigate = useNavigate();
+  const { Component, label } = screen;
+  useEffect(() => { document.title = "Cutsai · " + label; }, [label]);
 
-function ScreenApp() {
-  const [page, setPage] = useState(readPage);
-  const { Component, label } = screens[page - 1];
-
-  useEffect(() => {
-    const sync = () => setPage(readPage());
-    window.addEventListener("popstate", sync);
-    return () => window.removeEventListener("popstate", sync);
-  }, []);
-
-  useEffect(() => { document.title = "작업실 · " + label; }, [label]);
-
+  // AI작성: 화면 번호에 해당하는 경로로 이동하고 스크롤을 맨 위로 올린다.
   function go(next) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("page", String(next));
-    window.history.pushState(null, "", url);
-    setPage(next);
+    const target = screens[next - 1];
+    if (!target) return;
+    navigate(target.path);
     window.scrollTo(0, 0);
   }
 
+  // AI작성: 화면의 버튼 텍스트와 전환 맵을 대조해 다음 화면으로 이동한다.
   function handleClick(event) {
     const button = event.target.closest("button");
     if (button) {
-      const next = transitions[page]?.[button.textContent.trim()];
+      const next = transitions[screens.indexOf(screen) + 1]?.[button.textContent.trim()];
       if (next) go(next);
       return;
     }
-    const item = event.target.closest(".side nav > div");
-    if (item) {
-      const key = item.textContent.trim().replace(/^[▤▱◇✦▧⚙]\s*/, "");
-      if (menu[key]) go(menu[key]);
-      return;
-    }
-    const link = event.target.closest("[data-page]");
-    if (link) { event.preventDefault(); go(Number(link.dataset.page)); }
   }
 
-  return <div onClick={handleClick}><Component key={page} /></div>;
+  return <div onClick={handleClick}><Component /></div>;
 }
 
-createRoot(document.getElementById("root")).render(<ScreenApp />);
+// AI작성: 레거시 page 쿼리 파라미터를 현재 라우트 경로로 변환한다.
+function HomeRoute() {
+  const { search } = useLocation();
+  const legacyPage = new URLSearchParams(search).get("page");
+  if (legacyPage === null) return <ScreenApp screen={screens[0]} />;
+
+  const page = Number(legacyPage);
+  const target = Number.isInteger(page) && page >= 1 && page <= screens.length ? screens[page - 1] : screens[0];
+  return <Navigate to={target.path} replace />;
+}
+
+// AI작성: 인증된 사용자만 작업 화면을 렌더링하는 라우트 가드다.
+function ProtectedRoute() {
+  // AI작성: 새로고침 뒤에도 HttpOnly refresh 쿠키로 세션을 복원한 뒤 보호 화면을 렌더링한다.
+  const accessToken = useAuthStore((state) => state.accessToken);
+  const initialized = useAuthStore((state) => state.initialized);
+  const location = useLocation();
+
+  if (!initialized) return <div className="auth">Loading...</div>;
+  if (!accessToken) return <Navigate to="/login" replace state={{ from: location }} />;
+  return <WorkLayout />;
+}
+
+// AI작성: 앱이 시작될 때 세션 복원을 한 번 완료한 뒤 라우트를 표시한다.
+function SessionInitializer({ children }) {
+  const initialized = useAuthStore((state) => state.initialized);
+  useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
+  if (!initialized) return <div className="auth" role="status">세션을 확인하는 중입니다.</div>;
+  return children;
+}
+
+createRoot(document.getElementById("root")).render(
+  <BrowserRouter>
+    <SessionInitializer>
+    <Routes>
+      <Route path="/" element={<HomeRoute />} />
+      {/* AI작성: 비로그인 상태에서도 초대 안내를 열 수 있다. */}
+      <Route path="/team-invitations/:token" element={<TeamInvitation />} />
+      <Route element={<ManuscriptProvider><WorkLayout /></ManuscriptProvider>}>
+        {screens.filter((screen) => ["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary"].includes(screen.id)).map((screen) => (
+          <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+        ))}
+      </Route>
+      <Route element={<DialogueProvider><WorkLayout /></DialogueProvider>}>
+        {screens.filter((screen) => ["Dialogue", "DialogueConsent", "DialogueResults"].includes(screen.id)).map((screen) => (
+          <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+        ))}
+      </Route>
+      <Route element={<ProtectedRoute />}>
+        {screens.filter((screen) => workScreenIds.has(screen.id)).map((screen) => (
+          <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+        ))}
+      </Route>
+      {screens.filter((screen) => screen.path !== "/" && !workScreenIds.has(screen.id) && !["ManuscriptUpload", "ManuscriptPreview", "SoundEffects", "Dictionary", "Dialogue", "DialogueConsent", "DialogueResults"].includes(screen.id)).map((screen) => (
+        <Route key={screen.path} path={screen.path} element={<ScreenApp screen={screen} />} />
+      ))}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+    </SessionInitializer>
+  </BrowserRouter>
+);
