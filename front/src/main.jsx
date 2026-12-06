@@ -97,6 +97,9 @@ function SessionInitializer({ children }) {
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <SessionInitializer>
+    {/* AI작성: 본문이 짧아도 후터가 화면 하단에 놓이도록 남는 높이를 본문에 배분한다. */}
+    <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
+    <div style={{ flex: "1 0 auto" }}>
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       {/* AI작성: 비로그인 상태에서도 초대 안내를 열 수 있다. */}
@@ -121,6 +124,7 @@ createRoot(document.getElementById("root")).render(
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </div>
     {/* AI작성: 모든 화면에서 저작권과 문의 이메일을 확인할 수 있도록 공통 후터를 표시한다. */}
     <footer style={{ background: "#edf1ee", borderTop: "1px solid #dfe6e1", color: "#5f6c64", fontSize: "12px", lineHeight: 1.6 }}>
       <div style={{ width: "min(100% - 40px, 1200px)", margin: "0 auto", padding: "14px 0" }}>
@@ -128,6 +132,7 @@ createRoot(document.getElementById("root")).render(
         <div style={{ marginTop: "3px" }}>문의 <a href="mailto:project.cutsai@gmail.com" style={{ marginLeft: "6px", color: "#52665a", textDecorationColor: "#b4c4b8", textUnderlineOffset: "3px" }}>project.cutsai@gmail.com</a></div>
       </div>
     </footer>
+    </div>
     </SessionInitializer>
   </BrowserRouter>
 );
