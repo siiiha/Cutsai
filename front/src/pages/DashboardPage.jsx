@@ -4,26 +4,10 @@ import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucid
 import client from "../api/client.js";
 import { getEpisodes } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
-import { EPISODE_STAGES } from "./episodeConstants.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import defaultBackground from "./dashboard-background.png";
-
-// AI작성: 회차 관리와 같은 단계 표시를 보기 전용으로 보여준다.
-function DashboardStageProgress({ item }) {
-  const current = EPISODE_STAGES.indexOf(item.stage);
-  return <div className="episode-stages" role="img" aria-label={`${item.episodeLabel} 작업 단계: ${item.stage}`}>
-    {EPISODE_STAGES.map((stage, index) => {
-      const done = index < current;
-      const selected = index === current;
-      return <div key={stage} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`} aria-hidden="true">
-        {index > 0 && <span className="episode-stage-line" />}
-        <span className="episode-stage-button">{done ? "✓" : ""}</span><span className="episode-stage-label">{stage}</span>
-      </div>;
-    })}
-  </div>;
-}
 
 // AI작성: 회원의 회차와 마감 상태를 작업실에 표시한다.
 export default function Dashboard() {
@@ -161,14 +145,12 @@ export default function Dashboard() {
     `}</style>
     <div className="dashboard-top">
       {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
-      <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}{!character?.url && profile?.characterDialogue?.trim() && <p className="dashboard-greeting">{profile.characterDialogue}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
+      <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
-      {/* AI작성: 캐릭터 이미지가 있을 때만 회차 요약과 캐릭터 배너를 표시한다. */}
-      {!loading && !error && view && character?.url && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{active.length ? <div>{active.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span>{item.stage}</span><span>{item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area"><img src={character.url} alt="" />{profile?.characterDialogue?.trim() && <div className="hero-dialogue">{profile?.characterName?.trim() && <span className="hero-name">✦ {profile.characterName}</span>}<div className="hero-dialogue-content"><p>{profile.characterDialogue}</p></div></div>}</div></section>}
+      {/* AI작성: 캐릭터 사진이 없어도 같은 배너와 회차 현황을 표시한다. */}
+      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{active.length ? <div>{active.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span>{item.stage}</span><span>{item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{character?.url && <img src={character.url} alt="" />}{profile?.characterDialogue?.trim() && <div className="hero-dialogue">{profile?.characterName?.trim() && <span className="hero-name">✦ {profile.characterName}</span>}<div className="hero-dialogue-content"><p>{profile.characterDialogue}</p></div></div>}</div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
-    {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : view && <>
-      {!character?.url && <section className="card dashboard-list"><div className="dashboard-list-heading"><h2>▤ <span>회차 작업 현황</span></h2><Link to="/episodes">전체 보기 ›</Link></div><div className="dashboard-table-wrap"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "40%" }} /><col style={{ width: "18%" }} /><col style={{ width: "17%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>남은 기간</th><th>상태</th></tr></thead><tbody>{active.slice(0, 5).map(item => <tr key={item.episodeId}><td>{item.episodeLabel}</td><td><DashboardStageProgress item={item} /></td><td>{item.dDay === null ? "—" : formatDDay(item.dDay)}</td><td><span className={`badge ${item.status === "지연" ? "late" : item.status === "마감 임박" || item.status === "오늘 마감" ? "soon" : ""}`}>{item.status}</span></td></tr>)}</tbody></table></div>{!active.length && <div className="dashboard-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</section>}
-    </>}
+    {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}
   </main></div>;
 }
