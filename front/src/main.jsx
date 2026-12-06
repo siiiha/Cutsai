@@ -88,11 +88,10 @@ function ProtectedRoute() {
   return <WorkLayout />;
 }
 
-// AI작성: 앱이 시작될 때 세션 복원을 한 번 완료한 뒤 라우트를 표시한다.
+// AI작성: 공개 화면을 먼저 표시하면서 세션 복원을 시작한다.
 function SessionInitializer({ children }) {
   const initialized = useAuthStore((state) => state.initialized);
   useEffect(() => { if (!initialized) restoreSession(); }, [initialized]);
-  if (!initialized) return <div className="auth" role="status">세션을 확인하는 중입니다.</div>;
   return children;
 }
 
