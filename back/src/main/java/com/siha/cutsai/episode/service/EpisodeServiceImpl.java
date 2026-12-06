@@ -65,9 +65,10 @@ public class EpisodeServiceImpl implements EpisodeService {
     /** AI작성: 생략된 값은 유지하고 명시적 null 마감일은 제거한다. */
     @Transactional
     public EpisodeResponse update(long memberId, long id, Map<String, Object> changes) {
-        EpisodeRow row = find(memberId, id);
+        // AI작성: 편집 전에는 소유권과 회차 잠금만 확인하고 단계 목록은 변경 후 조회한다.
+        mapper.find(memberId, id).orElseThrow(EpisodeServiceImpl::missing);
         stages.edit(false, id, changes);
-        row = find(memberId, id);
+        EpisodeRow row = find(memberId, id);
         if (changes.containsKey("episodeLabel")) {
             row.episodeLabel = validLabel(asString(changes.get("episodeLabel")));
         }
