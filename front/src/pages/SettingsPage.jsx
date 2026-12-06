@@ -103,9 +103,9 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   async function save(event) {
     event.preventDefault();
     if (busy || !hasChanges || avatarError || characterError) return;
-    // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 30자 이내로 검증한다.
-    if (message !== (profile.statusMessage || "") && message.length > 30) {
-      setError("한 줄 메시지는 30자 이내로 입력해 주세요.");
+    // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
+    if (message !== (profile.statusMessage || "") && message.length > 22) {
+      setError("한 줄 메시지는 22자 이내로 입력해 주세요.");
       return;
     }
     setBusy(true); setError("");
@@ -130,7 +130,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
           <div className="settings-fields">
             <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
             {/* AI작성: 한 줄 메시지의 입력 제한과 현재 글자 수를 표시한다. */}
-            <label><span>한 줄 메시지</span><input value={message} maxLength={30} onChange={event => setMessage(event.target.value)} /><small>{message.length}자 / 30자</small></label>
+            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /><small>{message.length}자 / 22자</small></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}

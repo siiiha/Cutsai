@@ -9,8 +9,9 @@ public record StudioProfile(String nickname, String statusMessage, String charac
 
     public enum ImageKind { AVATAR, CHARACTER }
 
+    /** AI작성: 한 줄 메시지는 프론트 입력과 동일하게 최대 22자로 검증한다. */
     public record Update(@NotBlank @Size(min = 2, max = 12) String nickname,
-                         @Size(max = 100) String statusMessage,
+                         @Size(max = 22) String statusMessage,
                          @Size(max = 30) String characterName,
                          @Size(max = 100) String characterDialogue,
                          boolean resetAvatar, boolean resetCharacterImage) {}
