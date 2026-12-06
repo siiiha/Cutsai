@@ -235,7 +235,7 @@ public class StageServiceImpl implements StageService {
 
     /** AI작성: 등록과 편집에 공통으로 사용하는 단계명의 공백 및 길이를 검증한다. */
     private void validateName(String name) {
-        if (name == null || name.isBlank() || name.trim().length() > 20) {
+        if (name == null || name.isBlank() || name.length() > MAX_STAGE_NAME_LENGTH) {
             throw EpisodeServiceImpl.invalid();
         }
     }

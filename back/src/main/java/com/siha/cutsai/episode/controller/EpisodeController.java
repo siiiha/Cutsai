@@ -2,6 +2,7 @@ package com.siha.cutsai.episode.controller;
 
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.episode.service.EpisodeService;
+import com.siha.cutsai.episode.service.StageService;
 import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -72,8 +73,8 @@ public class EpisodeController {
         return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "입력값을 확인해 주세요."));
     }
 
-    /** AI작성: 회차 등록 입력값이다. */
-    public record CreateRequest(@NotBlank @Size(max = 50) String episodeLabel, @Size(max = 20) String stage, LocalDate dueDate, List<@NotBlank @Size(max = 20) String> stages) {
+    /** AI작성: 회차 등록 단계명은 공통 최대 길이를 적용한다. */
+    public record CreateRequest(@NotBlank @Size(max = 50) String episodeLabel, @Size(max = StageService.MAX_STAGE_NAME_LENGTH) String stage, LocalDate dueDate, List<@NotBlank @Size(max = StageService.MAX_STAGE_NAME_LENGTH) String> stages) {
     }
 
     /** AI작성: 변경할 완료 여부다. */

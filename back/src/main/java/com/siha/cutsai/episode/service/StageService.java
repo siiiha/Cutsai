@@ -7,6 +7,9 @@ import java.util.Map;
 /** AI작성: 개인·팀 회차의 공통 단계 관리 계약이다. */
 public interface StageService {
 
+    /** AI작성: 단계명은 등록과 편집 모두 최대 8자로 제한한다. */
+    int MAX_STAGE_NAME_LENGTH = 8;
+
     /** AI작성: 개인 기본값 또는 방 기본값을 회차별로 복사한다. */
     void initialize(boolean team, long episodeId, Long workspaceId, List<String> names, String currentName);
 
