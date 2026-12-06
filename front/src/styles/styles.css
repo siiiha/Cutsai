@@ -213,7 +213,8 @@ input{width:100%;min-width:0}
 @media(max-width:700px){.dashboard-list{padding:18px 14px}.dashboard-list-heading h2 span{font-size:17px}.dashboard-list-heading h2::before{width:32px;height:32px;border-radius:10px}}
 
 /* AI작성: 회차 관리의 도구, 목록과 페이지네이션 스타일을 관리한다. */
-.episode-workspace{background:var(--studio-bg)}
+/* AI작성: 회차 목록 아래 여백을 줄여 페이지네이션과 후터를 가깝게 배치한다. */
+.episode-workspace{background:var(--studio-bg);padding-bottom:16px}
       .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
       .episode-workspace .primary{border-radius:10px}
       .episode-toolbar,.episode-filters,.episode-bulk{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.episode-toolbar{justify-content:space-between;gap:12px;margin-bottom:18px}.episode-filters{flex:1 1 auto}.episode-tabs{display:flex;padding:3px;border:1px solid var(--studio-border);border-radius:10px;background:#fff}.episode-tabs button{min-width:66px;height:32px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#607167;font-size:13px}.episode-tabs button[aria-pressed="true"]{background:#c8f5d8;color:#075a32}
@@ -238,4 +239,4 @@ input{width:100%;min-width:0}
       .episode-empty{padding:56px 20px;text-align:center;color:#58635d}.episode-empty-title{margin:0;color:#151a17;font-weight:600}.episode-empty-description{margin:8px 0 0;font-size:14px}
       /* AI작성: 페이지 번호와 이전·다음 버튼의 공통 배치를 관리한다. */
       .episode-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-top:20px}.episode-page-number{min-width:38px;padding:0 10px}.episode-page-group{border:0;background:transparent;color:#58635d;cursor:pointer}.episode-page-group:disabled{color:#bbc5bd;cursor:not-allowed}.episode-page-group:first-child{margin-right:8px}.episode-page-group:last-child{margin-left:8px}
-      @media(max-width:700px){.episode-workspace{padding-bottom:36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
+      @media(max-width:700px){.episode-workspace{padding-bottom:16px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}

@@ -10,7 +10,7 @@ import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeCon
 import { daysUntil, formatDDay } from "./dashboardModel.js";
 
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
-const EPISODES_PER_PAGE = 10;
+const EPISODES_PER_PAGE = 9;
 const PAGE_GROUP_SIZE = 5;
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
@@ -373,7 +373,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
       ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
-    {/* AI작성: 검색 결과가 10개를 넘으면 페이지를 이동한다. */}
+    {/* AI작성: 검색 결과가 9개를 넘으면 페이지를 이동한다. */}
     {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
     {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
     {bulkDeleteTargets && <ConfirmModal title="완료 회차 삭제 확인" confirmLabel="삭제" onConfirm={removeCompleted} onClose={() => setBulkDeleteTargets(null)} busy={bulkSaving} danger><p>완료된 회차 <b>{bulkDeleteTargets.length}개</b>를 모두 삭제합니다.</p></ConfirmModal>}
