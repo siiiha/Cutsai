@@ -129,7 +129,7 @@ export default function Dashboard() {
       /* AI작성: 회차 현황의 폭을 확보하고 남은 공간을 캐릭터 영역에 배분한다. */
       .dashboard-top .dashboard-hero.has-character{display:grid;grid-template-columns:minmax(0,min(420px,40%)) minmax(0,1fr);align-items:stretch;gap:16px;min-height:420px}
       /* AI작성: 배너 안의 회차 현황을 위쪽에 정렬한다. */
-      .dashboard-banner-list{align-self:start;min-width:0;width:min(100%,420px);padding:18px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink)}
+      .dashboard-banner-list{align-self:start;min-width:0;width:min(100%,360px);padding:18px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink)}
       /* AI작성: 배너의 회차 작업 현황 제목을 더 잘 보이도록 키운다. */
       .dashboard-banner-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.dashboard-banner-heading h2{margin:0;font-size:21px}.dashboard-banner-heading a,.dashboard-banner-empty a{color:var(--studio-green);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
       .dashboard-banner-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--studio-border);font-size:13px}.dashboard-banner-row:first-child{margin-top:12px}.dashboard-banner-row strong{min-width:0;overflow-wrap:anywhere}.dashboard-banner-row span{white-space:nowrap}.dashboard-banner-empty{padding:18px 0 4px;font-size:13px}.dashboard-banner-empty p{margin:8px 0}
