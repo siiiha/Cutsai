@@ -66,9 +66,9 @@ public class EpisodeServiceImpl implements EpisodeService {
     @Transactional
     public EpisodeResponse update(long memberId, long id, Map<String, Object> changes) {
         // AI작성: 편집 전에는 소유권과 회차 잠금만 확인하고 단계 목록은 변경 후 조회한다.
-        mapper.find(memberId, id).orElseThrow(EpisodeServiceImpl::missing);
+        findRow(memberId, id);
         stages.edit(false, id, changes);
-        EpisodeRow row = find(memberId, id);
+        EpisodeRow row = findRow(memberId, id);
         if (changes.containsKey("episodeLabel")) {
             row.episodeLabel = validLabel(asString(changes.get("episodeLabel")));
         }
@@ -93,7 +93,7 @@ public class EpisodeServiceImpl implements EpisodeService {
     /** AI작성: 단계와 독립적으로 완료 시각을 변경한다. */
     @Transactional
     public EpisodeResponse complete(long memberId, long id, boolean completed) {
-        find(memberId, id);
+        findRow(memberId, id);
         if (mapper.complete(memberId, id, completed) == 0) {
             throw missing();
         }
@@ -108,9 +108,14 @@ public class EpisodeServiceImpl implements EpisodeService {
         }
     }
 
+    /** AI작성: 단계 목록 없이 본인 회차 정보를 조회하고 기존 Mapper의 행 잠금을 유지한다. */
+    private EpisodeRow findRow(long memberId, long id) {
+        return mapper.find(memberId, id).orElseThrow(EpisodeServiceImpl::missing);
+    }
+
     /** AI작성: 회원 범위로 단일 회차를 찾는다. */
     private EpisodeRow find(long memberId, long id) {
-        EpisodeRow row = mapper.find(memberId, id).orElseThrow(EpisodeServiceImpl::missing);
+        EpisodeRow row = findRow(memberId, id);
         row.stages = stages.stages(false, id);
         return row;
     }
