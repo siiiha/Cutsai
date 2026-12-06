@@ -3,6 +3,9 @@ import client from "./client.js";
 // AI작성: 회원의 회차 목록을 조회한다.
 export function getEpisodes(params) { return client.get("/episodes", { params }); }
 
+// AI작성: 선택 범위에 속한 회차의 단계 필터 옵션을 조회한다.
+export function getEpisodeStageOptions() { return client.get("/episodes/stage-options"); }
+
 // AI작성: 새 회차를 등록한다.
 export function createEpisode(values) { return client.post("/episodes", values); }
 
@@ -31,6 +34,7 @@ export function teamEpisodeApi(workspaceId) {
   const base = `/team-workspaces/${workspaceId}/episodes`;
   return {
     getEpisodes: params => client.get(base, { params }),
+    getStageOptions: () => client.get(`${base}/stage-options`),
     createEpisode: values => client.post(base, values),
     updateEpisode: (id, values) => client.patch(`${base}/${id}`, values),
     updateEpisodeCompletion: (id, isCompleted) => client.patch(`${base}/${id}/completion`, { isCompleted }),

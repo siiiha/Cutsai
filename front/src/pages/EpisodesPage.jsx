@@ -5,10 +5,11 @@ import PageTitle from "../components/PageTitle.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages } from "../api/episodeApi.js";
+import { getEpisodeStageOptions } from "../api/episodeApi.js";
 import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
-import { EPISODE_STAGES as stages, MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
+import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
 import { daysUntil, formatDDay } from "./dashboardModel.js";
 
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
@@ -17,12 +18,16 @@ const PAGE_GROUP_SIZE = 5;
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 function StageProgress({ item, onChange }) {
-  const current = stages.indexOf(item.stage);
-  return <div role="group" aria-label={`${item.episodeLabel} 작업 단계`} className="episode-stages">{stages.map((stage, index) => {
+  const stages = item.stages || [];
+  const current = stages.findIndex(stage => stage.stageId === item.currentStageId);
+  if (current < 0) return <span>{item.stage}</span>;
+  const summary = <label className="episode-stage-summary">{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${current + 1}/${stages.length}단계 · ${item.progress}%`}<select aria-label={`${item.episodeLabel} 현재 단계 변경`} value={String(item.currentStageId)} onChange={event => onChange(item, stages.findIndex(stage => String(stage.stageId) === event.target.value), true)}>{stages.map((stage, index) => <option key={stage.stageId} value={stage.stageId}>{index + 1}. {stage.name}</option>)}</select></label>;
+  if (stages.length > 5) return summary;
+  return <><div className="episode-stage-compact">{summary}</div><div role="group" aria-label={`${item.episodeLabel} 작업 단계`} className="episode-stages episode-stage-full">{stages.map((stage, index) => {
     const done = item.isCompleted || index < current;
     const selected = !item.isCompleted && index === current;
-    return <div key={stage} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`}>{index > 0 && <span aria-hidden="true" className="episode-stage-line" />}<button type="button" className="episode-stage-button" aria-label={`${stage}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)}>{done ? "✓" : ""}</button><span className="episode-stage-label">{stage}</span></div>;
-  })}</div>;
+    return <div key={stage.stageId} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`}>{index > 0 && <span aria-hidden="true" className="episode-stage-line" />}<button type="button" className="episode-stage-button" aria-label={`${stage.name}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)}>{done ? "✓" : ""}</button><span className="episode-stage-label">{stage.name}</span></div>;
+  })}</div><small>{item.isCompleted ? 100 : item.progress}%</small></>;
 }
 
 // AI작성: 작업실과 같은 서울 날짜 기준으로 남은 기간을 표시한다.
@@ -37,7 +42,7 @@ function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange })
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
-function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
+function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, stageOptions, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
   return <div className="episode-toolbar">
     <div className="episode-filters">
       {/* AI작성: 작업방 선택을 상태 필터와 검색 앞에 배치한다. */}
@@ -52,8 +57,8 @@ function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, o
         <button type="submit">검색</button>
       </form>
       <select aria-label="작업 단계 필터" value={filter} onChange={event => onFilterChange(event.target.value)}>
-        <option value="전체">모든 단계</option>
-        {stages.map(stage => <option key={stage} value={stage}>{stage}</option>)}
+        <option value="">모든 단계</option>
+        {stageOptions.map(stage => <option key={stage} value={stage}>{stage}</option>)}
       </select>
     </div>
     <div className="episode-bulk">
@@ -243,17 +248,21 @@ export default function Episodes({ initialMode }) {
 
 // AI작성: 선택 범위의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
 function WorkspaceEpisodes({ initialMode, workspace, selector }) {
-  const api = workspace ? teamEpisodeApi(workspace.workspaceId) : { getEpisodes, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
+  const api = workspace ? teamEpisodeApi(workspace.workspaceId) : { getEpisodes, getStageOptions: getEpisodeStageOptions, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
   const navigate = useNavigate();
   const location = useLocation();
   const [items, setItems] = useState([]);
+  const [allItems, setAllItems] = useState([]);
+  const [stageOptions, setStageOptions] = useState([]);
+  const [totalPages, setTotalPages] = useState(1);
+  const loadVersion = useRef(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState("");
   // AI작성: 입력 중인 검색어와 실제 적용된 검색어를 구분한다.
   const [searchInput, setSearchInput] = useState("");
-  const [filter, setFilter] = useState("전체");
+  const [filter, setFilter] = useState("");
   // AI작성: 완료 여부별 회차 목록을 선택한다.
   const [statusFilter, setStatusFilter] = useState("전체");
   // AI작성: 회차 목록을 한 페이지에 9개씩 표시한다.
@@ -277,12 +286,24 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
 
   // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
   async function load() {
+    const requestVersion = ++loadVersion.current;
     setLoading(true); setError(""); setLoadError(false);
-    try { setItems((await api.getEpisodes()).data.data.items); }
-    catch { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); }
-    finally { setLoading(false); }
+    try {
+      const params = { page, size: EPISODES_PER_PAGE, ...(search ? { search } : {}), ...(filter ? { stage: filter } : {}), status: statusFilter === "완료" ? "completed" : statusFilter === "작업 중" ? "inProgress" : "all" };
+      const [response, options] = await Promise.all([api.getEpisodes(params), api.getStageOptions()]);
+      const all = [];
+      let number = 1;
+      let pages = 1;
+      do { const result = (await api.getEpisodes({ page: number, size: 100 })).data.data; all.push(...result.items); pages = result.totalPages; number += 1; } while (number <= pages);
+      if (requestVersion !== loadVersion.current) return;
+      const data = response.data.data;
+      setItems(data.items); setAllItems(all); setStageOptions(options.data.data); setTotalPages(Math.max(1, data.totalPages));
+      if (filter && !options.data.data.includes(filter)) setFilter("");
+      if (page > Math.max(1, data.totalPages)) setPage(Math.max(1, data.totalPages));
+    } catch { if (requestVersion === loadVersion.current) { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
+    finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, [page, search, filter, statusFilter]);
 
   // AI작성: 단건 조회 API가 없어 전체 페이지를 순회해 해당 회차의 최신 버전을 찾는다.
   async function getLatestEpisode(episodeId) {
@@ -331,8 +352,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   }
   // AI작성: 필터와 관계없이 전체 회차의 완료 상태를 일괄 변경한다.
   async function toggleAll() {
-    const target = !items.every(item => item.isCompleted);
-    const targets = items.filter(item => !!item.isCompleted !== target);
+    const target = !allItems.every(item => item.isCompleted);
+    const targets = allItems.filter(item => !!item.isCompleted !== target);
     setBulkSaving(true); setError("");
     let failed = 0;
     for (const item of targets) {
@@ -359,15 +380,16 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     setBulkSaving(false);
   }
   // AI작성: 선택한 단계 다음을 현재 작업으로 저장하고 편집 완료 시 회차를 완료한다.
-  async function changeStage(item, index) {
-    const finished = index === stages.length - 1;
-    const stage = finished ? stages[index] : stages[index + 1];
-    if (stage === item.stage && !!item.isCompleted === finished) return;
+  async function changeStage(item, index, direct = false) {
+    if (index < 0) return;
+    const finished = !direct && index === item.stages.length - 1;
+    const target = item.stages[direct || finished ? index : index + 1];
+    if (target.stageId === item.currentStageId && !!item.isCompleted === finished) return;
     try {
-      if (stage !== item.stage) await api.updateEpisode(item.episodeId, { episodeLabel: item.episodeLabel, stage, dueDate: item.dueDate || null });
+      if (target.stageId !== item.currentStageId) await api.updateEpisode(item.episodeId, { version: item.version, currentStageId: target.stageId });
       if (!!item.isCompleted !== finished) await api.updateEpisodeCompletion(item.episodeId, finished);
       await load();
-    } catch { await load(); setError("작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
+    } catch (e) { await load(); setError(e.response?.data?.error?.code === "STAGE-409" ? "다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요." : "작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
   }
   // AI작성: 회차명을 검증한 뒤 기존 수정 API로 저장한다.
   async function saveLabel(item) {
@@ -397,21 +419,21 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   // AI작성: 등록 또는 삭제 모달을 닫는다.
   function close() { setModal(""); setSelected(null); if (initialMode) navigate("/episodes"); }
   // AI작성: 미완료 회차를 먼저 표시하고 각 그룹을 등록 순서대로 정렬한다.
-  const shown = items.filter(item => item.episodeLabel.includes(search) && (filter === "전체" || item.stage === filter) && (statusFilter === "전체" || (statusFilter === "완료" ? item.isCompleted : !item.isCompleted)))
-    .sort((a, b) => Number(!!a.isCompleted) - Number(!!b.isCompleted) || Number(a.episodeId) - Number(b.episodeId));
-  const totalPages = Math.max(1, Math.ceil(shown.length / EPISODES_PER_PAGE));
+  const shown = items;
   const currentPage = Math.min(page, totalPages);
-  const pageItems = shown.slice((currentPage - 1) * EPISODES_PER_PAGE, currentPage * EPISODES_PER_PAGE);
-  const completedCount = items.filter(item => item.isCompleted).length;
+  const pageItems = shown;
+  const completedCount = allItems.filter(item => item.isCompleted).length;
   // AI작성: 페이지 번호를 다섯 개씩 묶어 이전·다음 묶음으로 이동한다.
   const firstPage = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
+    {/* AI작성: 좁은 화면에서는 단계 이동 선택을 유지한 요약을 표시한다. */}
+    <style>{`.episode-stage-compact{display:none}.episode-stage-summary{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px;align-items:center}.episode-stage-summary select{max-width:120px}@media(max-width:700px){.episode-stage-compact{display:block}.episode-stage-full{display:none}}`}</style>
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} episodeCount={items.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={() => setBulkDeleteTargets(items.filter(item => item.isCompleted))} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} episodeCount={allItems.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
@@ -451,7 +473,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
         </tr>
       ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
-    {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{items.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{items.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
+    {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{allItems.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{allItems.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 9개를 넘으면 페이지를 이동한다. */}
     {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
     {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
