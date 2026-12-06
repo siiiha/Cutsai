@@ -37,7 +37,8 @@ button{font-weight:bold;white-space:nowrap}
 .brand{font-size:21px;font-weight:bold;letter-spacing:-1px}
 .mark{display:inline-grid;place-items:center;background:#E8F9EF;color:#006B3A;border-radius:9px;width:31px;height:31px;margin-right:9px}
 /* AI작성: 작업실 메뉴를 상단에 배치하고 좁은 화면에서 가로로 탐색한다. */
-.workspace{min-height:calc(100vh - 68px);display:grid;place-items:start center;padding:28px 32px 40px}
+/* AI작성: 공통 후터 높이를 제외해 짧은 작업 화면의 불필요한 스크롤을 줄인다. */
+.workspace{min-height:calc(100dvh - 68px - 72px);display:grid;place-items:start center;padding:28px 32px 40px}
 /* AI작성: 작업 화면의 콘텐츠 너비를 회차 관리와 동일하게 유지한다. */
 .main{width:min(100%,var(--content-width))}
 .head{margin-bottom:25px}
@@ -57,7 +58,8 @@ tr:last-child td{border:0}
 .soon{background:#FFF3D6;color:#805100}
 .meter{display:inline-block;width:80px;height:6px;background:#E0E7E2;border-radius:6px;overflow:hidden;margin-right:7px}
 .meter i{display:block;height:100%;background:#00DC64}
-.auth{min-height:100vh;display:grid;place-items:center}
+/* AI작성: 인증 화면도 후터를 포함해 화면 높이를 채운다. */
+.auth{min-height:calc(100dvh - 72px);display:grid;place-items:center}
 .auth .card{width:430px;padding:28px;box-shadow:0 12px 35px #2139280a}
 .auth .brand{margin-bottom:16px}
 .form{display:grid;gap:12px;margin-top:20px}
@@ -113,7 +115,7 @@ input{width:100%;min-width:0}
 .reader .panel:nth-child(2){background:linear-gradient(145deg,#546d63,#e0e8df);color:#ecf2ee}
 .scrollbar{position:absolute;right:3px;top:8px;width:4px;height:110px;background:#55796b;border-radius:4px}
 .public{height:68px;padding:0 65px;background:#fbfcfa;border-bottom:1px solid #E0E7E2}
-.landing{width:1090px;margin:auto;min-height:calc(100vh - 68px);display:grid;align-content:center;gap:24px}
+.landing{width:1090px;margin:auto;min-height:calc(100dvh - 68px - 72px);display:grid;align-content:center;gap:24px}
 .hero{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
 .hero h1{font-size:35px;margin:12px 0}
 .preview{position:relative;padding:26px;background:#dcebe0;border-radius:19px}
@@ -129,7 +131,7 @@ input{width:100%;min-width:0}
 .landing-return .landing { transform: translateY(-84px); }
 .landing-return .hero h1 { font-weight: 400; }
 .foot a { color: inherit; text-decoration: none; }
-.not-found{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
+.not-found{min-height:calc(100dvh - 72px);display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
 .not-found>p{margin:0;color:#006B3A;font-size:14px;font-weight:bold;letter-spacing:3px}
 .not-found h1{font-size:24px}
 .not-found a{margin-top:8px;color:#006B3A;font-weight:bold}
