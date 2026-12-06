@@ -14,6 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class StageServiceImpl implements StageService {
     private static final List<String> DEFAULTS = List.of("콘티", "선화", "채색", "후보정", "편집");
+    // AI작성: 동적 SQL 식별자는 외부 입력 대신 아래 고정 상수만 사용한다.
+    private static final String WORKSPACE_STAGE_TABLE = "workspace_stage";
+    private static final String WORKSPACE_ID_COLUMN = "workspace_id";
+    private static final String PERSONAL_STAGE_TABLE = "personal_episode_stage";
+    private static final String TEAM_STAGE_TABLE = "team_episode_stage";
+    private static final String PERSONAL_EPISODE_TABLE = "episode_schedule";
+    private static final String TEAM_EPISODE_TABLE = "team_episode_schedule";
+    private static final String EPISODE_ID_COLUMN = "episode_id";
+
     private final StageMapper mapper;
     private final TeamWorkspaceMapper workspaces;
 
@@ -36,7 +45,7 @@ public class StageServiceImpl implements StageService {
         Stage current = null;
         for (int i = 0; i < names.size(); i++) {
             Stage s = new Stage(null, names.get(i).trim(), i);
-            mapper.insert(table, "episode_id", id, s);
+            mapper.insert(table, EPISODE_ID_COLUMN, id, s);
             if (currentName == null && i == 0 || s.name.equals(currentName)) {
                 current = s;
             }
@@ -50,13 +59,13 @@ public class StageServiceImpl implements StageService {
     /** AI작성: 새 작업방의 기본 5단계를 저장한다. */
     public void initializeWorkspace(long id) {
         for (int i = 0; i < DEFAULTS.size(); i++) {
-            mapper.insert("workspace_stage", "workspace_id", id, new Stage(null, DEFAULTS.get(i), i));
+            mapper.insert(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, new Stage(null, DEFAULTS.get(i), i));
         }
     }
 
     /** AI작성: 회차별 실제 단계 목록을 저장 순서대로 조회한다. */
     public List<Stage> stages(boolean team, long id) {
-        return mapper.list(table(team), "episode_id", id);
+        return mapper.list(table(team), EPISODE_ID_COLUMN, id);
     }
 
     /** AI작성: 참여자에게 방 기본 단계와 편집 버전을 함께 반환한다. */
@@ -74,7 +83,7 @@ public class StageServiceImpl implements StageService {
         }
         requireWorkspace(memberId, id, true);
         checkVersion(changes, state.version);
-        replace("workspace_stage", "workspace_id", id, workspaceStages(id), changes.get("stages"));
+        replace(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
         mapper.bumpWorkspace(id);
         return workspace(memberId, id);
     }
@@ -105,7 +114,7 @@ public class StageServiceImpl implements StageService {
             if (targetPosition == null && next.stream().noneMatch(s -> Objects.equals(s.stageId, requested))) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 기존 단계 ID를 지정해 주세요.");
             }
-            saveStages(table(team), "episode_id", id, next);
+            saveStages(table(team), EPISODE_ID_COLUMN, id, next);
             removed = findRemovedStages(old, next);
         }
         Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
@@ -120,7 +129,7 @@ public class StageServiceImpl implements StageService {
         }
         mapper.move(parent(team), id, current.stageId, current.name);
         for (Stage s : removed) {
-            mapper.delete(table(team), "episode_id", id, s.stageId);
+            mapper.delete(table(team), EPISODE_ID_COLUMN, id, s.stageId);
         }
     }
 
@@ -217,16 +226,16 @@ public class StageServiceImpl implements StageService {
 
     /** AI작성: 새 회차가 복사할 작업방 기본 단계들을 조회한다. */
     private List<Stage> workspaceStages(long id) {
-        return mapper.list("workspace_stage", "workspace_id", id);
+        return mapper.list(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id);
     }
 
     /** AI작성: 외부 입력 없이 개인·팀 단계 테이블을 선택한다. */
     private String table(boolean team) {
-        return team?"team_episode_stage":"personal_episode_stage";
+        return team ? TEAM_STAGE_TABLE : PERSONAL_STAGE_TABLE;
     }
 
     /** AI작성: 외부 입력 없이 잠글 개인·팀 회차 테이블을 선택한다. */
     private String parent(boolean team) {
-        return team?"team_episode_schedule":"episode_schedule";
+        return team ? TEAM_EPISODE_TABLE : PERSONAL_EPISODE_TABLE;
     }
 }
