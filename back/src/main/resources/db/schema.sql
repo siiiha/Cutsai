@@ -128,6 +128,8 @@ CREATE TABLE IF NOT EXISTS refresh_token (
 -- AI작성: 회원별 작업실 설정과 원본 이미지 보관 테이블이다.
 CREATE TABLE IF NOT EXISTS studio_profile (
     member_id BIGINT NOT NULL PRIMARY KEY,
+-- AI작성: 선택 작업실 제목 컬럼을 추가한다.
+    studio_title VARCHAR(20) NULL,
     status_message VARCHAR(100) NULL,
     character_name VARCHAR(30) NULL,
     character_dialogue VARCHAR(100) NULL,

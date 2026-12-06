@@ -15,7 +15,9 @@ public interface StudioProfileMapper {
     Optional<StudioProfile> find(@Param("memberId") long memberId);
 
     /** AI작성: 최초 저장과 기존 설정 수정을 처리한다. */
-    void save(@Param("memberId") long memberId, @Param("statusMessage") String statusMessage,
+    // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
+    void save(@Param("memberId") long memberId, @Param("updateTitle") boolean updateTitle,
+              @Param("studioTitle") String studioTitle, @Param("statusMessage") String statusMessage,
               @Param("characterName") String characterName, @Param("characterDialogue") String characterDialogue);
 
     /** AI작성: 이미지 바이트를 단일 행의 컬럼으로 조회한다. */

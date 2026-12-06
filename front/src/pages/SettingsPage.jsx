@@ -73,6 +73,8 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
 // AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
 function ProfileEditor({ profile, account, onSaved, onPassword }) {
   const [nickname, setNickname] = useState(profile.nickname || "");
+  // AI작성: 닉네임과 별도로 설정하는 작업실 제목을 관리한다.
+  const [studioTitle, setStudioTitle] = useState(profile.studioTitle || "");
   const [message, setMessage] = useState(profile.statusMessage || "");
   const [character, setCharacter] = useState(profile.characterName || "");
   const [dialogue, setDialogue] = useState(profile.characterDialogue || "");
@@ -85,6 +87,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   const [busy, setBusy] = useState(false);
   // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
   const hasChanges = nickname !== (profile.nickname || "")
+    || studioTitle !== (profile.studioTitle || "")
     || message !== (profile.statusMessage || "")
     || character !== (profile.characterName || "")
     || dialogue !== (profile.characterDialogue || "")
@@ -93,7 +96,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
 
   // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
   function cancel() {
-    setNickname(profile.nickname || ""); setMessage(profile.statusMessage || "");
+    setNickname(profile.nickname || ""); setStudioTitle(profile.studioTitle || ""); setMessage(profile.statusMessage || "");
     setCharacter(profile.characterName || ""); setDialogue(profile.characterDialogue || "");
     setAvatarFile(null); setCharacterFile(null); setAvatarError(""); setCharacterError(""); setError("");
     setImageRevision(value => value + 1);
@@ -110,7 +113,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
     }
     setBusy(true); setError("");
     try {
-      const response = await saveStudioProfile({ nickname: nickname.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
+      const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
       const saved = response.data.data;
       const auth = useAuthStore.getState();
       if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
@@ -129,6 +132,8 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
           <ImagePicker key={`avatar-${imageRevision}`} kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
           <div className="settings-fields">
             <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
+            {/* AI작성: 제목을 비우면 닉네임을 사용한 기본 작업실 제목으로 돌아간다. */}
+            <label><span>작업실 제목</span><input value={studioTitle} maxLength={20} onChange={event => setStudioTitle(event.target.value)} placeholder="비워 두면 기본 제목 사용" /></label>
             {/* AI작성: 한 줄 메시지 입력을 22자로 제한한다. */}
             <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
