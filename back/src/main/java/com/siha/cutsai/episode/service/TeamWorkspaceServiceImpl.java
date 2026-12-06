@@ -90,8 +90,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     /** AI작성: 방 생성자에게만 현재 초대 토큰을 반환한다. */
     @Override
     public InvitationResponse getInvitation(long memberId, long workspaceId) {
-        requireOwner(memberId, workspaceId);
-        return new InvitationResponse(requireWorkspace(memberId, workspaceId).inviteToken);
+        WorkspaceRow workspace = requireOwner(memberId, workspaceId);
+        return new InvitationResponse(workspace.inviteToken);
     }
 
     /** AI작성: 생성자의 초대 재발급을 작업방 행 변경으로 직렬화한다. */
@@ -217,11 +217,13 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         return mapper.findWorkspace(workspaceId, memberId).orElseThrow(TeamWorkspaceServiceImpl::missingWorkspace);
     }
 
-    /** AI작성: 방별 생성자 권한을 확인한다. */
-    private void requireOwner(long memberId, long workspaceId) {
-        if (requireWorkspace(memberId, workspaceId).ownerId.longValue() != memberId) {
+    /** AI작성: 생성자 권한을 확인한 방 정보를 반환해 호출자가 중복 조회하지 않게 한다. */
+    private WorkspaceRow requireOwner(long memberId, long workspaceId) {
+        WorkspaceRow workspace = requireWorkspace(memberId, workspaceId);
+        if (workspace.ownerId.longValue() != memberId) {
             throw new ApiException(HttpStatus.FORBIDDEN, "AUTH-403", "작업방 생성자만 사용할 수 있습니다.");
         }
+        return workspace;
     }
 
     /** AI작성: 참여 여부와 회차의 작업방 소속을 함께 확인한다. */
