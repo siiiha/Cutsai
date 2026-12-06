@@ -64,7 +64,7 @@ export default function Dashboard() {
   const soon = active.filter(item => item.dDay !== null && item.dDay >= 0 && item.dDay <= 2).length;
 
   return <div className="workspace dashboard-workspace"><main className="main dashboard-main">
-    {/* AI작성: 프로필과 캐릭터를 나란히 배치하고 좁은 화면에서는 세로로 전환한다. */}
+    {/* AI작성: 프로필 바와 캐릭터 배너를 본문 너비에 맞춰 배치한다. */}
     <style>{`
       /* AI작성: 회차 관리와 같은 단계와 표 행 여백을 적용한다. */
       .dashboard-main .dashboard-list{padding:12px 16px}.dashboard-main .dashboard-list-heading{margin-bottom:6px}.dashboard-list .episode-list-table{min-width:600px;table-layout:fixed}.dashboard-list .episode-list-table th{font-size:13px}.dashboard-list .episode-list-table tbody td{padding:9px 17px;font-size:13px}.dashboard-list .episode-stage-button{cursor:default}
@@ -102,11 +102,29 @@ export default function Dashboard() {
       .dashboard-top .hero-dialogue p{margin:0;padding:0;border:0;background:transparent;color:#30213f;font-size:16px;line-height:1.5;font-weight:700}
       .dashboard-top .hero-action{border-radius:9px;white-space:nowrap}
       @media(max-width:480px){.dashboard-top .hero-dialogue{padding:12px}.dashboard-top .hero-dialogue-content{flex-wrap:wrap}.dashboard-top .hero-dialogue p{font-size:15px}.dashboard-top .hero-action{margin-left:auto}}
+      /* AI작성: 기존 본문 폭 안에서 프로필 바와 배너를 세로로 정렬한다. */
+      .dashboard-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+      .dashboard-top .dashboard-profile{min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:#fff;border:1px solid var(--studio-border);border-radius:14px;text-align:left}
+      .dashboard-top .dashboard-profile-info{flex:1;min-width:0;width:auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:0;background:transparent}
+      .dashboard-top .dashboard-avatar{width:64px;height:64px;flex:none;border:0;border-radius:9px;box-shadow:none}
+      .dashboard-top .dashboard-profile-info .dashboard-profile-text{flex:1;min-width:0;width:auto}
+      .dashboard-top .dashboard-profile h1{display:block;width:auto;margin:0;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+      .dashboard-top .dashboard-profile h1::before,.dashboard-top .dashboard-profile h1::after{content:none}
+      .dashboard-top .dashboard-profile .dashboard-profile-message{display:block;width:auto;max-width:100%;margin:4px 0 0;color:#718379;font-size:14px;overflow-wrap:anywhere}
+      .dashboard-top .dashboard-outline{flex:none;padding:9px 14px;font-size:13px}
+      .dashboard-top .dashboard-hero{min-height:180px;display:flex;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden;padding:16px;background-size:cover;background-position:center}
+      .dashboard-top .dashboard-hero.has-character{min-height:310px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px}
+      .dashboard-top .hero-art{position:relative;grid-column:2;grid-row:1;top:auto;right:auto;bottom:auto;width:100%;max-width:100%;height:280px;opacity:1;display:flex;justify-content:flex-end;align-items:flex-end}
+      .dashboard-top .hero-art img{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:right bottom}
+      .dashboard-top .hero-dialogue{position:relative;z-index:1;width:min(100%,520px);min-width:0;align-self:end}
+      .dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:1}
+      @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px;gap:10px}.dashboard-top .dashboard-profile-info{gap:10px}.dashboard-top .dashboard-avatar{width:52px;height:52px}.dashboard-top .dashboard-profile h1{font-size:17px}.dashboard-top .dashboard-outline{padding:8px;font-size:12px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);gap:8px}.dashboard-top .hero-art{grid-column:1;grid-row:1;height:200px}.dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:2}.dashboard-top .dashboard-hero{min-height:150px}}
     `}</style>
     <div className="dashboard-top">
-      <header className="card dashboard-profile"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={56} strokeWidth={1.8} aria-hidden="true" /></span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p className="dashboard-profile-message">{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
+      {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
+      <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link></header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
-      {!loading && !error && view && <section className="dashboard-hero" style={{ backgroundImage: `url(${defaultBackground})`, justifyContent: "flex-end" }} aria-label="캐릭터 한마디">{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p></div></div></section>}
+      {!loading && !error && view && <section className={`dashboard-hero${character?.url ? " has-character" : ""}`} style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터 한마디">{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p></div></div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : view && <>
