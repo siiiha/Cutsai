@@ -95,10 +95,10 @@
         FROM team_workspace_member membership
         WHERE membership.workspace_id = #{episode.workspaceId} AND membership.member_id = #{memberId}
     </insert>
-    <!-- AI작성: 참여 중인 방에 속한 회차의 정보만 변경한다. -->
+    <!-- AI작성: 참여 중인 방의 회차 정보만 변경하며 버전은 같은 트랜잭션의 StageMapper.move에서 증가시킨다. -->
     <update id="updateEpisode">
         UPDATE team_episode_schedule e
-        SET e.version=e.version+1, e.episode_label = #{episode.episodeLabel}, e.stage = #{episode.stage},
+        SET e.episode_label = #{episode.episodeLabel}, e.stage = #{episode.stage},
             e.due_date = #{episode.dueDate,jdbcType=DATE}
         WHERE e.workspace_id = #{episode.workspaceId} AND e.episode_id = #{episode.episodeId}
           AND <include refid="episodeMembership"/>
