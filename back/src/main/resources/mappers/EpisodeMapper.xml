@@ -13,8 +13,10 @@
         INSERT INTO episode_schedule (member_id, episode_label, stage, due_date, completed_at)
         VALUES (#{memberId}, #{episodeLabel}, #{stage}, #{dueDate,jdbcType=DATE}, NULL)
     </insert>
+    <!-- AI작성: 편집 버전은 같은 트랜잭션의 StageMapper.move에서 증가시키므로 중복 갱신하지 않는다. -->
     <update id="update">
-        UPDATE episode_schedule SET version=version+1, episode_label = #{label}, stage = #{stage}, due_date = #{dueDate,jdbcType=DATE}
+        UPDATE episode_schedule
+        SET episode_label = #{label}, stage = #{stage}, due_date = #{dueDate,jdbcType=DATE}
         WHERE member_id = #{memberId} AND episode_id = #{id}
     </update>
     <update id="complete">
