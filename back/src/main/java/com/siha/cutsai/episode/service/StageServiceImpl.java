@@ -1,5 +1,7 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.StageResponse;
+import com.siha.cutsai.episode.dto.StageList;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.StageMapper;
 import com.siha.cutsai.episode.mapper.StageMapper.Stage;
@@ -82,7 +84,7 @@ public class StageServiceImpl implements StageService {
     public StageList workspace(long memberId, long id) {
         access.requireMember(memberId, id);
         var state = mapper.lockWorkspace(id);
-        return new StageList(state.version, workspaceStages(id));
+        return new StageList(state.version, stageResponses(workspaceStages(id)));
     }
 
     /** AI작성: 생성자 권한과 버전을 확인해 이후 회차에 적용할 기본값을 변경한다. */
@@ -97,7 +99,7 @@ public class StageServiceImpl implements StageService {
                 WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
         mapper.bumpWorkspace(id);
         // AI작성: 방 잠금이 유지되고 버전은 1 증가하므로 권한 검사와 잠금 조회를 반복하지 않는다.
-        return new StageList(state.version + 1, updated);
+        return new StageList(state.version + 1, stageResponses(updated));
     }
 
     /** AI작성: 현재 단계 이동·목록 변경·삭제를 같은 트랜잭션으로 처리한다. */
@@ -256,6 +258,13 @@ public class StageServiceImpl implements StageService {
         if (number(changes.get("version")) != actual) {
             throw new ApiException(HttpStatus.CONFLICT, "STAGE-409", "다른 요청이 먼저 변경했습니다. 다시 조회해 주세요.");
         }
+    }
+
+    /** AI작성: 저장용 단계 객체를 API 응답 DTO로 변환한다. */
+    private List<StageResponse> stageResponses(List<Stage> stages) {
+        return stages.stream()
+                .map(stage -> new StageResponse(stage.stageId, stage.name, stage.position))
+                .toList();
     }
 
     /** AI작성: 새 회차가 복사할 작업방 기본 단계들을 조회한다. */

@@ -1,14 +1,12 @@
 package com.siha.cutsai.episode.controller;
 
+import com.siha.cutsai.episode.dto.CreateRequest;
+import com.siha.cutsai.episode.dto.CompletionRequest;
+import com.siha.cutsai.episode.dto.EpisodePage;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.episode.service.EpisodeService;
-import com.siha.cutsai.episode.service.StageService;
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -29,7 +27,7 @@ public class EpisodeController {
 
     /** AI작성: 회원의 회차 목록을 반환한다. */
     @GetMapping
-    public ApiResponse<EpisodeService.EpisodePage> list(@AuthenticationPrincipal Long memberId, @RequestParam(required = false) String search, @RequestParam(defaultValue = "all") String status, @RequestParam(required = false) String stage, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int size) {
+    public ApiResponse<EpisodePage> list(@AuthenticationPrincipal Long memberId, @RequestParam(required = false) String search, @RequestParam(defaultValue = "all") String status, @RequestParam(required = false) String stage, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int size) {
         return ApiResponse.ok(EpisodeService.page(service.list(memberId), search, status, stage, page, size));
     }
 
@@ -73,15 +71,8 @@ public class EpisodeController {
         return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "입력값을 확인해 주세요."));
     }
 
-    /** AI작성: 회차 등록 단계명은 공통 최대 길이를 적용한다. */
-    public record CreateRequest(@NotBlank @Size(max = 50) String episodeLabel, @Size(max = StageService.MAX_STAGE_NAME_LENGTH) String stage, LocalDate dueDate, List<@NotBlank @Size(max = StageService.MAX_STAGE_NAME_LENGTH) String> stages) {
-    }
 
-    /** AI작성: 변경할 완료 여부다. */
-    public record CompletionRequest(@NotNull Boolean isCompleted) {
-    }
 
-    /** AI작성: 목록 응답 계약이다. */
-    public record Items(List<EpisodeResponse> items) {
-    }
+
+
 }

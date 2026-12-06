@@ -1,11 +1,15 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.InvitationPreview;
+import com.siha.cutsai.episode.dto.InvitationResponse;
+import com.siha.cutsai.episode.dto.MemberResponse;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.TeamEpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;

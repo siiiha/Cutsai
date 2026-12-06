@@ -1,5 +1,6 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.StageList;
 import com.siha.cutsai.episode.mapper.StageMapper.Stage;
 import java.util.List;
 import java.util.Map;
@@ -47,7 +48,5 @@ public interface StageService {
     /** AI작성: 회차 응답에 포함할 실제 단계 목록을 조회한다. */
     List<Stage> stages(boolean team, long episodeId);
 
-    /** AI작성: 방 기본 단계와 충돌 검사용 버전을 전달한다. */
-    record StageList(long version, List<Stage> stages) {
-    }
+
 }

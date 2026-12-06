@@ -1,5 +1,10 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.StageResponse;
+import com.siha.cutsai.episode.dto.EpisodePage;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
+import com.siha.cutsai.episode.dto.DashboardEpisode;
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +35,7 @@ public interface EpisodeService {
 
     /** AI작성: 동일 범위의 전체 회차에서 단계명 옵션을 중복 없이 제공한다. */
     static List<String> options(List<EpisodeResponse> items) {
-        return items.stream().flatMap(e -> e.stages().stream()).map(s -> s.name).distinct().sorted().toList();
+        return items.stream().flatMap(e -> e.stages().stream()).map(StageResponse::name).distinct().sorted().toList();
     }
 
     /** AI작성: 검색·상태·현재 단계명을 함께 적용한 후 페이지를 자른다. */
@@ -55,19 +60,11 @@ public interface EpisodeService {
         return new DashboardResponse(items.size(), items.size()-completed, completed, upcoming);
     }
 
-    /** AI작성: 페이지 번호는 1부터 시작하며 필터 적용 후 전체 건수를 제공한다. */
-    record EpisodePage(List<EpisodeResponse> items, int page, int size, int total, int totalPages) {
-    }
 
-    /** AI작성: 회차의 진행률을 포함한 응답이다. */
-    record EpisodeResponse(long episodeId, String episodeLabel, String stage, LocalDate dueDate, boolean isCompleted, int progress, Long currentStageId, long version, List<com.siha.cutsai.episode.mapper.StageMapper.Stage> stages) {
-    }
 
-    /** AI작성: 대시보드에 필요한 마감일까지의 날짜를 포함한다. */
-    record DashboardEpisode(long episodeId, String episodeLabel, LocalDate dueDate, Long dDay, String stage, int progress, boolean isCompleted, Long currentStageId, long version, List<com.siha.cutsai.episode.mapper.StageMapper.Stage> stages) {
-    }
 
-    /** AI작성: 회차 수와 마감순 회차 목록이다. */
-    record DashboardResponse(long totalCount, long inProgressCount, long completedCount, List<DashboardEpisode> upcomingEpisodes) {
-    }
+
+
+
+
 }

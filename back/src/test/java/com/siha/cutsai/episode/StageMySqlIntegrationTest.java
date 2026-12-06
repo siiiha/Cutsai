@@ -55,7 +55,7 @@ class StageMySqlIntegrationTest {
  /** AI작성: 이름·순서 변경은 ID를 유지하며 완료 시각과 롤백을 보존한다. */
  @Test void editsAtomicallyAndPreservesCompletion() {
   long owner=member();var e=episodes.create(owner,"편집",null,null,List.of("초안","출고"));
-  long a=e.currentStageId(),b=e.stages().get(1).stageId;
+  long a=e.currentStageId(),b=e.stages().get(1).stageId();
   var renamed=episodes.update(owner,e.episodeId(),Map.of("version",e.version(),"stages",List.of(Map.of("stageId",b,"name","출고"),Map.of("stageId",a,"name","수정"))));
   assertEquals(a,renamed.currentStageId());assertEquals(50,renamed.progress());
   assertEquals("STAGE-001",assertThrows(ApiException.class,()->episodes.update(owner,e.episodeId(),Map.of("version",renamed.version(),"stages",List.of(Map.of("stageId",b,"name","최종"))))).getCode());
@@ -114,14 +114,14 @@ class StageMySqlIntegrationTest {
  /** AI작성: 같은 버전으로 동시에 이동·삭제하면 한 요청만 성공하고 참조는 유효하다. */
  @Test void concurrentMoveAndDeleteConflict() throws Exception {
   long owner=member();var e=episodes.create(owner,"경합",null,null,List.of("A","B","C"));
-  long b=e.stages().get(1).stageId,c=e.stages().get(2).stageId;
+  long b=e.stages().get(1).stageId(),c=e.stages().get(2).stageId();
   var start=new CountDownLatch(1);var pool=Executors.newFixedThreadPool(2);
   try {
    Callable<String> move=()->{start.await();try{episodes.update(owner,e.episodeId(),Map.of("version",e.version(),"currentStageId",b));return "ok";}catch(ApiException x){return x.getCode();}};
    Callable<String> delete=()->{start.await();try{episodes.update(owner,e.episodeId(),Map.of("version",e.version(),"currentStageId",c,"stages",List.of(Map.of("stageId",c,"name","C"))));return "ok";}catch(ApiException x){return x.getCode();}};
    var f1=pool.submit(move);var f2=pool.submit(delete);start.countDown();
    assertEquals(Set.of("ok","STAGE-409"),new HashSet<>(List.of(f1.get(15,TimeUnit.SECONDS),f2.get(15,TimeUnit.SECONDS))));
-   var latest=episodes.list(owner).get(0);assertTrue(latest.stages().stream().anyMatch(s->s.stageId.equals(latest.currentStageId())));
+   var latest=episodes.list(owner).get(0);assertTrue(latest.stages().stream().anyMatch(s->s.stageId().equals(latest.currentStageId())));
   }finally{pool.shutdownNow();}
  }
 }

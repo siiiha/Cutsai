@@ -1,7 +1,7 @@
 package com.siha.cutsai.episode;
 
 import com.siha.cutsai.common.exception.ApiException;
-import com.siha.cutsai.episode.controller.EpisodeController.CreateRequest;
+import com.siha.cutsai.episode.dto.CreateRequest;
 import com.siha.cutsai.episode.mapper.StageMapper;
 import com.siha.cutsai.episode.mapper.StageMapper.Stage;
 import com.siha.cutsai.episode.service.WorkspaceAccessService;

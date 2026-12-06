@@ -1,17 +1,19 @@
 package com.siha.cutsai.episode.controller;
 
+import com.siha.cutsai.episode.dto.CreateWorkspaceRequest;
+import com.siha.cutsai.episode.dto.Items;
+import com.siha.cutsai.episode.dto.EpisodePage;
+import com.siha.cutsai.episode.dto.StageList;
 import com.siha.cutsai.common.dto.ApiResponse;
-import com.siha.cutsai.episode.controller.EpisodeController.CompletionRequest;
-import com.siha.cutsai.episode.controller.EpisodeController.CreateRequest;
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.CompletionRequest;
+import com.siha.cutsai.episode.dto.CreateRequest;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import com.siha.cutsai.episode.service.TeamWorkspaceService;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.InvitationPreview;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.InvitationResponse;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.MemberResponse;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.InvitationPreview;
+import com.siha.cutsai.episode.dto.InvitationResponse;
+import com.siha.cutsai.episode.dto.MemberResponse;
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -100,7 +102,7 @@ public class TeamWorkspaceController {
 
     /** AI작성: 참여 중인 작업방의 회차 목록을 반환한다. */
     @GetMapping("/team-workspaces/{workspaceId}/episodes")
-    public ApiResponse<EpisodeService.EpisodePage> listEpisodes(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId, @RequestParam(required = false) String search, @RequestParam(defaultValue = "all") String status, @RequestParam(required = false) String stage, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int size) {
+    public ApiResponse<EpisodePage> listEpisodes(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId, @RequestParam(required = false) String search, @RequestParam(defaultValue = "all") String status, @RequestParam(required = false) String stage, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "20") int size) {
         return ApiResponse.ok(EpisodeService.page(service.listEpisodes(memberId, workspaceId), search, status, stage, page, size));
     }
 
@@ -112,13 +114,13 @@ public class TeamWorkspaceController {
 
     /** AI작성: 방 참여자는 기본 단계와 편집 버전을 조회한다. */
     @GetMapping("/team-workspaces/{workspaceId}/stages")
-    public ApiResponse<StageService.StageList> stages(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId) {
+    public ApiResponse<StageList> stages(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId) {
         return ApiResponse.ok(stages.workspace(memberId, workspaceId));
     }
 
     /** AI작성: 방 생성자만 기본 단계 전체 목록을 수정한다. */
     @PatchMapping("/team-workspaces/{workspaceId}/stages")
-    public ApiResponse<StageService.StageList> editStages(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId, @RequestBody Map<String, Object> changes) {
+    public ApiResponse<StageList> editStages(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId, @RequestBody Map<String, Object> changes) {
         return ApiResponse.ok(stages.editWorkspace(memberId, workspaceId, changes));
     }
 
@@ -148,11 +150,7 @@ public class TeamWorkspaceController {
         return ResponseEntity.noContent().build();
     }
 
-    /** AI작성: 작업방 이름의 필수 여부와 길이를 검증한다. */
-    public record CreateWorkspaceRequest(@NotBlank @Size(max = 10) String name) {
-    }
 
-    /** AI작성: 목록을 기존 회차 API와 같은 형식으로 반환한다. */
-    public record Items<T>(List<T> items) {
-    }
+
+
 }

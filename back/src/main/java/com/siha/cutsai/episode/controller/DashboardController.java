@@ -2,7 +2,7 @@ package com.siha.cutsai.episode.controller;
 
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.episode.service.EpisodeService;
-import com.siha.cutsai.episode.service.EpisodeService.DashboardResponse;
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

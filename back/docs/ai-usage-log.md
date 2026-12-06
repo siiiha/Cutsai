@@ -304,3 +304,8 @@
 - 목적 및 AI 제안: Controller·Service 내부의 Edit, Item, Result, AdminItem을 soundeffect/dto로 이동하고 사용하는 import를 수정했다. JSON 필드와 API 경로는 유지한다.
 - 개발자 검토: 사용자 DTO 분리 요청. 최종 코드 검토 대기.
 - 검증: 이전 중첩 타입 참조와 변경 diff만 정적으로 확인. 사용자 요청에 따라 테스트·빌드는 실행하지 않았다.
+
+## 2026-12-06 회차 DTO 분리
+- 목적 및 AI 제안: Controller·Service의 요청·응답 객체를 episode/dto로 이동하고 사용하지 않는 개인 목록 Items를 제거했다. 단계 응답은 StageResponse로 분리하며 Mapper 저장 객체와 StagePlan 내부 처리 객체는 유지했다.
+- 개발자 검토: 사용자 DTO 정리 요청. 최종 코드 검토 대기.
+- 검증: 기존 중첩 타입 참조와 DTO 변환을 정적으로 확인했다. 사용자 요청에 따라 빌드·테스트는 실행하지 않았다.

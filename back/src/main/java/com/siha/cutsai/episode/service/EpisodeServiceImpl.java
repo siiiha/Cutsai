@@ -1,5 +1,8 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.StageResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.EpisodeMapper;
 import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
@@ -142,7 +145,10 @@ public class EpisodeServiceImpl implements EpisodeService {
         return new EpisodeResponse(
                 row.episodeId, row.episodeLabel, row.stages.get(index).name,
                 row.dueDate, row.completed, progress,
-                row.currentStageId, row.version, row.stages);
+                row.currentStageId, row.version,
+                row.stages.stream()
+                        .map(stage -> new StageResponse(stage.stageId, stage.name, stage.position))
+                        .toList());
     }
 
     /** AI작성: 회차명 길이와 공백을 검증한다. */

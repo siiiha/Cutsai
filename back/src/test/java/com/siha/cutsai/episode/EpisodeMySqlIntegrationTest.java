@@ -77,7 +77,7 @@ class EpisodeMySqlIntegrationTest {
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.update(other, created.episodeId(), Map.of("stage", "편집"))).getStatus());
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.complete(other, created.episodeId(), true)).getStatus());
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.delete(other, created.episodeId())).getStatus());
-        Map<String, Object> changes = new HashMap<>(); changes.put("episodeLabel", "2화"); changes.put("dueDate", "2026-12-01"); changes.put("currentStageId", created.stages().get(1).stageId); changes.put("version",created.version());
+        Map<String, Object> changes = new HashMap<>(); changes.put("episodeLabel", "2화"); changes.put("dueDate", "2026-12-01"); changes.put("currentStageId", created.stages().get(1).stageId()); changes.put("version",created.version());
         assertEquals(20, episodes.update(owner, created.episodeId(), changes).progress());
         assertEquals(100, episodes.complete(owner, created.episodeId(), true).progress());
         assertEquals(1, episodes.dashboard(owner).completedCount());

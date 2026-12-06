@@ -8,9 +8,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.service.EpisodeService;
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import com.siha.cutsai.episode.service.TeamWorkspaceService;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.member.mapper.MemberMapper;
 import java.security.SecureRandom;
 import java.time.LocalDate;
@@ -75,7 +75,7 @@ class TeamWorkspaceMySqlIntegrationTest {
         EpisodeResponse secondEpisode = workspaces.createEpisode(teammate, second.workspaceId(), "12화", null, null);
         assertNotEquals(firstEpisode.episodeId(), secondEpisode.episodeId());
         workspaces.updateEpisode(teammate, first.workspaceId(), firstEpisode.episodeId(),
-                Map.of("currentStageId",firstEpisode.stages().get(2).stageId,"version",firstEpisode.version(),"dueDate","2026-12-30"));
+                Map.of("currentStageId",firstEpisode.stages().get(2).stageId(),"version",firstEpisode.version(),"dueDate","2026-12-30"));
         assertEquals("채색", workspaces.listEpisodes(owner, first.workspaceId()).get(0).stage());
         assertEquals(LocalDate.of(2026, 12, 30), workspaces.listEpisodes(owner, first.workspaceId()).get(0).dueDate());
         assertEquals("콘티", workspaces.listEpisodes(teammate, second.workspaceId()).get(0).stage());
