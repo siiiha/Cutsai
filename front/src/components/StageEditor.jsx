@@ -42,7 +42,8 @@ export default function StageEditor({ stages, onChange, disabled, workspaceCreat
     <button type="button" aria-label={`${index + 1}번째 단계 삭제`} disabled={stages.length === 1} onClick={() => onChange(stages.filter((_, i) => i !== index))}>{workspaceCreate ? <X size={17} aria-hidden="true" /> : "삭제"}</button>
   </div>);
   const add = <button type="button" className={workspaceCreate ? "stage-editor-add" : undefined} style={workspaceCreate ? undefined : { marginTop: 8 }} onClick={addStage} disabled={maxStages != null && stages.length >= maxStages}>{workspaceCreate ? "+ 단계 추가" : "단계 추가"}</button>;
-  return <fieldset disabled={disabled} className={workspaceCreate ? "stage-editor-create" : undefined} style={workspaceCreate ? undefined : { border: 0, padding: 0, margin: "16px 0", maxHeight: "45vh", overflowY: "auto" }}><legend>{workspaceCreate ? "기본 작업 단계" : "작업 단계"}</legend>
+  // AI작성: 회차 단계가 제한 개수 이하면 목록 내부 스크롤 없이 모달 높이를 늘린다.
+  return <fieldset disabled={disabled} className={workspaceCreate ? "stage-editor-create" : undefined} style={workspaceCreate ? undefined : { border: 0, padding: 0, margin: "16px 0", ...(maxStages != null && stages.length <= maxStages ? {} : { maxHeight: "45vh", overflowY: "auto" }) }}><legend>{workspaceCreate ? "기본 작업 단계" : "작업 단계"}</legend>
     {workspaceCreate ? <><p className="stage-editor-description">새 회차를 만들 때 이 순서가 적용돼요.</p><div className="stage-editor-list">{rows}{add}</div></> : <>{rows}{add}</>}
   </fieldset>;
 }
