@@ -113,19 +113,14 @@ public class StageServiceImpl implements StageService {
             if (targetPosition != null && targetPosition >= next.size()) {
                 throw EpisodeServiceImpl.invalid();
             }
-            if (targetPosition == null && next.stream().noneMatch(s -> Objects.equals(s.stageId, requested))) {
+            if (targetPosition == null && findStage(next, requested) == null) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 기존 단계 ID를 지정해 주세요.");
             }
             saveStages(table(team), EPISODE_ID_COLUMN, id, next);
             removed = findRemovedStages(old, next);
         }
         Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : requested;
-        Stage current = null;
-        for (Stage s : next) {
-            if (s.stageId.equals(target)) {
-                current = s;
-            }
-        }
+        Stage current = findStage(next, target);
         if (current == null) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 단계 ID를 currentStageId로 지정해 주세요.");
         }
@@ -133,6 +128,16 @@ public class StageServiceImpl implements StageService {
         for (Stage s : removed) {
             mapper.delete(table(team), EPISODE_ID_COLUMN, id, s.stageId);
         }
+    }
+
+    /** AI작성: 이동 대상 검증과 현재 단계 선택에 공통으로 사용할 ID 일치 단계를 찾는다. */
+    private Stage findStage(List<Stage> stages, Long stageId) {
+        for (Stage stage : stages) {
+            if (Objects.equals(stage.stageId, stageId)) {
+                return stage;
+            }
+        }
+        return null;
     }
 
     /** AI작성: 이동할 단계 ID가 요청에 없으면 기존 현재 단계 ID를 유지한다. */
