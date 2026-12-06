@@ -15,7 +15,6 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 회차 소유권과 입력값을 검증하고 진행률을 계산한다. */
 @Service
 public class EpisodeServiceImpl implements EpisodeService {
-    private static final List<String> STAGES = List.of("콘티", "선화", "채색", "후보정", "편집");
     private final EpisodeMapper mapper;
     private final StageService stages;
 
@@ -142,14 +141,6 @@ public class EpisodeServiceImpl implements EpisodeService {
     /** AI작성: 회차명 길이와 공백을 검증한다. */
     static String validLabel(String value) {
         if (value == null || value.isBlank() || value.length() > 50) {
-            throw invalid();
-        }
-        return value;
-    }
-
-    /** AI작성: 허용된 작업 단계만 받는다. */
-    static String validStage(String value) {
-        if (value == null || !STAGES.contains(value)) {
             throw invalid();
         }
         return value;
