@@ -106,11 +106,7 @@ public class StageServiceImpl implements StageService {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 기존 단계 ID를 지정해 주세요.");
             }
             saveStages(table(team), "episode_id", id, next);
-            for (Stage s : old) {
-                if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
-                    removed.add(s);
-                }
-            }
+            removed = findRemovedStages(old, next);
         }
         Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
         Stage current = null;
@@ -132,11 +128,25 @@ public class StageServiceImpl implements StageService {
     private void replace(String table, String column, long id, List<Stage> old, Object value) {
         List<Stage> next = parse(value, old);
         saveStages(table, column, id, next);
-        for (Stage s : old) {
-            if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
-                mapper.delete(table, column, id, s.stageId);
+        for (Stage stage : findRemovedStages(old, next)) {
+            mapper.delete(table, column, id, stage.stageId);
+        }
+    }
+
+    /** AI작성: 저장 후 목록에 남지 않는 기존 단계를 찾아 삭제 대상만 반환한다. */
+    private List<Stage> findRemovedStages(List<Stage> old, List<Stage> next) {
+        Set<Long> remainingIds = new HashSet<>();
+        for (Stage stage : next) {
+            remainingIds.add(stage.stageId);
+        }
+
+        List<Stage> removed = new ArrayList<>();
+        for (Stage stage : old) {
+            if (!remainingIds.contains(stage.stageId)) {
+                removed.add(stage);
             }
         }
+        return removed;
     }
 
     /** AI작성: 방 기본 단계와 회차 단계의 신규 저장 및 기존 ID 유지 갱신을 공통 처리한다. */
