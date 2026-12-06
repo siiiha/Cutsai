@@ -103,11 +103,11 @@ public class StageServiceImpl implements StageService {
         if (targetPosition != null && (!changes.containsKey("stages") || changes.containsKey("currentStageId"))) {
             throw EpisodeServiceImpl.invalid();
         }
+        Long requested = requestedStageId(changes, state.currentStageId);
         // AI작성: 현재 단계 이동을 저장한 뒤 제거 대상 단계를 삭제한다.
         List<Stage> removed = new ArrayList<>();
         if (changes.containsKey("stages")) {
             next = parse(changes.get("stages"), old);
-            Long requested = changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
             if (targetPosition != null && targetPosition >= next.size()) {
                 throw EpisodeServiceImpl.invalid();
             }
@@ -117,7 +117,7 @@ public class StageServiceImpl implements StageService {
             saveStages(table(team), EPISODE_ID_COLUMN, id, next);
             removed = findRemovedStages(old, next);
         }
-        Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
+        Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : requested;
         Stage current = null;
         for (Stage s : next) {
             if (s.stageId.equals(target)) {
@@ -131,6 +131,14 @@ public class StageServiceImpl implements StageService {
         for (Stage s : removed) {
             mapper.delete(table(team), EPISODE_ID_COLUMN, id, s.stageId);
         }
+    }
+
+    /** AI작성: 이동할 단계 ID가 요청에 없으면 기존 현재 단계 ID를 유지한다. */
+    private Long requestedStageId(Map<String, Object> changes, Long currentStageId) {
+        if (changes.containsKey("currentStageId")) {
+            return number(changes.get("currentStageId"));
+        }
+        return currentStageId;
     }
 
     /** AI작성: 기존 단계 ID는 유지하고 누락된 단계만 삭제한다. */
