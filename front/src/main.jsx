@@ -54,6 +54,8 @@ function ScreenApp({ screen }) {
   function handleClick(event) {
     const button = event.target.closest("button");
     if (button) {
+      // AI작성: 로그인 제출은 인증 결과를 확인한 뒤 로그인 화면에서 직접 이동한다.
+      if (screen.id === "Login" && button.type === "submit") return;
       const next = transitions[screens.indexOf(screen) + 1]?.[button.textContent.trim()];
       if (next) go(next);
       return;
