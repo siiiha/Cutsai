@@ -83,10 +83,11 @@ public class StageServiceImpl implements StageService {
         }
         requireWorkspace(memberId, id, true);
         checkVersion(changes, state.version);
-        replace(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
+        List<Stage> updated = replace(
+                WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
         mapper.bumpWorkspace(id);
         // AI작성: 방 잠금이 유지되고 버전은 1 증가하므로 권한 검사와 잠금 조회를 반복하지 않는다.
-        return new StageList(state.version + 1, workspaceStages(id));
+        return new StageList(state.version + 1, updated);
     }
 
     /** AI작성: 현재 단계 이동·목록 변경·삭제를 같은 트랜잭션으로 처리한다. */
@@ -142,13 +143,14 @@ public class StageServiceImpl implements StageService {
         return currentStageId;
     }
 
-    /** AI작성: 기존 단계 ID는 유지하고 누락된 단계만 삭제한다. */
-    private void replace(String table, String column, long id, List<Stage> old, Object value) {
+    /** AI작성: 기존 ID를 유지해 목록을 교체하고 신규 생성 ID가 반영된 저장 목록을 반환한다. */
+    private List<Stage> replace(String table, String column, long id, List<Stage> old, Object value) {
         List<Stage> next = parse(value, old);
         saveStages(table, column, id, next);
         for (Stage stage : findRemovedStages(old, next)) {
             mapper.delete(table, column, id, stage.stageId);
         }
+        return next;
     }
 
     /** AI작성: 저장 후 목록에 남지 않는 기존 단계를 찾아 삭제 대상만 반환한다. */
