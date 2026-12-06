@@ -41,6 +41,8 @@ export default function Landing() {
       @media(max-width:700px){.landing-features{margin-top:-8px}}
       .landing-feature-image{display:block;width:100%;height:150px;object-fit:contain;margin-top:12px}
       @media(max-width:700px){.landing-intro h1{white-space:normal}.landing-title-rays{display:none}.landing-title-brush{width:3.2em;height:auto}}
+      /* AI작성: 데스크톱에서 후터 공간을 확보하고 작은 화면에서는 자연스럽게 스크롤한다. */
+      @media(min-width:701px){.landing-home{padding-top:8px;padding-bottom:20px}.landing-intro.has-image{padding-top:8px;padding-bottom:8px}.landing-intro-image{max-height:clamp(200px,calc(100vh - 520px),360px);width:auto;max-width:100%;object-fit:contain}.landing-feature{padding:18px;min-height:0}.landing-feature-image{height:clamp(70px,calc(100vh - 680px),150px)}}
     `}</style>
     <main className="landing-home">
       <section className={`landing-intro${heroImage ? " has-image" : ""}`}>
