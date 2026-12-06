@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard, UserRound, X } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
+import StageEditor, { validateStages } from "../components/StageEditor.jsx";
+import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages } from "../api/episodeApi.js";
 import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
 import EpisodeCreate from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
@@ -82,6 +84,46 @@ export default function Episodes({ initialMode }) {
   const [teamBusy, setTeamBusy] = useState(false);
   const [showMembers, setShowMembers] = useState(false);
   const [confirmDeleteWorkspace, setConfirmDeleteWorkspace] = useState(false);
+  const [stageDraft, setStageDraft] = useState([]);
+  const [stageVersion, setStageVersion] = useState(null);
+  const [stageOpen, setStageOpen] = useState(false);
+  const [stageError, setStageError] = useState("");
+  const [stageConflict, setStageConflict] = useState(false);
+  const [stageBusy, setStageBusy] = useState(false);
+
+  // AI작성: 서버 단계에 화면 전용 키를 부여해 순서 변경 시 입력 상태를 유지한다.
+  function draftStages(items) { return items.map(item => typeof item === "string" ? { key: crypto.randomUUID(), name: item } : { ...item, key: crypto.randomUUID() }); }
+
+  // AI작성: 생성 전에 서버 기본값을 조회해 사용자에게 보여준다.
+  async function openWorkspaceCreate() {
+    setMenuOpen(false); setWorkspaceError(""); setCreating(true); setStageBusy(true); setStageDraft([]);
+    try { setStageDraft(draftStages((await getDefaultWorkspaceStages()).data.data)); }
+    catch { setWorkspaceError("기본 단계를 불러오지 못했어요. 창을 닫고 다시 시도해 주세요."); }
+    finally { setStageBusy(false); }
+  }
+
+  // AI작성: 편집 시작과 충돌 후 재조회에 서버 버전을 그대로 사용한다.
+  async function loadWorkspaceStages() {
+    setStageBusy(true); setStageError("");
+    try { const data = (await getWorkspaceStages(workspace.workspaceId)).data.data; setStageDraft(draftStages(data.stages)); setStageVersion(data.version); setStageConflict(false); }
+    catch { setStageError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
+    finally { setStageBusy(false); }
+  }
+
+  // AI작성: 생성자만 최신 조회 버전으로 단계 목록을 저장한다.
+  async function saveWorkspaceStages(event) {
+    event.preventDefault();
+    const validation = validateStages(stageDraft);
+    if (validation) { setStageError(validation); return; }
+    setStageBusy(true); setStageError("");
+    try {
+      await updateWorkspaceStages(workspace.workspaceId, { version: stageVersion, stages: stageDraft.map(({ stageId, name: stageName }) => ({ ...(stageId != null ? { stageId } : {}), name: stageName.trim() })) });
+      setStageOpen(false); setTeamMessage("기본 단계를 저장했어요.");
+    } catch (error) {
+      if (error.response?.status === 409) { setStageConflict(true); setStageError("다른 곳에서 먼저 수정했어요. 최신 내용을 불러와 확인해 주세요."); }
+      else setStageError(error.response?.data?.error?.message || "기본 단계를 저장하지 못했어요.");
+    } finally { setStageBusy(false); }
+  }
 
   // AI작성: 참여 목록을 갱신하고 접근할 수 없게 된 방은 선택에서 제외한다.
   useEffect(() => {
@@ -105,7 +147,7 @@ export default function Episodes({ initialMode }) {
   }, []);
 
   // AI작성: 방이 바뀌면 팀원 목록과 이전 안내를 초기화한다.
-  useEffect(() => { setMembers([]); setShowMembers(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
+  useEffect(() => { setMembers([]); setShowMembers(false); setStageOpen(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
 
   // AI작성: 방 생성자가 복사할 때마다 새 링크를 발급하고 클립보드에 복사한다.
   async function copyInvitation() {
@@ -166,8 +208,10 @@ export default function Episodes({ initialMode }) {
     const trimmed = name.trim();
     if (!trimmed || trimmed.length > 10) { setWorkspaceError("작업방 이름은 1~10자로 입력해 주세요."); return; }
     setSavingWorkspace(true); setWorkspaceError("");
+    const validation = validateStages(stageDraft);
+    if (validation) { setWorkspaceError(validation); setSavingWorkspace(false); return; }
     try {
-      const created = (await createTeamWorkspace(trimmed)).data.data;
+      const created = (await createTeamWorkspace(trimmed, stageDraft.map(stage => stage.name.trim()))).data.data;
       setWorkspaces(previous => [...previous, created]); setWorkspace(created); setCreating(false); setName("");
     } catch (error) { setWorkspaceError(error.response?.data?.error?.message || "작업방을 만들지 못했습니다. 다시 시도해 주세요."); }
     finally { setSavingWorkspace(false); }
@@ -181,17 +225,18 @@ export default function Episodes({ initialMode }) {
       {menuOpen && <div className="workspace-selector-menu">
         <button type="button" onClick={() => { setWorkspace(null); setMenuOpen(false); }}>{"내 회차"}{!workspace && <span aria-label="선택됨">✓</span>}</button>
         {workspaces.map(room => <button type="button" key={room.workspaceId} onClick={() => { setWorkspace(room); setMenuOpen(false); }}>{room.name}{workspace?.workspaceId === room.workspaceId && <span aria-label="선택됨">✓</span>}</button>)}
-        <button type="button" className="workspace-create" onClick={() => { setMenuOpen(false); setWorkspaceError(""); setCreating(true); }}>+ 작업방 만들기</button>
+        <button type="button" className="workspace-create" onClick={openWorkspaceCreate}>+ 작업방 만들기</button>
       </div>}
     </div>
     {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>작업방 관리</button>}
     {/* AI작성: 초대와 팀원 처리 결과를 공통 안내 모달로 보여준다. */}
     {teamMessage && <ConfirmModal title="안내" showCancel={false} onConfirm={() => setTeamMessage("")} onClose={() => setTeamMessage("")}><p>{teamMessage}</p></ConfirmModal>}
     {/* AI작성: 작업방 관리 안에 팀원과 생성자 전용 기능을 모아 표시한다. */}
-    {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal workspace-manage" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><button type="button" className="workspace-manage-close" aria-label="닫기" disabled={teamBusy} onClick={() => setShowMembers(false)}><X size={20} aria-hidden="true" /></button><h2 id="team-members-title">작업방 관리</h2><ul className="workspace-member-list" aria-label="팀원 목록">{members.map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">(방 생성자)</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => removeMember(member)}>팀원 내보내기</button>}</li>)}</ul>{workspace.isOwner && <div className="workspace-manage-actions"><button type="button" className="primary" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button><button type="button" className="danger" disabled={teamBusy} onClick={() => setConfirmDeleteWorkspace(true)}>방 삭제</button></div>}</div></div>}
+    {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal workspace-manage" role="dialog" aria-modal="true" aria-labelledby="team-members-title"><button type="button" className="workspace-manage-close" aria-label="닫기" disabled={teamBusy} onClick={() => setShowMembers(false)}><X size={20} aria-hidden="true" /></button><h2 id="team-members-title">작업방 관리</h2><ul className="workspace-member-list" aria-label="팀원 목록">{members.map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">(방 생성자)</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => removeMember(member)}>팀원 내보내기</button>}</li>)}</ul>{workspace.isOwner && <div className="workspace-manage-actions"><button type="button" disabled={teamBusy} onClick={() => { setShowMembers(false); setStageOpen(true); setStageDraft([]); setStageVersion(null); setStageConflict(false); loadWorkspaceStages(); }}>기본 단계 설정</button><button type="button" className="primary" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button><button type="button" className="danger" disabled={teamBusy} onClick={() => setConfirmDeleteWorkspace(true)}>방 삭제</button></div>}</div></div>}
     {confirmDeleteWorkspace && workspace && <ConfirmModal title="작업방 삭제 확인" confirmLabel="삭제" onConfirm={removeWorkspace} onClose={() => setConfirmDeleteWorkspace(false)} busy={teamBusy} danger><p><b>{workspace.name}</b> 작업방과 방에 속한 회차가 모두 삭제됩니다. 계속할까요?</p></ConfirmModal>}
+    {stageOpen && workspace?.isOwner && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={saveWorkspaceStages} role="dialog" aria-modal="true" aria-label="기본 단계 설정"><h2>기본 단계 설정</h2><p>변경한 기본 단계는 새로 만드는 회차부터 적용돼요</p>{stageVersion !== null && <StageEditor stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} />}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && <button type="button" disabled={stageBusy} onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}<div className="actions"><button type="button" disabled={stageBusy} onClick={() => setStageOpen(false)}>닫기</button><button className="primary" disabled={stageBusy || stageConflict || stageVersion === null}>저장</button></div></form></div>}
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
-    {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
+    {creating && <div className="modalshade workspace-create-modal"><form className="card modal" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{stageDraft.length > 0 && <StageEditor stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || savingWorkspace} />}{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace || stageBusy || !stageDraft.length}>{savingWorkspace ? "만드는 중..." : "만들기"}</button></div></form></div>}
   </>;
   return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} />;
 }

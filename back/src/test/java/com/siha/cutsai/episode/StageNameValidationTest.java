@@ -48,4 +48,16 @@ class StageNameValidationTest {
         verify(mapper, never()).update(anyString(), anyString(), anyLong(), any());
         verify(mapper, never()).move(anyString(), anyLong(), anyLong(), anyString());
     }
+
+    /** AI작성: 방 생성 단계 저장과 검증을 확인한다. */
+    @Test void validatesWorkspaceCreationStages() {
+        service.initializeWorkspace(7L, List.of(" first ", "second"));
+        var captor = org.mockito.ArgumentCaptor.forClass(Stage.class);
+        verify(mapper, times(2)).insert(eq("workspace_stage"), eq("workspace_id"), eq(7L), captor.capture());
+        assertEquals("first", captor.getAllValues().get(0).name);
+        assertEquals("second", captor.getAllValues().get(1).name);
+        assertThrows(ApiException.class, () -> service.initializeWorkspace(7L, List.of()));
+        assertThrows(ApiException.class, () -> service.initializeWorkspace(7L, List.of("x".repeat(9))));
+        assertEquals(5, service.defaultWorkspaceStages().size());
+    }
 }

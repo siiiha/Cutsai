@@ -68,10 +68,18 @@ public class StageServiceImpl implements StageService {
         mapper.move(parent(team), id, current.stageId, current.name);
     }
 
-    /** AI작성: 새 작업방의 기본 5단계를 저장한다. */
-    public void initializeWorkspace(long id) {
-        for (int i = 0; i < DEFAULTS.size(); i++) {
-            mapper.insert(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, new Stage(null, DEFAULTS.get(i), i));
+    /** AI작성: 생성 화면에 표시할 기본 단계명을 반환한다. */
+    public List<String> defaultWorkspaceStages() { return DEFAULTS; }
+
+    /** AI작성: 요청된 단계가 없으면 기존 기본값으로 생성한다. */
+    public void initializeWorkspace(long id) { initializeWorkspace(id, null); }
+
+    /** AI작성: 검증된 단계들을 방 생성 트랜잭션에 함께 저장한다. */
+    public void initializeWorkspace(long id, List<String> names) {
+        List<String> values = names == null ? DEFAULTS : names;
+        validateNames(values);
+        for (int i = 0; i < values.size(); i++) {
+            mapper.insert(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, new Stage(null, values.get(i).trim(), i));
         }
     }
 

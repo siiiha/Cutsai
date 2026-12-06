@@ -36,6 +36,12 @@ public interface StageService {
     /** AI작성: 현재 ID 이동과 단계 목록 변경을 원자적으로 처리한다. */
     void edit(boolean team, long episodeId, Map<String, Object> changes);
 
+    /** AI작성: 방 생성 화면에서 서버 기본 단계명을 조회한다. */
+    List<String> defaultWorkspaceStages();
+
+    /** AI작성: 요청 단계 또는 기본값을 새 방에 저장한다. */
+    void initializeWorkspace(long workspaceId, List<String> names);
+
     /** AI작성: 방 생성 시 기본 5단계를 저장한다. */
     void initializeWorkspace(long workspaceId);
 

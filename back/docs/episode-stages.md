@@ -39,6 +39,8 @@ AI작성: 2026-12-06. React 구현 인계용. 모든 API는 기존 Bearer 액세
 
 ## 방 기본 단계
 
+`GET /api/team-workspaces/default-stages`는 생성 화면에 사용할 기본 단계명 배열을 반환한다. 방 생성 시 `stages` 문자열 배열을 선택적으로 전달하면 방과 해당 단계가 한 트랜잭션으로 생성된다. 생략 또는 null이면 서버 기본값을 사용한다. 빈 배열과 유효하지 않은 이름은 거절한다.
+
 방 생성 요청 `POST /api/team-workspaces`:
 
 ```json

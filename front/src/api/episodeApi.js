@@ -19,7 +19,12 @@ export function deleteEpisode(episodeId) { return client.delete(`/episodes/${epi
 export function getTeamWorkspaces() { return client.get("/team-workspaces"); }
 
 // AI작성: 이름으로 작업방을 생성한다.
-export function createTeamWorkspace(name) { return client.post("/team-workspaces", { name }); }
+export function createTeamWorkspace(name, stages) { return client.post("/team-workspaces", { name, stages }); }
+
+// AI작성: 방 생성 기본값과 기존 방의 단계 목록 및 버전을 조회하고 저장한다.
+export function getDefaultWorkspaceStages() { return client.get("/team-workspaces/default-stages"); }
+export function getWorkspaceStages(id) { return client.get(`/team-workspaces/${id}/stages`); }
+export function updateWorkspaceStages(id, values) { return client.patch(`/team-workspaces/${id}/stages`, values); }
 
 // AI작성: 선택한 작업방의 회차 API를 기존 회차 화면과 같은 계약으로 제공한다.
 export function teamEpisodeApi(workspaceId) {

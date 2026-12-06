@@ -48,6 +48,13 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public WorkspaceResponse createWorkspace(long memberId, String name) {
+        return createWorkspace(memberId, name, null);
+    }
+
+    /** AI작성: 방과 사용자가 선택한 기본 단계를 원자적으로 생성한다. */
+    @Override
+    @Transactional
+    public WorkspaceResponse createWorkspace(long memberId, String name, List<String> names) {
         if (name == null || name.isBlank() || name.trim().length() > MAX_NAME_LENGTH) {
             throw EpisodeServiceImpl.invalid();
         }
@@ -57,7 +64,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         row.inviteToken = newToken();
         mapper.insertWorkspace(row);
         mapper.insertMember(row.workspaceId, memberId);
-        stages.initializeWorkspace(row.workspaceId);
+        stages.initializeWorkspace(row.workspaceId, names);
         return workspaceResponse(row, memberId);
     }
 

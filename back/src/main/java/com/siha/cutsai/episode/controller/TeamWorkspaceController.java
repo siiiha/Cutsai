@@ -54,7 +54,7 @@ public class TeamWorkspaceController {
     @PostMapping("/team-workspaces")
     public ResponseEntity<ApiResponse<WorkspaceResponse>> createWorkspace(
     @AuthenticationPrincipal Long memberId, @Valid @RequestBody CreateWorkspaceRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(service.createWorkspace(memberId, request.name())));
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(service.createWorkspace(memberId, request.name(), request.stages())));
     }
 
     /** AI작성: 유효한 초대 링크에 해당하는 작업방 이름을 반환한다. */
@@ -110,6 +110,12 @@ public class TeamWorkspaceController {
     @GetMapping("/team-workspaces/{workspaceId}/episodes/stage-options")
     public ApiResponse<List<String>> stageOptions(@AuthenticationPrincipal Long memberId, @PathVariable long workspaceId) {
         return ApiResponse.ok(EpisodeService.options(service.listEpisodes(memberId, workspaceId)));
+    }
+
+    /** AI작성: 방 생성 화면에서 서버의 기본 단계명을 조회한다. */
+    @GetMapping("/team-workspaces/default-stages")
+    public ApiResponse<List<String>> defaultStages() {
+        return ApiResponse.ok(stages.defaultWorkspaceStages());
     }
 
     /** AI작성: 방 참여자는 기본 단계와 편집 버전을 조회한다. */

@@ -17,6 +17,9 @@ public interface TeamWorkspaceService {
     /** AI작성: 작업방을 생성하고 생성자를 자동으로 참여시킨다. */
     WorkspaceResponse createWorkspace(long memberId, String name);
 
+    /** AI작성: 생성 시 편집한 기본 단계를 함께 저장한다. */
+    WorkspaceResponse createWorkspace(long memberId, String name, List<String> stages);
+
     /** AI작성: 초대 화면에 표시할 유효한 작업방 이름을 조회한다. */
     InvitationPreview previewInvitation(String token, Long memberId);
 
