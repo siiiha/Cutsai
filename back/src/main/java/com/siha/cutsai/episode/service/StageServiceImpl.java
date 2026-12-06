@@ -105,13 +105,7 @@ public class StageServiceImpl implements StageService {
             if (targetPosition == null && next.stream().noneMatch(s -> Objects.equals(s.stageId, requested))) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 기존 단계 ID를 지정해 주세요.");
             }
-            for (Stage s : next) {
-                if (s.stageId == null) {
-                    mapper.insert(table(team), "episode_id", id, s);
-                } else {
-                    mapper.update(table(team), "episode_id", id, s);
-                }
-            }
+            saveStages(table(team), "episode_id", id, next);
             for (Stage s : old) {
                 if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
                     removed.add(s);
@@ -137,16 +131,21 @@ public class StageServiceImpl implements StageService {
     /** AI작성: 기존 단계 ID는 유지하고 누락된 단계만 삭제한다. */
     private void replace(String table, String column, long id, List<Stage> old, Object value) {
         List<Stage> next = parse(value, old);
-        for (Stage s : next) {
-            if (s.stageId == null) {
-                mapper.insert(table, column, id, s);
-            } else {
-                mapper.update(table, column, id, s);
-            }
-        }
+        saveStages(table, column, id, next);
         for (Stage s : old) {
             if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
                 mapper.delete(table, column, id, s.stageId);
+            }
+        }
+    }
+
+    /** AI작성: 방 기본 단계와 회차 단계의 신규 저장 및 기존 ID 유지 갱신을 공통 처리한다. */
+    private void saveStages(String table, String column, long id, List<Stage> stages) {
+        for (Stage stage : stages) {
+            if (stage.stageId == null) {
+                mapper.insert(table, column, id, stage);
+            } else {
+                mapper.update(table, column, id, stage);
             }
         }
     }
