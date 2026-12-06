@@ -52,6 +52,9 @@ class EpisodeServiceImplTest {
     }
     /** AI작성: DB 고유 제약 충돌을 중복 오류로 변환한다. */
     @Test void rejectsDuplicateLabel() {
+        // AI작성: 회차 insert 전에 확정하는 단계 목록을 제공한다.
+        when(stages.prepare(false, null, null, null)).thenReturn(
+                new com.siha.cutsai.episode.service.StageService.StagePlan(List.of("콘티"), 0));
         when(mapper.insert(any())).thenThrow(new DuplicateKeyException("duplicate"));
         assertEquals(HttpStatus.CONFLICT, assertThrows(ApiException.class, () -> service.create(1, "1화", null, null)).getStatus());
     }

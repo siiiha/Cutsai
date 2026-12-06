@@ -93,6 +93,24 @@ class StageMySqlIntegrationTest {
   mvc.perform(get("/api/dashboard").header("Authorization",token)).andExpect(status().isOk()).andExpect(jsonPath("$.data.upcomingEpisodes[0].stages.length()").value(2));
   mvc.perform(get("/api/episodes").header("Authorization",token).param("page","0")).andExpect(status().isBadRequest());
  }
+ /** AI작성: 실제 최초 단계 저장과 유효하지 않은 등록 요청의 사전 거절을 검증한다. */
+ @Test void validatesStagesBeforeInsertingEpisode() {
+  long owner=member();
+  var personal=episodes.create(owner,"사전 검증",null,null,List.of(" 초안 ","검수"));
+  assertEquals("초안",personal.stage());
+  assertEquals("초안",jdbc.queryForObject("SELECT stage FROM episode_schedule WHERE episode_id=?",String.class,personal.episodeId()));
+  assertThrows(ApiException.class,()->episodes.create(owner,"빈 단계",null,null,List.of()));
+  assertThrows(ApiException.class,()->episodes.create(owner,"없는 현재 단계","미등록",null,List.of("초안")));
+  assertEquals(1,episodes.list(owner).size());
+  var room=teams.createWorkspace(owner,"사전 검증");
+  var defaults=stages.workspace(owner,room.workspaceId());
+  stages.editWorkspace(owner,room.workspaceId(),Map.of("version",defaults.version(),"stages",List.of(Map.of("name","검토"))));
+  var team=teams.createEpisode(owner,room.workspaceId(),"기본값",null,null);
+  assertEquals("검토",team.stage());
+  assertEquals("검토",jdbc.queryForObject("SELECT stage FROM team_episode_schedule WHERE episode_id=?",String.class,team.episodeId()));
+  assertThrows(ApiException.class,()->teams.createEpisode(owner,room.workspaceId(),"빈 단계",null,null,List.of()));
+  assertEquals(1,teams.listEpisodes(owner,room.workspaceId()).size());
+ }
  /** AI작성: 같은 버전으로 동시에 이동·삭제하면 한 요청만 성공하고 참조는 유효하다. */
  @Test void concurrentMoveAndDeleteConflict() throws Exception {
   long owner=member();var e=episodes.create(owner,"경합",null,null,List.of("A","B","C"));

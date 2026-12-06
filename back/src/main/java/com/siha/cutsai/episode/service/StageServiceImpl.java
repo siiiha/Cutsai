@@ -32,27 +32,38 @@ public class StageServiceImpl implements StageService {
         this.workspaces = workspaces;
     }
 
-    /** AI작성: 요청 목록 또는 방 기본값을 별도 ID로 복사하고 현재 단계를 연결한다. */
+    /** AI작성: 기존 초기화 호출도 공통 단계 결정 및 저장 흐름을 사용한다. */
     public void initialize(boolean team, long id, Long workspaceId, List<String> names, String currentName) {
+        initialize(team, id, prepare(team, workspaceId, names, currentName));
+    }
+
+    /** AI작성: 기본값 조회와 검증을 등록 전에 끝내고 실제 현재 단계 위치를 결정한다. */
+    public StagePlan prepare(boolean team, Long workspaceId, List<String> names, String currentName) {
         if (team) {
-            mapper.lockWorkspace(workspaceId);
+            if (workspaceId == null || mapper.lockWorkspace(workspaceId) == null) {
+                throw EpisodeServiceImpl.missing();
+            }
         }
         if (names == null) {
             names = team ? workspaceStages(workspaceId).stream().map(s -> s.name).toList() : DEFAULTS;
         }
         validateNames(names);
-        String table = table(team);
-        Stage current = null;
-        for (int i = 0; i < names.size(); i++) {
-            Stage s = new Stage(null, names.get(i).trim(), i);
-            mapper.insert(table, EPISODE_ID_COLUMN, id, s);
-            if (currentName == null && i == 0 || s.name.equals(currentName)) {
-                current = s;
-            }
-        }
-        if (current == null) {
+        List<String> normalized = names.stream().map(String::trim).toList();
+        int currentPosition = currentName == null ? 0 : normalized.lastIndexOf(currentName);
+        if (currentPosition < 0) {
             throw EpisodeServiceImpl.invalid();
         }
+        return new StagePlan(normalized, currentPosition);
+    }
+
+    /** AI작성: 미리 확정한 순서와 현재 위치를 사용해 단계 목록을 복사한다. */
+    public void initialize(boolean team, long id, StagePlan plan) {
+        List<Stage> copied = new ArrayList<>();
+        for (int i = 0; i < plan.names().size(); i++) {
+            copied.add(new Stage(null, plan.names().get(i), i));
+        }
+        saveStages(table(team), EPISODE_ID_COLUMN, id, copied);
+        Stage current = copied.get(plan.currentPosition());
         mapper.move(parent(team), id, current.stageId, current.name);
     }
 

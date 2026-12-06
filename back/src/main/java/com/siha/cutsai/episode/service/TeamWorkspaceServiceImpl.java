@@ -22,7 +22,6 @@ import org.springframework.transaction.annotation.Transactional;
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final int TOKEN_BYTES = 32;
     private static final int MAX_NAME_LENGTH = 10;
-    private static final String DEFAULT_STAGE = "콘티";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
     private final StageService stages;
@@ -148,10 +147,11 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate, List<String> names) {
         requireWorkspace(memberId, workspaceId);
+        StageService.StagePlan plan = stages.prepare(true, workspaceId, names, stage);
         TeamEpisodeRow row = new TeamEpisodeRow();
         row.workspaceId = workspaceId;
         row.episodeLabel = EpisodeServiceImpl.validLabel(label);
-        row.stage = stage == null ? DEFAULT_STAGE : stage;
+        row.stage = plan.currentName();
         row.dueDate = dueDate;
         try {
             if (mapper.insertEpisode(row, memberId) == 0) {
@@ -160,7 +160,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         } catch (DuplicateKeyException exception) {
             throw EpisodeServiceImpl.duplicate();
         }
-        stages.initialize(true, row.episodeId, workspaceId, names, stage);
+        stages.initialize(true, row.episodeId, plan);
         return episodeResponse(requireEpisode(memberId, workspaceId, row.episodeId));
     }
 

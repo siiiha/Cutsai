@@ -48,17 +48,18 @@ public class EpisodeServiceImpl implements EpisodeService {
     /** AI작성: 요청 목록 또는 개인 기본 목록을 복사한다. */
     @Transactional
     public EpisodeResponse create(long memberId, String label, String stage, LocalDate dueDate, List<String> names) {
+        StageService.StagePlan plan = stages.prepare(false, null, names, stage);
         EpisodeRow row = new EpisodeRow();
         row.memberId = memberId;
         row.episodeLabel = validLabel(label);
-        row.stage = stage == null ? "콘티" : stage;
+        row.stage = plan.currentName();
         row.dueDate = dueDate;
         try {
             mapper.insert(row);
         } catch (DuplicateKeyException e) {
             throw duplicate();
         }
-        stages.initialize(false, row.episodeId, null, names, stage);
+        stages.initialize(false, row.episodeId, plan);
         return response(find(memberId, row.episodeId));
     }
 
