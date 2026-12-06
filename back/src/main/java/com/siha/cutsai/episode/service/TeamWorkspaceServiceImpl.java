@@ -25,10 +25,12 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final String DEFAULT_STAGE = "콘티";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
+    private final StageService stages;
 
     /** AI작성: 작업방 데이터 접근을 연결한다. */
-    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper) {
+    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages) {
         this.mapper = mapper;
+        this.stages = stages;
     }
 
     /** AI작성: 로그인 회원의 작업방과 방별 생성자 여부를 반환한다. */
@@ -50,6 +52,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         row.inviteToken = newToken();
         mapper.insertWorkspace(row);
         mapper.insertMember(row.workspaceId, memberId);
+        stages.initializeWorkspace(row.workspaceId);
         return workspaceResponse(row, memberId);
     }
 
@@ -57,10 +60,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     public InvitationPreview previewInvitation(String token, Long memberId) {
         WorkspaceRow workspace = mapper.findWorkspaceByInviteToken(validToken(token))
-                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
+        .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
         // AI작성: 참여자만 자신이 속한 방 식별자를 확인할 수 있다.
         Long joinedWorkspaceId = memberId != null && mapper.findWorkspace(workspace.workspaceId, memberId).isPresent()
-                ? workspace.workspaceId : null;
+        ? workspace.workspaceId : null;
         return new InvitationPreview(workspace.name, joinedWorkspaceId);
     }
 
@@ -69,7 +72,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public WorkspaceResponse joinWorkspace(long memberId, String token) {
         WorkspaceRow row = mapper.lockWorkspaceByInviteToken(validToken(token))
-                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
+        .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
         if (mapper.findWorkspace(row.workspaceId, memberId).isEmpty()) {
             mapper.insertMember(row.workspaceId, memberId);
         }
@@ -81,8 +84,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     public List<MemberResponse> listMembers(long memberId, long workspaceId) {
         WorkspaceRow workspace = requireWorkspace(memberId, workspaceId);
         return mapper.findMembers(workspaceId, memberId).stream()
-                .map(row -> new MemberResponse(row.memberId, row.nickname, row.memberId.equals(workspace.ownerId)))
-                .toList();
+        .map(row -> new MemberResponse(row.memberId, row.nickname, row.memberId.equals(workspace.ownerId)))
+        .toList();
     }
 
     /** AI작성: 방 생성자에게만 현재 초대 토큰을 반환한다. */
@@ -128,20 +131,27 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 참여 중인 작업방의 회차 목록을 반환한다. */
     @Override
+    @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
         requireWorkspace(memberId, workspaceId);
-        return mapper.findEpisodes(workspaceId, memberId).stream().map(TeamWorkspaceServiceImpl::episodeResponse).toList();
+        return mapper.findEpisodes(workspaceId, memberId).stream().map(this::episodeResponse).toList();
     }
 
     /** AI작성: 기존 개인 회차의 입력 검증을 적용해 팀 회차를 등록한다. */
     @Override
     @Transactional
     public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate) {
+        return createEpisode(memberId, workspaceId, label, stage, dueDate, null);
+    }
+
+    /** AI작성: 요청 목록 또는 방 기본 단계 복사본을 저장한다. */
+    @Transactional
+    public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate, List<String> names) {
         requireWorkspace(memberId, workspaceId);
         TeamEpisodeRow row = new TeamEpisodeRow();
         row.workspaceId = workspaceId;
         row.episodeLabel = EpisodeServiceImpl.validLabel(label);
-        row.stage = EpisodeServiceImpl.validStage(stage == null ? DEFAULT_STAGE : stage);
+        row.stage = stage == null ? DEFAULT_STAGE : stage;
         row.dueDate = dueDate;
         try {
             if (mapper.insertEpisode(row, memberId) == 0) {
@@ -150,7 +160,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         } catch (DuplicateKeyException exception) {
             throw EpisodeServiceImpl.duplicate();
         }
-        return episodeResponse(row);
+        stages.initialize(true, row.episodeId, workspaceId, names, stage);
+        return episodeResponse(requireEpisode(memberId, workspaceId, row.episodeId));
     }
 
     /** AI작성: 방에 속한 회차의 전달된 필드만 검증하고 수정한다. */
@@ -158,11 +169,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public EpisodeResponse updateEpisode(long memberId, long workspaceId, long episodeId, Map<String, Object> changes) {
         TeamEpisodeRow row = requireEpisode(memberId, workspaceId, episodeId);
+        stages.edit(true, episodeId, changes);
+        row = requireEpisode(memberId, workspaceId, episodeId);
         if (changes.containsKey("episodeLabel")) {
             row.episodeLabel = EpisodeServiceImpl.validLabel(EpisodeServiceImpl.asString(changes.get("episodeLabel")));
-        }
-        if (changes.containsKey("stage")) {
-            row.stage = EpisodeServiceImpl.validStage(EpisodeServiceImpl.asString(changes.get("stage")));
         }
         if (changes.containsKey("dueDate")) {
             Object value = changes.get("dueDate");
@@ -249,13 +259,16 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     }
 
     /** AI작성: 개인 회차의 공통 진행률 계산과 응답 형식을 재사용한다. */
-    private static EpisodeResponse episodeResponse(TeamEpisodeRow teamRow) {
+    private EpisodeResponse episodeResponse(TeamEpisodeRow teamRow) {
         EpisodeRow row = new EpisodeRow();
         row.episodeId = teamRow.episodeId;
         row.episodeLabel = teamRow.episodeLabel;
         row.stage = teamRow.stage;
         row.dueDate = teamRow.dueDate;
         row.completed = teamRow.completed;
+        row.currentStageId = teamRow.currentStageId;
+        row.version = teamRow.version;
+        row.stages = stages.stages(true, teamRow.episodeId);
         return EpisodeServiceImpl.response(row);
     }
 

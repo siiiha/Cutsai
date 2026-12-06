@@ -44,6 +44,12 @@ class TeamWorkspaceMySqlIntegrationTest {
     static void testSigningKey(DynamicPropertyRegistry properties) {
         byte[] key = new byte[32];
         new SecureRandom().nextBytes(key);
+        // AI작성: 별도 단계 검증 서버 실행 시 운영 DB 접속을 차단한다.
+        if (System.getenv("STAGE_TEST_DB_URL") != null) {
+            properties.add("spring.datasource.url", () -> System.getenv("STAGE_TEST_DB_URL"));
+            properties.add("spring.datasource.username", () -> "root");
+            properties.add("spring.datasource.password", () -> "");
+        }
         properties.add("jwt.secret", () -> Base64.getEncoder().encodeToString(key));
     }
 
@@ -69,7 +75,7 @@ class TeamWorkspaceMySqlIntegrationTest {
         EpisodeResponse secondEpisode = workspaces.createEpisode(teammate, second.workspaceId(), "12화", null, null);
         assertNotEquals(firstEpisode.episodeId(), secondEpisode.episodeId());
         workspaces.updateEpisode(teammate, first.workspaceId(), firstEpisode.episodeId(),
-                Map.of("stage", "채색", "dueDate", "2026-12-30"));
+                Map.of("currentStageId",firstEpisode.stages().get(2).stageId,"version",firstEpisode.version(),"dueDate","2026-12-30"));
         assertEquals("채색", workspaces.listEpisodes(owner, first.workspaceId()).get(0).stage());
         assertEquals(LocalDate.of(2026, 12, 30), workspaces.listEpisodes(owner, first.workspaceId()).get(0).dueDate());
         assertEquals("콘티", workspaces.listEpisodes(teammate, second.workspaceId()).get(0).stage());

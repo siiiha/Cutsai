@@ -40,6 +40,8 @@ public interface TeamWorkspaceService {
     /** AI작성: 참여 중인 작업방에 회차를 등록한다. */
     EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate);
 
+    /** AI작성: 요청 목록 또는 방 기본 단계를 복사한다. */
+    EpisodeResponse createEpisode(long memberId,long workspaceId,String label,String stage,LocalDate dueDate,List<String> stages);
     /** AI작성: 선택한 작업방에 속한 회차의 전달된 필드만 변경한다. */
     EpisodeResponse updateEpisode(long memberId, long workspaceId, long episodeId, Map<String, Object> changes);
 

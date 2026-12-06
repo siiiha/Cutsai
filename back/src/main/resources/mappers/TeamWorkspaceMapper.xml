@@ -4,7 +4,7 @@
     <!-- AI작성: 작업방과 회차의 공통 조회 컬럼을 재사용한다. -->
     <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token</sql>
     <sql id="episodeColumns">
-        e.episode_id, e.workspace_id, e.episode_label, e.stage, e.due_date,
+        e.episode_id, e.workspace_id, e.episode_label, e.stage, e.current_stage_id, e.version, e.due_date,
         (e.completed_at IS NOT NULL) AS completed
     </sql>
     <!-- AI작성: 회차 요청마다 해당 방에 회원이 참여하고 있는지 확인한다. -->
@@ -26,7 +26,7 @@
         SELECT <include refid="workspaceColumns"/>
         FROM team_workspace w
         JOIN team_workspace_member membership ON membership.workspace_id = w.workspace_id
-        WHERE w.workspace_id = #{workspaceId} AND membership.member_id = #{memberId}
+        WHERE w.workspace_id = #{workspaceId} AND membership.member_id = #{memberId} FOR UPDATE
     </select>
     <!-- AI작성: 초대 토큰의 유효성을 조회한다. -->
     <select id="findWorkspaceByInviteToken" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
@@ -85,7 +85,7 @@
     <select id="findEpisode" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$TeamEpisodeRow">
         SELECT <include refid="episodeColumns"/> FROM team_episode_schedule e
         WHERE e.workspace_id = #{workspaceId} AND e.episode_id = #{episodeId}
-          AND <include refid="episodeMembership"/>
+          AND <include refid="episodeMembership"/> FOR UPDATE
     </select>
     <!-- AI작성: 참여 회원만 팀 회차를 등록한다. -->
     <insert id="insertEpisode" useGeneratedKeys="true" keyProperty="episode.episodeId">
@@ -98,7 +98,7 @@
     <!-- AI작성: 참여 중인 방에 속한 회차의 정보만 변경한다. -->
     <update id="updateEpisode">
         UPDATE team_episode_schedule e
-        SET e.episode_label = #{episode.episodeLabel}, e.stage = #{episode.stage},
+        SET e.version=e.version+1, e.episode_label = #{episode.episodeLabel}, e.stage = #{episode.stage},
             e.due_date = #{episode.dueDate,jdbcType=DATE}
         WHERE e.workspace_id = #{episode.workspaceId} AND e.episode_id = #{episode.episodeId}
           AND <include refid="episodeMembership"/>
@@ -106,7 +106,7 @@
     <!-- AI작성: 참여 중인 방에 속한 회차의 완료 여부만 변경한다. -->
     <update id="completeEpisode">
         UPDATE team_episode_schedule e
-        SET e.completed_at = CASE WHEN #{completed} THEN COALESCE(e.completed_at, UTC_TIMESTAMP()) ELSE NULL END
+        SET e.version=e.version+1, e.completed_at = CASE WHEN #{completed} THEN COALESCE(e.completed_at, UTC_TIMESTAMP()) ELSE NULL END
         WHERE e.workspace_id = #{workspaceId} AND e.episode_id = #{episodeId}
           AND <include refid="episodeMembership"/>
     </update>

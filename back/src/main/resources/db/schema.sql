@@ -74,6 +74,8 @@ CREATE TABLE IF NOT EXISTS episode_schedule (
                                                 member_id BIGINT NOT NULL,
                                                 episode_label VARCHAR(50) NOT NULL,
     stage VARCHAR(20) NOT NULL,
+    current_stage_id BIGINT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
     due_date DATE NULL,
     completed_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -150,6 +152,7 @@ CREATE TABLE IF NOT EXISTS team_workspace (
     workspace_id BIGINT NOT NULL AUTO_INCREMENT,
     owner_id BIGINT NOT NULL,
     name VARCHAR(50) NOT NULL,
+    stage_version BIGINT NOT NULL DEFAULT 0,
     invite_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (workspace_id),
@@ -173,6 +176,8 @@ CREATE TABLE IF NOT EXISTS team_episode_schedule (
     workspace_id BIGINT NOT NULL,
     episode_label VARCHAR(50) NOT NULL,
     stage VARCHAR(20) NOT NULL,
+    current_stage_id BIGINT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
     due_date DATE NULL,
     completed_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -180,4 +185,26 @@ CREATE TABLE IF NOT EXISTS team_episode_schedule (
     PRIMARY KEY (episode_id),
     UNIQUE KEY uk_team_episode_workspace_label (workspace_id, episode_label),
     CONSTRAINT fk_team_episode_workspace FOREIGN KEY (workspace_id) REFERENCES team_workspace (workspace_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 방 기본값과 개인·팀 회차별 독립 단계 목록을 저장한다.
+CREATE TABLE IF NOT EXISTS workspace_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ workspace_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ KEY idx_workspace_stage (workspace_id, position),
+ FOREIGN KEY (workspace_id) REFERENCES team_workspace(workspace_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS personal_episode_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ episode_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ UNIQUE KEY uk_personal_stage_owner (episode_id, stage_id),
+ KEY idx_personal_stage_order (episode_id, position),
+ FOREIGN KEY (episode_id) REFERENCES episode_schedule(episode_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS team_episode_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ episode_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ UNIQUE KEY uk_team_stage_owner (episode_id, stage_id),
+ KEY idx_team_stage_order (episode_id, position),
+ FOREIGN KEY (episode_id) REFERENCES team_episode_schedule(episode_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,223 @@
+package com.siha.cutsai.episode.service;
+
+import com.siha.cutsai.common.exception.ApiException;
+import com.siha.cutsai.episode.mapper.StageMapper;
+import com.siha.cutsai.episode.mapper.StageMapper.Stage;
+import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
+import java.util.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** AI작성: 부모 행 잠금과 버전 검증으로 개인·팀 회차 단계 변경을 직렬화한다. */
+@Service
+@Transactional
+public class StageServiceImpl implements StageService {
+    private static final List<String> DEFAULTS = List.of("콘티", "선화", "채색", "후보정", "편집");
+    private final StageMapper mapper;
+    private final TeamWorkspaceMapper workspaces;
+
+    /** AI작성: 단계 저장과 기존 작업방 권한 조회를 연결한다. */
+    public StageServiceImpl(StageMapper mapper, TeamWorkspaceMapper workspaces) {
+        this.mapper = mapper;
+        this.workspaces = workspaces;
+    }
+
+    /** AI작성: 요청 목록 또는 방 기본값을 별도 ID로 복사하고 현재 단계를 연결한다. */
+    public void initialize(boolean team, long id, Long workspaceId, List<String> names, String currentName) {
+        if (team) {
+            mapper.lockWorkspace(workspaceId);
+        }
+        if (names == null) {
+            names = team ? workspaceStages(workspaceId).stream().map(s -> s.name).toList() : DEFAULTS;
+        }
+        validateNames(names);
+        String table = table(team);
+        Stage current = null;
+        for (int i = 0; i < names.size(); i++) {
+            Stage s = new Stage(null, names.get(i).trim(), i);
+            mapper.insert(table, "episode_id", id, s);
+            if (currentName == null && i == 0 || s.name.equals(currentName)) {
+                current = s;
+            }
+        }
+        if (current == null) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        mapper.move(parent(team), id, current.stageId, current.name);
+    }
+
+    /** AI작성: 새 작업방의 기본 5단계를 저장한다. */
+    public void initializeWorkspace(long id) {
+        for (int i = 0; i < DEFAULTS.size(); i++) {
+            mapper.insert("workspace_stage", "workspace_id", id, new Stage(null, DEFAULTS.get(i), i));
+        }
+    }
+
+    /** AI작성: 회차별 실제 단계 목록을 저장 순서대로 조회한다. */
+    public List<Stage> stages(boolean team, long id) {
+        return mapper.list(table(team), "episode_id", id);
+    }
+
+    /** AI작성: 참여자에게 방 기본 단계와 편집 버전을 함께 반환한다. */
+    public StageList workspace(long memberId, long id) {
+        requireWorkspace(memberId, id, false);
+        var state = mapper.lockWorkspace(id);
+        return new StageList(state.version, workspaceStages(id));
+    }
+
+    /** AI작성: 생성자 권한과 버전을 확인해 이후 회차에 적용할 기본값을 변경한다. */
+    public StageList editWorkspace(long memberId, long id, Map<String, Object> changes) {
+        var state = mapper.lockWorkspace(id);
+        if (state == null) {
+            throw EpisodeServiceImpl.missing();
+        }
+        requireWorkspace(memberId, id, true);
+        checkVersion(changes, state.version);
+        replace("workspace_stage", "workspace_id", id, workspaceStages(id), changes.get("stages"));
+        mapper.bumpWorkspace(id);
+        return workspace(memberId, id);
+    }
+
+    /** AI작성: 현재 단계 이동·목록 변경·삭제를 같은 트랜잭션으로 처리한다. */
+    public void edit(boolean team, long id, Map<String, Object> changes) {
+        var state = mapper.lock(parent(team), id);
+        if (state == null) {
+            throw EpisodeServiceImpl.missing();
+        }
+        checkVersion(changes, state.version);
+        if (changes.containsKey("stage")) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        List<Stage> old = stages(team, id), next = old;
+        Long targetPosition = changes.containsKey("currentStagePosition") ? number(changes.get("currentStagePosition")) : null;
+        if (targetPosition != null && (!changes.containsKey("stages") || changes.containsKey("currentStageId"))) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        // AI작성: 현재 단계 이동을 저장한 뒤 제거 대상 단계를 삭제한다.
+        List<Stage> removed = new ArrayList<>();
+        if (changes.containsKey("stages")) {
+            next = parse(changes.get("stages"), old);
+            Long requested = changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
+            if (targetPosition != null && targetPosition >= next.size()) {
+                throw EpisodeServiceImpl.invalid();
+            }
+            if (targetPosition == null && next.stream().noneMatch(s -> Objects.equals(s.stageId, requested))) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 기존 단계 ID를 지정해 주세요.");
+            }
+            for (Stage s : next) {
+                if (s.stageId == null) {
+                    mapper.insert(table(team), "episode_id", id, s);
+                } else {
+                    mapper.update(table(team), "episode_id", id, s);
+                }
+            }
+            for (Stage s : old) {
+                if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
+                    removed.add(s);
+                }
+            }
+        }
+        Long target = targetPosition != null ? next.get(targetPosition.intValue()).stageId : changes.containsKey("currentStageId") ? number(changes.get("currentStageId")) : state.currentStageId;
+        Stage current = null;
+        for (Stage s : next) {
+            if (s.stageId.equals(target)) {
+                current = s;
+            }
+        }
+        if (current == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "STAGE-001", "현재 단계 삭제 시 남는 단계 ID를 currentStageId로 지정해 주세요.");
+        }
+        mapper.move(parent(team), id, current.stageId, current.name);
+        for (Stage s : removed) {
+            mapper.delete(table(team), "episode_id", id, s.stageId);
+        }
+    }
+
+    /** AI작성: 기존 단계 ID는 유지하고 누락된 단계만 삭제한다. */
+    private void replace(String table, String column, long id, List<Stage> old, Object value) {
+        List<Stage> next = parse(value, old);
+        for (Stage s : next) {
+            if (s.stageId == null) {
+                mapper.insert(table, column, id, s);
+            } else {
+                mapper.update(table, column, id, s);
+            }
+        }
+        for (Stage s : old) {
+            if (next.stream().noneMatch(n -> n.stageId.equals(s.stageId))) {
+                mapper.delete(table, column, id, s.stageId);
+            }
+        }
+    }
+
+    /** AI작성: 최소 1개, 이름 길이, ID 소유 범위와 중복 ID를 검증한다. */
+    private List<Stage> parse(Object value, List<Stage> old) {
+        if (!(value instanceof List<?> list) || list.isEmpty()) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        List<Stage> result = new ArrayList<>();
+        Set<Long> ids = new HashSet<>();
+        for (Object item : list) {
+            if (!(item instanceof Map<?, ?> m) || !(m.get("name") instanceof String name)) {
+                throw EpisodeServiceImpl.invalid();
+            }
+            validateNames(List.of(name));
+            Long id = m.get("stageId") == null ? null : number(m.get("stageId"));
+            if (id != null && (!ids.add(id) || old.stream().noneMatch(s -> s.stageId.equals(id)))) {
+                throw EpisodeServiceImpl.invalid();
+            }
+            result.add(new Stage(id, name.trim(), result.size()));
+        }
+        return result;
+    }
+
+    /** AI작성: 빈 목록과 공백 이름, 20자를 넘는 단계명을 거절한다. */
+    private void validateNames(List<String> names) {
+        if (names.isEmpty() || names.stream().anyMatch(n -> n == null || n.isBlank() || n.trim().length()>20)) {
+            throw EpisodeServiceImpl.invalid();
+        }
+    }
+
+    /** AI작성: 버전·ID·배열 위치에는 음수가 아닌 JSON 정수만 허용한다. */
+    private long number(Object value) {
+        if (!(value instanceof Byte || value instanceof Short || value instanceof Integer || value instanceof Long)) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        long n = ((Number)value).longValue();
+        if (n<0) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        return n;
+    }
+
+    /** AI작성: 오래된 편집 요청을 거절해 최신 변경이 덮어써지는 것을 방지한다. */
+    private void checkVersion(Map<String, Object> changes, long actual) {
+        if (number(changes.get("version")) != actual) {
+            throw new ApiException(HttpStatus.CONFLICT, "STAGE-409", "다른 요청이 먼저 변경했습니다. 다시 조회해 주세요.");
+        }
+    }
+
+    /** AI작성: 방 참여 여부와 기본 단계 수정에 필요한 생성자 권한을 확인한다. */
+    private void requireWorkspace(long memberId, long id, boolean owner) {
+        var row = workspaces.findWorkspace(id, memberId).orElseThrow(EpisodeServiceImpl::missing);
+        if (owner && row.ownerId != memberId) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "AUTH-403", "작업방 생성자만 기본 단계를 수정할 수 있습니다.");
+        }
+    }
+
+    /** AI작성: 새 회차가 복사할 작업방 기본 단계들을 조회한다. */
+    private List<Stage> workspaceStages(long id) {
+        return mapper.list("workspace_stage", "workspace_id", id);
+    }
+
+    /** AI작성: 외부 입력 없이 개인·팀 단계 테이블을 선택한다. */
+    private String table(boolean team) {
+        return team?"team_episode_stage":"personal_episode_stage";
+    }
+
+    /** AI작성: 외부 입력 없이 잠글 개인·팀 회차 테이블을 선택한다. */
+    private String parent(boolean team) {
+        return team?"team_episode_schedule":"episode_schedule";
+    }
+}
