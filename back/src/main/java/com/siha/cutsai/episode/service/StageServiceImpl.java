@@ -85,7 +85,8 @@ public class StageServiceImpl implements StageService {
         checkVersion(changes, state.version);
         replace(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, workspaceStages(id), changes.get("stages"));
         mapper.bumpWorkspace(id);
-        return workspace(memberId, id);
+        // AI작성: 방 잠금이 유지되고 버전은 1 증가하므로 권한 검사와 잠금 조회를 반복하지 않는다.
+        return new StageList(state.version + 1, workspaceStages(id));
     }
 
     /** AI작성: 현재 단계 이동·목록 변경·삭제를 같은 트랜잭션으로 처리한다. */
