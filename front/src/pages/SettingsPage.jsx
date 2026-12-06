@@ -129,8 +129,8 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
           <ImagePicker key={`avatar-${imageRevision}`} kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
           <div className="settings-fields">
             <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
-            {/* AI작성: 한 줄 메시지의 입력 제한과 현재 글자 수를 표시한다. */}
-            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /><small>{message.length}자 / 22자</small></label>
+            {/* AI작성: 한 줄 메시지 입력을 22자로 제한한다. */}
+            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
