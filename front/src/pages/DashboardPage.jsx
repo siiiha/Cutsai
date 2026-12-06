@@ -125,7 +125,7 @@ export default function Dashboard() {
       .dashboard-top .dashboard-profile{padding:16px 18px}.dashboard-top .dashboard-avatar{width:72px;height:72px}
       .dashboard-top .dashboard-greeting{margin:4px 0 0;font-size:13px;color:#58635d;overflow-wrap:anywhere}
       /* AI작성: 작업 상태 요약 줄의 위아래 여백을 늘린다. */
-      .dashboard-main .dashboard-summary{padding-top:14px;padding-bottom:14px}.dashboard-main .dashboard-summary div{flex-wrap:nowrap;white-space:nowrap;min-width:0}.dashboard-main .dashboard-summary b{flex:none}
+      .dashboard-main .dashboard-summary{padding-top:20px;padding-bottom:20px}.dashboard-main .dashboard-summary div{flex-wrap:nowrap;white-space:nowrap;min-width:0;font-size:16px}.dashboard-main .dashboard-summary svg{width:24px;height:24px}.dashboard-main .dashboard-summary b{flex:none;font-size:16px}
       .dashboard-top .dashboard-hero.has-character{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:16px;min-height:420px}
       /* AI작성: 배너 안의 회차 현황을 위쪽에 정렬한다. */
       .dashboard-banner-list{align-self:start;min-width:0;padding:18px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink)}
@@ -135,7 +135,7 @@ export default function Dashboard() {
       .dashboard-character-area{position:relative;min-width:0;min-height:360px;margin:-16px -16px -16px 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:16px}
       .dashboard-character-area img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}
       .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:min(100%,360px);overflow-wrap:anywhere}
-      @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
+      @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary svg{width:16px;height:16px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
     `}</style>
     <div className="dashboard-top">
       {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
