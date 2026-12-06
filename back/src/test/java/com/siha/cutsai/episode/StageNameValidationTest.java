@@ -15,6 +15,40 @@ import static org.mockito.Mockito.*;
 
 /** AI작성: 등록 DTO와 단계 등록·편집의 8자 경계를 함께 검증한다. */
 class StageNameValidationTest {
+    /** AI작성: 회차와 방 생성은 8개를 허용하고 9개는 저장 전에 거절한다. */
+    @Test void validatesStageCountOnCreation() {
+        var eight = java.util.Collections.nCopies(8, "콘티");
+        var nine = java.util.Collections.nCopies(9, "콘티");
+        assertEquals(8, service.prepare(false, null, eight, null).names().size());
+        assertThrows(ApiException.class, () -> service.prepare(false, null, nine, null));
+        service.initializeWorkspace(7L, eight);
+        verify(mapper, times(8)).insert(anyString(), anyString(), eq(7L), any());
+        clearInvocations(mapper);
+        assertThrows(ApiException.class, () -> service.initializeWorkspace(7L, nine));
+        verify(mapper, never()).insert(anyString(), anyString(), anyLong(), any());
+    }
+
+    /** AI작성: 개인·팀 회차와 방 기본 단계 편집은 8개 허용 및 9개 저장 차단을 공유한다. */
+    @Test void validatesStageCountOnEditing() {
+        var state = new StageMapper.State();
+        when(mapper.lock(anyString(), anyLong())).thenReturn(state);
+        when(mapper.lockWorkspace(7L)).thenReturn(state);
+        var eight = java.util.Collections.nCopies(8, Map.of("name", "콘티"));
+        var nine = java.util.Collections.nCopies(9, Map.of("name", "콘티"));
+        for (boolean team : List.of(false, true)) {
+            assertDoesNotThrow(() -> service.edit(team, 1L,
+                    Map.of("version", 0, "stages", eight, "currentStagePosition", 0)));
+            clearInvocations(mapper);
+            assertThrows(ApiException.class, () -> service.edit(team, 1L,
+                    Map.of("version", 0, "stages", nine, "currentStagePosition", 0)));
+            verify(mapper, never()).insert(anyString(), anyString(), anyLong(), any());
+        }
+        assertEquals(8, service.editWorkspace(1L, 7L, Map.of("version", 0, "stages", eight)).stages().size());
+        clearInvocations(mapper);
+        assertThrows(ApiException.class, () -> service.editWorkspace(1L, 7L, Map.of("version", 0, "stages", nine)));
+        verify(mapper, never()).insert(anyString(), anyString(), anyLong(), any());
+    }
+
     private final StageMapper mapper = mock(StageMapper.class);
     private final StageServiceImpl service = new StageServiceImpl(mapper, mock(WorkspaceAccessService.class));
 

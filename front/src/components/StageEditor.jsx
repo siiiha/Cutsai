@@ -9,7 +9,7 @@ export function validateStages(stages) {
 }
 
 // AI작성: 기존 ID를 유지하면서 단계 이름과 순서를 변경한다.
-export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false }) {
+export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, maxStages }) {
   const addedStageKey = useRef(null);
 
   // AI작성: 새 단계가 화면에 추가되면 입력칸에 초점을 두고 가장 가까운 스크롤 영역에서 보이게 한다.
@@ -22,6 +22,7 @@ export default function StageEditor({ stages, onChange, disabled, workspaceCreat
 
   // AI작성: 새 단계의 식별자를 보관해 추가한 항목만 이동 대상으로 지정한다.
   function addStage() {
+    if (maxStages != null && stages.length >= maxStages) return;
     const key = crypto.randomUUID();
     addedStageKey.current = key;
     onChange([...stages, { key, name: "" }]);
@@ -40,7 +41,7 @@ export default function StageEditor({ stages, onChange, disabled, workspaceCreat
     <button type="button" aria-label={`${index + 1}번째 단계 아래로 이동`} disabled={index === stages.length - 1} onClick={() => move(index, 1)}>↓</button>
     <button type="button" aria-label={`${index + 1}번째 단계 삭제`} disabled={stages.length === 1} onClick={() => onChange(stages.filter((_, i) => i !== index))}>{workspaceCreate ? <X size={17} aria-hidden="true" /> : "삭제"}</button>
   </div>);
-  const add = <button type="button" className={workspaceCreate ? "stage-editor-add" : undefined} style={workspaceCreate ? undefined : { marginTop: 8 }} onClick={addStage}>{workspaceCreate ? "+ 단계 추가" : "단계 추가"}</button>;
+  const add = <button type="button" className={workspaceCreate ? "stage-editor-add" : undefined} style={workspaceCreate ? undefined : { marginTop: 8 }} onClick={addStage} disabled={maxStages != null && stages.length >= maxStages}>{workspaceCreate ? "+ 단계 추가" : "단계 추가"}</button>;
   return <fieldset disabled={disabled} className={workspaceCreate ? "stage-editor-create" : undefined} style={workspaceCreate ? undefined : { border: 0, padding: 0, margin: "16px 0", maxHeight: "45vh", overflowY: "auto" }}><legend>{workspaceCreate ? "기본 작업 단계" : "작업 단계"}</legend>
     {workspaceCreate ? <><p className="stage-editor-description">새 회차를 만들 때 이 순서가 적용돼요.</p><div className="stage-editor-list">{rows}{add}</div></> : <>{rows}{add}</>}
   </fieldset>;

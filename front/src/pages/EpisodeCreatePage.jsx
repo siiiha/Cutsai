@@ -3,6 +3,9 @@ import Episodes from "./EpisodesPage.jsx";
 import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
 import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 
+// AI작성: 회차별 단계 추가는 최대 8개로 제한한다.
+const MAX_EPISODE_STAGES = 8;
+
 // AI작성: 등록과 수정에 동일한 입력 모달을 사용한다.
 export default function EpisodeCreate({ episode, onSave, onClose, saving, loadDefaults }) {
   if (!onSave) return <Episodes initialMode="create" />;
@@ -36,7 +39,7 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" className="episode-form-error">{error}</small>}
     {/* AI작성: 편집하지 않으면 서버가 기본 단계로 회차를 등록한다. */}
-    {stages ? <><StageEditor stages={stages} onChange={setStages} disabled={saving} /><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중..." : "이 회차의 단계 편집"}</button>}
+    {stages ? <><StageEditor stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} /><small>회차 단계는 최대 {MAX_EPISODE_STAGES}개까지 추가할 수 있어요.</small><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중..." : "이 회차의 단계 편집"}</button>}
     <label className="field">마감일(선택)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }
@@ -78,5 +81,5 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose }) {
     catch { setError("최신 회차를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
-  return <div className="modalshade"><form className="card modal episode-form" role="dialog" aria-modal="true" aria-label="회차 단계 편집" onSubmit={submit}><h2>{current.episodeLabel} 단계 편집</h2><StageEditor stages={stages} onChange={setStages} disabled={busy || conflict} />{currentRemoved && <label className="field">현재 단계를 삭제했어요. 이동할 단계<select value={targetKey} onChange={event => setTargetKey(event.target.value)} disabled={busy || conflict}><option value="">단계 선택</option>{stages.map((stage, index) => <option key={stage.key} value={stage.key}>{index + 1}. {stage.name || "이름 없는 단계"}</option>)}</select></label>}{error && <p role="alert">{error}</p>}{conflict && <><p>최신 회차를 불러오면 작성 중인 변경 내용은 사라져요.</p><button type="button" onClick={reload} disabled={busy}>최신 회차 불러오기</button></>}<div className="actions"><button type="button" onClick={onClose} disabled={busy}>취소</button><button className="primary" disabled={busy || conflict}>저장</button></div></form></div>;
+  return <div className="modalshade"><form className="card modal episode-form" role="dialog" aria-modal="true" aria-label="회차 단계 편집" onSubmit={submit}><h2>{current.episodeLabel} 단계 편집</h2><StageEditor stages={stages} onChange={setStages} disabled={busy || conflict} maxStages={MAX_EPISODE_STAGES} /><small>회차 단계는 최대 {MAX_EPISODE_STAGES}개까지 추가할 수 있어요.</small>{currentRemoved && <label className="field">현재 단계를 삭제했어요. 이동할 단계<select value={targetKey} onChange={event => setTargetKey(event.target.value)} disabled={busy || conflict}><option value="">단계 선택</option>{stages.map((stage, index) => <option key={stage.key} value={stage.key}>{index + 1}. {stage.name || "이름 없는 단계"}</option>)}</select></label>}{error && <p role="alert">{error}</p>}{conflict && <><p>최신 회차를 불러오면 작성 중인 변경 내용은 사라져요.</p><button type="button" onClick={reload} disabled={busy}>최신 회차 불러오기</button></>}<div className="actions"><button type="button" onClick={onClose} disabled={busy}>취소</button><button className="primary" disabled={busy || conflict}>저장</button></div></form></div>;
 }

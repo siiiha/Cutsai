@@ -14,6 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @Transactional
 public class StageServiceImpl implements StageService {
+    // AI작성: 생성과 편집에서 작업단계는 최대 8개까지 허용한다.
+    private static final int MAX_STAGE_COUNT = 8;
     private static final List<String> DEFAULTS = List.of("콘티", "선화", "채색", "후보정", "편집");
     // AI작성: 동적 SQL 식별자는 외부 입력 대신 아래 고정 상수만 사용한다.
     private static final String WORKSPACE_STAGE_TABLE = "workspace_stage";
@@ -205,9 +207,9 @@ public class StageServiceImpl implements StageService {
         }
     }
 
-    /** AI작성: 최소 1개, 이름 길이, ID 소유 범위와 중복 ID를 검증한다. */
+    /** AI작성: 단계 1~8개, 이름 길이, ID 소유 범위와 중복 ID를 검증한다. */
     private List<Stage> parse(Object value, List<Stage> old) {
-        if (!(value instanceof List<?> list) || list.isEmpty()) {
+        if (!(value instanceof List<?> list) || list.isEmpty() || list.size() > MAX_STAGE_COUNT) {
             throw EpisodeServiceImpl.invalid();
         }
         // AI작성: 기존 단계 ID를 한 번 수집해 항목마다 전체 목록을 다시 순회하지 않는다.
@@ -232,9 +234,9 @@ public class StageServiceImpl implements StageService {
         return result;
     }
 
-    /** AI작성: 단계 목록이 비어 있지 않은지 확인하고 각 단계명을 검증한다. */
+    /** AI작성: 단계 목록이 1~8개인지 확인하고 각 단계명을 검증한다. */
     private void validateNames(List<String> names) {
-        if (names.isEmpty()) {
+        if (names.isEmpty() || names.size() > MAX_STAGE_COUNT) {
             throw EpisodeServiceImpl.invalid();
         }
         for (String name : names) {
