@@ -139,6 +139,9 @@ export default function Dashboard() {
       /* AI작성: 캐릭터 배너 아래에 프로필과 작업 요약을 하나의 카드로 배치한다. */
       .dashboard-top .dashboard-hero{order:-1}.dashboard-top .dashboard-profile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}.dashboard-top .dashboard-profile-info{min-width:0}.dashboard-top .dashboard-summary{grid-column:1 / -1;width:100%;margin:0;padding:14px 0 0;border:0;border-top:1px solid var(--studio-border);border-radius:0;box-shadow:none;background:transparent}
       /* AI작성: 넓은 화면에서도 프로필 아래에 작업 요약을 두 번째 줄로 표시한다. */
+      /* AI작성: 프로필 사진과 작업실 텍스트 사이에 여유를 둔다. */
+      .dashboard-top .dashboard-profile-info{gap:20px}
+      @media(max-width:600px){.dashboard-top .dashboard-profile-info{gap:14px}}
     `}</style>
     <div className="dashboard-top">
       {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
