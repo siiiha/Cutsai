@@ -112,8 +112,9 @@ export default function DialoguePage() {
     `}</style>
     <div className="pair dialogue-pair"><section className="card dialogue-card dialogue-input-card"><h2 className="dialogue-card-title"><PencilLine aria-hidden="true" size={25} />대사 입력</h2>
       <p className="dialogue-help">점검하고 싶은 대사를 입력하세요.</p>
-      <textarea aria-label="대사 입력" id="dialogue-text" className="textarea dialogue-input" value={text} onChange={(event) => { setText(event.target.value); setCopyNotice(""); }} placeholder="점검할 대사를 입력하세요." />
-      <div className="dialogue-input-meta"><small>입력한 대사는 저장되지 않습니다.</small><small>{text.length}자</small></div>
+      {/* AI작성: 대사 입력을 500자로 제한하고 현재 글자 수와 제한을 함께 표시한다. */}
+      <textarea aria-label="대사 입력" id="dialogue-text" className="textarea dialogue-input" maxLength={500} value={text} onChange={(event) => { setText(event.target.value); setCopyNotice(""); }} placeholder="점검할 대사를 입력하세요." />
+      <div className="dialogue-input-meta"><small>입력한 대사는 저장되지 않습니다.</small><small>{text.length}자 / 500자</small></div>
       <button type="button" className="primary dialogue-check" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "대사 점검"}</button>
     </section><section className="card dialogue-card"><h2 className="dialogue-card-title"><ClipboardCheck aria-hidden="true" size={25} />점검 결과</h2>
       <div className="dialogue-results">
