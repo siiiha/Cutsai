@@ -188,7 +188,7 @@ public class StageServiceImpl implements StageService {
             if (!(item instanceof Map<?, ?> m) || !(m.get("name") instanceof String name)) {
                 throw EpisodeServiceImpl.invalid();
             }
-            validateNames(List.of(name));
+            validateName(name);
             Long id = m.get("stageId") == null ? null : number(m.get("stageId"));
             if (id != null && (!ids.add(id) || old.stream().noneMatch(s -> s.stageId.equals(id)))) {
                 throw EpisodeServiceImpl.invalid();
@@ -198,9 +198,19 @@ public class StageServiceImpl implements StageService {
         return result;
     }
 
-    /** AI작성: 빈 목록과 공백 이름, 20자를 넘는 단계명을 거절한다. */
+    /** AI작성: 단계 목록이 비어 있지 않은지 확인하고 각 단계명을 검증한다. */
     private void validateNames(List<String> names) {
-        if (names.isEmpty() || names.stream().anyMatch(n -> n == null || n.isBlank() || n.trim().length()>20)) {
+        if (names.isEmpty()) {
+            throw EpisodeServiceImpl.invalid();
+        }
+        for (String name : names) {
+            validateName(name);
+        }
+    }
+
+    /** AI작성: 등록과 편집에 공통으로 사용하는 단계명의 공백 및 길이를 검증한다. */
+    private void validateName(String name) {
+        if (name == null || name.isBlank() || name.trim().length() > 20) {
             throw EpisodeServiceImpl.invalid();
         }
     }
