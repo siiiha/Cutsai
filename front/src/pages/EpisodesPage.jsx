@@ -21,7 +21,7 @@ function StageProgress({ item, onChange }) {
   const stages = item.stages || [];
   const current = stages.findIndex(stage => stage.stageId === item.currentStageId);
   if (current < 0) return <span>{item.stage}</span>;
-  return <div className="episode-stages-scroll"><div role="group" aria-label={`${item.episodeLabel} 작업 단계`} className="episode-stages">{stages.map((stage, index) => {
+  return <div className={`episode-stages-scroll${stages.length > 8 ? " has-many-stages" : ""}`}><div role="group" aria-label={`${item.episodeLabel} 작업 단계`} className="episode-stages">{stages.map((stage, index) => {
     const done = item.isCompleted || index < current;
     const selected = !item.isCompleted && index === current;
     return <div key={stage.stageId} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`}>{index > 0 && <span aria-hidden="true" className="episode-stage-line" />}<button type="button" className="episode-stage-button" aria-label={`${stage.name}까지 완료`} aria-pressed={done} onClick={() => onChange(item, index)}>{done ? "✓" : ""}</button><span className="episode-stage-label">{stage.name}</span></div>;
@@ -442,8 +442,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
-    {/* AI작성: 단계가 많거나 이름이 길어도 기존 점 표시를 유지하고 가로로 확인한다. */}
-    <style>{`.episode-stages-scroll{max-width:100%;overflow-x:auto}.episode-stages-scroll .episode-stages{width:max-content;min-width:100%;max-width:none}.episode-stages-scroll .episode-stage{flex:1 0 max-content;min-width:48px;padding:0 4px}`}</style>
+    {/* AI작성: 여덟 단계까지 균등하게 배치하고 기존 초과 데이터만 가로로 확인한다. */}
+    <style>{`.episode-stages-scroll{max-width:100%}.episode-stages-scroll .episode-stages{width:100%;min-width:0;max-width:none}.episode-stages-scroll .episode-stage{flex:1 1 0;min-width:0}.episode-stages-scroll .episode-stage-label{white-space:normal;overflow-wrap:anywhere}.episode-stages-scroll.has-many-stages{overflow-x:auto}.episode-stages-scroll.has-many-stages .episode-stages{width:max-content;min-width:100%}.episode-stages-scroll.has-many-stages .episode-stage{flex:1 0 48px}`}</style>
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
