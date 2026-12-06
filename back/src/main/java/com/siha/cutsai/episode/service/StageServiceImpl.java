@@ -182,6 +182,12 @@ public class StageServiceImpl implements StageService {
         if (!(value instanceof List<?> list) || list.isEmpty()) {
             throw EpisodeServiceImpl.invalid();
         }
+        // AI작성: 기존 단계 ID를 한 번 수집해 항목마다 전체 목록을 다시 순회하지 않는다.
+        Set<Long> existingIds = new HashSet<>();
+        for (Stage stage : old) {
+            existingIds.add(stage.stageId);
+        }
+
         List<Stage> result = new ArrayList<>();
         Set<Long> ids = new HashSet<>();
         for (Object item : list) {
@@ -190,7 +196,7 @@ public class StageServiceImpl implements StageService {
             }
             validateName(name);
             Long id = m.get("stageId") == null ? null : number(m.get("stageId"));
-            if (id != null && (!ids.add(id) || old.stream().noneMatch(s -> s.stageId.equals(id)))) {
+            if (id != null && (!ids.add(id) || !existingIds.contains(id))) {
                 throw EpisodeServiceImpl.invalid();
             }
             result.add(new Stage(id, name.trim(), result.size()));
