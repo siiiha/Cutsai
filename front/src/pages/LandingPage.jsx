@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
-import heroImage from "./landing-hero.png";
-import jumpBat from "./landing-jump-bat.png";
-import titleBrush from "./landing-brush.png";
-import titleRays from "./landing-rays.png";
-import manuscriptImage from "./landing-manuscript.png";
-import dialogueImage from "./landing-dialogue.png";
-import soundImage from "./landing-sound.png";
+import heroImage from "./landing-hero.webp";
+import jumpBat from "./landing-jump-bat.webp";
+import titleBrush from "./landing-brush.webp";
+import titleRays from "./landing-rays.webp";
+import manuscriptImage from "./landing-manuscript.webp";
+import dialogueImage from "./landing-dialogue.webp";
+import soundImage from "./landing-sound.webp";
 
 // AI작성: 실제 비회원 기능 경로와 카드에 표시할 내용을 함께 관리한다.
 const features = [

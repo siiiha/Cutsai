@@ -5,7 +5,7 @@ import client from "../api/client.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 import { useDictionary } from "./DictionaryPage.jsx";
-import dictionaryBat from "./dictionary-bat.png";
+import dictionaryBat from "./dictionary-bat.webp";
 
 // AI작성: 이미지 주소가 없거나 불러오지 못하면 대체 안내를 표시한다.
 function SoundImage({ src, alt, className }) {

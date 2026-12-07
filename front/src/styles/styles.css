@@ -1,5 +1,3 @@
-@import url("https://jsdelivr.net");
-
 /* AI작성: 설명 문구의 줄바꿈을 화면에 반영한다. */
 .description-text {
   white-space: pre-line;

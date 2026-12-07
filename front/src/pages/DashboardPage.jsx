@@ -7,8 +7,8 @@ import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
-import defaultBackground from "./dashboard-background.png";
-import defaultCharacter from "./dashboard-default-character.png";
+import defaultBackground from "./dashboard-background.webp";
+import defaultCharacter from "./dashboard-default-character.webp";
 
 // AI작성: 회원의 회차와 마감 상태를 작업실에 표시한다.
 export default function Dashboard() {

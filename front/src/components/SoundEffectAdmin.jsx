@@ -182,7 +182,7 @@ function SoundEffectRegistrationForm({ admin }) {
       <label>소재 이름<input name="name" maxLength={100} required aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "sound-registration-name-error" : undefined} onChange={() => clearFieldError("name")} />{fieldErrors.name && <small id="sound-registration-name-error" className="sound-registration-error" role="alert">{fieldErrors.name}</small>}</label>
       <label>카테고리<select name="categoryId" required aria-invalid={!!fieldErrors.categoryId} aria-describedby={fieldErrors.categoryId ? "sound-registration-category-error" : undefined} onChange={() => clearFieldError("categoryId")}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select>{fieldErrors.categoryId && <small id="sound-registration-category-error" className="sound-registration-error" role="alert">{fieldErrors.categoryId}</small>}</label>
       <label>태그<input name="tags" placeholder="예: 충격, 낙하, 무게감" aria-invalid={!!fieldErrors.tags} aria-describedby={fieldErrors.tags ? "sound-registration-tags-error" : undefined} onChange={() => clearFieldError("tags")} />{fieldErrors.tags && <small id="sound-registration-tags-error" className="sound-registration-error" role="alert">{fieldErrors.tags}</small>}</label>
-      <label>소재 이용 조건 <span className="sound-registration-optional">선택</span><input name="usageTerms" maxLength={4000} aria-invalid={!!fieldErrors.usageTerms} aria-describedby={fieldErrors.usageTerms ? "sound-registration-terms-error" : undefined} onChange={() => clearFieldError("usageTerms")} />{fieldErrors.usageTerms && <small id="sound-registration-terms-error" className="sound-registration-error" role="alert">{fieldErrors.usageTerms}</small>}</label>
+      <label>소재 이용 조건 (선택)<input name="usageTerms" maxLength={4000} aria-invalid={!!fieldErrors.usageTerms} aria-describedby={fieldErrors.usageTerms ? "sound-registration-terms-error" : undefined} onChange={() => clearFieldError("usageTerms")} />{fieldErrors.usageTerms && <small id="sound-registration-terms-error" className="sound-registration-error" role="alert">{fieldErrors.usageTerms}</small>}</label>
     </div>
     {error && <p className="sound-registration-error" role="alert">{error}</p>}
     <p className="sound-registration-notice">등록한 소재는 바로 공개됩니다.</p>
@@ -201,13 +201,23 @@ export default function SoundEffectAdmin({ admin }) {
     {open && <SoundEffectRegistrationForm admin={admin} />}
     </dialog>
     <dialog ref={editingDialog} aria-labelledby="sound-effect-edit-title" onClose={() => setEditing(null)} onCancel={event => { if (busy) event.preventDefault(); }} style={{ border: 0, padding: 0, background: "transparent", maxWidth: "calc(100vw - 32px)", maxHeight: "calc(100vh - 32px)" }}>
-    {editing && <form key={editing.id} onSubmit={saveEdit} className="card modal stack" style={{ width: "min(430px, calc(100vw - 32px))" }}>
-      <h2 id="sound-effect-edit-title">소재 정보 수정</h2>{error && <p role="alert">{error}</p>}
-      <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={100} required /></label>
-      <label>카테고리<select name="categoryId" defaultValue={editing.categoryId}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
-      <label>태그 (쉼표로 구분)<input name="tags" defaultValue={editing.tags.join(", ")} /></label>
-      <label>소재 이용 조건 (선택)<input name="usageTerms" defaultValue={editing.usageTerms || ""} maxLength={4000} /></label>
-      <div className="row"><button className="primary" disabled={busy}>저장</button><button type="button" onClick={() => setEditing(null)}>취소</button></div>
+    {/* AI작성: 등록 모달과 같은 입력 필드와 버튼 배치를 사용한다. */}
+    {editing && <form key={editing.id} onSubmit={saveEdit} className="card modal sound-registration">
+      <style>{`
+        .sound-registration{width:min(480px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border-color:var(--studio-border)}
+        .sound-registration-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.sound-registration-header h2{margin:0;font-size:19px}.sound-registration-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}
+        .sound-registration-fields{display:grid;gap:12px;margin-top:16px}.sound-registration-fields label{gap:6px}.sound-registration-fields input,.sound-registration-fields select{width:100%;height:38px;border:1px solid #e0e7e2;border-radius:8px;background:#fff;padding:0 13px;color:#151a17;font:inherit;font-weight:normal}.sound-registration-fields select{cursor:pointer}.sound-registration-optional{color:#84948a;font-weight:normal}.sound-registration-error{margin:12px 0 0;color:#a6253b;font-size:12px}.sound-registration .actions{margin-top:16px}.sound-registration .actions button{min-width:72px;height:38px;cursor:pointer}.sound-registration .actions button:disabled{cursor:not-allowed;opacity:.6}
+        @media(max-width:480px){.sound-registration{padding:18px}}
+      `}</style>
+      <header className="sound-registration-header"><h2 id="sound-effect-edit-title">소재 정보 수정</h2><button type="button" className="sound-registration-close" aria-label="닫기" disabled={busy} onClick={() => { setEditing(null); setError(""); }}><X aria-hidden="true" size={20} /></button></header>
+      <div className="sound-registration-fields">
+        <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={100} required /></label>
+        <label>카테고리<select name="categoryId" defaultValue={editing.categoryId}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
+        <label>태그 (쉼표로 구분)<input name="tags" defaultValue={editing.tags.join(", ")} /></label>
+        <label>소재 이용 조건 (선택)<input name="usageTerms" defaultValue={editing.usageTerms || ""} maxLength={4000} /></label>
+      </div>
+      {error && <p className="sound-registration-error" role="alert">{error}</p>}
+      <div className="actions"><button type="button" disabled={busy} onClick={() => { setEditing(null); setError(""); }}>취소</button><button type="submit" className="primary" disabled={busy}>{busy ? "저장 중…" : "저장"}</button></div>
     </form>}
     </dialog>
   </section>;
