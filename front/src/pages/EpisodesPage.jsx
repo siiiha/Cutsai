@@ -9,7 +9,6 @@ import { getEpisodeStageOptions } from "../api/episodeApi.js";
 import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
-import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
 import { daysUntil, formatDDay } from "./dashboardModel.js";
 
 // AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
@@ -289,14 +288,6 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const [bulkSaving, setBulkSaving] = useState(false);
   // AI작성: 사용자가 확인한 완료 회차만 삭제하도록 대상을 보관한다.
   const [bulkDeleteTargets, setBulkDeleteTargets] = useState(null);
-  // AI작성: 목록에서 수정 중인 회차명과 저장 상태를 관리한다. 입력란 높이는 표 행이 늘어나지 않도록 제한한다.
-  const [editingId, setEditingId] = useState(null);
-  const [editingLabel, setEditingLabel] = useState("");
-  const [labelSaving, setLabelSaving] = useState(false);
-  // AI작성: 목록에서 수정 중인 마감일과 저장 상태를 관리한다.
-  const [editingDateId, setEditingDateId] = useState(null);
-  const [editingDate, setEditingDate] = useState("");
-  const [dateSaving, setDateSaving] = useState(false);
 
   // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
   async function load() {
@@ -405,23 +396,6 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
       await load();
     } catch (e) { await load(); setError(e.response?.data?.error?.code === "STAGE-409" ? "다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요." : "작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
   }
-  // AI작성: 회차명을 검증한 뒤 기존 수정 API로 저장한다.
-  async function saveLabel(item) {
-    const label = editingLabel.trim();
-    if (!label || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
-    if (label === item.episodeLabel) { setEditingId(null); return; }
-    setLabelSaving(true); setError("");
-    try { await api.updateEpisode(item.episodeId, { version: item.version, episodeLabel: label }); setEditingId(null); await load(); }
-    catch (e) { if (e.response?.data?.error?.code === "STAGE-409") { setEditingId(null); await load(); setError("다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요."); } else setError(e.response?.data?.error?.code === "RESOURCE-002" ? "이미 존재하는 회차명입니다." : "회차명을 변경하지 못했습니다. 다시 시도해 주세요."); }
-    finally { setLabelSaving(false); }
-  }
-  // AI작성: 선택한 마감일을 저장하고 목록을 갱신한다.
-  async function saveDate(item, date) {
-    setDateSaving(true); setError("");
-    try { await api.updateEpisode(item.episodeId, { version: item.version, dueDate: date || null }); setEditingDateId(null); await load(); }
-    catch (e) { if (e.response?.data?.error?.code === "STAGE-409") { setEditingDateId(null); await load(); setError("다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요."); } else setError("마감일을 변경하지 못했습니다. 다시 시도해 주세요."); }
-    finally { setDateSaving(false); }
-  }
   // AI작성: 사용자가 확인한 회차만 삭제한다.
   async function remove() {
     if (!selected) return;
@@ -452,36 +426,12 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
     {loading ? <p role="status">회차 목록을 불러오는 중입니다.</p> : !loadError && <div className="card table episode-table-card"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "37%" }} /><col style={{ width: "14%" }} /><col style={{ width: "12%" }} /><col style={{ width: "12%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>관리</th></tr></thead><tbody>
-      {/* AI작성: 회차명·작업 단계·마감일 편집과 삭제 동작을 각 행에 연결한다. */}
+      {/* AI작성: 회차 정보는 읽기 전용으로 표시하고 편집은 관리 모달에서 처리한다. */}
       {pageItems.map(item => (
         <tr key={item.episodeId} className={item.isCompleted ? "episode-completed" : undefined}>
-          <td><div className="episode-label-cell">
-            {editingId === item.episodeId ? (
-              <input autoFocus className="episode-label-input" aria-label="회차명 수정"
-                value={editingLabel} maxLength={MAX_EPISODE_LABEL_LENGTH} disabled={labelSaving}
-                onChange={e => setEditingLabel(e.target.value)}
-                onKeyDown={e => { if (e.nativeEvent.isComposing) return; if (e.key === "Enter") saveLabel(item); if (e.key === "Escape") { setEditingId(null); setError(""); } }}
-                onBlur={() => { if (!labelSaving) saveLabel(item); }} />
-            ) : (
-              <span className="episode-editable episode-label" title={`${item.episodeLabel} - 더블클릭하여 수정`}
-                onDoubleClick={() => { setEditingId(item.episodeId); setEditingLabel(item.episodeLabel); setError(""); }}>
-                <span className="episode-label-text">{item.episodeLabel}</span>
-              </span>
-            )}
-          </div></td>
+          <td><div className="episode-label-cell"><span className="episode-label"><span className="episode-label-text">{item.episodeLabel}</span></span></div></td>
           <td><StageProgress item={item} onChange={changeStage} /></td>
-          <td>{editingDateId === item.episodeId ? (
-            <input autoFocus type="date" className="episode-date-input" aria-label="마감일 수정"
-              value={editingDate} disabled={dateSaving}
-              onChange={e => { setEditingDate(e.target.value); saveDate(item, e.target.value); }}
-              onBlur={() => { if (!dateSaving) setEditingDateId(null); }}
-              onKeyDown={e => { if (e.key === "Escape") setEditingDateId(null); }} />
-          ) : (
-            <span className="episode-editable" title="더블클릭하여 마감일 수정"
-              onDoubleClick={() => { setEditingDate(item.dueDate || ""); setEditingDateId(item.episodeId); }}>
-              {item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}
-            </span>
-          )}</td>
+          <td>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</td>
           <td>{deadline(item).remaining}</td>
           <td><button type="button" disabled={saving} onClick={() => openEpisodeStages(item)}>단계 편집</button><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td>
         </tr>
