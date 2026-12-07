@@ -43,7 +43,7 @@ export default function Withdrawal() {
         {/* AI작성: 탈퇴 안내와 확인 항목을 모달 안에서 읽기 쉽게 정렬한다. */}
         <style>{`
           .withdrawal-modal{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:28px;border-radius:16px}
-          .withdrawal-modal h2{margin:0 0 18px;font-size:22px;line-height:1.3;color:#263d2e}
+          .withdrawal-modal h2{margin:0 0 18px;font-size:22px;line-height:1.3;color:#000}
           /* AI작성: 탈퇴 안내 박스와 본문을 붉은 계열로 표시한다. */
           .withdrawal-modal .withdrawal-notice{padding:16px 18px;border:1px solid #f0ccd2;border-radius:12px;background:#fff4f5;color:#8e3040;font-size:13px;line-height:1.65}
           /* AI작성: 탈퇴 전 확인 제목을 붉은색으로 강조한다. */
