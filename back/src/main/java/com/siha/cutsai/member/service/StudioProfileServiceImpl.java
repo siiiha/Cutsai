@@ -43,7 +43,8 @@ public class StudioProfileServiceImpl implements StudioProfileService {
         Image avatarImage = validateImage(avatar, update.resetAvatar());
         Image characterImage = validateImage(character, update.resetCharacterImage());
         accounts.changeNickname(memberId, update.nickname());
-        profiles.save(memberId, text(update.statusMessage()), text(update.characterName()), text(update.characterDialogue()));
+    // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
+        profiles.save(memberId, update.studioTitle() != null, text(update.studioTitle()), text(update.statusMessage()), text(update.characterName()), text(update.characterDialogue()));
         applyImage(memberId, ImageKind.AVATAR, avatarImage, update.resetAvatar());
         applyImage(memberId, ImageKind.CHARACTER, characterImage, update.resetCharacterImage());
         return get(memberId);

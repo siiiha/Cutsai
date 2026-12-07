@@ -107,9 +107,9 @@ export default function ManuscriptUpload() {
       /* AI작성: 미리보기 너비 선택을 제목 옆에 배치한다. */
       .manuscript-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.manuscript-preview-toolbar label{display:flex;align-items:center;gap:8px;font-size:13px}.manuscript-preview-toolbar select{height:36px;padding:0 10px;border:1px solid var(--studio-border);border-radius:8px;background:white;font:inherit}
       /* AI작성: 미리보기 높이를 화면에 맞추고 스크롤을 회색 영역에 표시한다. */
-      .manuscript-preview-heading{margin:0;font-size:18px}.manuscript-preview-area{display:flex;justify-content:center;align-items:flex-start;height:min(60vh,600px);min-height:300px;overflow-y:auto;padding:16px;background:#f2f7f4;border:1px solid #e0ebe4;border-radius:10px}
+      .manuscript-preview-heading{margin:0;font-size:18px}.manuscript-preview-area{display:flex;justify-content:center;align-items:flex-start;height:clamp(200px,calc(100dvh - 390px),600px);overflow-y:auto;padding:16px;background:#f2f7f4;border:1px solid #e0ebe4;border-radius:10px}
       .manuscript-editor .manuscript-reader{max-width:100%;height:auto;min-height:0;margin:0;overflow:visible}.manuscript-editor .manuscript-reader img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
-      .manuscript-preview-empty{display:grid;place-items:center;width:100%;min-height:380px;text-align:center;color:#718379;font-size:13px}
+      .manuscript-preview-empty{display:grid;place-items:center;width:100%;min-height:100%;text-align:center;color:#718379;font-size:13px}
       @media(max-width:800px){.manuscript-editor{grid-template-columns:minmax(0,1fr)}.manuscript-preview-area{height:50vh;min-height:240px;padding:12px}.manuscript-preview-empty{min-height:216px}}
       @media(max-width:380px){.manuscript-editor-files,.manuscript-editor-preview{padding:14px}.manuscript-editor .manuscript-file{gap:4px}.manuscript-file-thumb{width:38px;height:46px}.manuscript-editor .manuscript-file button{padding:0 6px}}
     `}</style>

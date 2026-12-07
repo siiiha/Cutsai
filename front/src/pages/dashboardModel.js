@@ -23,7 +23,7 @@ export function buildDashboard(episodes, dashboard, now = new Date()) {
     const summary = byId.get(item.episodeId);
     const dDay = summary && summary.dueDate === item.dueDate && (summary.dDay === null || Number.isFinite(summary.dDay))
       ? summary.dDay : daysUntil(item.dueDate, now);
-    return { ...item, dDay, status: deadlineState(item, dDay) };
+    return { ...item, progress: item.isCompleted ? 100 : (summary?.progress ?? item.progress), stages: summary?.stages ?? item.stages, currentStageId: summary?.currentStageId ?? item.currentStageId, stage: summary?.stage ?? item.stage, dDay, status: deadlineState(item, dDay) };
   }).sort((a, b) => a.dueDate === b.dueDate ? 0 : !a.dueDate ? 1 : !b.dueDate ? -1 : a.dueDate.localeCompare(b.dueDate));
   return {
     items,

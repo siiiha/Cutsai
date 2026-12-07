@@ -45,6 +45,8 @@ class TeamWorkspaceSecurityIntegrationTest {
     @Autowired private JwtProvider jwt;
     @MockitoBean private MemberMapper members;
     @MockitoBean private TeamWorkspaceMapper workspaces;
+    // AI작성: 매퍼를 모킹하는 HTTP 권한 테스트는 실제 DB 트랜잭션도 대체한다.
+    @MockitoBean private org.springframework.transaction.PlatformTransactionManager transactionManager;
     private MockMvc mvc;
     private String memberToken;
 

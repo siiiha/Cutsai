@@ -8,7 +8,8 @@
 /* AI??: ?? ??? ??? ???? ????. */
 *{box-sizing:border-box}
 /* AI작성: 메뉴마다 세로 스크롤바 유무가 달라도 콘텐츠의 좌우 위치를 유지한다. */
-html{scrollbar-gutter:stable}
+/* AI작성: 스크롤이 없는 화면은 오른쪽 예약 공간 없이 전체 너비를 사용한다. */
+html{scrollbar-gutter:auto}
 body {
   margin: 0;
   background: #F5F7F5;
@@ -36,7 +37,8 @@ button{font-weight:bold;white-space:nowrap}
 .brand{font-size:21px;font-weight:bold;letter-spacing:-1px}
 .mark{display:inline-grid;place-items:center;background:#E8F9EF;color:#006B3A;border-radius:9px;width:31px;height:31px;margin-right:9px}
 /* AI작성: 작업실 메뉴를 상단에 배치하고 좁은 화면에서 가로로 탐색한다. */
-.workspace{min-height:calc(100vh - 68px);display:grid;place-items:start center;padding:28px 32px 40px}
+/* AI작성: 공통 후터 높이를 제외해 짧은 작업 화면의 불필요한 스크롤을 줄인다. */
+.workspace{min-height:calc(100dvh - 68px - 72px);display:grid;place-items:start center;padding:28px 32px 40px}
 /* AI작성: 작업 화면의 콘텐츠 너비를 회차 관리와 동일하게 유지한다. */
 .main{width:min(100%,var(--content-width))}
 .head{margin-bottom:25px}
@@ -56,7 +58,8 @@ tr:last-child td{border:0}
 .soon{background:#FFF3D6;color:#805100}
 .meter{display:inline-block;width:80px;height:6px;background:#E0E7E2;border-radius:6px;overflow:hidden;margin-right:7px}
 .meter i{display:block;height:100%;background:#00DC64}
-.auth{min-height:100vh;display:grid;place-items:center}
+/* AI작성: 인증 화면도 후터를 포함해 화면 높이를 채운다. */
+.auth{min-height:calc(100dvh - 72px);display:grid;place-items:center}
 .auth .card{width:430px;padding:28px;box-shadow:0 12px 35px #2139280a}
 .auth .brand{margin-bottom:16px}
 .form{display:grid;gap:12px;margin-top:20px}
@@ -112,7 +115,7 @@ input{width:100%;min-width:0}
 .reader .panel:nth-child(2){background:linear-gradient(145deg,#546d63,#e0e8df);color:#ecf2ee}
 .scrollbar{position:absolute;right:3px;top:8px;width:4px;height:110px;background:#55796b;border-radius:4px}
 .public{height:68px;padding:0 65px;background:#fbfcfa;border-bottom:1px solid #E0E7E2}
-.landing{width:1090px;margin:auto;min-height:calc(100vh - 68px);display:grid;align-content:center;gap:24px}
+.landing{width:1090px;margin:auto;min-height:calc(100dvh - 68px - 72px);display:grid;align-content:center;gap:24px}
 .hero{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center}
 .hero h1{font-size:35px;margin:12px 0}
 .preview{position:relative;padding:26px;background:#dcebe0;border-radius:19px}
@@ -128,7 +131,7 @@ input{width:100%;min-width:0}
 .landing-return .landing { transform: translateY(-84px); }
 .landing-return .hero h1 { font-weight: 400; }
 .foot a { color: inherit; text-decoration: none; }
-.not-found{min-height:100vh;display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
+.not-found{min-height:calc(100dvh - 72px);display:grid;align-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
 .not-found>p{margin:0;color:#006B3A;font-size:14px;font-weight:bold;letter-spacing:3px}
 .not-found h1{font-size:24px}
 .not-found a{margin-top:8px;color:#006B3A;font-weight:bold}
@@ -166,7 +169,8 @@ input{width:100%;min-width:0}
     .side .account-avatar{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid #af9bcc;border-radius:50%;background:#eee8fa;color:#6c538e}
     .side .account-chevron{width:15px;height:15px;color:#202723;transition:transform .15s}
     .side .account-trigger[aria-expanded="true"] .account-chevron{transform:rotate(180deg)}
-    .side .account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:170px;padding:8px;border:1px solid #d9e6df;border-radius:10px;background:#fff;box-shadow:0 8px 24px #14271b24;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+    /* AI작성: 계정 메뉴가 열리고 닫힐 때 부드럽게 천천히 전환한다. */
+    .side .account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:170px;padding:8px;border:1px solid #d9e6df;border-radius:10px;background:#fff;box-shadow:0 8px 24px #14271b24;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
     .side .account-menu[data-open="true"]{opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}
     @media(prefers-reduced-motion:reduce){.side .account-menu{transition:none}}
     .side .account-menu::before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px}
@@ -210,7 +214,8 @@ input{width:100%;min-width:0}
 @media(max-width:700px){.dashboard-list{padding:18px 14px}.dashboard-list-heading h2 span{font-size:17px}.dashboard-list-heading h2::before{width:32px;height:32px;border-radius:10px}}
 
 /* AI작성: 회차 관리의 도구, 목록과 페이지네이션 스타일을 관리한다. */
-.episode-workspace{background:var(--studio-bg)}
+/* AI작성: 회차 목록 아래 여백을 줄여 페이지네이션과 후터를 가깝게 배치한다. */
+.episode-workspace{background:var(--studio-bg);padding-bottom:16px}
       .episode-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.episode-heading .head{margin:0}.episode-add{height:40px;padding:0 18px;cursor:pointer}
       .episode-workspace .primary{border-radius:10px}
       .episode-toolbar,.episode-filters,.episode-bulk{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.episode-toolbar{justify-content:space-between;gap:12px;margin-bottom:18px}.episode-filters{flex:1 1 auto}.episode-tabs{display:flex;padding:3px;border:1px solid var(--studio-border);border-radius:10px;background:#fff}.episode-tabs button{min-width:66px;height:32px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:#607167;font-size:13px}.episode-tabs button[aria-pressed="true"]{background:#c8f5d8;color:#075a32}
@@ -235,4 +240,4 @@ input{width:100%;min-width:0}
       .episode-empty{padding:56px 20px;text-align:center;color:#58635d}.episode-empty-title{margin:0;color:#151a17;font-weight:600}.episode-empty-description{margin:8px 0 0;font-size:14px}
       /* AI작성: 페이지 번호와 이전·다음 버튼의 공통 배치를 관리한다. */
       .episode-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin-top:20px}.episode-page-number{min-width:38px;padding:0 10px}.episode-page-group{border:0;background:transparent;color:#58635d;cursor:pointer}.episode-page-group:disabled{color:#bbc5bd;cursor:not-allowed}.episode-page-group:first-child{margin-right:8px}.episode-page-group:last-child{margin-left:8px}
-      @media(max-width:700px){.episode-workspace{padding-bottom:36px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}
+      @media(max-width:700px){.episode-workspace{padding-bottom:16px}.episode-filters{flex:1 1 100%}.episode-search{flex:1 1 180px}.episode-search input{width:100%}.episode-bulk{margin-left:0}}

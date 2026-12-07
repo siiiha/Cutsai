@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS member (
     -- AI작성: 관리자는 운영자가 DB에서 직접 지정하며 기본 회원은 관리자가 아니다.
     is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     -- AI작성: 탈퇴 요청 시각을 UTC로 보관하며 NULL은 활성 계정이다.
-    withdrawn_at DATETIME NULL,
+    deleted_at DATETIME NULL,
     -- AI작성: 탈퇴 전 발급된 액세스 토큰을 복구 후에도 구분하기 위한 버전이다.
     token_version BIGINT NOT NULL DEFAULT 0,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS sound_effect_tag (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- AI작성: 현재 화면에서 사용하는 기본 분류를 중복 없이 등록한다.
-INSERT INTO sound_effect_category (name) VALUES ('움직임'), ('충격'), ('감정'), ('일상')
+INSERT INTO sound_effect_category (name) VALUES ('동작'), ('충격'), ('감정·반응'), ('목소리·신체음'), ('사물·환경음'), ('연출')
 ON DUPLICATE KEY UPDATE name = VALUES(name);
 
 CREATE TABLE IF NOT EXISTS episode_schedule (
@@ -74,6 +74,8 @@ CREATE TABLE IF NOT EXISTS episode_schedule (
                                                 member_id BIGINT NOT NULL,
                                                 episode_label VARCHAR(50) NOT NULL,
     stage VARCHAR(20) NOT NULL,
+    current_stage_id BIGINT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
     due_date DATE NULL,
     completed_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -128,6 +130,8 @@ CREATE TABLE IF NOT EXISTS refresh_token (
 -- AI작성: 회원별 작업실 설정과 원본 이미지 보관 테이블이다.
 CREATE TABLE IF NOT EXISTS studio_profile (
     member_id BIGINT NOT NULL PRIMARY KEY,
+-- AI작성: 선택 작업실 제목 컬럼을 추가한다.
+    studio_title VARCHAR(20) NULL,
     status_message VARCHAR(100) NULL,
     character_name VARCHAR(30) NULL,
     character_dialogue VARCHAR(100) NULL,
@@ -148,6 +152,7 @@ CREATE TABLE IF NOT EXISTS team_workspace (
     workspace_id BIGINT NOT NULL AUTO_INCREMENT,
     owner_id BIGINT NOT NULL,
     name VARCHAR(50) NOT NULL,
+    stage_version BIGINT NOT NULL DEFAULT 0,
     invite_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (workspace_id),
@@ -171,6 +176,8 @@ CREATE TABLE IF NOT EXISTS team_episode_schedule (
     workspace_id BIGINT NOT NULL,
     episode_label VARCHAR(50) NOT NULL,
     stage VARCHAR(20) NOT NULL,
+    current_stage_id BIGINT NULL,
+    version BIGINT NOT NULL DEFAULT 0,
     due_date DATE NULL,
     completed_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -178,4 +185,26 @@ CREATE TABLE IF NOT EXISTS team_episode_schedule (
     PRIMARY KEY (episode_id),
     UNIQUE KEY uk_team_episode_workspace_label (workspace_id, episode_label),
     CONSTRAINT fk_team_episode_workspace FOREIGN KEY (workspace_id) REFERENCES team_workspace (workspace_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- AI작성: 방 기본값과 개인·팀 회차별 독립 단계 목록을 저장한다.
+CREATE TABLE IF NOT EXISTS workspace_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ workspace_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ KEY idx_workspace_stage (workspace_id, position),
+ FOREIGN KEY (workspace_id) REFERENCES team_workspace(workspace_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS personal_episode_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ episode_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ UNIQUE KEY uk_personal_stage_owner (episode_id, stage_id),
+ KEY idx_personal_stage_order (episode_id, position),
+ FOREIGN KEY (episode_id) REFERENCES episode_schedule(episode_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS team_episode_stage (
+ stage_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ episode_id BIGINT NOT NULL, name VARCHAR(20) NOT NULL, position INT NOT NULL,
+ UNIQUE KEY uk_team_stage_owner (episode_id, stage_id),
+ KEY idx_team_stage_order (episode_id, position),
+ FOREIGN KEY (episode_id) REFERENCES team_episode_schedule(episode_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

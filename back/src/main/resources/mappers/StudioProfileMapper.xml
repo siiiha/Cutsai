@@ -3,22 +3,25 @@
 <mapper namespace="com.siha.cutsai.member.mapper.StudioProfileMapper">
     <!-- AI작성: 설정이 없는 활성 회원도 기본 상태로 조회한다. -->
     <select id="find" resultType="com.siha.cutsai.member.dto.StudioProfile">
-        SELECT m.nickname, p.status_message, p.character_name, p.character_dialogue,
+        SELECT m.nickname, p.studio_title, p.status_message, p.character_name, p.character_dialogue,
                EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'AVATAR') AS has_avatar,
                EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'CHARACTER') AS has_character_image
         FROM member m LEFT JOIN studio_profile p ON p.member_id = m.member_id
-        WHERE m.member_id = #{memberId} AND m.withdrawn_at IS NULL
+        WHERE m.member_id = #{memberId} AND m.deleted_at IS NULL
     </select>
+    <!-- AI작성: 제목 생략 시 기존 값을 유지한다. -->
     <insert id="save">
-        INSERT INTO studio_profile (member_id, status_message, character_name, character_dialogue)
-        VALUES (#{memberId}, #{statusMessage}, #{characterName}, #{characterDialogue})
-        ON DUPLICATE KEY UPDATE status_message = #{statusMessage}, character_name = #{characterName},
+        INSERT INTO studio_profile (member_id, studio_title, status_message, character_name, character_dialogue)
+        VALUES (#{memberId}, #{studioTitle}, #{statusMessage}, #{characterName}, #{characterDialogue})
+        ON DUPLICATE KEY UPDATE
+        <if test="updateTitle">studio_title = #{studioTitle},</if>
+        status_message = #{statusMessage}, character_name = #{characterName},
                                 character_dialogue = #{characterDialogue}
     </insert>
     <select id="findImage" resultType="com.siha.cutsai.member.dto.StudioProfile$Image">
         SELECT i.media_type, i.content
         FROM studio_profile_image i JOIN member m ON m.member_id = i.member_id
-        WHERE i.member_id = #{memberId} AND i.image_kind = #{kind} AND m.withdrawn_at IS NULL
+        WHERE i.member_id = #{memberId} AND i.image_kind = #{kind} AND m.deleted_at IS NULL
     </select>
     <insert id="saveImage">
         INSERT INTO studio_profile_image (member_id, image_kind, media_type, content)

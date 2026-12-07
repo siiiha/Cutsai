@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Heart, Pencil, Settings2, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import PasswordInput from "../components/PasswordInput.jsx";
@@ -8,6 +8,7 @@ import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js"
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { validatePassword } from "./passwordValidation.js";
+import { WithdrawalModal } from "./WithdrawalPage.jsx";
 
 // AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
 const IMAGE_TYPES = ["image/png", "image/jpeg"];
@@ -71,8 +72,10 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
 }
 
 // AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
-function ProfileEditor({ profile, account, onSaved, onPassword }) {
+function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) {
   const [nickname, setNickname] = useState(profile.nickname || "");
+  // AI작성: 닉네임과 별도로 설정하는 작업실 제목을 관리한다.
+  const [studioTitle, setStudioTitle] = useState(profile.studioTitle || "");
   const [message, setMessage] = useState(profile.statusMessage || "");
   const [character, setCharacter] = useState(profile.characterName || "");
   const [dialogue, setDialogue] = useState(profile.characterDialogue || "");
@@ -85,6 +88,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   const [busy, setBusy] = useState(false);
   // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
   const hasChanges = nickname !== (profile.nickname || "")
+    || studioTitle !== (profile.studioTitle || "")
     || message !== (profile.statusMessage || "")
     || character !== (profile.characterName || "")
     || dialogue !== (profile.characterDialogue || "")
@@ -93,7 +97,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
 
   // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
   function cancel() {
-    setNickname(profile.nickname || ""); setMessage(profile.statusMessage || "");
+    setNickname(profile.nickname || ""); setStudioTitle(profile.studioTitle || ""); setMessage(profile.statusMessage || "");
     setCharacter(profile.characterName || ""); setDialogue(profile.characterDialogue || "");
     setAvatarFile(null); setCharacterFile(null); setAvatarError(""); setCharacterError(""); setError("");
     setImageRevision(value => value + 1);
@@ -103,9 +107,14 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
   async function save(event) {
     event.preventDefault();
     if (busy || !hasChanges || avatarError || characterError) return;
+    // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
+    if (message !== (profile.statusMessage || "") && message.length > 22) {
+      setError("한 줄 메시지는 22자 이내로 입력해 주세요.");
+      return;
+    }
     setBusy(true); setError("");
     try {
-      const response = await saveStudioProfile({ nickname: nickname.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
+      const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
       const saved = response.data.data;
       const auth = useAuthStore.getState();
       if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
@@ -124,13 +133,16 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
           <ImagePicker key={`avatar-${imageRevision}`} kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
           <div className="settings-fields">
             <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
-            <label><span>한 줄 메시지</span><input value={message} maxLength={100} onChange={event => setMessage(event.target.value)} /></label>
+            {/* AI작성: 제목을 비우면 닉네임을 사용한 기본 작업실 제목으로 돌아간다. */}
+            <label><span>작업실 제목</span><input value={studioTitle} maxLength={20} onChange={event => setStudioTitle(event.target.value)} placeholder="비워 두면 기본 제목 사용" /></label>
+            {/* AI작성: 한 줄 메시지 입력을 22자로 제한한다. */}
+            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
             <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>비밀번호 변경</button></div></div>
             {/* AI작성: 탈퇴 진입을 계정 정보 아래에 배치한다. */}
-            <div className="settings-account-row"><span>회원 탈퇴</span><div><Link className="settings-withdrawal-button danger" to="/withdrawal">탈퇴</Link></div></div>
+            <div className="settings-account-row"><span>회원 탈퇴</span><div><button type="button" className="settings-withdrawal-button danger" onClick={onWithdrawal}>탈퇴</button></div></div>
           </div>
         </div>
       </section>
@@ -215,7 +227,7 @@ function PasswordModal({ onClose }) {
       {confirmError && <small id="password-mismatch" className="settings-error" role="alert">{confirmError}</small>}
       <small>새 비밀번호는 8~16자이며 영문·숫자·특수문자를 각각 포함해야 합니다.</small>
       {error && <p className="settings-error" role="alert">{error}</p>}
-      <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중..." : "변경"}</button></div>
+      <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중" : "변경"}</button></div>
     </form>
   </div></div>;
 }
@@ -249,6 +261,7 @@ export default function Settings() {
   const [reload, setReload] = useState(0);
   const [revision, setRevision] = useState(0);
   const [modal, setModal] = useState(false);
+  const [withdrawalOpen, setWithdrawalOpen] = useState(false);
 
   // AI작성: 두 조회가 모두 성공한 경우에만 편집 화면을 표시한다.
   useEffect(() => {
@@ -286,7 +299,9 @@ export default function Settings() {
     <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
-    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
+    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
+    {/* AI작성: 설정 화면을 다시 불러오지 않고 탈퇴 모달을 표시한다. */}
+    {withdrawalOpen && <WithdrawalModal onClose={() => setWithdrawalOpen(false)} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}
     {savedModal && <SavedModal onClose={() => setSavedModal(false)} />}
   </div></main></div>;

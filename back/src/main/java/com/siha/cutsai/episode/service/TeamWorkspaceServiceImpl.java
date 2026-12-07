@@ -1,11 +1,15 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.InvitationPreview;
+import com.siha.cutsai.episode.dto.InvitationResponse;
+import com.siha.cutsai.episode.dto.MemberResponse;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.TeamEpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -22,13 +26,16 @@ import org.springframework.transaction.annotation.Transactional;
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final int TOKEN_BYTES = 32;
     private static final int MAX_NAME_LENGTH = 10;
-    private static final String DEFAULT_STAGE = "콘티";
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
+    private final StageService stages;
+    private final WorkspaceAccessService access;
 
     /** AI작성: 작업방 데이터 접근을 연결한다. */
-    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper) {
+    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages, WorkspaceAccessService access) {
         this.mapper = mapper;
+        this.stages = stages;
+        this.access = access;
     }
 
     /** AI작성: 로그인 회원의 작업방과 방별 생성자 여부를 반환한다. */
@@ -41,6 +48,13 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public WorkspaceResponse createWorkspace(long memberId, String name) {
+        return createWorkspace(memberId, name, null);
+    }
+
+    /** AI작성: 방과 사용자가 선택한 기본 단계를 원자적으로 생성한다. */
+    @Override
+    @Transactional
+    public WorkspaceResponse createWorkspace(long memberId, String name, List<String> names) {
         if (name == null || name.isBlank() || name.trim().length() > MAX_NAME_LENGTH) {
             throw EpisodeServiceImpl.invalid();
         }
@@ -50,6 +64,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         row.inviteToken = newToken();
         mapper.insertWorkspace(row);
         mapper.insertMember(row.workspaceId, memberId);
+        stages.initializeWorkspace(row.workspaceId, names);
         return workspaceResponse(row, memberId);
     }
 
@@ -57,10 +72,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     public InvitationPreview previewInvitation(String token, Long memberId) {
         WorkspaceRow workspace = mapper.findWorkspaceByInviteToken(validToken(token))
-                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
+        .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
         // AI작성: 참여자만 자신이 속한 방 식별자를 확인할 수 있다.
         Long joinedWorkspaceId = memberId != null && mapper.findWorkspace(workspace.workspaceId, memberId).isPresent()
-                ? workspace.workspaceId : null;
+        ? workspace.workspaceId : null;
         return new InvitationPreview(workspace.name, joinedWorkspaceId);
     }
 
@@ -69,7 +84,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public WorkspaceResponse joinWorkspace(long memberId, String token) {
         WorkspaceRow row = mapper.lockWorkspaceByInviteToken(validToken(token))
-                .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
+        .orElseThrow(TeamWorkspaceServiceImpl::invalidInvitation);
         if (mapper.findWorkspace(row.workspaceId, memberId).isEmpty()) {
             mapper.insertMember(row.workspaceId, memberId);
         }
@@ -81,15 +96,15 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     public List<MemberResponse> listMembers(long memberId, long workspaceId) {
         WorkspaceRow workspace = requireWorkspace(memberId, workspaceId);
         return mapper.findMembers(workspaceId, memberId).stream()
-                .map(row -> new MemberResponse(row.memberId, row.nickname, row.memberId.equals(workspace.ownerId)))
-                .toList();
+        .map(row -> new MemberResponse(row.memberId, row.nickname, row.memberId.equals(workspace.ownerId)))
+        .toList();
     }
 
     /** AI작성: 방 생성자에게만 현재 초대 토큰을 반환한다. */
     @Override
     public InvitationResponse getInvitation(long memberId, long workspaceId) {
-        requireOwner(memberId, workspaceId);
-        return new InvitationResponse(requireWorkspace(memberId, workspaceId).inviteToken);
+        WorkspaceRow workspace = requireOwner(memberId, workspaceId);
+        return new InvitationResponse(workspace.inviteToken);
     }
 
     /** AI작성: 생성자의 초대 재발급을 작업방 행 변경으로 직렬화한다. */
@@ -128,20 +143,28 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 참여 중인 작업방의 회차 목록을 반환한다. */
     @Override
+    @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
         requireWorkspace(memberId, workspaceId);
-        return mapper.findEpisodes(workspaceId, memberId).stream().map(TeamWorkspaceServiceImpl::episodeResponse).toList();
+        return mapper.findEpisodes(workspaceId, memberId).stream().map(this::episodeResponse).toList();
     }
 
     /** AI작성: 기존 개인 회차의 입력 검증을 적용해 팀 회차를 등록한다. */
     @Override
     @Transactional
     public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate) {
+        return createEpisode(memberId, workspaceId, label, stage, dueDate, null);
+    }
+
+    /** AI작성: 요청 목록 또는 방 기본 단계 복사본을 저장한다. */
+    @Transactional
+    public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate, List<String> names) {
         requireWorkspace(memberId, workspaceId);
+        StageService.StagePlan plan = stages.prepare(true, workspaceId, names, stage);
         TeamEpisodeRow row = new TeamEpisodeRow();
         row.workspaceId = workspaceId;
         row.episodeLabel = EpisodeServiceImpl.validLabel(label);
-        row.stage = EpisodeServiceImpl.validStage(stage == null ? DEFAULT_STAGE : stage);
+        row.stage = plan.currentName();
         row.dueDate = dueDate;
         try {
             if (mapper.insertEpisode(row, memberId) == 0) {
@@ -150,7 +173,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         } catch (DuplicateKeyException exception) {
             throw EpisodeServiceImpl.duplicate();
         }
-        return episodeResponse(row);
+        stages.initialize(true, row.episodeId, plan);
+        return episodeResponse(requireEpisode(memberId, workspaceId, row.episodeId));
     }
 
     /** AI작성: 방에 속한 회차의 전달된 필드만 검증하고 수정한다. */
@@ -158,11 +182,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public EpisodeResponse updateEpisode(long memberId, long workspaceId, long episodeId, Map<String, Object> changes) {
         TeamEpisodeRow row = requireEpisode(memberId, workspaceId, episodeId);
+        stages.edit(true, episodeId, changes);
+        row = requireEpisode(memberId, workspaceId, episodeId);
         if (changes.containsKey("episodeLabel")) {
             row.episodeLabel = EpisodeServiceImpl.validLabel(EpisodeServiceImpl.asString(changes.get("episodeLabel")));
-        }
-        if (changes.containsKey("stage")) {
-            row.stage = EpisodeServiceImpl.validStage(EpisodeServiceImpl.asString(changes.get("stage")));
         }
         if (changes.containsKey("dueDate")) {
             Object value = changes.get("dueDate");
@@ -204,14 +227,12 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 참여 중인 작업방을 확인한다. */
     private WorkspaceRow requireWorkspace(long memberId, long workspaceId) {
-        return mapper.findWorkspace(workspaceId, memberId).orElseThrow(TeamWorkspaceServiceImpl::missingWorkspace);
+        return access.requireMember(memberId, workspaceId);
     }
 
-    /** AI작성: 방별 생성자 권한을 확인한다. */
-    private void requireOwner(long memberId, long workspaceId) {
-        if (requireWorkspace(memberId, workspaceId).ownerId.longValue() != memberId) {
-            throw new ApiException(HttpStatus.FORBIDDEN, "AUTH-403", "작업방 생성자만 사용할 수 있습니다.");
-        }
+    /** AI작성: 생성자 권한을 확인한 방 정보를 반환해 호출자가 중복 조회하지 않게 한다. */
+    private WorkspaceRow requireOwner(long memberId, long workspaceId) {
+        return access.requireOwner(memberId, workspaceId);
     }
 
     /** AI작성: 참여 여부와 회차의 작업방 소속을 함께 확인한다. */
@@ -249,13 +270,16 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     }
 
     /** AI작성: 개인 회차의 공통 진행률 계산과 응답 형식을 재사용한다. */
-    private static EpisodeResponse episodeResponse(TeamEpisodeRow teamRow) {
+    private EpisodeResponse episodeResponse(TeamEpisodeRow teamRow) {
         EpisodeRow row = new EpisodeRow();
         row.episodeId = teamRow.episodeId;
         row.episodeLabel = teamRow.episodeLabel;
         row.stage = teamRow.stage;
         row.dueDate = teamRow.dueDate;
         row.completed = teamRow.completed;
+        row.currentStageId = teamRow.currentStageId;
+        row.version = teamRow.version;
+        row.stages = stages.stages(true, teamRow.episodeId);
         return EpisodeServiceImpl.response(row);
     }
 
