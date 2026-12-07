@@ -186,7 +186,7 @@ function SoundEffectRegistrationForm({ admin }) {
     </div>
     {error && <p className="sound-registration-error" role="alert">{error}</p>}
     <p className="sound-registration-notice">등록한 소재는 바로 공개됩니다.</p>
-    <div className="actions"><button type="button" disabled={busy} onClick={close}>취소</button><button type="submit" className="primary" disabled={busy}>{busy ? "등록 중…" : "등록"}</button></div>
+    <div className="actions"><button type="button" disabled={busy} onClick={close}>취소</button><button type="submit" className="primary" disabled={busy}>{busy ? "등록 중" : "등록"}</button></div>
   </form>;
 }
 
