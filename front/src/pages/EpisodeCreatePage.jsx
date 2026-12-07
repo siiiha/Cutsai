@@ -34,12 +34,14 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
     finally { setLoadingStages(false); }
   }
   return <div className="modalshade"><form className="card modal episode-form" onSubmit={submit}><h2>{episode ? "회차 수정" : "회차 등록"}</h2><div className="stack">
+    {/* AI작성: 공통 스택 간격을 포함해 방 만들기 모달의 단계 영역 위 간격 20px에 맞춘다. */}
+    <style>{`.episode-form .stack > .stage-editor-create{margin-top:6px}`}</style>
     {/* AI작성: 입력란 안에 현재 글자 수와 최대 글자 수를 표시한다. */}
     <label className="field">회차명<span className="episode-form-label-field"><input value={label} maxLength={MAX_EPISODE_LABEL_LENGTH} onChange={e => setLabel(e.target.value)} placeholder="예: 14화 - 돌아온 편지" aria-describedby="episode-label-count" required /><small id="episode-label-count" className="episode-form-label-count">{label.length} / {MAX_EPISODE_LABEL_LENGTH}</small></span></label>
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" className="episode-form-error">{error}</small>}
     {/* AI작성: 편집하지 않으면 서버가 기본 단계로 회차를 등록한다. */}
-    {stages ? <><StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} /><small>회차 단계는 최대 {MAX_EPISODE_STAGES}개까지 추가할 수 있어요.</small><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중..." : "이 회차의 단계 편집"}</button>}
+    {stages ? <><StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} /><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중..." : "이 회차의 단계 편집"}</button>}
     <label className="field">마감일(선택)<input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }
