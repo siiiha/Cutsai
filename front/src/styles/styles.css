@@ -169,7 +169,8 @@ input{width:100%;min-width:0}
     .side .account-avatar{display:grid!important;place-items:center;width:36px;height:36px;border:1px solid #af9bcc;border-radius:50%;background:#eee8fa;color:#6c538e}
     .side .account-chevron{width:15px;height:15px;color:#202723;transition:transform .15s}
     .side .account-trigger[aria-expanded="true"] .account-chevron{transform:rotate(180deg)}
-    .side .account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:170px;padding:8px;border:1px solid #d9e6df;border-radius:10px;background:#fff;box-shadow:0 8px 24px #14271b24;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+    /* AI작성: 계정 메뉴가 열리고 닫힐 때 부드럽게 천천히 전환한다. */
+    .side .account-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:20;min-width:170px;padding:8px;border:1px solid #d9e6df;border-radius:10px;background:#fff;box-shadow:0 8px 24px #14271b24;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
     .side .account-menu[data-open="true"]{opacity:1;visibility:visible;transform:translateY(0);transition-delay:0s}
     @media(prefers-reduced-motion:reduce){.side .account-menu{transition:none}}
     .side .account-menu::before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px}
