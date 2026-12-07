@@ -11,7 +11,7 @@ export default function EmailVerification({ purpose, onChange }) {
   const [remaining, setRemaining] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  // AI작성: 회원가입 안내 문구의 성공과 오류 상태를 구분한다.
+  // AI작성: 이메일 인증 안내 문구의 성공과 오류 상태를 구분한다.
   const [messageKind, setMessageKind] = useState("");
   const requestVersion = useRef(0);
   // AI작성: 이메일 형식을 브라우저의 이메일 입력 규칙으로 확인한다.
@@ -65,7 +65,7 @@ export default function EmailVerification({ purpose, onChange }) {
     }
     const version = ++requestVersion.current;
     setBusy(true);
-    if (purpose !== "SIGNUP") setMessage("");
+    setMessage("");
     try {
       await sendEmailVerification({ email: email.trim(), purpose }, sent);
       if (requestVersion.current !== version) return;
@@ -74,7 +74,7 @@ export default function EmailVerification({ purpose, onChange }) {
       setCode("");
       setExpiresAt(Date.now() + 300000);
       setMessageKind("success");
-      setMessage(purpose === "SIGNUP" ? "인증번호는 5분 동안 유효합니다." : "인증번호를 발송했습니다. 이메일을 확인해 주세요.");
+      setMessage("인증번호는 5분 동안 유효합니다.");
       onChange?.({ email: email.trim(), verified: false, code: "" });
     } catch (error) {
       if (requestVersion.current !== version) return;
@@ -137,16 +137,11 @@ export default function EmailVerification({ purpose, onChange }) {
           인증 확인
         </button>
       </div>
-      {/* AI작성: 회원가입에서는 안내와 오류를 같은 위치에 표시하고 발송 중에도 유지한다. */}
-      {purpose === "SIGNUP" ? (
+      {/* AI작성: 두 화면에서 인증 결과와 오류를 같은 위치와 상태별 색상으로 표시한다. */}
+      {message && (
         <small role="status" style={{ color: messageKind === "error" ? "#A6253B" : "#006B3A" }}>
-          {message}{sent && !verified && remaining > 0 ? ` (남은 시간 ${minutes}:${seconds})` : ""}
+          {message}{messageKind !== "error" && sent && !verified && remaining > 0 ? ` (남은 시간 ${minutes}:${seconds})` : ""}
         </small>
-      ) : (
-        <>
-          <small>{sent ? verified ? "인증이 완료되었습니다." : `남은 시간 ${minutes}:${seconds}` : "인증번호는 5분 동안 유효합니다."}</small>
-          {message && <small role="status">{message}</small>}
-        </>
       )}
     </>
   );

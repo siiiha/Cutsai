@@ -77,7 +77,7 @@ export default function PasswordReset() {
           {/* AI작성: 시안의 공통 클릭 전환을 막아 서버 성공 전에 완료 화면으로 이동하지 않는다. */}
           <button className="primary" type="submit" disabled={!verification.verified || submitting}
             onClick={(event) => event.stopPropagation()}>
-            {submitting ? "변경 중..." : "비밀번호 변경"}
+            {submitting ? "변경 중" : "비밀번호 변경"}
           </button>
         </form>
         <div className="foot"><Link to="/login">로그인으로 돌아가기</Link></div>

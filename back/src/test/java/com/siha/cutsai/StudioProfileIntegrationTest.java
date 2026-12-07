@@ -59,8 +59,8 @@ class StudioProfileIntegrationTest {
         when(members.findTokenState(2)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
         ownerToken = "Bearer " + jwt.createAccessToken(1, Instant.now());
         otherToken = "Bearer " + jwt.createAccessToken(2, Instant.now());
-        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, false, false)));
-        when(profiles.find(2)).thenReturn(Optional.of(new StudioProfile("다른작가", null, null, null, false, false)));
+        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, null, false, false)));
+        when(profiles.find(2)).thenReturn(Optional.of(new StudioProfile("다른작가", null, null, null, null, false, false)));
     }
 
     /** AI작성: 기본 상태와 이미지 요청이 로그인 회원에게만 귀속되는지 확인한다. */
@@ -85,7 +85,7 @@ class StudioProfileIntegrationTest {
         mvc.perform(multipart(PATH).file(settings(false, false)).header("Authorization", ownerToken))
                 .andExpect(status().isOk());
         verify(accounts).changeNickname(1, "작가");
-        verify(profiles).save(1, "작업 중", null, null);
+        verify(profiles).save(1, false, null, "작업 중", null, null);
         verify(profiles, never()).saveImage(anyLong(), any(), any());
         verify(profiles, never()).deleteImage(anyLong(), any());
 
@@ -135,5 +135,20 @@ class StudioProfileIntegrationTest {
         var output = new ByteArrayOutputStream();
         ImageIO.write(new BufferedImage(2, 2, BufferedImage.TYPE_INT_RGB), "png", output);
         return output.toByteArray();
+    }
+
+    /** AI작성: 제목의 최대 길이와 공백 초기화를 인증된 요청으로 검증한다. */
+    @Test
+    void validatesStudioTitle() throws Exception {
+        for (int length : new int[] {0, 20, 21}) {
+            String json = "{\"nickname\":\"작가\",\"studioTitle\":\"" + "a".repeat(length) + "\"}";
+            var part = new MockMultipartFile("settings", "settings.json", "application/json",
+                    json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            mvc.perform(multipart(PATH).file(part).header("Authorization", ownerToken))
+                    .andExpect(status().is(length > 20 ? 400 : 200));
+        }
+        verify(profiles).save(1, true, null, null, null, null);
+        verify(profiles).save(1, true, "a".repeat(20), null, null, null);
+        verify(profiles, times(2)).save(anyLong(), anyBoolean(), any(), any(), any(), any());
     }
 }

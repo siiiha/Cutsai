@@ -1,29 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
 import { getEpisodes } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
-import { EPISODE_STAGES } from "./episodeConstants.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import defaultBackground from "./dashboard-background.png";
-
-// AI작성: 회차 관리와 같은 단계 표시를 보기 전용으로 보여준다.
-function DashboardStageProgress({ item }) {
-  const current = EPISODE_STAGES.indexOf(item.stage);
-  return <div className="episode-stages" role="img" aria-label={`${item.episodeLabel} 작업 단계: ${item.stage}`}>
-    {EPISODE_STAGES.map((stage, index) => {
-      const done = index < current;
-      const selected = index === current;
-      return <div key={stage} className={`episode-stage${done ? " is-done" : ""}${selected ? " is-current" : ""}`} aria-hidden="true">
-        {index > 0 && <span className="episode-stage-line" />}
-        <span className="episode-stage-button">{done ? "✓" : ""}</span><span className="episode-stage-label">{stage}</span>
-      </div>;
-    })}
-  </div>;
-}
+import defaultCharacter from "./dashboard-default-character.png";
 
 // AI작성: 회원의 회차와 마감 상태를 작업실에 표시한다.
 export default function Dashboard() {
@@ -32,7 +17,14 @@ export default function Dashboard() {
   const [profileError, setProfileError] = useState(false);
   const avatar = useStudioImage("AVATAR", profile?.hasAvatar);
   const character = useStudioImage("CHARACTER", profile?.hasCharacterImage);
+  // AI작성: 사용자 캐릭터가 없는 경우에만 기본 이미지를 사용한다.
+  const characterUrl = profile ? (profile.hasCharacterImage ? character?.url : defaultCharacter) : null;
+  // AI작성: 직접 입력한 이름과 한마디가 없으면 기본 캐릭터 안내를 표시한다.
+  const characterName = profile?.characterName?.trim() || "사이";
+  const characterDialogue = profile?.characterDialogue?.trim() || "프로필 편집에서 메시지를 수정할 수 있어요!";
   const nickname = profile?.nickname ?? member?.nickname;
+  // AI작성: 사용자 지정 제목이 없으면 기존 닉네임 기반 제목을 사용한다.
+  const studioTitle = profile?.studioTitle ?? (nickname ? `${nickname}의 작업실` : "내 작업실");
 
   // AI작성: 작업실 설정은 회차 목록과 별도로 불러온다.
   useEffect(() => {
@@ -46,17 +38,22 @@ export default function Dashboard() {
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const loadVersion = useRef(0);
 
   // AI작성: 기존 요약과 회차 목록을 함께 조회해 동일한 기준으로 집계한다.
   async function load() {
+    const requestVersion = ++loadVersion.current;
     setLoading(true); setError("");
     try {
-      const [summary, episodes] = await Promise.all([client.get("/dashboard"), getEpisodes()]);
-      setView(buildDashboard(episodes.data.data.items, summary.data.data));
-    } catch { setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
-    finally { setLoading(false); }
+      // AI작성: 내 작업실에는 개인 회차의 작업 현황을 표시한다.
+      const [summary, first] = await Promise.all([client.get("/dashboard"), getEpisodes({ page: 1, size: 100 })]);
+      const episodes = [...first.data.data.items];
+      for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await getEpisodes({ page, size: 100 })).data.data.items);
+      if (requestVersion === loadVersion.current) setView(buildDashboard(episodes, summary.data.data));
+    } catch { if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
+    finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, []);
 
   const active = view?.items.filter(item => !item.isCompleted) || [];
   // AI작성: 완료 처리된 회차 수를 요약에 표시한다.
@@ -64,8 +61,10 @@ export default function Dashboard() {
   const soon = active.filter(item => item.dDay !== null && item.dDay >= 0 && item.dDay <= 2).length;
 
   return <div className="workspace dashboard-workspace"><main className="main dashboard-main">
-    {/* AI작성: 프로필과 캐릭터를 나란히 배치하고 좁은 화면에서는 세로로 전환한다. */}
+    {/* AI작성: 프로필 바와 캐릭터 배너를 본문 너비에 맞춰 배치한다. */}
     <style>{`
+      /* AI작성: 다른 작업 화면과 같은 헤더 아래 여백을 적용한다. */
+      .workspace.dashboard-workspace{padding-top:36px}@media(max-width:700px){.workspace.dashboard-workspace{padding-top:26px}}
       /* AI작성: 회차 관리와 같은 단계와 표 행 여백을 적용한다. */
       .dashboard-main .dashboard-list{padding:12px 16px}.dashboard-main .dashboard-list-heading{margin-bottom:6px}.dashboard-list .episode-list-table{min-width:600px;table-layout:fixed}.dashboard-list .episode-list-table th{font-size:13px}.dashboard-list .episode-list-table tbody td{padding:9px 17px;font-size:13px}.dashboard-list .episode-stage-button{cursor:default}
       /* AI작성: 요약 네 항목의 세로 여백과 글자 크기를 줄인다. */
@@ -93,6 +92,8 @@ export default function Dashboard() {
       .dashboard-top .hero-art{top:0;right:0;bottom:0;width:auto;max-width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;background:none}.dashboard-top .hero-art img{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:right bottom}
       /* AI작성: 민트색 외곽과 흰색 정보 패널을 사용해 프로필 시안의 구성을 반영한다. */
       .dashboard-top .dashboard-profile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:12px;background:#f1e9fb;border:2px solid #b79bd8;border-radius:18px;text-align:center}.dashboard-top .dashboard-profile h1{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-width:0;margin:2px 0 10px;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.dashboard-top .dashboard-profile h1::before,.dashboard-top .dashboard-profile h1::after{content:"✦";flex:none;color:#af8ad1;font-size:14px}.dashboard-top .dashboard-profile-info{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;width:100%;min-width:0;padding:10px 8px;background:#fff;border-radius:14px}.dashboard-top .dashboard-avatar{width:104px;height:104px;border:4px solid #fff;border-radius:8px;box-shadow:0 2px 6px #6b568033}.dashboard-top .dashboard-profile .dashboard-profile-name{width:min(100%,140px);padding-bottom:7px;border-bottom:2px solid #dac6ed;font-size:18px}.dashboard-top .dashboard-profile .dashboard-profile-message{font-size:14px;color:#827b89}.dashboard-top .dashboard-profile-info>p{max-width:100%}
+      /* AI작성: 한 줄 메시지의 양옆에 여백을 둔다. */
+      .dashboard-top .dashboard-profile .dashboard-profile-message{width:min(100%,140px)}
       /* AI작성: 캐릭터 한마디를 밝은 보라색 말풍선으로 강조한다. */
       .dashboard-top .hero-dialogue{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:min(100%,520px);padding:14px 16px;border:2px solid #ae8bd3;border-radius:16px 16px 16px 4px;background:#faf6ff;box-shadow:0 5px 18px #35204440}
       .dashboard-top .hero-name{align-self:flex-start;padding:4px 10px;border-radius:8px;background:#76599c;color:#fff;font-size:13px}
@@ -100,17 +101,73 @@ export default function Dashboard() {
       .dashboard-top .hero-dialogue p{margin:0;padding:0;border:0;background:transparent;color:#30213f;font-size:16px;line-height:1.5;font-weight:700}
       .dashboard-top .hero-action{border-radius:9px;white-space:nowrap}
       @media(max-width:480px){.dashboard-top .hero-dialogue{padding:12px}.dashboard-top .hero-dialogue-content{flex-wrap:wrap}.dashboard-top .hero-dialogue p{font-size:15px}.dashboard-top .hero-action{margin-left:auto}}
+      /* AI작성: 기존 본문 폭 안에서 프로필 바와 배너를 세로로 정렬한다. */
+      .dashboard-top{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+      .dashboard-top .dashboard-profile{min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:#fff;border:1px solid var(--studio-border);border-radius:14px;text-align:left}
+      .dashboard-top .dashboard-profile-info{flex:1;min-width:0;width:auto;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:0;background:transparent}
+      .dashboard-top .dashboard-avatar{width:64px;height:64px;flex:none;border:0;border-radius:9px;box-shadow:none}
+      .dashboard-top .dashboard-profile-info .dashboard-profile-text{flex:1;min-width:0;width:auto}
+      .dashboard-top .dashboard-profile h1{display:block;width:auto;margin:0;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+      .dashboard-top .dashboard-profile h1::before,.dashboard-top .dashboard-profile h1::after{content:none}
+      .dashboard-top .dashboard-profile .dashboard-profile-message{display:block;width:auto;max-width:100%;margin:4px 0 0;color:#718379;font-size:14px;overflow-wrap:anywhere}
+      .dashboard-top .dashboard-outline{flex:none;padding:9px 14px;font-size:13px}
+      /* AI작성: 캐릭터 배너에 충분한 세로 공간을 확보한다. */
+      .dashboard-top .dashboard-hero{min-height:240px;display:flex;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden;padding:16px;background-size:cover;background-position:center}
+      .dashboard-top .dashboard-hero.has-character{min-height:370px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px}
+      .dashboard-top .hero-art{position:relative;grid-column:2;grid-row:1;top:auto;right:auto;bottom:auto;width:100%;max-width:100%;height:340px;opacity:1;display:flex;justify-content:flex-end;align-items:flex-end}
+      .dashboard-top .hero-art img{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:right bottom}
+      .dashboard-top .hero-dialogue{position:relative;z-index:1;width:min(100%,520px);min-width:0;align-self:end}
+      .dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:1}
+      @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px;gap:10px}.dashboard-top .dashboard-profile-info{gap:10px}.dashboard-top .dashboard-avatar{width:52px;height:52px}.dashboard-top .dashboard-profile h1{font-size:17px}.dashboard-top .dashboard-outline{padding:8px;font-size:12px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);gap:8px}.dashboard-top .hero-art{grid-column:1;grid-row:1;height:240px}.dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:2}.dashboard-top .dashboard-hero{min-height:200px}}
+      /* AI작성: 캐릭터 배너와 회차 현황을 분리해 긴 내용도 겹치지 않게 표시한다. */
+      /* AI작성: 프로필 바의 높이와 사진 크기를 함께 늘린다. */
+      .dashboard-top .dashboard-profile{padding:16px 18px}.dashboard-top .dashboard-avatar{width:72px;height:72px}
+      .dashboard-top .dashboard-greeting{margin:4px 0 0;font-size:13px;color:#58635d;overflow-wrap:anywhere}
+      /* AI작성: 작업 상태 요약 줄의 위아래 여백을 늘린다. */
+      .dashboard-main .dashboard-summary{padding-top:20px;padding-bottom:20px}.dashboard-main .dashboard-summary div{flex-wrap:nowrap;white-space:nowrap;min-width:0;font-size:16px}.dashboard-main .dashboard-summary svg{width:24px;height:24px}.dashboard-main .dashboard-summary b{flex:none;font-size:16px}
+      /* AI작성: 회차 현황의 폭을 확보하고 남은 공간을 캐릭터 영역에 배분한다. */
+      .dashboard-top .dashboard-hero.has-character{display:grid;grid-template-columns:minmax(0,min(420px,40%)) minmax(0,1fr);align-items:stretch;gap:16px;min-height:420px}
+      /* AI작성: 배너 안의 회차 현황을 위쪽에 정렬한다. */
+      .dashboard-banner-list{align-self:start;min-width:0;width:min(100%,330px);padding:14px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink)}
+      /* AI작성: 배너의 회차 작업 현황 제목을 더 잘 보이도록 키운다. */
+      .dashboard-banner-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.dashboard-banner-heading h2{margin:0;font-size:21px}.dashboard-banner-heading a,.dashboard-banner-empty a{color:var(--studio-green);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+      .dashboard-banner-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--studio-border);font-size:13px}.dashboard-banner-row:first-child{margin-top:8px}.dashboard-banner-row strong{min-width:0;overflow-wrap:anywhere}.dashboard-banner-row span{white-space:nowrap}.dashboard-banner-empty{padding:18px 0 4px;font-size:13px}.dashboard-banner-empty p{margin:8px 0}
+      /* AI작성: 회차 현황 카드에 기존 민트색 포인트와 단계 배지를 적용한다. */
+      .dashboard-banner-list{background:rgba(255,255,255,.96);box-shadow:0 8px 24px #173b2926}
+      .dashboard-banner-heading h2{display:flex;align-items:center;gap:8px;color:#263d2e}.dashboard-banner-heading h2::before{content:"✦";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:10px;background:#e5f9ec;color:#00a953;font-size:17px}.dashboard-banner-heading a{padding:7px 9px;border-radius:9px;background:#f1faf4}
+      .dashboard-banner-row{border-color:#e5eee8}.dashboard-banner-row strong{color:#263d2e}.dashboard-banner-row span:nth-child(2){padding:4px 9px;border-radius:999px;background:#e5f9ec;color:#087744;font-weight:700}.dashboard-banner-row span:last-child{color:#718379}
+      /* AI작성: 이미지 비율을 유지하며 캐릭터 영역의 위아래를 채운다. */
+      .dashboard-character-area{position:relative;min-width:0;min-height:360px;margin:-16px -16px -16px 0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:16px}
+      /* AI작성: 이미지의 비율과 전체 높이를 유지하며 배너 오른쪽에 맞춘다. */
+      .dashboard-character-area img{position:absolute;top:0;right:-24px;bottom:0;left:auto;display:block;width:calc(100% + 24px);height:100%;max-width:none;max-height:none;object-fit:contain;object-position:right center}
+      @media(max-width:600px){.dashboard-character-area img{right:-20px;width:calc(100% + 20px)}}
+      /* AI작성: 캐릭터 대사가 더 넓은 말풍선에 표시되도록 한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:100%;overflow-wrap:anywhere}
+      /* AI작성: 캐릭터 이름표를 말풍선 상단에 걸쳐 표시한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue{display:block;margin-top:16px;padding:30px 18px 24px;border:2px solid #79dea2;border-radius:12px;background:rgba(16,43,30,.94);box-shadow:0 5px 18px #173b2933;color:#fff}
+      /* AI작성: 캐릭터 한마디 창 오른쪽 아래에 흰색 역삼각형을 표시한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue::after{content:"▼";position:absolute;right:12px;bottom:7px;color:#fff;font-size:10px;line-height:1}
+      .dashboard-top .dashboard-character-area .hero-name{position:absolute;left:14px;top:0;transform:translateY(-50%);padding:5px 14px;border:2px solid #79dea2;border-radius:8px;background:#173c29;color:#fff;font-size:18px;white-space:normal;overflow-wrap:anywhere}
+      .dashboard-top .dashboard-character-area .hero-dialogue p{color:#fff;font-size:16px;line-height:1.5}
+      @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary svg{width:16px;height:16px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
+      /* AI작성: 회차 현황 왼쪽과 캐릭터 영역 오른쪽에 배너 여백을 둔다. */
+      .dashboard-top .dashboard-hero.has-character{padding-left:24px;padding-right:24px}.dashboard-character-area{margin-right:0}
+      @media(max-width:600px){.dashboard-top .dashboard-hero.has-character{padding-left:20px;padding-right:20px}.dashboard-character-area{margin-right:0;margin-left:0}}
+      /* AI작성: 캐릭터 배너 아래에 프로필과 작업 요약을 하나의 카드로 배치한다. */
+      .dashboard-top .dashboard-hero{order:-1}.dashboard-top .dashboard-profile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}.dashboard-top .dashboard-profile-info{min-width:0}.dashboard-top .dashboard-summary{grid-column:1 / -1;width:100%;margin:0;padding:14px 0 0;border:0;border-top:1px solid var(--studio-border);border-radius:0;box-shadow:none;background:transparent}
+      /* AI작성: 넓은 화면에서도 프로필 아래에 작업 요약을 두 번째 줄로 표시한다. */
+      /* AI작성: 프로필 사진과 작업실 텍스트 사이에 여유를 둔다. */
+      .dashboard-top .dashboard-profile-info{gap:20px}
+      @media(max-width:600px){.dashboard-top .dashboard-profile-info{gap:14px}}
     `}</style>
     <div className="dashboard-top">
-      <header className="card dashboard-profile"><h1>{nickname ? `${nickname}의 작업실` : "내 작업실"}</h1><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={56} strokeWidth={1.8} aria-hidden="true" /></span>}<p className="dashboard-profile-name">{nickname || "작가"}</p><p className="dashboard-profile-message">{profile?.statusMessage || "오늘도 나만의 작업을 이어가요."}</p></div></header>
+      {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
+      <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
-      {!loading && !error && view && <section className="dashboard-hero" style={{ backgroundImage: `url(${defaultBackground})`, justifyContent: "flex-end" }} aria-label="캐릭터 한마디">{character?.url && <div className="hero-art" aria-hidden="true"><img src={character.url} alt="" /></div>}<div className="hero-dialogue"><span className="hero-name">✦ {profile?.characterName || "루카"}</span><div className="hero-dialogue-content"><p>{profile?.characterDialogue || "작가님, 오늘도 함께 작업해요!"}</p></div></div></section>}
+      {/* AI작성: 캐릭터 사진이 없어도 같은 배너와 회차 현황을 표시한다. */}
+      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.stages.findIndex(stage => stage.stageId === item.currentStageId) + 1}/${item.stages.length}단계 · ${item.progress}%`}</span><span>{item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{characterUrl && <img className={!profile.hasCharacterImage ? "dashboard-default-character" : undefined} src={characterUrl} alt="" />}{profile && <div className="hero-dialogue"><span className="hero-name">✦ {characterName}</span><div className="hero-dialogue-content"><p>{characterDialogue}</p></div></div>}</div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
-    {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : view && <>
-      {/* AI작성: 마감 임박은 오늘부터 이틀 이내의 미완료 회차를 포함한다. */}
-      <section className="card dashboard-summary" aria-label="회차 요약" style={{ fontSize: 14 }}><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>
-      <section className="card dashboard-list"><div className="dashboard-list-heading"><h2>▤ <span>회차 작업 현황</span></h2><Link to="/episodes">전체 보기 ›</Link></div><div className="dashboard-table-wrap"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "40%" }} /><col style={{ width: "18%" }} /><col style={{ width: "17%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>남은 기간</th><th>상태</th></tr></thead><tbody>{active.slice(0, 5).map(item => <tr key={item.episodeId}><td>{item.episodeLabel}</td><td><DashboardStageProgress item={item} /></td><td>{item.dDay === null ? "—" : formatDDay(item.dDay)}</td><td><span className={`badge ${item.status === "지연" ? "late" : item.status === "마감 임박" || item.status === "오늘 마감" ? "soon" : ""}`}>{item.status}</span></td></tr>)}</tbody></table></div>{!active.length && <div className="dashboard-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</section>
-    </>}
+    {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}
   </main></div>;
 }

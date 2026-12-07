@@ -45,6 +45,12 @@ class EpisodeMySqlIntegrationTest {
     @DynamicPropertySource
     static void testSigningKey(DynamicPropertyRegistry properties) {
         byte[] key = new byte[32]; new SecureRandom().nextBytes(key);
+        // AI작성: 별도 단계 검증 서버 실행 시 운영 DB 접속을 차단한다.
+        if (System.getenv("STAGE_TEST_DB_URL") != null) {
+            properties.add("spring.datasource.url", () -> System.getenv("STAGE_TEST_DB_URL"));
+            properties.add("spring.datasource.username", () -> "root");
+            properties.add("spring.datasource.password", () -> "");
+        }
         properties.add("jwt.secret", () -> Base64.getEncoder().encodeToString(key));
     }
 
@@ -71,14 +77,14 @@ class EpisodeMySqlIntegrationTest {
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.update(other, created.episodeId(), Map.of("stage", "편집"))).getStatus());
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.complete(other, created.episodeId(), true)).getStatus());
         assertEquals(HttpStatus.NOT_FOUND, assertThrows(ApiException.class, () -> episodes.delete(other, created.episodeId())).getStatus());
-        Map<String, Object> changes = new HashMap<>(); changes.put("episodeLabel", "2화"); changes.put("dueDate", "2026-12-01"); changes.put("stage", "선화");
+        Map<String, Object> changes = new HashMap<>(); changes.put("episodeLabel", "2화"); changes.put("dueDate", "2026-12-01"); changes.put("currentStageId", created.stages().get(1).stageId()); changes.put("version",created.version());
         assertEquals(20, episodes.update(owner, created.episodeId(), changes).progress());
         assertEquals(100, episodes.complete(owner, created.episodeId(), true).progress());
         assertEquals(1, episodes.dashboard(owner).completedCount());
         assertEquals(0, episodes.dashboard(owner).inProgressCount());
         assertEquals(20, episodes.complete(owner, created.episodeId(), false).progress());
         assertEquals(1, episodes.dashboard(owner).inProgressCount());
-        changes.clear(); changes.put("dueDate", null);
+        changes.clear(); changes.put("dueDate", null); changes.put("version",episodes.list(owner).get(0).version());
         assertNull(episodes.update(owner, created.episodeId(), changes).dueDate());
         episodes.delete(owner, created.episodeId());
         assertTrue(episodes.list(owner).isEmpty());

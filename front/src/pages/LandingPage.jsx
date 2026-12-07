@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
 import heroImage from "./landing-hero.png";
+import jumpBat from "./landing-jump-bat.png";
 import titleBrush from "./landing-brush.png";
 import titleRays from "./landing-rays.png";
 import manuscriptImage from "./landing-manuscript.png";
@@ -36,11 +37,19 @@ export default function Landing() {
       .landing-intro p{margin-top:28px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 8px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
       /* AI작성: 카드 이미지를 원본 비율로 표시한다. */
-      /* AI작성: 카드 영역을 위로 올려 메인 이미지와의 간격을 줄인다. */
-      .landing-features{position:relative;margin-top:-24px}
+      /* AI작성: 세 기능 카드를 아래로 내려 메인 이미지와 간격을 둔다. */
+      .landing-features{position:relative;margin-top:0}
       @media(max-width:700px){.landing-features{margin-top:-8px}}
       .landing-feature-image{display:block;width:100%;height:150px;object-fit:contain;margin-top:12px}
       @media(max-width:700px){.landing-intro h1{white-space:normal}.landing-title-rays{display:none}.landing-title-brush{width:3.2em;height:auto}}
+      /* AI작성: 데스크톱에서 후터 공간을 확보하고 작은 화면에서는 자연스럽게 스크롤한다. */
+      @media(min-width:701px){.landing-home{padding-top:8px;padding-bottom:16px}.landing-intro.has-image{padding-top:8px;padding-bottom:8px}.landing-intro-image{max-height:clamp(200px,calc(100vh - 520px),360px);width:auto;max-width:100%;object-fit:contain}.landing-feature{padding:18px;min-height:0}.landing-feature-image{height:clamp(70px,calc(100vh - 680px),150px)}}
+      /* AI작성: 넓은 화면의 남는 공간을 카드 위에 배분해 푸터와 카드 사이 여백을 줄인다. */
+      @media(min-width:1101px){.landing-home{min-height:calc(100dvh - 134px);display:flex;flex-direction:column}.landing-features{margin-top:auto;margin-bottom:16px}}
+      /* AI작성: 메인 일러스트 안에 박쥐를 겹쳐 배치하고 기존 카드 위치를 유지한다. */
+      .landing-hero-art{position:relative;justify-self:end;width:fit-content;max-width:100%}.landing-hero-bat{position:absolute;left:22%;top:8%;width:55%;height:84%;object-fit:contain;pointer-events:none}
+      @media(max-width:700px){.landing-hero-art{justify-self:center}}
+      @media(min-width:701px){.landing-hero-art{transform:translateY(18px) scale(1.06);transform-origin:center right}}
     `}</style>
     <main className="landing-home">
       <section className={`landing-intro${heroImage ? " has-image" : ""}`}>
@@ -50,7 +59,8 @@ export default function Landing() {
           <p>원고를 확인하고, 대사를 다듬고, 회차 마감을 관리해요.</p>
           <Link className="landing-intro-link" to="/manuscript/upload"><MonitorPlay aria-hidden="true" size={20} />원고 미리보기</Link>
         </div>
-        {heroImage && <img className="landing-intro-image" src={heroImage} alt="" />}
+        {/* AI작성: 기존 일러스트 위에 점프하는 박쥐를 장식으로 표시한다. */}
+        {heroImage && <div className="landing-hero-art"><img className="landing-intro-image" src={heroImage} alt="" /><img className="landing-hero-bat" src={jumpBat} alt="" /></div>}
       </section>
       <section className="landing-features" aria-label="비회원 이용 기능">
         {/* AI작성: 카드 전체를 링크로 제공한다. */}

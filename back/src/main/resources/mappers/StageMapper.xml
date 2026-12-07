@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.siha.cutsai.episode.mapper.StageMapper">
+    <!-- AI작성: table과 ownerColumn에는 서비스 내부의 고정된 식별자만 전달한다. -->
+    <select id="list" resultType="com.siha.cutsai.episode.mapper.StageMapper$Stage">
+        SELECT stage_id AS stageId, name, position
+        FROM ${table}
+        WHERE ${ownerColumn} = #{ownerId}
+        ORDER BY position, stage_id
+    </select>
+
+    <!-- AI작성: 신규 단계의 ID를 생성해 회차별 독립 복사본에 반환한다. -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="stage.stageId">
+        INSERT INTO ${table} (${ownerColumn}, name, position)
+        VALUES (#{ownerId}, #{stage.name}, #{stage.position})
+    </insert>
+
+    <!-- AI작성: 단계 ID를 유지하며 이름과 순서를 변경한다. -->
+    <update id="update">
+        UPDATE ${table}
+        SET name = #{stage.name}, position = #{stage.position}
+        WHERE ${ownerColumn} = #{ownerId} AND stage_id = #{stage.stageId}
+    </update>
+
+    <!-- AI작성: 선택한 부모에 속한 단계만 삭제한다. -->
+    <delete id="delete">
+        DELETE FROM ${table}
+        WHERE ${ownerColumn} = #{ownerId} AND stage_id = #{stageId}
+    </delete>
+
+    <!-- AI작성: 회차의 단계 편집과 현재 단계 이동을 직렬화한다. -->
+    <select id="lock" resultType="com.siha.cutsai.episode.mapper.StageMapper$State">
+        SELECT version, current_stage_id AS currentStageId
+        FROM ${table}
+        WHERE episode_id = #{id}
+        FOR UPDATE
+    </select>
+
+    <!-- AI작성: 방 기본 단계 수정과 새 회차로의 복사를 직렬화한다. -->
+    <select id="lockWorkspace" resultType="com.siha.cutsai.episode.mapper.StageMapper$State">
+        SELECT stage_version AS version
+        FROM team_workspace
+        WHERE workspace_id = #{id}
+        FOR UPDATE
+    </select>
+
+    <!-- AI작성: 현재 단계 ID와 호환용 이름을 함께 갱신하고 버전을 증가시킨다. -->
+    <update id="move">
+        UPDATE ${table}
+        SET current_stage_id = #{stageId}, stage = #{name}, version = version + 1
+        WHERE episode_id = #{id}
+    </update>
+
+    <!-- AI작성: 기본 단계 목록의 편집 버전을 증가시킨다. -->
+    <update id="bumpWorkspace">
+        UPDATE team_workspace
+        SET stage_version = stage_version + 1
+        WHERE workspace_id = #{id}
+    </update>
+</mapper>

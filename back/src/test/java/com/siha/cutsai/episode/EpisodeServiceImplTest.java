@@ -26,11 +26,18 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 /** AI작성: 회차 소유권과 진행률의 핵심 규칙을 검증한다. */
 class EpisodeServiceImplTest {
     private final EpisodeMapper mapper = mock(EpisodeMapper.class);
-    private final EpisodeServiceImpl service = new EpisodeServiceImpl(mapper);
+    private final com.siha.cutsai.episode.service.StageService stages=mock(com.siha.cutsai.episode.service.StageService.class);
+    private final EpisodeServiceImpl service = new EpisodeServiceImpl(mapper,stages);
 
     /** AI작성: 완료 해제 후 기존 단계에 해당하는 진행률을 계산한다. */
     @Test void completionRestoresStageProgress() {
-        EpisodeRow row = new EpisodeRow(); row.episodeId = 1L; row.stage = "채색"; row.episodeLabel = "1화"; row.completed = true;
+        EpisodeRow row = new EpisodeRow(); row.episodeId = 1L; row.stage = "채색"; row.currentStageId=3L;
+        when(stages.stages(false,1)).thenReturn(java.util.List.of(
+            new com.siha.cutsai.episode.mapper.StageMapper.Stage(1L,"콘티",0),
+            new com.siha.cutsai.episode.mapper.StageMapper.Stage(2L,"선화",1),
+            new com.siha.cutsai.episode.mapper.StageMapper.Stage(3L,"채색",2),
+            new com.siha.cutsai.episode.mapper.StageMapper.Stage(4L,"후보정",3),
+            new com.siha.cutsai.episode.mapper.StageMapper.Stage(5L,"편집",4))); row.episodeLabel = "1화"; row.completed = true;
         when(mapper.find(7, 1)).thenReturn(Optional.of(row));
         when(mapper.complete(7, 1, false)).thenAnswer(call -> { row.completed = false; return 1; });
         when(mapper.findAll(7)).thenReturn(List.of(row));
@@ -45,6 +52,9 @@ class EpisodeServiceImplTest {
     }
     /** AI작성: DB 고유 제약 충돌을 중복 오류로 변환한다. */
     @Test void rejectsDuplicateLabel() {
+        // AI작성: 회차 insert 전에 확정하는 단계 목록을 제공한다.
+        when(stages.prepare(false, null, null, null)).thenReturn(
+                new com.siha.cutsai.episode.service.StageService.StagePlan(List.of("콘티"), 0));
         when(mapper.insert(any())).thenThrow(new DuplicateKeyException("duplicate"));
         assertEquals(HttpStatus.CONFLICT, assertThrows(ApiException.class, () -> service.create(1, "1화", null, null)).getStatus());
     }

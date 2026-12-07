@@ -30,5 +30,8 @@ public interface EpisodeMapper {
         public String stage;
         public LocalDate dueDate;
         public boolean completed;
+        public Long currentStageId;
+        public long version;
+        public java.util.List<com.siha.cutsai.episode.mapper.StageMapper.Stage> stages;
     }
 }

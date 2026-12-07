@@ -1,6 +1,10 @@
 package com.siha.cutsai.episode.service;
 
-import com.siha.cutsai.episode.service.EpisodeService.EpisodeResponse;
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.InvitationPreview;
+import com.siha.cutsai.episode.dto.InvitationResponse;
+import com.siha.cutsai.episode.dto.MemberResponse;
+import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +16,9 @@ public interface TeamWorkspaceService {
 
     /** AI작성: 작업방을 생성하고 생성자를 자동으로 참여시킨다. */
     WorkspaceResponse createWorkspace(long memberId, String name);
+
+    /** AI작성: 생성 시 편집한 기본 단계를 함께 저장한다. */
+    WorkspaceResponse createWorkspace(long memberId, String name, List<String> stages);
 
     /** AI작성: 초대 화면에 표시할 유효한 작업방 이름을 조회한다. */
     InvitationPreview previewInvitation(String token, Long memberId);
@@ -40,6 +47,8 @@ public interface TeamWorkspaceService {
     /** AI작성: 참여 중인 작업방에 회차를 등록한다. */
     EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate);
 
+    /** AI작성: 요청 목록 또는 방 기본 단계를 복사한다. */
+    EpisodeResponse createEpisode(long memberId,long workspaceId,String label,String stage,LocalDate dueDate,List<String> stages);
     /** AI작성: 선택한 작업방에 속한 회차의 전달된 필드만 변경한다. */
     EpisodeResponse updateEpisode(long memberId, long workspaceId, long episodeId, Map<String, Object> changes);
 
@@ -49,15 +58,11 @@ public interface TeamWorkspaceService {
     /** AI작성: 선택한 작업방에 속한 회차를 삭제한다. */
     void deleteEpisode(long memberId, long workspaceId, long episodeId);
 
-    /** AI작성: 로그인 회원 기준 생성자 여부를 포함한 작업방 응답이다. */
-    record WorkspaceResponse(long workspaceId, String name, boolean isOwner) {}
 
-    /** AI작성: 공개 초대 화면에 이름과 참여 회원에게만 작업방 식별자를 노출한다. */
-    record InvitationPreview(String name, Long workspaceId) {}
 
-    /** AI작성: 초대 링크를 만들 때 사용할 현재 초대 토큰이다. */
-    record InvitationResponse(String token) {}
 
-    /** AI작성: 팀원 목록에 필요한 식별자와 닉네임이다. */
-    record MemberResponse(long memberId, String nickname, boolean isOwner) {}
+
+
+
+
 }

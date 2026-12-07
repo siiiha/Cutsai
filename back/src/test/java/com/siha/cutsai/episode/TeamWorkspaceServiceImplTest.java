@@ -14,8 +14,8 @@ import static org.mockito.Mockito.when;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.InvitationResponse;
-import com.siha.cutsai.episode.service.TeamWorkspaceService.WorkspaceResponse;
+import com.siha.cutsai.episode.dto.InvitationResponse;
+import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.service.TeamWorkspaceServiceImpl;
 import java.util.Map;
 import java.util.Optional;
@@ -31,7 +31,7 @@ class TeamWorkspaceServiceImplTest {
     private static final String TOKEN = "a".repeat(64);
 
     private final TeamWorkspaceMapper mapper = mock(TeamWorkspaceMapper.class);
-    private final TeamWorkspaceServiceImpl service = new TeamWorkspaceServiceImpl(mapper);
+    private final TeamWorkspaceServiceImpl service = new TeamWorkspaceServiceImpl(mapper, mock(com.siha.cutsai.episode.service.StageService.class), new com.siha.cutsai.episode.service.WorkspaceAccessServiceImpl(mapper));
 
     /** AI작성: 작업방 이름은 10자까지 허용하고 11자는 저장 전에 거절한다. */
     @Test

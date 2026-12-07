@@ -1,35 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.siha.cutsai.soundeffect.SoundEffectMapper">
+<mapper namespace="com.siha.cutsai.soundeffect.mapper.SoundEffectMapper">
     <!-- AI작성: 개발 환경의 PNG를 소재 메타데이터와 별도로 저장한다. -->
-    <insert id="insertFile">INSERT INTO sound_effect_file (storage_key, content) VALUES (#{key}, #{content,jdbcType=LONGVARBINARY})</insert>
+    <insert id="insertFile">INSERT INTO sound_effect_file (storage_key, content) VALUES (#{key},
+        #{content,jdbcType=LONGVARBINARY})
+    </insert>
     <select id="findFile" resultType="_byte[]">SELECT content FROM sound_effect_file WHERE storage_key = #{key}</select>
     <delete id="deleteFile">DELETE FROM sound_effect_file WHERE storage_key = #{key}</delete>
     <!-- AI작성: 이름·태그 검색과 분류 또는 태그 필터를 공개된 항목에 적용한다. -->
     <sql id="filters">
         s.is_public = TRUE
         <if test="q != null and q != ''">
-            AND (LOCATE(#{q}, s.name) &gt; 0 OR EXISTS (SELECT 1 FROM sound_effect_tag t WHERE t.sound_effect_id = s.sound_effect_id AND LOCATE(#{q}, t.tag) &gt; 0))
+            AND (LOCATE(#{q}, s.name) &gt; 0 OR EXISTS (SELECT 1 FROM sound_effect_tag t WHERE t.sound_effect_id =
+            s.sound_effect_id AND LOCATE(#{q}, t.tag) &gt; 0))
         </if>
         <if test="category != null and category != ''">AND c.name = #{category}</if>
         <foreach collection="tags" item="tag">
             AND EXISTS (SELECT 1 FROM sound_effect_tag t WHERE t.sound_effect_id = s.sound_effect_id AND t.tag = #{tag})
         </foreach>
     </sql>
-    <select id="search" resultType="com.siha.cutsai.soundeffect.SoundEffectMapper$Row">
-        SELECT s.sound_effect_id AS id, s.name, s.usage_terms FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id
-        WHERE <include refid="filters"/> ORDER BY s.sound_effect_id DESC LIMIT #{size} OFFSET #{offset}
+    <select id="search" resultType="com.siha.cutsai.soundeffect.mapper.SoundEffectMapper$Row">
+        SELECT s.sound_effect_id AS id, s.name, s.usage_terms FROM sound_effect s JOIN sound_effect_category c ON
+        c.category_id = s.category_id
+        WHERE
+        <include refid="filters"/>
+        ORDER BY s.sound_effect_id DESC LIMIT #{size} OFFSET #{offset}
     </select>
     <select id="count" resultType="long">
-        SELECT COUNT(*) FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE <include refid="filters"/>
+        SELECT COUNT(*) FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE
+        <include refid="filters"/>
     </select>
-    <select id="tags" resultType="string">SELECT tag FROM sound_effect_tag WHERE sound_effect_id = #{id} ORDER BY tag</select>
-    <select id="publicStorageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} AND is_public = TRUE</select>
+    <select id="tags" resultType="string">SELECT tag FROM sound_effect_tag WHERE sound_effect_id = #{id} ORDER BY tag
+    </select>
+    <select id="publicStorageKey" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id}
+        AND is_public = TRUE
+    </select>
     <!-- AI작성: 삭제와 동시에 다른 관리 작업이 일어나지 않도록 대상 행을 잠근다. -->
-    <select id="storageKeyForUpdate" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id = #{id} FOR UPDATE</select>
+    <select id="storageKeyForUpdate" resultType="string">SELECT storage_key FROM sound_effect WHERE sound_effect_id =
+        #{id} FOR UPDATE
+    </select>
     <delete id="delete">DELETE FROM sound_effect WHERE sound_effect_id = #{id}</delete>
-    <select id="categoryExists" resultType="boolean">SELECT EXISTS(SELECT 1 FROM sound_effect_category WHERE category_id = #{id})</select>
-    <select id="categories" resultType="com.siha.cutsai.soundeffect.SoundEffectMapper$Category">SELECT category_id AS id, name FROM sound_effect_category ORDER BY category_id</select>
+    <select id="categoryExists" resultType="boolean">SELECT EXISTS(SELECT 1 FROM sound_effect_category WHERE category_id
+        = #{id})
+    </select>
+    <select id="categories" resultType="com.siha.cutsai.soundeffect.mapper.SoundEffectMapper$Category">SELECT
+        category_id AS id, name FROM sound_effect_category ORDER BY category_id
+    </select>
     <insert id="insert">
         INSERT INTO sound_effect (category_id, name, storage_key, usage_terms, created_by, is_public)
         VALUES (#{categoryId}, #{name}, #{key}, #{terms}, #{memberId}, TRUE)
@@ -41,8 +57,10 @@
         usage_terms = #{terms} WHERE sound_effect_id = #{id}
     </update>
     <delete id="deleteTags">DELETE FROM sound_effect_tag WHERE sound_effect_id = #{id}</delete>
-    <select id="adminList" resultType="com.siha.cutsai.soundeffect.SoundEffectMapper$AdminRow">
-        SELECT s.sound_effect_id AS id, s.name, c.category_id, c.name AS category, s.is_public, s.creator, s.created_on, s.source, s.permission_basis, s.usage_terms
-        FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE s.is_public = TRUE ORDER BY s.sound_effect_id DESC
+    <select id="adminList" resultType="com.siha.cutsai.soundeffect.mapper.SoundEffectMapper$AdminRow">
+        SELECT s.sound_effect_id AS id, s.name, c.category_id, c.name AS category, s.is_public, s.creator, s.created_on,
+        s.source, s.permission_basis, s.usage_terms
+        FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE s.is_public = TRUE ORDER
+        BY s.sound_effect_id DESC
     </select>
 </mapper>
