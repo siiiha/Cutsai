@@ -6,9 +6,9 @@ import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 // AI작성: 회차별 단계 추가는 최대 8개로 제한한다.
 const MAX_EPISODE_STAGES = 8;
 
-// AI작성: 등록과 편집 모달의 여백과 작은 화면 스크롤을 동일하게 적용한다.
+// AI작성: 등록과 편집 모달의 여백, 항목 제목 크기와 작은 화면 스크롤을 동일하게 적용한다.
 function EpisodeFormStyles() {
-  return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}`}</style>;
+  return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700}`}</style>;
 }
 
 // AI작성: 회차 등록과 편집에서 동일한 회차명 입력과 글자 수 표시를 사용한다.
