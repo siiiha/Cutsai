@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import WorkLayout from "./components/WorkLayout.jsx";
+import ConfirmModal from "./components/ConfirmModal.jsx";
 import NotFound from "./pages/NotFoundPage.jsx";
 import TeamInvitation from "./pages/TeamInvitationPage.jsx";
 import { screens } from "./screens.js";
@@ -67,9 +68,13 @@ function ScreenApp({ screen }) {
 
 // AI작성: 레거시 page 쿼리 파라미터를 현재 라우트 경로로 변환한다.
 function HomeRoute() {
-  const { search } = useLocation();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { search } = location;
   const legacyPage = new URLSearchParams(search).get("page");
-  if (legacyPage === null) return <ScreenApp screen={screens[0]} />;
+  // AI작성: 완료 안내를 확인하면 기록에서 상태를 제거해 새로고침 시 다시 표시하지 않는다.
+  function closeWithdrawalNotice() { navigate("/", { replace: true, state: null }); }
+  if (legacyPage === null) return <><ScreenApp screen={screens[0]} />{location.state?.withdrawalCompleted && <ConfirmModal title="탈퇴가 완료되었습니다." showCancel={false} onConfirm={closeWithdrawalNotice} onClose={closeWithdrawalNotice} />}</>;
 
   const page = Number(legacyPage);
   const target = Number.isInteger(page) && page >= 1 && page <= screens.length ? screens[page - 1] : screens[0];

@@ -27,8 +27,9 @@ export default function Withdrawal() {
     try {
       const response = await deleteAccount(password);
       if (response.status !== 204) throw new Error("탈퇴 결과를 확인하지 못했습니다.");
+      // AI작성: 인증 정보를 즉시 지우고 메인 화면에서 탈퇴 완료를 안내한다.
       useAuthStore.getState().clearAuth();
-      navigate("/", { replace: true });
+      navigate("/", { replace: true, state: { withdrawalCompleted: true } });
     } catch (requestError) {
       setError(requestError.response?.data?.error?.message || "회원 탈퇴를 처리하지 못했습니다.");
     } finally {
@@ -53,12 +54,14 @@ export default function Withdrawal() {
           .withdrawal-modal .withdrawal-form{display:grid;gap:18px;margin-top:20px}
           /* AI작성: 탈퇴 안내 확인 항목을 가운데 정렬하고 문구를 강조한다. */
           .withdrawal-modal .withdrawal-confirm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:24px;margin-top:14px;color:#a6253b;font-size:14px;font-weight:600;cursor:pointer}
-          .withdrawal-modal .withdrawal-confirm input{flex:none;width:18px;height:18px;margin:0;accent-color:#087744;cursor:pointer}
-          .withdrawal-modal .withdrawal-password{font-size:14px;font-weight:700}.withdrawal-modal .withdrawal-password input{width:100%}
+          .withdrawal-modal .withdrawal-confirm input{flex:none;width:18px;height:18px;margin:0;accent-color:#a6253b;cursor:pointer}
+          .withdrawal-modal .withdrawal-password{gap:8px;font-size:14px;font-weight:700}.withdrawal-modal .withdrawal-password input{width:100%}
           .withdrawal-modal .withdrawal-error{margin:0;color:#a6253b;font-size:13px}
           .withdrawal-modal .withdrawal-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:4px}
           .withdrawal-modal .withdrawal-cancel{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:1px solid #d9e6df;border-radius:8px;color:#34463a;font-size:13px;font-weight:700;text-decoration:none}
           .withdrawal-modal .withdrawal-cancel:hover{background:#f1faf4}.withdrawal-modal :is(button,a,input):focus-visible{outline:2px solid #087744;outline-offset:2px}
+          /* AI작성: 탈퇴 모달의 비밀번호 입력 포커스만 붉은색으로 표시한다. */
+          .withdrawal-modal .withdrawal-password input:focus{border-color:#a6253b;outline:2px solid #a6253b;outline-offset:0}
           @media(max-width:480px){.withdrawal-modal{padding:22px}}
         `}</style>
         <div className="card modal withdrawal-modal" role="dialog" aria-modal="true" aria-labelledby="withdrawal-title">
