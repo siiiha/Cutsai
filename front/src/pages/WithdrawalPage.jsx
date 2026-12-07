@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { flushSync } from "react-dom";
 import PasswordInput from "../components/PasswordInput.jsx";
-import ConfirmModal from "../components/ConfirmModal.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteAccount } from "../api/accountApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
@@ -20,13 +19,6 @@ export function WithdrawalModal({ onClose }) {
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [completed, setCompleted] = useState(false);
-
-  // AI작성: 완료 안내 중 다른 화면으로 이동해도 탈퇴한 계정의 인증 상태를 정리한다.
-  useEffect(() => {
-    if (!completed) return undefined;
-    return () => useAuthStore.getState().clearAuth();
-  }, [completed]);
 
   // AI작성: 안내 확인과 비밀번호를 검증하고 탈퇴 성공 시 인증 상태를 정리한다.
   async function submit(event) {
@@ -41,9 +33,10 @@ export function WithdrawalModal({ onClose }) {
     try {
       const response = await deleteAccount(password);
       if (response.status !== 204) throw new Error("탈퇴 결과를 확인하지 못했습니다.");
-      // AI작성: 성공 안내를 확인한 뒤 로그아웃하고 메인으로 이동한다.
+      // AI작성: 보호 화면을 먼저 벗어난 뒤 인증을 정리해 비로그인 메인으로 이동한다.
       setPassword("");
-      setCompleted(true);
+      flushSync(() => navigate("/", { replace: true }));
+      useAuthStore.getState().clearAuth();
     } catch (requestError) {
       setError(requestError.response?.data?.error?.message || "회원 탈퇴를 처리하지 못했습니다.");
     } finally {
@@ -51,15 +44,9 @@ export function WithdrawalModal({ onClose }) {
     }
   }
 
-  // AI작성: 보호 화면을 먼저 벗어나 로그인 화면으로 잘못 이동하지 않도록 한다.
-  function finishWithdrawal() {
-    flushSync(() => navigate("/", { replace: true }));
-    useAuthStore.getState().clearAuth();
-  }
-
   return (
     <>
-      {completed ? <ConfirmModal title="탈퇴가 완료되었습니다." showCancel={false} onConfirm={finishWithdrawal} onClose={finishWithdrawal} /> : <div className="modalshade">
+      <div className="modalshade">
         {/* AI작성: 탈퇴 안내와 확인 항목을 모달 안에서 읽기 쉽게 정렬한다. */}
         <style>{`
           .withdrawal-modal{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:28px;border-radius:16px}
@@ -114,7 +101,7 @@ export function WithdrawalModal({ onClose }) {
             </div>
           </form>
         </div>
-      </div>}
+      </div>
     </>
   );
 }

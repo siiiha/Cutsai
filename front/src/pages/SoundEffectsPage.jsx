@@ -5,6 +5,7 @@ import client from "../api/client.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 import { useDictionary } from "./DictionaryPage.jsx";
+import dictionaryBat from "./dictionary-bat.png";
 
 // AI작성: 이미지 주소가 없거나 불러오지 못하면 대체 안내를 표시한다.
 function SoundImage({ src, alt, className }) {
@@ -22,9 +23,10 @@ function ExpressionDictionary({ open, onClose, onSearchMaterial }) {
   return <aside id="expression-dictionary" className="dictionary-panel" role="dialog" aria-label="표현 사전" aria-modal="false" hidden={!open}>
     <div className="dictionary-panel-header"><h2><BookOpenText aria-hidden="true" size={21} />표현 사전</h2><button type="button" aria-label="표현 사전 닫기" onClick={onClose}><X aria-hidden="true" size={20} /></button></div>
     <div className="dictionary-panel-body">
-      <div className="dictionary-greeting"><span className="dictionary-guide-icon"><BookOpenText aria-hidden="true" size={24} /></span><p>어떤 표현을 찾고 있어요?</p></div>
-      <label className="dictionary-search-label" htmlFor="expression-dictionary-search">표현·뜻·태그 검색</label>
-      <input ref={inputRef} id="expression-dictionary-search" type="search" placeholder="예: 두근, 설렘, 긴장" value={query} onChange={event => setQuery(event.target.value)} />
+      {/* AI작성: 박쥐 캐릭터가 표현 사전의 안내 문구를 말하는 형태로 표시한다. */}
+      <div className="dictionary-greeting"><img className="dictionary-guide-bat" src={dictionaryBat} alt="" /><p>어떤 표현을 찾고 있어요?</p></div>
+      {/* AI작성: 돋보기 아이콘을 표시하면서 검색창의 접근성 이름을 유지한다. */}
+      <div className="dictionary-search-field"><Search size={18} aria-hidden="true" /><input ref={inputRef} id="expression-dictionary-search" type="search" aria-label="표현·뜻·태그 검색" placeholder="예: 두근, 설렘, 긴장" value={query} onChange={event => setQuery(event.target.value)} /></div>
       <nav className="dictionary-types" aria-label="표현 유형 필터">{["전체", "의성어", "의태어"].map(option => <button key={option} type="button" aria-pressed={type === option} onClick={() => setType(option)}>{option}</button>)}</nav>
       {status === "loading" && <p role="status">사전을 불러오는 중입니다.</p>}
       {status === "error" && <p role="alert">사전 파일을 불러오지 못했어요. 페이지를 새로고침해 주세요.</p>}
@@ -109,6 +111,14 @@ export default function SoundEffects() {
       @media(max-width:1000px){.sound-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.sound-intro{flex-wrap:wrap}.sound-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-search-panel{padding:14px}.sound-search-field{flex-basis:100%}.sound-thumb{height:130px}}@media(max-width:320px){.sound-grid{grid-template-columns:1fr}}
       /* AI작성: 데스크톱에서는 화면 위에 띄우고 좁은 화면에서는 전체 창으로 표시한다. */
       .dictionary-panel{position:fixed;right:20px;bottom:20px;z-index:90;display:flex;flex-direction:column;width:min(420px,calc(100vw - 40px));height:min(720px,calc(100dvh - 40px));border:1px solid #a9ddbd;border-radius:16px;background:#fff;box-shadow:0 12px 40px #173b292e;overflow:hidden}.dictionary-panel[hidden]{display:none}.dictionary-panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #e1eee6}.dictionary-panel-header h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}.dictionary-panel-header h2 svg{color:#00a85a}.dictionary-panel-header button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}.dictionary-panel-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px}.dictionary-greeting{display:flex;align-items:center;gap:12px;margin-bottom:16px}.dictionary-guide-icon{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:16px;background:#eee6fa;color:#7858a8}.dictionary-greeting p{margin:0;padding:10px 14px;border:1px solid #d7c8e9;border-radius:14px;background:#fbf8ff;color:#473c56;font-size:13px}.dictionary-search-label{margin-bottom:6px;color:#556a5c;font-size:12px}.dictionary-panel input{height:40px;border-color:#a6dabb}.dictionary-types{display:flex;gap:6px;margin:12px 0 16px}.dictionary-types button{height:34px;padding:0 14px;border-radius:18px;color:#52645a;font-size:13px;cursor:pointer}.dictionary-types button[aria-pressed="true"]{border-color:#00c765;background:#d1f8df;color:#075a32}.dictionary-results{display:grid;gap:10px}.dictionary-result{padding:16px;border:1px solid #d9e9df;border-radius:12px}.dictionary-result-title{display:flex;align-items:center;gap:8px}.dictionary-result-title h3{font-size:18px}.dictionary-result-title span{padding:4px 9px;border-radius:12px;background:#efe5fb;color:#704996;font-size:12px;font-weight:700}.dictionary-result p{margin:8px 0;font-size:13px;overflow-wrap:anywhere}.dictionary-result p strong{color:#087744}.dictionary-result details{margin:10px 0;color:#596e61;font-size:12px}.dictionary-result summary{cursor:pointer}.dictionary-search-material{width:100%;height:38px;margin-top:8px;border-color:#b6edc9;background:#d7f9e4;color:#075a32;font-size:13px;cursor:pointer}
+      /* AI작성: 캐릭터와 말풍선을 나란히 배치하고 좁은 창에서도 겹치지 않게 한다. */
+      .dictionary-greeting{gap:18px;min-width:0}.dictionary-guide-bat{display:block;flex:none;width:120px;height:auto;object-fit:contain}.dictionary-greeting p{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:76px;padding:12px 16px;border-radius:22px;text-align:center;white-space:nowrap;font-size:15px;font-weight:700;line-height:1.4;color:#342b40}
+      /* AI작성: 말풍선 꼬리의 테두리와 배경을 겹쳐 본문과 끊김 없이 연결한다. */
+      .dictionary-greeting p::before,.dictionary-greeting p::after{content:"";position:absolute;top:50%;width:0;height:0;transform:translateY(-50%);border-style:solid}
+      .dictionary-greeting p::before{left:-11px;border-width:8px 11px 8px 0;border-color:transparent #d7c8e9 transparent transparent}.dictionary-greeting p::after{left:-9px;border-width:7px 10px 7px 0;border-color:transparent #fbf8ff transparent transparent}
+      @media(max-width:360px){.dictionary-greeting{gap:10px}.dictionary-guide-bat{width:86px}.dictionary-greeting p{padding:10px 8px;font-size:13px}}
+      /* AI작성: 검색창 왼쪽에 돋보기를 두고 테두리를 강조한다. */
+      .dictionary-search-field{position:relative}.dictionary-search-field svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#718379;pointer-events:none}.dictionary-panel .dictionary-search-field input{width:100%;padding-left:38px;border:2px solid #a6dabb}
       @media(max-width:700px){.dictionary-panel{inset:0;width:100%;height:100dvh;max-height:none;border:0;border-radius:0}.dictionary-panel-body{padding:16px}}
     `}</style>
     {/* AI작성: 메뉴와 페이지 제목을 동일하게 표시한다. */}
