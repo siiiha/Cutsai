@@ -27,10 +27,10 @@ function StageProgress({ item, onChange }) {
   })}</div></div>;
 }
 
-// AI작성: 작업실과 같은 서울 날짜 기준으로 남은 기간을 표시한다.
+// AI작성: 서울 날짜 기준 남은 기간과 마감 상태별 색상을 구한다.
 function deadline(item) {
   const dDay = daysUntil(item.dueDate);
-  return { remaining: dDay === null ? "—" : formatDDay(dDay) };
+  return { remaining: dDay === null ? "—" : formatDDay(dDay), color: dDay === null ? "#64776b" : dDay > 0 ? "#087744" : dDay === 0 ? "#805500" : "#a52342" };
 }
 
 // AI작성: 회차 목록의 페이지 번호와 이전·다음 묶음을 표시한다.
@@ -433,8 +433,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
           <td><div className="episode-label-cell"><span className="episode-label"><span className="episode-label-text">{item.episodeLabel}</span></span></div></td>
           <td><StageProgress item={item} onChange={changeStage} /></td>
           <td>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</td>
-          <td>{deadline(item).remaining}</td>
-          <td>{/* AI작성: 기존 삭제 버튼의 크기와 모양을 편집 버튼에 적용한다. */}<button type="button" className="episode-delete-button" style={{ background: "white", color: "var(--studio-ink)" }} disabled={saving} onClick={() => openEpisodeStages(item)}>단계 편집</button></td>
+          <td><span style={{ color: deadline(item).color, fontWeight: 700 }}>{deadline(item).remaining}</span></td>
+          <td>{/* AI작성: 기존 삭제 버튼의 크기와 모양을 편집 버튼에 적용한다. */}<button type="button" className="episode-delete-button" style={{ background: "white", color: "var(--studio-ink)" }} disabled={saving} onClick={() => openEpisodeStages(item)}>수정</button></td>
         </tr>
       ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
