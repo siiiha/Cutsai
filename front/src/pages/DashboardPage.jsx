@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
-import { getEpisodes, getTeamWorkspaces, teamEpisodeApi } from "../api/episodeApi.js";
+import { getEpisodes } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -32,27 +32,22 @@ export default function Dashboard() {
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [workspaces, setWorkspaces] = useState([]);
-  const [workspaceId, setWorkspaceId] = useState("");
   const loadVersion = useRef(0);
-
-  // AI작성: 대시보드에서 참여 중인 작업방 범위를 선택한다.
-  useEffect(() => { getTeamWorkspaces().then(response => setWorkspaces(response.data.data.items)).catch(() => setError("작업방 목록을 불러오지 못했습니다.")); }, []);
 
   // AI작성: 기존 요약과 회차 목록을 함께 조회해 동일한 기준으로 집계한다.
   async function load() {
     const requestVersion = ++loadVersion.current;
     setLoading(true); setError("");
     try {
-      const episodeApi = workspaceId ? teamEpisodeApi(workspaceId).getEpisodes : getEpisodes;
-      const [summary, first] = await Promise.all([client.get("/dashboard", { params: workspaceId ? { workspaceId } : {} }), episodeApi({ page: 1, size: 100 })]);
+      // AI작성: 내 작업실에는 개인 회차의 작업 현황을 표시한다.
+      const [summary, first] = await Promise.all([client.get("/dashboard"), getEpisodes({ page: 1, size: 100 })]);
       const episodes = [...first.data.data.items];
-      for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await episodeApi({ page, size: 100 })).data.data.items);
+      for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await getEpisodes({ page, size: 100 })).data.data.items);
       if (requestVersion === loadVersion.current) setView(buildDashboard(episodes, summary.data.data));
     } catch { if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
-  useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, [workspaceId]);
+  useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, []);
 
   const active = view?.items.filter(item => !item.isCompleted) || [];
   // AI작성: 완료 처리된 회차 수를 요약에 표시한다.
@@ -155,13 +150,12 @@ export default function Dashboard() {
       .dashboard-top .dashboard-profile-info{gap:20px}
       @media(max-width:600px){.dashboard-top .dashboard-profile-info{gap:14px}}
     `}</style>
-    <label className="field">작업 범위<select value={workspaceId} onChange={event => setWorkspaceId(event.target.value)}><option value="">내 회차</option>{workspaces.map(room => <option key={room.workspaceId} value={room.workspaceId}>{room.name}</option>)}</select></label>
     <div className="dashboard-top">
       {/* AI작성: 실제 프로필과 설정 화면 링크를 가로형 프로필 바에 표시한다. */}
       <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
       {/* AI작성: 캐릭터 사진이 없어도 같은 배너와 회차 현황을 표시한다. */}
-      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes" state={workspaceId ? { workspaceId } : undefined}>전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.stages.findIndex(stage => stage.stageId === item.currentStageId) + 1}/${item.stages.length}단계 · ${item.progress}%`}</span><span>{item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"} state={workspaceId ? { workspaceId } : undefined}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{character?.url && <img src={character.url} alt="" />}{profile?.characterDialogue?.trim() && <div className="hero-dialogue">{profile?.characterName?.trim() && <span className="hero-name">✦ {profile.characterName}</span>}<div className="hero-dialogue-content"><p>{profile.characterDialogue}</p></div></div>}</div></section>}
+      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.stages.findIndex(stage => stage.stageId === item.currentStageId) + 1}/${item.stages.length}단계 · ${item.progress}%`}</span><span>{item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{character?.url && <img src={character.url} alt="" />}{profile?.characterDialogue?.trim() && <div className="hero-dialogue">{profile?.characterName?.trim() && <span className="hero-name">✦ {profile.characterName}</span>}<div className="hero-dialogue-content"><p>{profile.characterDialogue}</p></div></div>}</div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}
