@@ -284,6 +284,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const [modal, setModal] = useState(initialMode || "");
   const [selected, setSelected] = useState(location.state?.episode || null);
   const [saving, setSaving] = useState(false);
+  const [confirmEpisodeDelete, setConfirmEpisodeDelete] = useState(false);
   // AI작성: 전체 완료 및 일괄 삭제 요청 중 중복 실행을 막는다.
   const [bulkSaving, setBulkSaving] = useState(false);
   // AI작성: 사용자가 확인한 완료 회차만 삭제하도록 대상을 보관한다.
@@ -400,7 +401,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   async function remove() {
     if (!selected) return;
     setSaving(true);
-    try { await api.deleteEpisode(selected.episodeId); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
+    try { await api.deleteEpisode(selected.episodeId); setConfirmEpisodeDelete(false); setModal(""); setSelected(null); await load(); if (initialMode) navigate("/episodes", { replace: true }); }
     catch { setError("회차를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setSaving(false); }
   }
@@ -433,7 +434,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
           <td><StageProgress item={item} onChange={changeStage} /></td>
           <td>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</td>
           <td>{deadline(item).remaining}</td>
-          <td><button type="button" disabled={saving} onClick={() => openEpisodeStages(item)}>단계 편집</button><button type="button" className="episode-delete-button" onClick={() => { setSelected(item); setModal("delete"); }}>삭제</button></td>
+          <td>{/* AI작성: 기존 삭제 버튼의 크기와 모양을 편집 버튼에 적용한다. */}<button type="button" className="episode-delete-button" style={{ background: "white", color: "var(--studio-ink)" }} disabled={saving} onClick={() => openEpisodeStages(item)}>단계 편집</button></td>
         </tr>
       ))}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
@@ -443,7 +444,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
     {bulkDeleteTargets && <ConfirmModal title="완료 회차 삭제 확인" confirmLabel="삭제" onConfirm={removeCompleted} onClose={() => setBulkDeleteTargets(null)} busy={bulkSaving} danger><p>완료된 회차 <b>{bulkDeleteTargets.length}개</b>를 모두 삭제합니다.</p></ConfirmModal>}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} loadDefaults={loadEpisodeDefaults} />}
-    {modal === "stages" && selected && <EpisodeStageEditor episode={selected} onSave={saveEpisodeStages} onReload={getLatestEpisode} onClose={close} />}
+    {modal === "stages" && selected && <EpisodeStageEditor episode={selected} onSave={saveEpisodeStages} onReload={getLatestEpisode} onClose={close} onDelete={() => setConfirmEpisodeDelete(true)} />}
+    {confirmEpisodeDelete && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={() => setConfirmEpisodeDelete(false)} saving={saving} />}
     {modal === "delete" && selected && <EpisodeDelete episode={selected} onDelete={remove} onClose={close} saving={saving} />}
   </main></div>;
 }
