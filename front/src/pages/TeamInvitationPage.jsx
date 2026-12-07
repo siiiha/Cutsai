@@ -58,7 +58,7 @@ export default function TeamInvitation() {
       {/* AI작성: 초대받은 작업방 이름을 제목 아래에 강조한다. */}
       {name && <p className="team-invitation-name">{name}</p>}
       {error && <p role="alert">{error}</p>}
-      {!error && (accessToken ? joined ? <button className="primary team-invitation-action" type="button" onClick={() => navigate("/episodes", { replace: true, state: { workspaceId: joined.workspaceId } })}>작업방으로 이동</button> : <button className="primary team-invitation-action" type="button" disabled={busy} onClick={join}>{busy ? "참여 중..." : "팀 작업방 참여"}</button> : <Link className="team-invitation-action" to="/login" state={{ from: location }}>로그인하고 참여하기</Link>)}
+      {!error && (accessToken ? joined ? <button className="primary team-invitation-action" type="button" onClick={() => navigate("/episodes", { replace: true, state: { workspaceId: joined.workspaceId } })}>작업방으로 이동</button> : <button className="primary team-invitation-action" type="button" disabled={busy} onClick={join}>{busy ? "참여 중" : "팀 작업방 참여"}</button> : <Link className="team-invitation-action" to="/login" state={{ from: location }}>로그인하고 참여하기</Link>)}
     </>}
   </div></div>;
 }

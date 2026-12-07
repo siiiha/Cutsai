@@ -226,7 +226,7 @@ function PasswordModal({ onClose }) {
       {confirmError && <small id="password-mismatch" className="settings-error" role="alert">{confirmError}</small>}
       <small>새 비밀번호는 8~16자이며 영문·숫자·특수문자를 각각 포함해야 합니다.</small>
       {error && <p className="settings-error" role="alert">{error}</p>}
-      <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중..." : "변경"}</button></div>
+      <div className="row settings-actions"><button type="button" disabled={busy} onClick={onClose}>취소</button><button className="primary" type="submit" disabled={busy}>{busy ? "변경 중" : "변경"}</button></div>
     </form>
   </div></div>;
 }

@@ -64,7 +64,7 @@ export default function Withdrawal() {
             <div className="actions">
               <Link to="/settings">취소</Link>
               <button className="danger" type="submit" disabled={!confirmed || !password || submitting}>
-                {submitting ? "처리 중..." : "탈퇴하기"}
+                {submitting ? "처리 중" : "탈퇴하기"}
               </button>
             </div>
           </form>
