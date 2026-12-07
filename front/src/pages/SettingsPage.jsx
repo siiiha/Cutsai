@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Heart, Pencil, Settings2, UserRound } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import PasswordInput from "../components/PasswordInput.jsx";
@@ -8,6 +8,7 @@ import { getStudioProfile, saveStudioProfile } from "../api/studioProfileApi.js"
 import { useStudioImage } from "./studioProfileImages.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import { validatePassword } from "./passwordValidation.js";
+import { WithdrawalModal } from "./WithdrawalPage.jsx";
 
 // AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
 const IMAGE_TYPES = ["image/png", "image/jpeg"];
@@ -71,7 +72,7 @@ function ImagePicker({ kind, exists, selection, onChange, error, onError, label 
 }
 
 // AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
-function ProfileEditor({ profile, account, onSaved, onPassword }) {
+function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) {
   const [nickname, setNickname] = useState(profile.nickname || "");
   // AI작성: 닉네임과 별도로 설정하는 작업실 제목을 관리한다.
   const [studioTitle, setStudioTitle] = useState(profile.studioTitle || "");
@@ -141,7 +142,7 @@ function ProfileEditor({ profile, account, onSaved, onPassword }) {
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
             <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>비밀번호 변경</button></div></div>
             {/* AI작성: 탈퇴 진입을 계정 정보 아래에 배치한다. */}
-            <div className="settings-account-row"><span>회원 탈퇴</span><div><Link className="settings-withdrawal-button danger" to="/withdrawal">탈퇴</Link></div></div>
+            <div className="settings-account-row"><span>회원 탈퇴</span><div><button type="button" className="settings-withdrawal-button danger" onClick={onWithdrawal}>탈퇴</button></div></div>
           </div>
         </div>
       </section>
@@ -260,6 +261,7 @@ export default function Settings() {
   const [reload, setReload] = useState(0);
   const [revision, setRevision] = useState(0);
   const [modal, setModal] = useState(false);
+  const [withdrawalOpen, setWithdrawalOpen] = useState(false);
 
   // AI작성: 두 조회가 모두 성공한 경우에만 편집 화면을 표시한다.
   useEffect(() => {
@@ -297,7 +299,9 @@ export default function Settings() {
     <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
-    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
+    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
+    {/* AI작성: 설정 화면을 다시 불러오지 않고 탈퇴 모달을 표시한다. */}
+    {withdrawalOpen && <WithdrawalModal onClose={() => setWithdrawalOpen(false)} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}
     {savedModal && <SavedModal onClose={() => setSavedModal(false)} />}
   </div></main></div>;
