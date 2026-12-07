@@ -9,8 +9,10 @@ export function validateStages(stages) {
 }
 
 // AI작성: 기존 ID를 유지하면서 단계 이름과 순서를 변경한다.
-export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, maxStages }) {
+export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, listLayout = false, maxStages }) {
   const addedStageKey = useRef(null);
+  // AI작성: 방 생성과 회차 단계 편집에서 같은 목록 디자인을 사용한다.
+  const useListLayout = workspaceCreate || listLayout;
 
   // AI작성: 새 단계가 화면에 추가되면 입력칸에 초점을 두고 가장 가까운 스크롤 영역에서 보이게 한다.
   function focusAddedStage(element, key) {
@@ -33,17 +35,18 @@ export default function StageEditor({ stages, onChange, disabled, workspaceCreat
     [next[index], next[index + offset]] = [next[index + offset], next[index]];
     onChange(next);
   }
-  // AI작성: 공통 편집 동작은 유지하고 생성 모달에만 목록형 배치를 적용한다.
-  const rows = stages.map((stage, index) => <div key={stage.key} className={workspaceCreate ? "stage-editor-row" : undefined} style={workspaceCreate ? undefined : { display: "flex", gap: 4, marginTop: 6 }}>
-    {workspaceCreate && <span className="stage-editor-number" aria-hidden="true">{index + 1}</span>}
-    <input ref={element => focusAddedStage(element, stage.key)} style={workspaceCreate ? undefined : { minWidth: 0, flex: 1 }} aria-label={`${index + 1}번째 단계 이름`} value={stage.name} maxLength={8} onChange={event => onChange(stages.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} />
+  // AI작성: 각 화면에서 입력과 이동·삭제 동작을 공유한다.
+  const rows = stages.map((stage, index) => <div key={stage.key} className={useListLayout ? "stage-editor-row" : undefined} style={useListLayout ? undefined : { display: "flex", gap: 4, marginTop: 6 }}>
+    {useListLayout && <span className="stage-editor-number" aria-hidden="true">{index + 1}</span>}
+    <input ref={element => focusAddedStage(element, stage.key)} style={useListLayout ? undefined : { minWidth: 0, flex: 1 }} aria-label={`${index + 1}번째 단계 이름`} value={stage.name} maxLength={8} onChange={event => onChange(stages.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} />
     <button type="button" aria-label={`${index + 1}번째 단계 위로 이동`} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
     <button type="button" aria-label={`${index + 1}번째 단계 아래로 이동`} disabled={index === stages.length - 1} onClick={() => move(index, 1)}>↓</button>
-    <button type="button" aria-label={`${index + 1}번째 단계 삭제`} disabled={stages.length === 1} onClick={() => onChange(stages.filter((_, i) => i !== index))}>{workspaceCreate ? <X size={17} aria-hidden="true" /> : "삭제"}</button>
+    <button type="button" aria-label={`${index + 1}번째 단계 삭제`} disabled={stages.length === 1} onClick={() => onChange(stages.filter((_, i) => i !== index))}>{useListLayout ? <X size={17} aria-hidden="true" /> : "삭제"}</button>
   </div>);
-  const add = <button type="button" className={workspaceCreate ? "stage-editor-add" : undefined} style={workspaceCreate ? undefined : { marginTop: 8 }} onClick={addStage} disabled={maxStages != null && stages.length >= maxStages}>{workspaceCreate ? "+ 단계 추가" : "단계 추가"}</button>;
+  const add = <button type="button" className={useListLayout ? "stage-editor-add" : undefined} style={useListLayout ? undefined : { marginTop: 8 }} onClick={addStage} disabled={maxStages != null && stages.length >= maxStages}>{useListLayout ? "+ 단계 추가" : "단계 추가"}</button>;
   // AI작성: 회차 단계가 제한 개수 이하면 목록 내부 스크롤 없이 모달 높이를 늘린다.
-  return <fieldset disabled={disabled} className={workspaceCreate ? "stage-editor-create" : undefined} style={workspaceCreate ? undefined : { border: 0, padding: 0, margin: "16px 0", ...(maxStages != null && stages.length <= maxStages ? {} : { maxHeight: "45vh", overflowY: "auto" }) }}><legend>{workspaceCreate ? "기본 작업 단계" : "작업 단계"}</legend>
-    {workspaceCreate ? <><p className="stage-editor-description">새 회차를 만들 때 이 순서가 적용돼요.</p><div className="stage-editor-list">{rows}{add}</div></> : <>{rows}{add}</>}
+  return <fieldset disabled={disabled} className={useListLayout ? "stage-editor-create" : undefined} style={useListLayout ? undefined : { border: 0, padding: 0, margin: "16px 0", maxHeight: "45vh", overflowY: "auto" }}><legend>{workspaceCreate ? "기본 작업 단계" : "작업 단계"}</legend>
+    {workspaceCreate && <p className="stage-editor-description">새 회차를 만들 때 이 순서가 적용돼요.</p>}
+    {useListLayout ? <div className={`stage-editor-list${workspaceCreate || (maxStages != null && stages.length > maxStages) ? " is-scrollable" : ""}`}>{rows}{add}</div> : <>{rows}{add}</>}
   </fieldset>;
 }
