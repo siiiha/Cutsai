@@ -165,6 +165,10 @@ export default function Dashboard() {
       .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:100%;overflow-wrap:anywhere;display:block;margin-top:16px;padding:30px 18px 24px;border:2px solid #79dea2;border-radius:12px;background:rgba(16,43,30,.94);box-shadow:0 5px 18px #173b2933;color:#fff}
       /* AI작성: 캐릭터 한마디 창 오른쪽 아래에 흰색 역삼각형을 표시한다. */
       .dashboard-top .dashboard-character-area .hero-dialogue::after{content:"▼";position:absolute;right:12px;bottom:7px;color:#fff;font-size:10px;line-height:1}
+      /* AI작성: 대사창의 진행 표시를 부드럽게 깜빡이며 움직임 최소화 설정을 존중한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue::after{animation:dashboard-dialogue-blink 1.2s ease-in-out infinite}
+      @keyframes dashboard-dialogue-blink{0%,100%{opacity:1}50%{opacity:.2}}
+      @media(prefers-reduced-motion:reduce){.dashboard-top .dashboard-character-area .hero-dialogue::after{animation:none}}
       .dashboard-top .dashboard-character-area .hero-name{position:absolute;left:14px;top:0;transform:translateY(-50%);padding:5px 14px;border:2px solid #79dea2;border-radius:8px;background:#173c29;color:#fff;font-size:18px;white-space:normal;overflow-wrap:anywhere}
       .dashboard-top .dashboard-character-area .hero-dialogue p{color:#fff;font-size:16px;line-height:1.5}
       @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary svg{width:16px;height:16px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
