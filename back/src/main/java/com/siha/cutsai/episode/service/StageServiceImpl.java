@@ -85,6 +85,17 @@ public class StageServiceImpl implements StageService {
         }
     }
 
+    /** AI작성: 빈 목록은 SQL을 생략하고 회차별 단계 순서를 유지하며 일괄 조회한다. */
+    @Override
+    public Map<Long, List<Stage>> stagesForEpisodes(boolean team, List<Long> ids) {
+        if (ids.isEmpty()) return Map.of();
+        Map<Long, List<Stage>> grouped = new HashMap<>();
+        for (var stage : mapper.listForEpisodes(table(team), ids)) {
+            grouped.computeIfAbsent(stage.episodeId, ignored -> new ArrayList<>()).add(stage);
+        }
+        return grouped;
+    }
+
     /** AI작성: 회차별 실제 단계 목록을 저장 순서대로 조회한다. */
     public List<Stage> stages(boolean team, long id) {
         return mapper.list(table(team), EPISODE_ID_COLUMN, id);

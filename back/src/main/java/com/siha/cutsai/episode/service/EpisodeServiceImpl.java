@@ -32,8 +32,11 @@ public class EpisodeServiceImpl implements EpisodeService {
     /** AI작성: 현재 회원의 목록만 반환한다. */
     @Transactional(readOnly = true)
     public List<EpisodeResponse> list(long memberId) {
-        return mapper.findAll(memberId).stream().map(row -> {
-            row.stages = stages.stages(false, row.episodeId);
+        var rows = mapper.findAll(memberId);
+        // AI작성: 본인 회차 목록의 단계만 일괄 조회한다.
+        var grouped = stages.stagesForEpisodes(false, rows.stream().map(row -> row.episodeId).toList());
+        return rows.stream().map(row -> {
+            row.stages = grouped.getOrDefault(row.episodeId, List.of());
             return response(row);
         }).toList();
     }

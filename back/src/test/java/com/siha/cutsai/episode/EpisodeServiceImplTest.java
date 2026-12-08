@@ -76,6 +76,8 @@ class EpisodeServiceImplTest {
         when(mapper.find(7, 1)).thenReturn(Optional.of(row));
         when(mapper.complete(7, 1, false)).thenAnswer(call -> { row.completed = false; return 1; });
         when(mapper.findAll(7)).thenReturn(List.of(row));
+        // AI작성: 목록의 일괄 조회와 단일 완료 변경의 개별 조회를 각각 준비한다.
+        when(stages.stagesForEpisodes(false, List.of(1L))).thenReturn(Map.of(1L, stages.stages(false, 1)));
         assertEquals(100, service.list(7).get(0).progress());
         assertEquals(40, service.complete(7, 1, false).progress());
     }

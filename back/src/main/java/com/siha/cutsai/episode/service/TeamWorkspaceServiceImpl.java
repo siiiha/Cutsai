@@ -145,7 +145,10 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
         requireWorkspace(memberId, workspaceId);
-        return mapper.findEpisodes(workspaceId, memberId).stream().map(this::episodeResponse).toList();
+        var rows = mapper.findEpisodes(workspaceId, memberId);
+        // AI작성: 방 참여 확인 후 조회한 회차들에 한해서만 단계를 일괄 조회한다.
+        var grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
+        return rows.stream().map(row -> episodeResponse(row, grouped.getOrDefault(row.episodeId, List.of()))).toList();
     }
 
     /** AI작성: 기존 개인 회차의 입력 검증을 적용해 팀 회차를 등록한다. */
@@ -266,6 +269,11 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 개인 회차의 공통 진행률 계산과 응답 형식을 재사용한다. */
     private EpisodeResponse episodeResponse(TeamEpisodeRow teamRow) {
+        return episodeResponse(teamRow, stages.stages(true, teamRow.episodeId));
+    }
+
+    /** AI작성: 목록에서 일괄 조회한 단계도 기존 개인 회차 응답 계산을 재사용한다. */
+    private EpisodeResponse episodeResponse(TeamEpisodeRow teamRow, List<com.siha.cutsai.episode.mapper.StageMapper.Stage> stageList) {
         EpisodeRow row = new EpisodeRow();
         row.episodeId = teamRow.episodeId;
         row.episodeLabel = teamRow.episodeLabel;
@@ -274,7 +282,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         row.completed = teamRow.completed;
         row.currentStageId = teamRow.currentStageId;
         row.version = teamRow.version;
-        row.stages = stages.stages(true, teamRow.episodeId);
+        row.stages = stageList;
         return EpisodeServiceImpl.response(row);
     }
 

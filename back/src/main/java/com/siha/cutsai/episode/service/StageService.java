@@ -51,6 +51,9 @@ public interface StageService {
     /** AI작성: 생성자만 방 기본 단계 목록을 수정한다. */
     StageList editWorkspace(long memberId, long workspaceId, Map<String, Object> changes);
 
+    /** AI작성: 권한 확인된 목록의 단계를 회차별로 묶어 반환한다. */
+    Map<Long, List<Stage>> stagesForEpisodes(boolean team, List<Long> ids);
+
     /** AI작성: 회차 응답에 포함할 실제 단계 목록을 조회한다. */
     List<Stage> stages(boolean team, long episodeId);
 
