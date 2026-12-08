@@ -35,7 +35,7 @@ function deadline(item) {
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
-function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, stageOptions, completedCount, bulkSaving, loading, loadError, onRemoveCompleted }) {
+function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, stageOptions, completedCount, bulkSaving, loading, loadError, onRemoveCompleted, onAdd }) {
   return <div className="episode-toolbar">
     <div className="episode-filters">
       {/* AI작성: 작업방 선택을 상태 필터와 검색 앞에 배치한다. */}
@@ -55,9 +55,12 @@ function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, o
       </select>
     </div>
     <div className="episode-bulk">
+      {/* AI작성: 회차 추가와 완료 회차 삭제 버튼의 크기와 글자 크기를 맞춘다. */}
+      <style>{`.episode-bulk .episode-bulk-delete,.episode-bulk .episode-add{width:120px;height:38px;padding:0 8px;font-size:13px}.episode-bulk .episode-add{background:#00dc64;border-color:#00dc64;color:#151a17;font-weight:700}`}</style>
       <button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !completedCount}>
         완료 회차 삭제
       </button>
+      <button type="button" className="primary episode-add" onClick={onAdd}>＋ 회차 추가</button>
     </div>
   </div>;
 }
@@ -527,9 +530,9 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
     {/* AI작성: 여덟 단계까지 균등하게 배치하고 기존 초과 데이터만 가로로 확인한다. */}
     <style>{`.episode-stages-scroll{max-width:100%}.episode-stages-scroll .episode-stages{width:100%;min-width:0;max-width:none}.episode-stages-scroll .episode-stage{flex:1 1 0;min-width:0}.episode-stages-scroll .episode-stage-label{white-space:normal;overflow-wrap:anywhere}.episode-stages-scroll.has-many-stages{overflow-x:auto}.episode-stages-scroll.has-many-stages .episode-stages{width:max-content;min-width:100%}.episode-stages-scroll.has-many-stages .episode-stage{flex:1 0 48px}`}</style>
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
-    <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
+    <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} onAdd={() => { setSelected(null); setModal("create"); }} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 저장되지 않은 단계 변경을 사용자가 확인하도록 안내한다. */}
     {stageConflictNotice && <ConfirmModal title="회차 정보가 변경되었어요" showCancel={false} onConfirm={() => setStageConflictNotice(false)} onClose={() => setStageConflictNotice(false)}><p>요청한 작업 단계를 저장하지 못했어요. 최신 목록을 확인하고 다시 시도해 주세요.</p></ConfirmModal>}
