@@ -296,7 +296,7 @@ export default function Episodes({ initialMode }) {
       .workspace-manage.workspace-manage-redesign{width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:22px}
       .workspace-manage-redesign .workspace-manage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
       /* AI작성: 작업방 관리와 회차 등록 제목의 크기와 굵기를 동일하게 표시한다. */
-      .workspace-manage-redesign .workspace-manage-heading h2,.episode-workspace .episode-form:not([aria-label])>h2{font-size:20px;font-weight:700;line-height:1.3}
+      .workspace-manage-redesign .workspace-manage-heading h2,.episode-workspace .episode-form>h2{font-size:20px;font-weight:700;line-height:1.3}
       .workspace-manage-redesign .workspace-manage-heading h2{margin:0;text-align:left}
       .workspace-manage-redesign .workspace-manage-heading button{flex:none;font-size:13px}
       /* AI작성: 초대 버튼에 옅은 테마 색상을 적용해 강조를 줄인다. */
