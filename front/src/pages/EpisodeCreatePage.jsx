@@ -20,7 +20,7 @@ function prepareStages(stages) {
 
 // AI작성: 등록과 편집 모달의 여백, 항목 제목 크기와 작은 화면 스크롤을 동일하게 적용한다.
 function EpisodeFormStyles() {
-  return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700}`}</style>;
+  return <style>{`.episode-form{width:min(380px,calc(100vw - 32px));max-width:calc(100vw - 32px);min-width:0;max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack,.episode-form .episode-stage-fields{min-width:0}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700} /* AI작성: 작업방 관리와 같은 단계 펼침 및 아이콘 크기를 적용한다. */ .episode-form .episode-stage-toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:auto;padding:0;border:0;background:transparent;text-align:left;font-size:15px;font-weight:700}.episode-form .episode-stage-fields .stage-editor-create{margin-top:6px}.episode-form .episode-stage-fields .stage-editor-create legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.episode-form .episode-stage-fields .stage-editor-create .stage-editor-row button{width:32px;font-size:15px;font-weight:400}.episode-form .episode-stage-fields .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:2}`}</style>;
 }
 
 // AI작성: 회차 등록과 편집에서 동일한 회차명 입력과 글자 수 표시를 사용한다.
@@ -43,6 +43,8 @@ export default function EpisodeCreate({ episode, onSave, onClose, saving, loadDe
 function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   const [label, setLabel] = useState(episode?.episodeLabel || "");
   const [stages, setStages] = useState(null);
+  // AI작성: 접어도 편집 중인 단계는 유지한다.
+  const [stagesExpanded, setStagesExpanded] = useState(false);
   const [loadingStages, setLoadingStages] = useState(false);
   const [date, setDate] = useState(episode?.dueDate || "");
   const [error, setError] = useState("");
@@ -57,7 +59,7 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   // AI작성: 사용자가 편집을 선택한 경우에만 서버 기본 단계 목록을 불러온다.
   async function openStages() {
     setLoadingStages(true); setError("");
-    try { setStages((await loadDefaults()).map(name => ({ key: crypto.randomUUID(), name }))); }
+    try { setStages((await loadDefaults()).map(name => ({ key: crypto.randomUUID(), name }))); setStagesExpanded(true); }
     catch { setError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setLoadingStages(false); }
   }
@@ -69,7 +71,7 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" className="episode-form-error">{error}</small>}
     {/* AI작성: 편집하지 않으면 서버가 기본 단계로 회차를 등록한다. */}
-    {stages ? <><StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} /><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중" : "이 회차의 단계 편집"}</button>}
+    <div className="episode-stage-fields"><button type="button" className="episode-stage-toggle" aria-expanded={stagesExpanded} disabled={loadingStages || saving} onClick={() => { if (stages) setStagesExpanded(open => !open); else openStages(); }}>작업 단계 <span aria-hidden="true">{stagesExpanded ? "▴" : "▾"}</span></button>{stagesExpanded && stages && <StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} />}</div>
     <EpisodeDateField value={date} onChange={setDate} disabled={saving} />
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }
