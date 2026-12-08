@@ -4,6 +4,8 @@ CREATE TABLE IF NOT EXISTS member (
                                       member_id BIGINT NOT NULL AUTO_INCREMENT,
                                       email VARCHAR(254) NOT NULL,
     nickname VARCHAR(50) NOT NULL,
+    -- AI작성: 회원별 기본 작업방이며 미설정은 NULL이다.
+    default_workspace_id BIGINT NULL,
     password_hash VARCHAR(255) NOT NULL,
     -- AI작성: 관리자는 운영자가 DB에서 직접 지정하며 기본 회원은 관리자가 아니다.
     is_admin BOOLEAN NOT NULL DEFAULT FALSE,
@@ -153,6 +155,8 @@ CREATE TABLE IF NOT EXISTS team_workspace (
     owner_id BIGINT NOT NULL,
     name VARCHAR(50) NOT NULL,
     stage_version BIGINT NOT NULL DEFAULT 0,
+    -- AI작성: 완료 상태로 삭제한 회차 수를 누적한다.
+    deleted_completed_count BIGINT UNSIGNED NOT NULL DEFAULT 0,
     invite_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (workspace_id),
@@ -208,3 +212,7 @@ CREATE TABLE IF NOT EXISTS team_episode_stage (
  KEY idx_team_stage_order (episode_id, position),
  FOREIGN KEY (episode_id) REFERENCES team_episode_schedule(episode_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- AI작성: 작업방 삭제 시 회원의 기본방 설정을 자동 해제한다.
+ALTER TABLE member ADD CONSTRAINT fk_member_default_workspace FOREIGN KEY (default_workspace_id) REFERENCES team_workspace(workspace_id) ON DELETE SET NULL;

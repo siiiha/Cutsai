@@ -9,6 +9,19 @@ import org.apache.ibatis.annotations.Param;
 /** AI작성: 작업방과 구성원, 방별 회차에 접근하는 MyBatis 계약이다. */
 @Mapper
 public interface TeamWorkspaceMapper {
+    /** AI작성: 잠근 작업방의 삭제 완료 누적 수를 원자적으로 증가시킨다. */
+    int incrementDeletedCompletedCount(@Param("workspaceId") long workspaceId);
+
+    /** AI작성: 남은 완료 회차와 삭제 완료 누적 수를 같은 SQL에서 집계한다. */
+    long countCompletedEpisodes(@Param("workspaceId") long workspaceId);
+    /** AI작성: 회원의 저장된 기본방 ID를 조회한다. */
+    Long findDefaultWorkspaceId(@Param("memberId") long memberId);
+
+    /** AI작성: 본인 기본방만 변경한다. */
+    int setDefaultWorkspace(@Param("memberId") long memberId, @Param("workspaceId") Long workspaceId);
+
+    /** AI작성: 지정한 방이 여전히 기본방일 때만 해제하여 다른 설정을 보존한다. */
+    int clearDefaultWorkspace(@Param("memberId") long memberId, @Param("workspaceId") long workspaceId);
     /** AI작성: 회원이 참여한 작업방을 조회한다. */
     List<WorkspaceRow> findWorkspaces(@Param("memberId") long memberId);
 
@@ -67,6 +80,7 @@ public interface TeamWorkspaceMapper {
 
     /** AI작성: 작업방 조회 결과와 새 작업방의 생성된 키를 담는다. */
     class WorkspaceRow {
+        public long completedCount;
         public Long workspaceId;
         public Long ownerId;
         public String name;

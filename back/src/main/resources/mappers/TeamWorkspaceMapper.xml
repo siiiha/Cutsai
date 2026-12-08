@@ -1,8 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper">
-    <!-- AI작성: 작업방과 회차의 공통 조회 컬럼을 재사용한다. -->
+    <!-- AI작성: 저장된 기본방을 조회하고 서비스에서 참여 권한을 재검사한다. -->
+    <select id="findDefaultWorkspaceId" resultType="java.lang.Long">
+        SELECT default_workspace_id FROM member WHERE member_id = #{memberId}
+    </select>
+    <!-- AI작성: 로그인 회원 한 명의 설정만 저장한다. -->
+    <update id="setDefaultWorkspace">
+        UPDATE member SET default_workspace_id = #{workspaceId,jdbcType=BIGINT}
+        WHERE member_id = #{memberId}
+    </update>
+    <!-- AI작성: 조회 또는 내보내기 중 새로 지정된 다른 기본방은 지우지 않는다. -->
+    <update id="clearDefaultWorkspace">
+        UPDATE member SET default_workspace_id = NULL
+        WHERE member_id = #{memberId} AND default_workspace_id = #{workspaceId}
+    </update>
+    <!-- AI작성: 모든 작업방 응답에서 같은 완료 집계식을 재사용한다. -->
+    <sql id="completedCount">
+        w.deleted_completed_count + (SELECT COUNT(*) FROM team_episode_schedule completed
+        WHERE completed.workspace_id = w.workspace_id AND completed.completed_at IS NOT NULL)
+    </sql>
+    <!-- AI작성: 권한 검사와 초대 미리보기는 집계 없이 기본 컬럼만 조회한다. -->
     <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token</sql>
+    <!-- AI작성: 완료 개수가 필요한 목록과 참여 응답에서만 집계한다. -->
+    <sql id="workspaceResponseColumns">
+        <include refid="workspaceColumns"/>,
+        <include refid="completedCount"/> AS completed_count
+    </sql>
+    <!-- AI작성: 방 잠금을 획득한 삭제 트랜잭션에서만 호출한다. -->
+    <update id="incrementDeletedCompletedCount">
+        UPDATE team_workspace SET deleted_completed_count = deleted_completed_count + 1
+        WHERE workspace_id = #{workspaceId}
+    </update>
+    <!-- AI작성: 서비스 권한 검사 후 동일한 집계식을 조회한다. -->
+    <select id="countCompletedEpisodes" resultType="long">
+        SELECT <include refid="completedCount"/> FROM team_workspace w
+        WHERE w.workspace_id = #{workspaceId}
+    </select>
     <sql id="episodeColumns">
         e.episode_id, e.workspace_id, e.episode_label, e.stage, e.current_stage_id, e.version, e.due_date,
         (e.completed_at IS NOT NULL) AS completed
@@ -15,7 +49,7 @@
 
     <!-- AI작성: 회원이 참여 중인 작업방을 조회한다. -->
     <select id="findWorkspaces" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
-        SELECT <include refid="workspaceColumns"/>
+        SELECT <include refid="workspaceResponseColumns"/>
         FROM team_workspace w
         JOIN team_workspace_member membership ON membership.workspace_id = w.workspace_id
         WHERE membership.member_id = #{memberId}
@@ -35,7 +69,7 @@
     </select>
     <!-- AI작성: 참여 트랜잭션 동안 토큰 재발급과 작업방 삭제를 직렬화한다. -->
     <select id="lockWorkspaceByInviteToken" resultType="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper$WorkspaceRow">
-        SELECT <include refid="workspaceColumns"/>
+        SELECT <include refid="workspaceResponseColumns"/>
         FROM team_workspace w WHERE w.invite_token = #{token} FOR UPDATE
     </select>
     <!-- AI작성: 새 작업방과 생성된 식별자를 저장한다. -->

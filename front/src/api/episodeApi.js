@@ -21,6 +21,12 @@ export function deleteEpisode(episodeId) { return client.delete(`/episodes/${epi
 // AI작성: 현재 회원이 참여한 작업방을 조회한다.
 export function getTeamWorkspaces() { return client.get("/team-workspaces"); }
 
+// AI작성: 로그인 회원의 기본 작업방 설정을 조회한다.
+export function getDefaultWorkspace() { return client.get("/members/me/default-workspace"); }
+
+// AI작성: 로그인 회원의 기본 작업방을 지정하거나 null로 해제한다.
+export function updateDefaultWorkspace(workspaceId) { return client.put("/members/me/default-workspace", { workspaceId }); }
+
 // AI작성: 이름으로 작업방을 생성한다.
 export function createTeamWorkspace(name, stages) { return client.post("/team-workspaces", { name, stages }); }
 
