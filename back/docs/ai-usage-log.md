@@ -538,3 +538,11 @@
 - 검증: TeamWorkspaceServiceImplTest 실행 BUILD SUCCESSFUL. 파일 내 var 0곳, git diff --check 통과.
 - Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 API 수동 검증은 수행하지 않았다.
 - 주의사항: HTTP 보안 테스트의 var 1곳은 다음 정리 대상이다. 운영 코드·DB 구조 변경 없음.
+
+## 2026-12-08 작업방 HTTP 보안 테스트 명시적 타입 정리
+- 목적: HTTP 보안 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceSecurityIntegrationTest의 var 1곳을 기존 import인 WorkspaceRow로 변경했다. 요청·응답 및 권한 검증 내용은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 파일 정리 지시에 따라 테스트 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 정리 대상 서비스 및 테스트 3개 파일 전체의 var 검색 0곳, git diff --check 통과.
+- Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방 및 대시보드 권한 검증 방법을 유지한다.
+- 주의사항: 이번 정리 대상 4개 파일의 var 제거 완료. 불필요한 완료 집계와 미사용 생성자는 별도 정리 대상으로 남아 있다. 운영 코드·DB 구조 변경 없음.

@@ -37,7 +37,7 @@ class TeamWorkspaceSecurityIntegrationTest {
     /** AI작성: 작업방 목록과 대시보드 모두 누적 집계를 반환하고 비참여자는 거절한다. */
     @Test
     void exposesCompletedCountOnlyToMembers() throws Exception {
-        var room = workspaces.findWorkspace(WORKSPACE_ID, MEMBER_ID).orElseThrow();
+        WorkspaceRow room = workspaces.findWorkspace(WORKSPACE_ID, MEMBER_ID).orElseThrow();
         room.completedCount = 5;
         when(workspaces.findWorkspaces(MEMBER_ID)).thenReturn(java.util.List.of(room));
         when(workspaces.findEpisodes(WORKSPACE_ID, MEMBER_ID)).thenReturn(java.util.List.of());
