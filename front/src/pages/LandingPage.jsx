@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
 import WorkLayout from "../components/WorkLayout.jsx";
-import heroImage from "./landing-hero.png";
-import jumpBat from "./landing-jump-bat.png";
-import titleBrush from "./landing-brush.png";
-import titleRays from "./landing-rays.png";
-import manuscriptImage from "./landing-manuscript.png";
-import dialogueImage from "./landing-dialogue.png";
-import soundImage from "./landing-sound.png";
+import heroImage from "./landing-hero.webp";
+import jumpBat from "./landing-jump-bat.webp";
+import titleBrush from "./landing-brush.webp";
+import titleRays from "./landing-rays.webp";
+import manuscriptImage from "./landing-manuscript.webp";
+import dialogueImage from "./landing-dialogue.webp";
+import soundImage from "./landing-sound.webp";
 
 // AI작성: 실제 비회원 기능 경로와 카드에 표시할 내용을 함께 관리한다.
 const features = [
@@ -28,13 +28,14 @@ export default function Landing() {
       /* AI작성: 소개 영역과 기능 카드 사이 여백을 줄인다. */
       .landing-home{padding-top:24px}.landing-intro.has-image{grid-template-columns:minmax(0,1fr) minmax(0,620px);align-items:center;justify-items:stretch;min-height:0;padding:16px 40px 8px;text-align:left}.landing-intro-image{display:block;width:100%;max-width:620px;max-height:none;height:auto;justify-self:end;border-radius:14px}.landing-feature{min-height:180px}.landing-feature p{margin-top:12px}
       /* AI작성: 넓은 화면에서는 제목을 한 줄로 유지하며 이미지보다 앞에 표시한다. */
-      .landing-intro-content{position:relative;z-index:1}.landing-intro h1{white-space:nowrap;font-weight:800}
+      /* AI작성: 제목 위에 여백을 추가한다. */
+      .landing-intro-content{position:relative;z-index:1;padding-top:16px}.landing-intro h1{white-space:nowrap;font-weight:800}
       /* AI작성: 기능 카드의 아이콘과 제목을 함께 강조하고 설명 글자는 작게 표시한다. */
       .landing-feature-heading svg{width:34px;height:34px}.landing-feature h2{font-size:24px}
       /* AI작성: 제목의 첫 단어를 기준으로 붓선과 강조선을 배치한다. */
       .landing-title-word{position:relative;display:inline-block}.landing-title-brush{position:absolute;left:-.08em;top:95%;width:4.5em;height:auto;pointer-events:none}.landing-title-rays{position:absolute;right:calc(100% - .60em);bottom:36%;width:1.5em;height:auto;pointer-events:none;z-index:-1}
       /* AI작성: 제목 밑줄과 설명 문구 사이에 여유를 둔다. */
-      .landing-intro p{margin-top:28px}
+      .landing-intro p{margin-top:40px}
       @media(max-width:700px){.landing-intro.has-image{grid-template-columns:1fr;gap:24px;padding:20px 0 8px}.landing-intro-image{justify-self:center;max-width:500px}.landing-feature{min-height:0}}
       /* AI작성: 카드 이미지를 원본 비율로 표시한다. */
       /* AI작성: 세 기능 카드를 아래로 내려 메인 이미지와 간격을 둔다. */
@@ -56,7 +57,7 @@ export default function Landing() {
         <div className="landing-intro-content">
           {/* AI작성: 시각 장식은 보조 기술에 읽히지 않도록 제목 텍스트와 분리한다. */}
           <h1><span className="landing-title-word">웹툰을<img className="landing-title-brush" src={titleBrush} alt="" aria-hidden="true" /><img className="landing-title-rays" src={titleRays} alt="" aria-hidden="true" /></span> 만드는 사이마다</h1>
-          <p>원고를 확인하고, 대사를 다듬고, 회차 마감을 관리해요.</p>
+          <p>원고를 확인하고, 대사를 다듬고, 일정 체크를<br />한번에 관리해요!</p>
           <Link className="landing-intro-link" to="/manuscript/upload"><MonitorPlay aria-hidden="true" size={20} />원고 미리보기</Link>
         </div>
         {/* AI작성: 기존 일러스트 위에 점프하는 박쥐를 장식으로 표시한다. */}

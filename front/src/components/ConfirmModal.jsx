@@ -16,6 +16,6 @@ export default function ConfirmModal({ title, children, confirmLabel = "확인",
     <style>{`.cutsai-confirm-modal::backdrop{background:#15261d69}`}</style>
     <h2 id="confirm-modal-title">{title}</h2>
     {children}
-    <div className="actions">{showCancel && <button type="button" onClick={onClose} disabled={busy}>취소</button>}<button type="button" className={danger ? "danger" : "primary"} onClick={onConfirm} disabled={busy}>{busy ? "처리 중..." : confirmLabel}</button></div>
+    <div className="actions">{showCancel && <button type="button" onClick={onClose} disabled={busy}>취소</button>}<button type="button" className={danger ? "danger" : "primary"} onClick={onConfirm} disabled={busy}>{busy ? "처리 중" : confirmLabel}</button></div>
   </dialog>;
 }
