@@ -11,11 +11,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,7 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 /** AI작성: 로그인한 회원의 계정 설정 API를 제공한다. */
 @RestController
 @RequestMapping("/api/account")
-public class AccountController {
+// AI작성: 기존 입력 오류 응답을 공통 부모의 예외 처리 메소드로 유지한다.
+public class AccountController extends GlobalExceptionHandler.InputValidationController {
     private final MemberService memberService;
     private final AccountService accountService;
 
@@ -62,12 +60,6 @@ public class AccountController {
                                          @Valid @RequestBody WithdrawalRequest request) {
         accountService.withdraw(memberId, request.currentPassword());
         return ResponseEntity.noContent().build();
-    }
-
-    /** AI작성: 필수값 누락과 잘못된 요청 형식을 공통 오류로 반환한다. */
-    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
-    public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: 설정 화면에 표시할 현재 회원 정보다. */

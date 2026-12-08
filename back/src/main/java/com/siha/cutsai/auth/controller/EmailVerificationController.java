@@ -12,9 +12,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,7 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 /** AI작성: 가입과 비밀번호 재설정에 필요한 이메일 인증 API를 제공한다. */
 @RestController
 @RequestMapping("/api/auth/email-verifications")
-public class EmailVerificationController {
+// AI작성: 기존 입력 오류 응답을 공통 부모의 예외 처리 메소드로 유지한다.
+public class EmailVerificationController extends GlobalExceptionHandler.InputValidationController {
     private final EmailVerificationService service;
 
     public EmailVerificationController(EmailVerificationService service) {
@@ -49,12 +47,6 @@ public class EmailVerificationController {
     public ResponseEntity<ApiResponse<Void>> resend(@Valid @RequestBody SendRequest request) {
         service.resend(request.email(), request.purpose());
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(null));
-    }
-
-    /** AI작성: 요청 본문이나 입력 형식이 올바르지 않을 때 공통 오류를 반환한다. */
-    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
-    public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return GlobalExceptionHandler.invalidRequestResponse();
     }
 
     /** AI작성: 발송과 재발송에 필요한 이메일 및 인증 목적이다. */

@@ -339,3 +339,10 @@
 - 개발자 검토·수정: 사용자 3개 파일 변경 승인. 최종 코드 검토 대기.
 - 검증: 변경된 검증 분기와 호출을 정적으로 확인했다. 관련 테스트는 Wrapper 실행 경로 오류 이후 설치된 Java로 직접 재시도했으나 Gradle 배포 다운로드가 네트워크 제한(Permission denied: getsockopt)으로 실패하여 실행하지 못했다.
 - Postman 검증 방법: 개인·팀 회차 수정에서 dueDate 생략 시 유지, null이면 제거, 유효한 날짜면 저장, 잘못된 날짜·문자열 외 타입이면 HTTP 400을 확인한다. 회차명 50자 허용 및 51자 거절도 확인한다.
+
+## 2026-12-08 인증·계정 컨트롤러 입력 오류 처리 공통화
+- 목적: 네 컨트롤러에서 반복하던 동일 입력 오류 처리 메소드를 제거한다.
+- AI작성: GlobalExceptionHandler 내부의 공통 부모 InputValidationController로 동일 메소드를 이동하고 AuthController, EmailVerificationController, PasswordResetController, AccountController에서 상속한다. 기존 오류 코드·문구와 컨트롤러 로컬 예외 처리 우선순위를 유지하며 불필요한 import를 제거했다.
+- 개발자 검토·수정: 사용자 6개 파일 수정 승인. 최종 검토 대기.
+- 검증: 네 컨트롤러의 상속과 중복 메소드 제거를 정적으로 확인했다. 관련 컨트롤러 테스트는 Gradle 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 회원가입·이메일 인증·비밀번호 재설정·계정 변경 API에 필수값 누락 또는 잘못된 JSON을 보내 HTTP 400, VALIDATION-001, 기존 문구 '요청 필수값과 형식을 확인해 주세요.'를 확인한다. 정상 요청도 기존 응답을 유지하는지 확인한다.

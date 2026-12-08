@@ -7,7 +7,6 @@ import com.siha.cutsai.auth.dto.RegisterRequest;
 import com.siha.cutsai.auth.dto.RegisterResponse;
 import com.siha.cutsai.auth.dto.TokenResponse;
 import com.siha.cutsai.common.dto.ApiResponse;
-import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.common.exception.GlobalExceptionHandler;
 import com.siha.cutsai.common.jwt.JwtProvider;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,10 +20,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.CookieValue;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
@@ -35,7 +31,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 /** AI작성: 회원가입·로그인·재발급·로그아웃 인증 API를 제공한다. */
 @RestController
 @RequestMapping("/api/auth")
-public class AuthController {
+// AI작성: 기존 입력 오류 응답을 공통 부모의 예외 처리 메소드로 유지한다.
+public class AuthController extends GlobalExceptionHandler.InputValidationController {
     private static final String REFRESH_MODE_HEADER = "X-Refresh-Transport";
     private static final String REFRESH_COOKIE = "refreshToken";
     private final AuthService authService;
@@ -101,12 +98,6 @@ public class AuthController {
 
     /** AI작성: refresh 토큰 전달 방식이 HttpOnly 쿠키인지 판별한다. */
     private static boolean usesCookie(String refreshTransport) { return "cookie".equals(refreshTransport); }
-
-    /** AI작성: 검증 오류를 공통 실패 봉투로 반환한다. */
-    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
-    public ResponseEntity<ApiResponse<Void>> invalidRequest() {
-        return GlobalExceptionHandler.invalidRequestResponse();
-    }
 
     /** AI작성: refresh 쿠키 전송 방식에 맞춰 토큰 응답과 쿠키를 만든다. */
     private ResponseEntity<ApiResponse<TokenResponse>> tokenResponse(AuthService.Tokens tokens, boolean useCookie) {

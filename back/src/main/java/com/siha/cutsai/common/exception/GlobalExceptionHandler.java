@@ -21,6 +21,15 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /** AI작성: 인증·계정 컨트롤러에서 기존 문구와 로컬 예외 처리 우선순위를 공유한다. */
+    public abstract static class InputValidationController {
+        /** AI작성: 잘못된 JSON과 입력 검증 실패를 기존 공통 응답으로 반환한다. */
+        @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
+        public ResponseEntity<ApiResponse<Void>> invalidRequest() {
+            return invalidRequestResponse();
+        }
+    }
+
     /** AI작성: 인증과 계정 API에서 사용하는 입력 오류 응답을 생성한다. */
     public static ResponseEntity<ApiResponse<Void>> invalidRequestResponse() {
         return ResponseEntity.badRequest().body(ApiResponse.fail("VALIDATION-001", "요청 필수값과 형식을 확인해 주세요."));
