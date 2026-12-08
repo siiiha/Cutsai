@@ -554,3 +554,11 @@
 - 검증: CUTSAI_MYSQL_INTEGRATION=true로 작업방 서비스·HTTP 보안·MySQL 통합 테스트 실행 BUILD SUCCESSFUL. XML include 확장 확인으로 findWorkspace 및 findWorkspaceByInviteToken의 COUNT 제거, 목록·참여·별도 집계 쿼리의 COUNT 유지 확인. git diff --check 통과.
 - Postman 검증 방법: 기존 기본방 조회·변경, 초대 미리보기·참여 및 작업방 목록·대시보드의 완료 개수가 동일한지 확인한다. 별도 수동 API 검증은 수행하지 않았다.
 - 주의사항: DB 구조 변경 없음. 실제 응답에 필요한 완료 집계와 권한 잠금은 유지한다. 미사용 응답 생성자는 다음 정리 대상이다.
+
+## 2026-12-08 작업방 응답 미사용 생성자 제거
+- 목적: 사용하지 않는 3개 인자 호환 생성자와 불필요한 완료 수 기본값을 제거한다.
+- AI작성: WorkspaceResponse에서 3개 인자 생성자를 삭제했다. 기존 호출은 모두 completedCount를 포함한 4개 인자 생성자를 사용한다. 응답 필드·직렬화 형태는 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 DTO 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 전체 src Java 호출 검색으로 4개 인자 생성 호출 1곳 확인. TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. git diff --check 통과.
+- Postman 검증 방법: 기존 작업방 목록·생성·참여 응답의 workspaceId, name, isOwner, completedCount를 확인한다. 이번에는 자동 서비스·HTTP 테스트로 검증하고 별도 수동 요청은 수행하지 않았다.
+- 주의사항: DB 구조 변경 없음. 기존에 식별한 var·불필요한 권한 집계·미사용 생성자 정리를 완료했다.
