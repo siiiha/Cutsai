@@ -13,6 +13,11 @@ function validateEpisodeLabel(label) {
     : "";
 }
 
+// AI작성: 서버에서 받은 단계에 편집 화면용 고유 키를 추가한다.
+function prepareStages(stages) {
+  return stages.map(stage => ({ ...stage, key: crypto.randomUUID() }));
+}
+
 // AI작성: 등록과 편집 모달의 여백, 항목 제목 크기와 작은 화면 스크롤을 동일하게 적용한다.
 function EpisodeFormStyles() {
   return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700}`}</style>;
@@ -74,7 +79,7 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
   const [current, setCurrent] = useState(episode);
   const [label, setLabel] = useState(episode.episodeLabel);
   const [date, setDate] = useState(episode.dueDate || "");
-  const [stages, setStages] = useState(() => episode.stages.map(stage => ({ ...stage, key: crypto.randomUUID() })));
+  const [stages, setStages] = useState(() => prepareStages(episode.stages));
   // AI작성: 회차 추가와 같이 사용자가 선택할 때 단계 편집 영역을 펼친다.
   const [stagesExpanded, setStagesExpanded] = useState(false);
   const [targetKey, setTargetKey] = useState("");
@@ -108,7 +113,7 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
   // AI작성: 사용자가 요청한 경우에만 최신 목록과 버전으로 편집 내용을 교체한다.
   async function reload() {
     setBusy(true); setError("");
-    try { const latest = await onReload(current.episodeId); setCurrent(latest); setLabel(latest.episodeLabel); setDate(latest.dueDate || ""); setStages(latest.stages.map(stage => ({ ...stage, key: crypto.randomUUID() }))); setTargetKey(""); setConflict(false); }
+    try { const latest = await onReload(current.episodeId); setCurrent(latest); setLabel(latest.episodeLabel); setDate(latest.dueDate || ""); setStages(prepareStages(latest.stages)); setTargetKey(""); setConflict(false); }
     catch { setError("최신 회차를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
