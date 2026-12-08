@@ -33,9 +33,9 @@ function deadline(item) {
   return { remaining: dDay === null ? "—" : formatDDay(dDay), color: dDay === null ? "#64776b" : dDay > 0 ? "#087744" : dDay === 0 ? "#805500" : "#a52342" };
 }
 
-// AI작성: 회차 목록의 페이지 번호와 이전·다음 묶음을 표시한다.
+// AI작성: 회차 목록의 페이지 번호와 이전·다음 페이지를 표시한다.
 function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange }) {
-  return <nav aria-label="회차 목록 페이지" className="episode-pagination"><button type="button" className="episode-page-group" aria-label="이전 페이지 묶음" disabled={firstPage === 1} onClick={() => onPageChange(firstPage - PAGE_GROUP_SIZE)}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={`episode-page-number${number === currentPage ? " primary" : ""}`} aria-current={number === currentPage ? "page" : undefined} onClick={() => onPageChange(number)}>{number}</button>)}<button type="button" className="episode-page-group" aria-label="다음 페이지 묶음" disabled={firstPage + PAGE_GROUP_SIZE > totalPages} onClick={() => onPageChange(firstPage + PAGE_GROUP_SIZE)}>다음 ›</button></nav>;
+  return <nav aria-label="회차 목록 페이지" className="episode-pagination"><button type="button" className="episode-page-group" aria-label="이전 페이지" disabled={currentPage === 1} onClick={() => onPageChange(currentPage - 1)}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={`episode-page-number${number === currentPage ? " primary" : ""}`} aria-current={number === currentPage ? "page" : undefined} onClick={() => onPageChange(number)}>{number}</button>)}<button type="button" className="episode-page-group" aria-label="다음 페이지" disabled={currentPage >= totalPages} onClick={() => onPageChange(currentPage + 1)}>다음 ›</button></nav>;
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
@@ -412,7 +412,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const currentPage = Math.min(page, totalPages);
   const pageItems = shown;
   const completedCount = allItems.filter(item => item.isCompleted).length;
-  // AI작성: 페이지 번호를 다섯 개씩 묶어 이전·다음 묶음으로 이동한다.
+  // AI작성: 페이지 번호를 다섯 개씩 묶어 표시한다.
   const firstPage = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
