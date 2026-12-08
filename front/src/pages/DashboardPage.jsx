@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
-import { getEpisodes } from "../api/episodeApi.js";
+import { getDefaultWorkspace, getTeamWorkspaces, teamEpisodeApi } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -38,26 +38,48 @@ export default function Dashboard() {
   const [view, setView] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  // AI작성: 기본방이 없는 상태는 조회 실패와 구분한다.
+  const [noDefaultWorkspace, setNoDefaultWorkspace] = useState(false);
+  const [hasWorkspaces, setHasWorkspaces] = useState(false);
   const loadVersion = useRef(0);
 
   // AI작성: 기존 요약과 회차 목록을 함께 조회해 동일한 기준으로 집계한다.
   async function load() {
     const requestVersion = ++loadVersion.current;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setNoDefaultWorkspace(false); setView(null);
     try {
-      // AI작성: 내 작업실에는 개인 회차의 작업 현황을 표시한다.
-      const [summary, first] = await Promise.all([client.get("/dashboard"), getEpisodes({ page: 1, size: 100 })]);
-      const episodes = [...first.data.data.items];
-      for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await getEpisodes({ page, size: 100 })).data.data.items);
-      if (requestVersion === loadVersion.current) setView(buildDashboard(episodes, summary.data.data));
-    } catch { if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
+      // AI작성: 권한 상실로 404가 발생하면 기본방과 참여 목록을 다시 확인한다.
+      const fetchWorkspace = async retry => {
+        const [preference, rooms] = await Promise.all([getDefaultWorkspace(), getTeamWorkspaces()]);
+        const workspaceId = preference.data.data.workspaceId;
+        if (requestVersion !== loadVersion.current) return null;
+        setHasWorkspaces(rooms.data.data.items.length > 0);
+        if (workspaceId == null) { setNoDefaultWorkspace(true); return null; }
+        const api = teamEpisodeApi(workspaceId);
+        try {
+          const [summary, first] = await Promise.all([client.get("/dashboard", { params: { workspaceId } }), api.getEpisodes({ page: 1, size: 100 })]);
+          const episodes = [...first.data.data.items];
+          for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await api.getEpisodes({ page, size: 100 })).data.data.items);
+          return { summary, episodes };
+        } catch (error) {
+          if (retry && error.response?.status === 404) return fetchWorkspace(false);
+          throw error;
+        }
+      };
+      const result = await fetchWorkspace(true);
+      if (!result) return;
+      const { summary, episodes } = result;
+      if (requestVersion === loadVersion.current) setView({ ...buildDashboard(episodes, summary.data.data), inProgress: summary.data.data.inProgressCount, completed: summary.data.data.completedCount });
+    } catch (error) {
+      if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요.");
+    }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
   useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, []);
 
   const active = view?.items.filter(item => !item.isCompleted) || [];
   // AI작성: 완료 처리된 회차 수를 요약에 표시한다.
-  const completed = view?.items.filter(item => item.isCompleted).length || 0;
+  const completed = view?.completed ?? 0;
   const soon = active.filter(item => item.dDay !== null && item.dDay >= 0 && item.dDay <= 2).length;
 
   return <div className="workspace dashboard-workspace"><main className="main dashboard-main">
@@ -166,6 +188,8 @@ export default function Dashboard() {
       {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span className={item.dDay === null ? "deadline-unset" : item.dDay > 0 ? "deadline-upcoming" : item.dDay === 0 ? "deadline-today" : "deadline-overdue"}>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.progress}%`} · {item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{characterUrl && <img className={!profile.hasCharacterImage ? "dashboard-default-character" : undefined} src={characterUrl} alt="" />}{profile && <div className="hero-dialogue"><span className="hero-name">✦ {characterName}</span><div className="hero-dialogue-content"><p>{characterDialogue}</p></div></div>}</div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
+    {/* AI작성: 기본방이 없으면 개인 회차 집계 대신 설정 경로를 안내한다. */}
+    {!loading && !error && noDefaultWorkspace && <p>{hasWorkspaces ? "기본 작업방을 설정해 주세요." : "참여 중인 작업방이 없어요. 작업방을 만들거나 초대를 받아 주세요."} <Link to="/episodes">회차 관리로 이동</Link></p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}
   </main></div>;
 }
