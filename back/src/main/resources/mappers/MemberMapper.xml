@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.siha.cutsai.member.mapper.MemberMapper">
+    <!-- AI작성: 이메일 중복 확인과 로그인 조회에서 동일한 비교 조건을 재사용한다. -->
+    <sql id="emailCondition">BINARY LOWER(email) = #{email}</sql>
+    <!-- AI작성: 로그인 조회 SQL을 공유하고 FOR UPDATE는 기존 잠금 조회에서만 유지한다. -->
+    <sql id="credentialsByEmail">
+        SELECT member_id, password_hash FROM member
+        WHERE <include refid="emailCondition"/>
+    </sql>
+
     <!-- AI작성: 이메일에 해당하는 로그인 정보를 조회한다. -->
     <select id="findCredentialsByEmail" resultType="com.siha.cutsai.member.mapper.MemberMapper$MemberCredentials">
-        SELECT member_id, password_hash FROM member
-        WHERE BINARY LOWER(email) = #{email}
+        <include refid="credentialsByEmail"/>
     </select>
 
     <!-- AI작성: 로그인 검증 대상 회원을 잠금 조회한다. -->
     <select id="findCredentialsByEmailForUpdate"
             resultType="com.siha.cutsai.member.mapper.MemberMapper$MemberCredentials">
-        SELECT member_id, password_hash FROM
-        member WHERE BINARY LOWER(email) = #{email} FOR UPDATE
+        <include refid="credentialsByEmail"/> FOR UPDATE
     </select>
 
     <!-- AI작성: 토큰 재발급 대상 회원을 잠근다. -->
@@ -23,7 +29,7 @@
     <!-- AI작성: 이메일 중복 여부를 확인한다. -->
     <select id="existsByEmail" resultType="boolean">
         SELECT EXISTS(SELECT 1 FROM member
-        WHERE BINARY LOWER(email) = #{email})
+        WHERE <include refid="emailCondition"/>)
     </select>
 
     <!-- AI작성: 닉네임 중복 여부를 확인한다. -->
