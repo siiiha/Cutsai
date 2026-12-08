@@ -26,6 +26,21 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 작업방 참여 권한과 초대 토큰, 팀 회차를 관리한다. */
 @Service
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
+    private static final int TOKEN_BYTES = 32;
+    private static final int MAX_NAME_LENGTH = 10;
+    private static final SecureRandom RANDOM = new SecureRandom();
+    private final TeamWorkspaceMapper mapper;
+    private final StageService stages;
+    // AI작성: 참여자·생성자 권한 검사는 중간 전달 메소드 없이 공통 서비스를 직접 호출한다.
+    private final WorkspaceAccessService access;
+
+    /** AI작성: 작업방 데이터 접근을 연결한다. */
+    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages, WorkspaceAccessService access) {
+        this.mapper = mapper;
+        this.stages = stages;
+        this.access = access;
+    }
+
     /** AI작성: 방 잠금 안에서 기존 요약 계산과 공통 SQL 집계를 재사용한다. */
     @Override
     @Transactional
@@ -60,21 +75,6 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         mapper.setDefaultWorkspace(memberId, workspaceId);
         return new DefaultWorkspaceResponse(workspaceId);
     }
-    private static final int TOKEN_BYTES = 32;
-    private static final int MAX_NAME_LENGTH = 10;
-    private static final SecureRandom RANDOM = new SecureRandom();
-    private final TeamWorkspaceMapper mapper;
-    private final StageService stages;
-    // AI작성: 참여자·생성자 권한 검사는 중간 전달 메소드 없이 공통 서비스를 직접 호출한다.
-    private final WorkspaceAccessService access;
-
-    /** AI작성: 작업방 데이터 접근을 연결한다. */
-    public TeamWorkspaceServiceImpl(TeamWorkspaceMapper mapper, StageService stages, WorkspaceAccessService access) {
-        this.mapper = mapper;
-        this.stages = stages;
-        this.access = access;
-    }
-
     /** AI작성: 로그인 회원의 작업방과 방별 생성자 여부를 반환한다. */
     @Override
     public List<WorkspaceResponse> listWorkspaces(long memberId) {
