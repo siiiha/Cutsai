@@ -30,8 +30,6 @@
         SELECT COUNT(*) FROM sound_effect s JOIN sound_effect_category c ON c.category_id = s.category_id WHERE
         <include refid="filters"/>
     </select>
-    <select id="tags" resultType="string">SELECT tag FROM sound_effect_tag WHERE sound_effect_id = #{id} ORDER BY tag
-    </select>
     <!-- AI작성: 빈 ID 목록의 직접 호출도 전체 태그를 반환하지 않도록 방어한다. -->
     <select id="tagsForIds" resultType="com.siha.cutsai.soundeffect.mapper.SoundEffectMapper$TagRow">
         SELECT sound_effect_id AS id, tag FROM sound_effect_tag

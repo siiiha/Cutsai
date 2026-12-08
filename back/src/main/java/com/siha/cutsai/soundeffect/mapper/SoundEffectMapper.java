@@ -37,10 +37,6 @@ public interface SoundEffectMapper {
      */
     long count(@Param("q") String q, @Param("tags") List<String> tags, @Param("category") String category);
 
-    /**
-     * AI작성: 소재의 검색 태그를 조회한다.
-     */
-    List<String> tags(@Param("id") long id);
 
     /** AI작성: 목록에 포함된 소재들의 태그를 소재 ID와 태그 순으로 한 번에 조회한다. */
     List<TagRow> tagsForIds(@Param("ids") List<Long> ids);

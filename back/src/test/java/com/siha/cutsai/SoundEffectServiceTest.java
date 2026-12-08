@@ -52,7 +52,6 @@ class SoundEffectServiceTest {
         assertEquals(List.of("a", "b"), items.get(0).tags());
         assertEquals(List.of(), items.get(1).tags());
         verify(mapper).tagsForIds(List.of(1L, 2L));
-        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
     }
 
     /** AI작성: 빈 공개·관리자 목록에서는 태그 SQL을 호출하지 않는다. */
@@ -62,7 +61,6 @@ class SoundEffectServiceTest {
         assertTrue(new SoundEffectServiceImpl(mapper, storage).search(null, null, null, 1, 20).items().isEmpty());
         assertTrue(new SoundEffectAdminServiceImpl(mapper, storage).list().isEmpty());
         verify(mapper, never()).tagsForIds(any());
-        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
     }
 
     /**
@@ -79,7 +77,6 @@ class SoundEffectServiceTest {
         assertEquals(1, result.total());
         assertEquals(List.of("강함"), result.items().get(0).tags());
         verify(mapper).tagsForIds(List.of(7L));
-        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
         assertEquals("/api/sound-effects/7/file", result.items().get(0).downloadUrl());
     }
 
