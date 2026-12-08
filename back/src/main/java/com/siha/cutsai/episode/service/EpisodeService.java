@@ -38,7 +38,7 @@ public interface EpisodeService {
         return items.stream().flatMap(e -> e.stages().stream()).map(StageResponse::name).distinct().sorted().toList();
     }
 
-    /** AI작성: 검색·상태·현재 단계명을 함께 적용한 후 페이지를 자른다. */
+    /** AI작성: 검색·상태·단계 필터 후 미완료 회차를 먼저 정렬하고 페이지를 자른다. */
     static EpisodePage page(List<EpisodeResponse> items, String search, String status, String stage, int page, int size) {
         if (page<1 || size<1 || size>100 || !(status.equals("all") || status.equals("completed") || status.equals("inProgress"))) {
             throw EpisodeServiceImpl.invalid();
@@ -48,7 +48,9 @@ public interface EpisodeService {
         List<EpisodeResponse> filtered = items.stream()
         .filter(e -> keyword == null || e.episodeLabel().toLowerCase(java.util.Locale.ROOT).contains(keyword))
         .filter(e -> status.equals("all") || e.isCompleted() == status.equals("completed"))
-        .filter(e -> stage == null || stage.equals(e.stage())).toList();
+        .filter(e -> stage == null || stage.equals(e.stage()))
+        // AI작성: 페이지를 나누기 전에 완료 회차를 뒤로 보내며 같은 완료 상태의 기존 순서는 유지한다.
+        .sorted(java.util.Comparator.comparing(EpisodeResponse::isCompleted)).toList();
         int from = (int)Math.min((long)(page-1)*size, filtered.size()), to = Math.min(from+size, filtered.size());
         return new EpisodePage(filtered.subList(from, to), page, size, filtered.size(), (filtered.size()+size-1)/size);
     }
