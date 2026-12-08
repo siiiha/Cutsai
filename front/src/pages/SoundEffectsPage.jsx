@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, BookOpenText, ImageOff, Search, X } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
-import client from "../api/client.js";
+import { getSoundEffects } from "../api/soundEffectApi.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 import { useDictionary } from "./DictionaryPage.jsx";
@@ -60,7 +60,7 @@ export default function SoundEffects() {
   useEffect(() => {
     const controller = new AbortController();
     setStatus("loading");
-    client.get("/sound-effects", { params: criteria, signal: controller.signal }).then(({ data }) => {
+    getSoundEffects(criteria, controller.signal).then(({ data }) => {
       setResult(data); setStatus("ready");
     }).catch(() => { if (!controller.signal.aborted) setStatus("error"); });
     return () => controller.abort();

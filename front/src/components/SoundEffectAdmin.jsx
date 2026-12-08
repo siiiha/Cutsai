@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
-import client from "../api/client.js";
+import { getAdminSoundCategories, getAdminSoundEffects, createSoundEffect, deleteSoundEffect, updateSoundEffect } from "../api/soundEffectApi.js";
 import { restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
@@ -47,15 +47,15 @@ export function useSoundEffectAdmin(onChanged) {
     if (!token) return;
     const controller = new AbortController();
     Promise.all([
-      client.get("/admin/sound-effects/categories", { signal: controller.signal }),
-      client.get("/admin/sound-effects", { signal: controller.signal }),
+      getAdminSoundCategories(controller.signal),
+      getAdminSoundEffects(controller.signal),
     ]).then(([a, b]) => { setCategories(a.data); setItems(b.data.map(({ item, tags }) => ({ ...item, tags }))); setAuthorizedToken(token); })
       .catch(err => { if (!controller.signal.aborted && err.response?.status !== 403 && err.response?.status !== 401) setError("관리 목록을 불러오지 못했습니다."); });
     return () => controller.abort();
   }, [token]);
 
   // AI작성: 소재 변경 후 관리자 목록과 검색 목록을 갱신한다.
-  async function refresh() { const response = await client.get("/admin/sound-effects"); setItems(response.data.map(({ item, tags }) => ({ ...item, tags }))); onChanged(); }
+  async function refresh() { const response = await getAdminSoundEffects(); setItems(response.data.map(({ item, tags }) => ({ ...item, tags }))); onChanged(); }
   // AI작성: PNG 소재를 등록 즉시 공개한다.
   async function create(event) {
     event.preventDefault();
@@ -67,7 +67,7 @@ export function useSoundEffectAdmin(onChanged) {
     if (!file || file.size > 10 * 1024 * 1024 || !file.name.toLowerCase().endsWith(".png")) { setError("10MB 이하 PNG 파일을 선택해 주세요."); return; }
     creating.current = true; setBusy(true);
     try {
-      await client.post("/admin/sound-effects", form);
+      await createSoundEffect(form);
       formElement.reset(); setOpen(false);
       try { await refresh(); } catch { setError("등록은 완료됐지만 목록을 불러오지 못했습니다. 새로고침해 주세요."); }
     }
@@ -78,7 +78,7 @@ export function useSoundEffectAdmin(onChanged) {
   async function remove(item) {
     if (!window.confirm(`'${item.name}' 소재를 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
     setBusy(true); setError("");
-    try { await client.delete(`/admin/sound-effects/${item.id}`); try { await refresh(); } catch { setError("삭제는 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
+    try { await deleteSoundEffect(item.id); try { await refresh(); } catch { setError("삭제는 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
     catch { setError("소재를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
@@ -88,7 +88,7 @@ export function useSoundEffectAdmin(onChanged) {
     const form = new FormData(event.currentTarget);
     const values = Object.fromEntries(form.entries());
     values.categoryId = Number(values.categoryId);
-    try { await client.patch(`/admin/sound-effects/${editing.id}`, values); setEditing(null); try { await refresh(); } catch { setError("수정은 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
+    try { await updateSoundEffect(editing.id, values); setEditing(null); try { await refresh(); } catch { setError("수정은 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
     catch { setError("수정하지 못했습니다. 입력 정보를 확인해 주세요."); }
     finally { setBusy(false); }
   }
