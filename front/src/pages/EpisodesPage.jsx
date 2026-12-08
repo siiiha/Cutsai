@@ -7,7 +7,7 @@ import ConfirmModal from "../components/ConfirmModal.jsx";
 import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages } from "../api/episodeApi.js";
 import { getEpisodeStageOptions } from "../api/episodeApi.js";
-import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
+import { createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, getTeamWorkspaces, getDefaultWorkspace, updateDefaultWorkspace, createTeamWorkspace, teamEpisodeApi, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { daysUntil, formatDDay } from "./dashboardModel.js";
@@ -70,6 +70,12 @@ export default function Episodes({ initialMode }) {
   const location = useLocation();
   const [workspaces, setWorkspaces] = useState([]);
   const [workspace, setWorkspace] = useState(null);
+  // AI작성: 기본방 설정은 현재 조회 중인 작업방과 별도로 관리한다.
+  const [defaultWorkspaceId, setDefaultWorkspaceId] = useState(null);
+  const [workspaceLoading, setWorkspaceLoading] = useState(true);
+  const [defaultSaving, setDefaultSaving] = useState(false);
+  const workspaceInitialized = useRef(false);
+  const workspaceRequest = useRef(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [workspaceError, setWorkspaceError] = useState("");
   const [creating, setCreating] = useState(false);
@@ -123,26 +129,46 @@ export default function Episodes({ initialMode }) {
     } finally { setStageBusy(false); }
   }
 
-  // AI작성: 참여 목록을 갱신하고 접근할 수 없게 된 방은 선택에서 제외한다.
+  // AI작성: 기본방과 참여 목록을 함께 조회하고 접근할 수 없는 선택을 해제한다.
+  async function refreshWorkspaces() {
+    const version = ++workspaceRequest.current;
+    try {
+      const [roomsResponse, defaultResponse] = await Promise.all([getTeamWorkspaces(), getDefaultWorkspace()]);
+      if (version !== workspaceRequest.current) return;
+      const rooms = roomsResponse.data.data.items;
+      const defaultId = defaultResponse.data.data.workspaceId;
+      const firstLoad = !workspaceInitialized.current;
+      setWorkspaces(rooms); setDefaultWorkspaceId(defaultId);
+      setWorkspace(current => {
+        const requested = firstLoad ? (requestedWorkspace.current ?? defaultId) : current?.workspaceId;
+        return requested != null ? rooms.find(room => String(room.workspaceId) === String(requested)) || null : null;
+      });
+      requestedWorkspace.current = null; workspaceInitialized.current = true;
+      setWorkspaceError("");
+    } catch { if (version === workspaceRequest.current) setWorkspaceError("작업방 설정을 불러오지 못했어요. 다시 시도해 주세요."); }
+    finally { if (version === workspaceRequest.current) setWorkspaceLoading(false); }
+  }
+
+  // AI작성: 진입과 창 복귀 시 계정의 최신 기본방 및 참여 상태를 확인한다.
   useEffect(() => {
-    let active = true;
-    async function refresh() {
-      try {
-        const rooms = (await getTeamWorkspaces()).data.data.items;
-        if (!active) return;
-        setWorkspaces(rooms);
-        setWorkspace(current => {
-          const requested = current?.workspaceId ?? requestedWorkspace.current;
-          requestedWorkspace.current = null;
-          return requested ? rooms.find(room => String(room.workspaceId) === String(requested)) || null : null;
-        });
-        setWorkspaceError("");
-      } catch { if (active) setWorkspaceError("작업방 목록을 불러오지 못했습니다."); }
-    }
-    refresh();
-    window.addEventListener("focus", refresh);
-    return () => { active = false; window.removeEventListener("focus", refresh); };
+    refreshWorkspaces();
+    window.addEventListener("focus", refreshWorkspaces);
+    return () => { workspaceRequest.current += 1; window.removeEventListener("focus", refreshWorkspaces); };
   }, []);
+
+  // AI작성: 서버 저장에 성공한 경우에만 기본방 표시를 변경한다.
+  async function saveDefaultWorkspace() {
+    if (!workspace || defaultSaving) return;
+    const next = String(defaultWorkspaceId) === String(workspace.workspaceId) ? null : workspace.workspaceId;
+    setDefaultSaving(true); setWorkspaceError("");
+    try {
+      const response = await updateDefaultWorkspace(next);
+      setDefaultWorkspaceId(response.data.data.workspaceId);
+    } catch (error) {
+      if (error.response?.status === 404) await refreshWorkspaces();
+      setWorkspaceError("기본 작업방을 저장하지 못했어요. 다시 확인해 주세요.");
+    } finally { setDefaultSaving(false); }
+  }
 
   // AI작성: 방이 바뀌면 팀원 목록과 이전 안내를 초기화한다.
   useEffect(() => { setMembers([]); setShowMembers(false); setStageOpen(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
@@ -187,6 +213,7 @@ export default function Episodes({ initialMode }) {
       await deleteTeamWorkspace(workspace.workspaceId);
       setWorkspaces(previous => previous.filter(room => room.workspaceId !== workspace.workspaceId));
       setConfirmDeleteWorkspace(false); setShowMembers(false); setWorkspace(null);
+      await refreshWorkspaces();
     } catch { setConfirmDeleteWorkspace(false); setTeamMessage("작업방을 삭제하지 못했어요. 다시 시도해 주세요."); }
     finally { setTeamBusy(false); }
   }
@@ -222,11 +249,14 @@ export default function Episodes({ initialMode }) {
       <button type="button" className="workspace-selector-trigger" aria-haspopup="true" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}><span>{workspace?.name || "내 회차"}</span><span aria-hidden="true">▾</span></button>
       {menuOpen && <div className="workspace-selector-menu">
         <button type="button" onClick={() => { setWorkspace(null); setMenuOpen(false); }}>{"내 회차"}{!workspace && <span aria-label="선택됨">✓</span>}</button>
-        {workspaces.map(room => <button type="button" key={room.workspaceId} onClick={() => { setWorkspace(room); setMenuOpen(false); }}>{room.name}{workspace?.workspaceId === room.workspaceId && <span aria-label="선택됨">✓</span>}</button>)}
+        {workspaces.map(room => <button type="button" key={room.workspaceId} onClick={() => { setWorkspace(room); setMenuOpen(false); }}>{room.name}{String(room.workspaceId) === String(defaultWorkspaceId) && " (기본방)"}{workspace?.workspaceId === room.workspaceId && <span aria-label="선택됨">✓</span>}</button>)}
+        {!workspaces.length && <p>참여 중인 작업방이 없어요.</p>}
         <button type="button" className="workspace-create" onClick={openWorkspaceCreate}>+ 작업방 만들기</button>
       </div>}
     </div>
     {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>작업방 관리</button>}
+    {/* AI작성: 조회할 방 전환과 기본방 지정·해제를 구분한다. */}
+    {workspace && <button type="button" disabled={defaultSaving} onClick={saveDefaultWorkspace}>{defaultSaving ? "저장 중..." : String(defaultWorkspaceId) === String(workspace.workspaceId) ? "기본방 해제" : "기본방으로 설정"}</button>}
     {/* AI작성: 초대와 팀원 처리 결과를 공통 안내 모달로 보여준다. */}
     {teamMessage && <ConfirmModal title="안내" showCancel={false} onConfirm={() => setTeamMessage("")} onClose={() => setTeamMessage("")}><p>{teamMessage}</p></ConfirmModal>}
     {/* AI작성: 작업방 관리 안에 팀원과 생성자 전용 기능을 모아 표시한다. */}
@@ -252,11 +282,13 @@ export default function Episodes({ initialMode }) {
     `}</style>
     {creating && <div className="modalshade workspace-create-modal"><form className="card modal workspace-create-form" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{stageDraft.length > 0 && <StageEditor workspaceCreate stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || savingWorkspace} />}{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace || stageBusy || !stageDraft.length}>{savingWorkspace ? "만드는 중" : "만들기"}</button></div></form></div>}
   </>;
-  return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} />;
+  if (workspaceLoading) return <p role="status">작업방을 불러오는 중입니다.</p>;
+  if (!workspaceInitialized.current) return <p role="alert">{workspaceError} <button type="button" onClick={() => { setWorkspaceLoading(true); refreshWorkspaces(); }}>다시 시도</button></p>;
+  return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} onWorkspaceRefresh={refreshWorkspaces} />;
 }
 
 // AI작성: 선택 범위의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
-function WorkspaceEpisodes({ initialMode, workspace, selector }) {
+function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefresh }) {
   const api = workspace ? teamEpisodeApi(workspace.workspaceId) : { getEpisodes, getStageOptions: getEpisodeStageOptions, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
   const navigate = useNavigate();
   const location = useLocation();
@@ -304,7 +336,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
       setItems(data.items); setAllItems(all); setStageOptions(options.data.data); setTotalPages(Math.max(1, data.totalPages));
       if (filter && !options.data.data.includes(filter)) setFilter("");
       if (page > Math.max(1, data.totalPages)) setPage(Math.max(1, data.totalPages));
-    } catch { if (requestVersion === loadVersion.current) { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
+    } catch (error) { if (requestVersion === loadVersion.current) { if (workspace && error.response?.status === 404) await onWorkspaceRefresh(); setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
   useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, [page, search, filter, statusFilter]);
