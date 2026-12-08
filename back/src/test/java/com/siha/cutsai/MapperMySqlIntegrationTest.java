@@ -243,12 +243,14 @@ class MapperMySqlIntegrationTest {
 
         assertEquals(1, members.insert(email, "test-password-hash", nickname, now));
         long memberId = members.findCredentialsByEmail(email).orElseThrow().memberId();
-        assertTrue(members.isActive(memberId));
+        // AI작성: 운영 토큰 상태 조회로 활성·복구 상태를 검증한다.
+        assertTrue(members.findTokenState(memberId).orElseThrow().active());
         assertEquals(0L, members.findTokenState(memberId).orElseThrow().tokenVersion());
 
         assertEquals(1, members.markWithdrawn(memberId, withdrawnAt));
         assertEquals(0, members.markWithdrawn(memberId, now));
-        assertFalse(members.isActive(memberId));
+        // AI작성: 탈퇴 상태는 운영 토큰 상태 조회의 활성 플래그로 검증한다.
+        assertFalse(members.findTokenState(memberId).orElseThrow().active());
         assertEquals(1L, members.findTokenState(memberId).orElseThrow().tokenVersion());
         assertEquals(withdrawnAt, members.findWithdrawalForUpdate(memberId).orElseThrow().withdrawnAt());
 
@@ -257,7 +259,8 @@ class MapperMySqlIntegrationTest {
         assertTrue(members.findExpiredWithdrawalsForUpdate(withdrawnAt, 10000).stream()
                 .anyMatch(member -> member.memberId() == memberId));
         assertEquals(1, members.restoreWithinGrace(memberId, withdrawnAt.minusSeconds(1)));
-        assertTrue(members.isActive(memberId));
+        // AI작성: 운영 토큰 상태 조회로 활성·복구 상태를 검증한다.
+        assertTrue(members.findTokenState(memberId).orElseThrow().active());
         assertEquals(1L, members.findTokenState(memberId).orElseThrow().tokenVersion());
 
         assertEquals(1, members.markWithdrawn(memberId, now));

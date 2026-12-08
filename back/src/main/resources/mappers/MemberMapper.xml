@@ -96,11 +96,6 @@
         ORDER BY deleted_at, member_id LIMIT #{limit} FOR UPDATE
     </select>
 
-    <!-- AI작성: 탈퇴하지 않은 회원만 활성 상태로 판단한다. -->
-    <select id="isActive" resultType="boolean">
-        SELECT EXISTS(SELECT 1 FROM member WHERE member_id = #{memberId} AND deleted_at IS NULL)
-    </select>
-
     <!-- AI작성: 회원의 활성 상태와 토큰 버전을 함께 조회한다. -->
     <select id="findTokenState" resultType="com.siha.cutsai.member.mapper.MemberMapper$TokenState">
         SELECT (deleted_at IS NULL) AS active, token_version FROM member WHERE member_id = #{memberId}

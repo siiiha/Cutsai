@@ -416,3 +416,10 @@
 - 개발자 검토·수정: 사용자 Mapper·XML·보안 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
 - 검증: src의 Java/XML 전체에서 isAdmin 참조가 사라진 것을 확인했다. XML 파싱 및 나머지 SQL 요소의 변경 전후 동일성 확인 완료. 관련 보안 테스트는 Gradle 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
 - Postman 검증 방법: 관리자 소재 목록 API에서 비회원 401, 일반 회원 403, 관리자 성공, 권한 해제 후 같은 토큰의 403을 확인한다. 관리자 권한은 기존 findAuthenticationState의 현재 DB 값으로 판단한다.
+
+## 2026-12-08 미사용 회원 활성 상태 단건 조회 제거
+- 목적: 운영에서 호출하지 않고 MySQL 테스트에서만 쓰는 isActive 조회를 정리한다.
+- AI작성: MemberMapper.isActive 선언과 대응 XML SQL을 삭제했다. MapperMySqlIntegrationTest의 활성·탈퇴·복구 상태 검증 3곳을 운영에서 사용하는 findTokenState().active()로 변경했다.
+- 개발자 검토·수정: 사용자 Mapper·XML·MySQL 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java/XML 전체에 isActive 참조가 없는 것을 확인했다. XML 파싱과 나머지 매핑 요소의 변경 전후 동일성 확인 완료. 기존 활성·탈퇴·복구 검증 3곳 유지 확인. DB 연동 테스트는 실행하지 않았다. 이전 작업에서 확인한 Gradle 배포 다운로드 네트워크 제한은 해결되지 않았다.
+- Postman 검증 방법: 기존 계정 로그인·탈퇴 후 보호 API 거절·유예 기간 내 계정 복구 후 로그인 동작을 확인한다. MySQL 테스트는 기존 CUTSAI_MYSQL_INTEGRATION 활성화 조건과 승인 DB 확인 절차를 유지한다.

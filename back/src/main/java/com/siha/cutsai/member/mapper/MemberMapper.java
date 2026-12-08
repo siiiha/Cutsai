@@ -55,9 +55,6 @@ public interface MemberMapper {
     List<WithdrawalState> findExpiredWithdrawalsForUpdate(@Param("cutoff") LocalDateTime cutoff,
                                                            @Param("limit") int limit);
 
-    /** AI작성: 탈퇴하지 않은 회원인지 확인한다. */
-    boolean isActive(@Param("memberId") long memberId);
-
     /** AI작성: 토큰 검증에 필요한 활성 상태와 버전을 조회한다. */
     Optional<TokenState> findTokenState(@Param("memberId") long memberId);
 
