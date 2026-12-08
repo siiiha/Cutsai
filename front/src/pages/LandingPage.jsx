@@ -56,7 +56,7 @@ export default function Landing() {
         <div className="landing-intro-content">
           {/* AI작성: 시각 장식은 보조 기술에 읽히지 않도록 제목 텍스트와 분리한다. */}
           <h1><span className="landing-title-word">웹툰을<img className="landing-title-brush" src={titleBrush} alt="" aria-hidden="true" /><img className="landing-title-rays" src={titleRays} alt="" aria-hidden="true" /></span> 만드는 사이마다</h1>
-          <p>원고를 확인하고, 대사를 다듬고, 회차 마감을 관리해요.</p>
+          <p>원고를 확인하고, 대사를 다듬고, 일정 체크를<br />한번에 관리해요!</p>
           <Link className="landing-intro-link" to="/manuscript/upload"><MonitorPlay aria-hidden="true" size={20} />원고 미리보기</Link>
         </div>
         {/* AI작성: 기존 일러스트 위에 점프하는 박쥐를 장식으로 표시한다. */}
