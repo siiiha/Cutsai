@@ -271,7 +271,7 @@ export default function Episodes({ initialMode }) {
 
   const selector = <>
     {/* AI작성: 메뉴를 표 위에 겹쳐 표시하여 목록 폭을 유지한다. */}
-    <style>{`/* AI작성: 회차 목록의 단계 표시보다 모달을 앞에 표시한다. */ .episode-workspace .modalshade{z-index:20}.workspace-selector{position:relative;display:inline-block;margin:0;z-index:5}.workspace-selector-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:150px;text-align:left;cursor:pointer}.workspace-selector-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;max-width:min(320px,85vw);max-height:300px;overflow-y:auto;padding:5px;border:1px solid var(--studio-border);border-radius:10px;background:#fff;box-shadow:0 8px 24px #15261d26}.workspace-selector-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;height:auto;min-height:38px;padding:8px 10px;border:0;background:transparent;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.workspace-selector-menu button:hover,.workspace-selector-menu button:focus-visible{background:#e8f9ef}.workspace-selector-menu .workspace-create{border-top:1px solid #e0e7e2;border-radius:0;color:#087744}.workspace-create-modal{z-index:20}.workspace-create-modal .field input{width:100%} /* AI작성: 작업방 팀원의 이름과 아이콘을 강조하고 목록과 하단 버튼을 정렬한다. */ .workspace-manage{position:relative;width:min(300px,calc(100vw - 32px));padding:26px 24px}.workspace-manage-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;cursor:pointer}.workspace-manage h2{margin:0 0 20px;text-align:center;font-size:24px}.workspace-member-list{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--studio-border)}.workspace-member-row{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid #edf3ef}.workspace-member-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#e8f9ef;color:#087744}.workspace-member-name{flex:1;min-width:0;font-size:16px;font-weight:700;overflow-wrap:anywhere}.workspace-member-owner{color:#718379;font-size:13px;font-weight:400}.workspace-member-remove{height:auto;min-height:32px;padding:6px 8px;font-size:12px;white-space:normal}.workspace-manage-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.workspace-manage-actions button{flex:1;min-width:120px;cursor:pointer}`}</style>
+    <style>{`/* AI작성: 회차 목록의 단계 표시보다 모달을 앞에 표시한다. */ .episode-workspace .modalshade{z-index:20}.workspace-selector{position:relative;display:inline-block;margin:0;z-index:5}.workspace-selector-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:150px;text-align:left;cursor:pointer}.workspace-selector-menu{position:absolute;top:calc(100% + 5px);left:0;min-width:220px;max-width:min(320px,85vw);max-height:300px;overflow-y:auto;padding:5px;border:1px solid var(--studio-border);border-radius:10px;background:#fff;box-shadow:0 8px 24px #15261d26}.workspace-selector-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;height:auto;min-height:38px;padding:8px 10px;border:0;background:transparent;text-align:left;white-space:normal;overflow-wrap:anywhere;cursor:pointer}.workspace-selector-menu button:hover,.workspace-selector-menu button:focus-visible{background:#e8f9ef}.workspace-selector-menu .workspace-create{border-top:1px solid #e0e7e2;border-radius:0;color:#087744}.workspace-create-modal{z-index:20}.workspace-create-modal .field input{width:100%} /* AI작성: 작업방 팀원의 이름과 아이콘을 강조하고 목록과 하단 버튼을 정렬한다. */ .workspace-manage{position:relative;width:min(300px,calc(100vw - 32px));padding:26px 24px}.workspace-manage h2{margin:0 0 20px;text-align:center;font-size:24px}.workspace-member-list{list-style:none;padding:0;margin:0;border-bottom:1px solid var(--studio-border)}.workspace-member-row{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid #edf3ef}.workspace-member-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:#e8f9ef;color:#087744}.workspace-member-name{flex:1;min-width:0;font-size:16px;font-weight:700;overflow-wrap:anywhere}.workspace-member-owner{color:#718379;font-size:13px;font-weight:400}.workspace-member-remove{height:auto;min-height:32px;padding:6px 8px;font-size:12px;white-space:normal}`}</style>
     {/* AI작성: 각 작업방의 이동과 기본방 지정 버튼을 독립적으로 배치한다. */}
     {/* AI작성: 목록 너비를 선택 버튼에 맞추고 방 이동 호버를 글자로 표시한다. */}
     <style>{`.workspace-selector-menu{width:100%;min-width:100%;max-width:none}.workspace-selector-menu .workspace-choice .workspace-choice-open:hover,.workspace-selector-menu .workspace-choice .workspace-choice-open:focus-visible{color:var(--studio-green);font-weight:700}`}</style>
@@ -463,20 +463,6 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
       if (initialMode) navigate("/episodes", { replace: true });
     } catch (e) { throw e; }
     finally { setSaving(false); }
-  }
-  // AI작성: 필터와 관계없이 전체 회차의 완료 상태를 일괄 변경한다.
-  async function toggleAll() {
-    const target = !allItems.every(item => item.isCompleted);
-    const targets = allItems.filter(item => !!item.isCompleted !== target);
-    setBulkSaving(true); setError("");
-    let failed = 0;
-    for (const item of targets) {
-      try { await api.updateEpisodeCompletion(item.episodeId, target); }
-      catch { failed += 1; }
-    }
-    await load();
-    if (failed) setError(`${failed}개 회차의 완료 상태를 변경하지 못했습니다. 다시 시도해 주세요.`);
-    setBulkSaving(false);
   }
   // AI작성: 사용자가 확인한 완료 회차만 일괄 삭제한다.
   async function removeCompleted() {
