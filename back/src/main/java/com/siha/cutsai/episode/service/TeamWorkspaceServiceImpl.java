@@ -28,6 +28,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private final TeamWorkspaceMapper mapper;
     private final StageService stages;
+    // AI작성: 참여자·생성자 권한 검사는 중간 전달 메소드 없이 공통 서비스를 직접 호출한다.
     private final WorkspaceAccessService access;
 
     /** AI작성: 작업방 데이터 접근을 연결한다. */
@@ -93,7 +94,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     /** AI작성: 참여 회원만 같은 방의 팀원 목록을 조회한다. */
     @Override
     public List<MemberResponse> listMembers(long memberId, long workspaceId) {
-        WorkspaceRow workspace = requireWorkspace(memberId, workspaceId);
+        WorkspaceRow workspace = access.requireMember(memberId, workspaceId);
         return mapper.findMembers(workspaceId, memberId).stream()
         .map(row -> new MemberResponse(row.memberId, row.nickname, row.memberId.equals(workspace.ownerId)))
         .toList();
@@ -102,7 +103,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     /** AI작성: 방 생성자에게만 현재 초대 토큰을 반환한다. */
     @Override
     public InvitationResponse getInvitation(long memberId, long workspaceId) {
-        WorkspaceRow workspace = requireOwner(memberId, workspaceId);
+        WorkspaceRow workspace = access.requireOwner(memberId, workspaceId);
         return new InvitationResponse(workspace.inviteToken);
     }
 
@@ -110,7 +111,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public InvitationResponse rotateInvitation(long memberId, long workspaceId) {
-        requireOwner(memberId, workspaceId);
+        access.requireOwner(memberId, workspaceId);
         return rotate(memberId, workspaceId);
     }
 
@@ -118,7 +119,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public InvitationResponse removeMemberAndRotateInvitation(long memberId, long workspaceId, long targetMemberId) {
-        requireOwner(memberId, workspaceId);
+        access.requireOwner(memberId, workspaceId);
         if (memberId == targetMemberId) {
             throw EpisodeServiceImpl.invalid();
         }
@@ -134,7 +135,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public void deleteWorkspace(long memberId, long workspaceId) {
-        requireOwner(memberId, workspaceId);
+        access.requireOwner(memberId, workspaceId);
         if (mapper.deleteWorkspace(workspaceId, memberId) == 0) {
             throw missingWorkspace();
         }
@@ -144,7 +145,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
-        requireWorkspace(memberId, workspaceId);
+        access.requireMember(memberId, workspaceId);
         var rows = mapper.findEpisodes(workspaceId, memberId);
         // AI작성: 방 참여 확인 후 조회한 회차들에 한해서만 단계를 일괄 조회한다.
         var grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
@@ -161,7 +162,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     /** AI작성: 요청 목록 또는 방 기본 단계 복사본을 저장한다. */
     @Transactional
     public EpisodeResponse createEpisode(long memberId, long workspaceId, String label, String stage, LocalDate dueDate, List<String> names) {
-        requireWorkspace(memberId, workspaceId);
+        access.requireMember(memberId, workspaceId);
         StageService.StagePlan plan = stages.prepare(true, workspaceId, names, stage);
         TeamEpisodeRow row = new TeamEpisodeRow();
         row.workspaceId = workspaceId;
@@ -221,16 +222,6 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         if (mapper.deleteEpisode(workspaceId, memberId, episodeId) == 0) {
             throw EpisodeServiceImpl.missing();
         }
-    }
-
-    /** AI작성: 참여 중인 작업방을 확인한다. */
-    private WorkspaceRow requireWorkspace(long memberId, long workspaceId) {
-        return access.requireMember(memberId, workspaceId);
-    }
-
-    /** AI작성: 생성자 권한을 확인한 방 정보를 반환해 호출자가 중복 조회하지 않게 한다. */
-    private WorkspaceRow requireOwner(long memberId, long workspaceId) {
-        return access.requireOwner(memberId, workspaceId);
     }
 
     /** AI작성: 참여 여부와 회차의 작업방 소속을 함께 확인한다. */
