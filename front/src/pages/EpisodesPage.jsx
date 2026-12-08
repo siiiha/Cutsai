@@ -337,8 +337,9 @@ export default function Episodes({ initialMode }) {
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
     {/* AI작성: 방 생성과 회차 편집의 단계 목록에 같은 스타일과 포커스 표시를 적용한다. */}
     <style>{`
-      .workspace-create-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}
-      .workspace-create-form h2{font-size:24px;font-weight:700}.workspace-create-form>label.field{font-size:17px;font-weight:700}
+      /* AI작성: 회차 추가와 작업방 관리 모달의 너비와 제목 크기를 사용한다. */
+      .workspace-create-form{width:min(380px,calc(100vw - 32px));max-width:calc(100vw - 32px);min-width:0;max-height:calc(100dvh - 32px);overflow-y:auto}
+      .workspace-create-form h2{font-size:20px;font-weight:700;line-height:1.3}.workspace-create-form>label.field{font-size:15px;font-weight:700}
       .stage-editor-create{min-width:0;border:0;padding:0;margin:20px 0}.stage-editor-create legend{font-size:15px;font-weight:700}
       .stage-editor-description{margin:5px 0 10px;font-size:13px;color:#718379}.stage-editor-list{border:1px solid var(--studio-border);border-radius:10px;overflow:hidden}.stage-editor-list.is-scrollable{overflow-y:auto;max-height:40vh}
       .stage-editor-row{display:flex;align-items:center;gap:2px;min-width:0;padding:4px 8px;border-bottom:1px solid var(--studio-border)}
@@ -350,6 +351,8 @@ export default function Episodes({ initialMode }) {
       .stage-editor-create .stage-editor-row button:disabled{opacity:.3;cursor:not-allowed}
       .stage-editor-create .stage-editor-add{width:100%;height:44px;padding:0 16px;border:0;border-radius:0;background:transparent;color:#087744;text-align:left;cursor:pointer}.stage-editor-create .stage-editor-add:not(:disabled):hover{background:#e8f9ef}.stage-editor-create .stage-editor-add:disabled{opacity:.4;cursor:not-allowed}
       .workspace-create-form .actions{justify-content:flex-end}@media(max-width:360px){.stage-editor-row{padding:4px}.stage-editor-number{width:22px}.stage-editor-create .stage-editor-row button{width:36px}}
+      /* AI작성: 기본 단계 이동과 삭제 아이콘을 다른 단계 편집 화면과 통일한다. */
+      .workspace-create-form .stage-editor-create .stage-editor-row button{width:32px;font-size:15px;font-weight:400}.workspace-create-form .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:2}
     `}</style>
     {creating && <div className="modalshade workspace-create-modal"><form className="card modal workspace-create-form" onSubmit={submitWorkspace} role="dialog" aria-modal="true" aria-labelledby="workspace-create-title"><h2 id="workspace-create-title">작업방 만들기</h2><label className="field">작업방 이름<input autoFocus value={name} maxLength={10} onChange={event => setName(event.target.value)} required /></label>{stageDraft.length > 0 && <StageEditor workspaceCreate stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || savingWorkspace} />}{workspaceError && <p role="alert">{workspaceError}</p>}<div className="actions"><button type="button" disabled={savingWorkspace} onClick={() => { setCreating(false); setName(""); setWorkspaceError(""); }}>취소</button><button className="primary" disabled={savingWorkspace || stageBusy || !stageDraft.length}>{savingWorkspace ? "만드는 중" : "만들기"}</button></div></form></div>}
   </>;
