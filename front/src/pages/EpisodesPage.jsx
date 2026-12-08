@@ -87,6 +87,8 @@ export default function Episodes({ initialMode }) {
   const [teamMessage, setTeamMessage] = useState("");
   const [teamBusy, setTeamBusy] = useState(false);
   const [showMembers, setShowMembers] = useState(false);
+  // AI작성: 내보낼 팀원을 확인 모달에서 보관한다.
+  const [memberToRemove, setMemberToRemove] = useState(null);
   const [confirmDeleteWorkspace, setConfirmDeleteWorkspace] = useState(false);
   const [stageDraft, setStageDraft] = useState([]);
   const [stageVersion, setStageVersion] = useState(null);
@@ -184,7 +186,7 @@ export default function Episodes({ initialMode }) {
   }
 
   // AI작성: 방이 바뀌면 팀원 목록과 이전 안내를 초기화한다.
-  useEffect(() => { setMembers([]); setShowMembers(false); setStageOpen(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
+  useEffect(() => { setMembers([]); setShowMembers(false); setMemberToRemove(null); setStageOpen(false); setConfirmDeleteWorkspace(false); setTeamMessage(""); }, [workspace?.workspaceId]);
 
   // AI작성: 방 생성자가 복사할 때마다 새 링크를 발급하고 클립보드에 복사한다.
   async function copyInvitation() {
@@ -210,12 +212,13 @@ export default function Episodes({ initialMode }) {
   }
 
   // AI작성: 내보내기와 초대 링크 재발급을 서버에서 한 번에 처리한다.
-  async function removeMember(member) {
-    if (!window.confirm(`이 팀원을 내보내고 초대 링크를 재발급할까요?`)) return;
+  async function removeMember() {
+    const member = memberToRemove;
+    if (!member || teamBusy) return;
     setTeamBusy(true); setTeamMessage("");
     try { await withWorkspaceRecovery(() => removeTeamMember(workspace.workspaceId, member.memberId)); setMembers(previous => previous.filter(item => item.memberId !== member.memberId)); setTeamMessage("팀원을 내보내고 초대 링크를 재발급했어요."); }
     catch { setTeamMessage("팀원을 내보내지 못했어요."); }
-    finally { setTeamBusy(false); }
+    finally { setMemberToRemove(null); setTeamBusy(false); }
   }
 
   // AI작성: 생성자가 삭제를 확인한 작업방을 서버에서 제거하고 개인 회차로 되돌아간다.
@@ -296,12 +299,14 @@ export default function Episodes({ initialMode }) {
     {showMembers && workspace && <div className="modalshade workspace-create-modal"><div className="card modal workspace-manage workspace-manage-redesign" role="dialog" aria-modal="true" aria-labelledby="team-members-title">
       <div className="workspace-manage-heading"><h2 id="team-members-title">작업방 관리</h2>{workspace.isOwner && <button type="button" className="primary" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button>}</div>
       <p className="workspace-manage-name">{workspace.name}</p>
-      <ul className="workspace-member-list" aria-label="팀원 목록">{[...members].sort((a, b) => Number(b.isOwner) - Number(a.isOwner)).map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">방 생성자</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => removeMember(member)}>내보내기</button>}</li>)}</ul>
+      <ul className="workspace-member-list" aria-label="팀원 목록">{[...members].sort((a, b) => Number(b.isOwner) - Number(a.isOwner)).map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">방 생성자</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => setMemberToRemove(member)}>내보내기</button>}</li>)}</ul>
       {workspace.isOwner && <div className="workspace-manage-stages"><button type="button" className="workspace-stage-toggle" aria-expanded={stageOpen} disabled={stageBusy} onClick={() => { if (stageOpen) { setStageOpen(false); return; } setStageOpen(true); setStageDraft([]); setStageVersion(null); setStageConflict(false); loadWorkspaceStages(); }}>{stageOpen ? "기본 작업 단계 접기" : "기본 작업 단계 수정"}<span aria-hidden="true">{stageOpen ? "▴" : "▾"}</span></button>
         {stageOpen && <form onSubmit={saveWorkspaceStages}><p>변경한 기본 단계는 새로 만드는 회차부터 적용돼요.</p>{stageBusy && <p role="status">작업 단계를 불러오는 중이에요.</p>}{stageVersion !== null && <StageEditor listLayout stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} />}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && !stageBusy && <button type="button" onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}<div className="workspace-stage-save"><button className="primary" disabled={stageBusy || stageConflict || stageVersion === null}>{stageBusy ? "저장 중" : "단계 저장"}</button></div></form>}
       </div>}
       <div className="workspace-manage-footer">{workspace.isOwner && <button type="button" className="workspace-delete-link" disabled={teamBusy || stageBusy} onClick={() => setConfirmDeleteWorkspace(true)}>작업방 삭제</button>}<button type="button" disabled={teamBusy || stageBusy} onClick={() => { setStageOpen(false); setShowMembers(false); }}>닫기</button></div>
     </div></div>}
+    {/* AI작성: 내보내기 전에 대상과 초대 링크 재발급을 확인한다. */}
+    {memberToRemove && <ConfirmModal title="팀원 내보내기" confirmLabel="내보내기" onConfirm={removeMember} onClose={() => setMemberToRemove(null)} busy={teamBusy} danger><p><b>{memberToRemove.nickname || "팀원"}</b>님을 내보낼까요? 기존 초대 링크는 사용할 수 없게 됩니다.</p></ConfirmModal>}
     {confirmDeleteWorkspace && workspace && <ConfirmModal title="작업방 삭제 확인" confirmLabel="삭제" onConfirm={removeWorkspace} onClose={() => setConfirmDeleteWorkspace(false)} busy={teamBusy} danger><p><b>{workspace.name}</b> 작업방과 방에 속한 회차가 모두 삭제됩니다. 계속할까요?</p></ConfirmModal>}
     {workspaceError && !creating && <p role="alert">{workspaceError}</p>}
     {/* AI작성: 방 생성과 회차 편집의 단계 목록에 같은 스타일과 포커스 표시를 적용한다. */}
