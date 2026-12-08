@@ -281,7 +281,8 @@ export default function Episodes({ initialMode }) {
         <button type="button" className="workspace-create" onClick={openWorkspaceCreate}>+ 작업방 만들기</button>
       </div>}
     </div>
-    {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>작업방 관리</button>}
+    {/* AI작성: 방 생성자 여부에 따라 관리 또는 멤버 조회 버튼을 표시한다. */}
+    {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>{workspace.isOwner ? "작업방 관리" : "작업방 멤버"}</button>}
     {/* AI작성: 조회할 방 전환과 기본방 지정·해제를 구분한다. */}
     {workspace && <button type="button" disabled={defaultSaving} onClick={saveDefaultWorkspace}>{defaultSaving ? "저장 중..." : String(defaultWorkspaceId) === String(workspace.workspaceId) ? "기본방 해제" : "기본방으로 설정"}</button>}
     {/* AI작성: 초대와 팀원 처리 결과를 공통 안내 모달로 보여준다. */}
