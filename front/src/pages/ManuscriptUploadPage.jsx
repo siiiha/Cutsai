@@ -103,6 +103,8 @@ export default function ManuscriptUpload() {
       .manuscript-add{display:flex;width:100%;height:42px;align-items:center;justify-content:center;gap:7px;margin-top:14px;border-radius:9px;cursor:pointer}
       .manuscript-editor .drop{padding:25px 12px;background:#f8fbf9}.manuscript-editor .drop h2{margin:0;font-size:14px}.manuscript-editor .drop p{font-size:12px}
       .manuscript-list-heading{margin:20px 0 4px;gap:10px}.manuscript-list-heading h2{margin:0;font-size:15px}.manuscript-list-heading button{height:34px;font-size:12px}
+      /* AI작성: 파일이 많아지면 목록 상자 안에서 스크롤한다. */
+      .manuscript-file-list{max-height:clamp(200px,calc(100dvh - 390px),600px);overflow-y:auto}
       .manuscript-editor .manuscript-file{gap:7px;padding:8px}.manuscript-file-thumb{width:46px;height:55px;flex:none;border-radius:6px;object-fit:cover;background:#edf3ef}.manuscript-file-number{flex:none;min-width:17px;text-align:center;color:#087744;font-size:12px}.manuscript-editor .manuscript-file span{font-size:12px}.manuscript-editor .manuscript-file button{height:32px;padding:0 8px}
       /* AI작성: 미리보기 너비 선택을 제목 옆에 배치한다. */
       .manuscript-preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.manuscript-preview-toolbar label{display:flex;align-items:center;gap:8px;font-size:13px}.manuscript-preview-toolbar select{height:36px;padding:0 10px;border:1px solid var(--studio-border);border-radius:8px;background:white;font:inherit}
@@ -125,12 +127,14 @@ export default function ManuscriptUpload() {
         {errors.length > 0 && <div className="manuscript-errors" role="alert"><b>건너뛴 파일</b><ul>{errors.map((error, index) => <li key={index}>{error.name}: {error.reason}</li>)}</ul></div>}
         <div className="row spread manuscript-list-heading"><h2>업로드한 파일 ({files.length})</h2><button type="button" disabled={!files.length && !errors.length && !loading} onClick={clearFiles}>모두 비우기</button></div>
         {files.length === 0 && <p>추가된 이미지가 없습니다.</p>}
+        <div className="manuscript-file-list" tabIndex={0} aria-label="업로드한 파일 목록">
         {files.map((item, index) => <div className="row file manuscript-file" key={item.id} draggable onDragStart={() => { dragged.current = index; }} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); event.stopPropagation(); if (dragged.current !== null) moveFile(dragged.current, index); dragged.current = null; }} onDragEnd={() => { dragged.current = null; }}>
           <b className="manuscript-file-number" aria-label={`${index + 1}번째`}>{index + 1}</b><img className="manuscript-file-thumb" src={item.url} alt="" /><span title={item.file.name}>{item.file.name}</span>
           <button type="button" aria-label={`${item.file.name} 위로 이동`} disabled={index === 0} onClick={() => moveFile(index, index - 1)}>↑</button>
           <button type="button" aria-label={`${item.file.name} 아래로 이동`} disabled={index === files.length - 1} onClick={() => moveFile(index, index + 1)}>↓</button>
           <button type="button" aria-label={`${item.file.name} 제거`} onClick={() => removeFile(item.id)}>×</button>
         </div>)}
+        </div>
       </section>
       <section className="card manuscript-editor-preview" aria-label="모바일 원고 미리보기"><div className="manuscript-preview-toolbar"><h2 className="manuscript-preview-heading">모바일 미리보기</h2><label><select aria-label="미리보기 너비" value={previewWidth} onChange={(event) => setPreviewWidth(Number(event.target.value))}>{[360, 390, 430, 690].map((width) => <option key={width} value={width}>{width}px</option>)}</select></label></div><div className="manuscript-preview-area" aria-label="원고 미리보기" tabIndex={0}>{files.length ? <div className="reader manuscript-reader" style={{ width: previewWidth }}>{files.map(item => <img key={item.id} src={item.url} alt={item.file.name} />)}</div> : <div className="manuscript-preview-empty">원고를 추가하면 여기에 미리보기가 표시돼요</div>}</div></section>
     </div>
