@@ -546,3 +546,11 @@
 - 검증: TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 정리 대상 서비스 및 테스트 3개 파일 전체의 var 검색 0곳, git diff --check 통과.
 - Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방 및 대시보드 권한 검증 방법을 유지한다.
 - 주의사항: 이번 정리 대상 4개 파일의 var 제거 완료. 불필요한 완료 집계와 미사용 생성자는 별도 정리 대상으로 남아 있다. 운영 코드·DB 구조 변경 없음.
+
+## 2026-12-08 작업방 권한 조회의 불필요한 완료 집계 제거
+- 목적: 기본방·회차 권한 검사와 초대 미리보기에서 불필요한 COUNT 집계를 제거한다.
+- AI작성: TeamWorkspaceMapper.xml의 workspaceColumns를 기본 컬럼으로 분리하고 workspaceResponseColumns에서 기본 컬럼과 기존 completedCount 집계식을 재사용한다. 목록과 참여 응답만 집계 컬럼을 조회한다. 권한 조건·FOR UPDATE·트랜잭션·완료 집계식은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 Mapper XML 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 작업방 서비스·HTTP 보안·MySQL 통합 테스트 실행 BUILD SUCCESSFUL. XML include 확장 확인으로 findWorkspace 및 findWorkspaceByInviteToken의 COUNT 제거, 목록·참여·별도 집계 쿼리의 COUNT 유지 확인. git diff --check 통과.
+- Postman 검증 방법: 기존 기본방 조회·변경, 초대 미리보기·참여 및 작업방 목록·대시보드의 완료 개수가 동일한지 확인한다. 별도 수동 API 검증은 수행하지 않았다.
+- 주의사항: DB 구조 변경 없음. 실제 응답에 필요한 완료 집계와 권한 잠금은 유지한다. 미사용 응답 생성자는 다음 정리 대상이다.
