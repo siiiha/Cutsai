@@ -49,11 +49,6 @@ public class JwtProvider {
         return createToken(memberId, "refresh", now, expiresAt, null);
     }
 
-    /** AI작성: 기존 호출에서 사용할 액세스 토큰의 회원 번호를 읽는다. */
-    public long readAccessMember(String token) {
-        return readAccessClaims(token).memberId();
-    }
-
     /** AI작성: 서명된 액세스 토큰의 회원 번호와 버전을 읽고 이전 토큰은 버전 0으로 처리한다. */
     public AccessClaims readAccessClaims(String token) {
         try {

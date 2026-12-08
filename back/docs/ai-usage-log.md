@@ -423,3 +423,10 @@
 - 개발자 검토·수정: 사용자 Mapper·XML·MySQL 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
 - 검증: src Java/XML 전체에 isActive 참조가 없는 것을 확인했다. XML 파싱과 나머지 매핑 요소의 변경 전후 동일성 확인 완료. 기존 활성·탈퇴·복구 검증 3곳 유지 확인. DB 연동 테스트는 실행하지 않았다. 이전 작업에서 확인한 Gradle 배포 다운로드 네트워크 제한은 해결되지 않았다.
 - Postman 검증 방법: 기존 계정 로그인·탈퇴 후 보호 API 거절·유예 기간 내 계정 복구 후 로그인 동작을 확인한다. MySQL 테스트는 기존 CUTSAI_MYSQL_INTEGRATION 활성화 조건과 승인 DB 확인 절차를 유지한다.
+
+## 2026-12-08 미사용 JWT 회원 번호 조회 보조 메소드 제거
+- 목적: 호출되지 않는 호환용 readAccessMember 메소드를 제거한다.
+- AI작성: JwtProvider.readAccessMember와 해당 주석만 삭제했다. 인증 필터의 readAccessClaims 사용 및 JWT 생성·서명·만료·버전 검증, refresh 처리 코드는 유지했다.
+- 개발자 검토·수정: JWT 기능 유지 설명 후 사용자 JwtProvider·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java 전체에서 삭제 대상 메소드 호출이 없는지 확인했다. 변경 전후 문자열 비교로 대상 블록 외 코드가 동일함을 확인하고 인증 필터의 readAccessClaims 호출도 확인했다. 테스트는 실행하지 않았다.
+- Postman 검증 방법: 로그인 토큰으로 보호 API 접근, 만료·잘못된 토큰 거절, refresh 재발급 및 로그아웃 후 refresh 재사용 거절을 확인한다.
