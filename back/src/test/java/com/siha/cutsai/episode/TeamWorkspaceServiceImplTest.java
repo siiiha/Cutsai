@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
+import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.TeamEpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
 import com.siha.cutsai.episode.dto.InvitationResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
@@ -29,7 +30,7 @@ class TeamWorkspaceServiceImplTest {
     @Test
     void completedDeletionAccumulatesUnderLocks() {
         when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(workspace()));
-        var row = new TeamWorkspaceMapper.TeamEpisodeRow();
+        TeamEpisodeRow row = new TeamEpisodeRow();
         row.completed = true;
         long episodeId = 12L;
         when(mapper.findEpisode(WORKSPACE_ID, MEMBER_ID, episodeId)).thenReturn(Optional.of(row));

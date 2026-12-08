@@ -530,3 +530,11 @@
 - 검증: 기존 승인된 로컬 cutsai DB에서 CUTSAI_MYSQL_INTEGRATION=true로 해당 클래스 실행 BUILD SUCCESSFUL. 파일 내 var 검색 0곳 및 git diff --check 통과.
 - Postman 검증 방법: 테스트 코드 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방·완료 누적 API 검증 절차를 유지한다.
 - 주의사항: 서비스 단위 테스트 및 HTTP 보안 테스트의 var는 다음 정리 대상이다. DB 구조·운영 코드는 변경하지 않았다.
+
+## 2026-12-08 작업방 서비스 단위 테스트 명시적 타입 정리
+- 목적: 서비스 단위 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceServiceImplTest의 var 1곳을 TeamEpisodeRow로 변경하고 해당 타입을 import했다. 테스트 로직과 검증 내용은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 파일 정리 지시에 따라 테스트 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: TeamWorkspaceServiceImplTest 실행 BUILD SUCCESSFUL. 파일 내 var 0곳, git diff --check 통과.
+- Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 API 수동 검증은 수행하지 않았다.
+- 주의사항: HTTP 보안 테스트의 var 1곳은 다음 정리 대상이다. 운영 코드·DB 구조 변경 없음.
