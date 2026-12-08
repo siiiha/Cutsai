@@ -127,13 +127,12 @@ export default function Dashboard() {
       /* AI작성: 회차 현황의 폭을 확보하고 남은 공간을 캐릭터 영역에 배분한다. */
       .dashboard-top .dashboard-hero.has-character{display:grid;grid-template-columns:minmax(0,min(440px,46%)) minmax(0,1fr);align-items:stretch;gap:16px;min-height:420px}
       /* AI작성: 배너 안의 회차 현황을 위쪽에 정렬한다. */
-      .dashboard-banner-list{align-self:start;min-width:0;width:min(100%,400px);padding:14px 22px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink)}
+      .dashboard-banner-list{align-self:start;min-width:0;width:min(100%,400px);padding:14px 22px;background:rgba(255,255,255,.96);border:1px solid var(--studio-border);border-radius:14px;color:var(--studio-ink);box-shadow:0 8px 24px #173b2926}
       /* AI작성: 배너의 회차 작업 현황 제목을 더 잘 보이도록 키운다. */
       .dashboard-banner-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.dashboard-banner-heading h2{margin:0;font-size:21px}.dashboard-banner-heading a,.dashboard-banner-empty a{color:var(--studio-green);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
       /* AI작성: 회차 목록 구분선의 최종 색상을 한곳에서 지정한다. */
       .dashboard-banner-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e5eee8;font-size:13px}.dashboard-banner-row:first-child{margin-top:8px}.dashboard-banner-row strong{min-width:0;overflow-wrap:anywhere}.dashboard-banner-row strong::before{content:"·";margin-right:7px;color:#087744;font-weight:700}.dashboard-banner-row span{white-space:nowrap}.dashboard-banner-empty{padding:18px 0 4px;font-size:13px}.dashboard-banner-empty p{margin:8px 0}
-      /* AI작성: 회차 현황 카드에 기존 민트색 포인트와 단계 배지를 적용한다. */
-      .dashboard-banner-list{box-shadow:0 8px 24px #173b2926}
+      /* AI작성: 회차 현황 제목에 민트색 포인트를 적용한다. */
       .dashboard-banner-heading h2{display:flex;align-items:center;gap:8px;color:#263d2e}.dashboard-banner-heading h2::before{content:"✦";color:#00a953;font-size:17px}.dashboard-banner-heading a{padding:7px 9px;border-radius:9px;background:#f1faf4}
       /* AI작성: 작업 진행률과 남은 기간을 한 배지에 표시한다. */
       .dashboard-banner-row strong{color:#263d2e}.dashboard-banner-row span:nth-child(2){padding:4px 9px;border-radius:999px;background:#e5f9ec;color:#087744;font-weight:700}.dashboard-banner-row span.deadline-today:nth-child(2){background:#fff3d6;color:#805500}.dashboard-banner-row span.deadline-overdue:nth-child(2){background:#ffeaee;color:#a52342}.dashboard-banner-row span.deadline-unset:nth-child(2){background:#edf2ee;color:#64776b}
