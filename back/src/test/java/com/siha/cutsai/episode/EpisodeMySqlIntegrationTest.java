@@ -82,8 +82,11 @@ class EpisodeMySqlIntegrationTest {
         assertEquals(100, episodes.complete(owner, created.episodeId(), true).progress());
         assertEquals(1, episodes.dashboard(owner).completedCount());
         assertEquals(0, episodes.dashboard(owner).inProgressCount());
+        // AI??: ??? ??? ?? ???? ???? ?? ?? ? ?? ????.
+        assertTrue(episodes.dashboard(owner).upcomingEpisodes().isEmpty());
         assertEquals(20, episodes.complete(owner, created.episodeId(), false).progress());
         assertEquals(1, episodes.dashboard(owner).inProgressCount());
+        assertEquals(1, episodes.dashboard(owner).upcomingEpisodes().size());
         changes.clear(); changes.put("dueDate", null); changes.put("version",episodes.list(owner).get(0).version());
         assertNull(episodes.update(owner, created.episodeId(), changes).dueDate());
         episodes.delete(owner, created.episodeId());
