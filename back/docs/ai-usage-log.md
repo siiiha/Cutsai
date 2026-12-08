@@ -481,3 +481,11 @@
 - 검증: CUTSAI_MYSQL_INTEGRATION=true로 MapperMySqlIntegrationTest, EpisodeMySqlIntegrationTest, TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 10개 테스트 모두 통과. 각 클래스의 기존 트랜잭션 롤백을 유지했다. 관리자 권한 직접 변경 후 재조회 통과로 MyBatis 세션 캐시 영향 확인.
 - 남은 검증: 별도 스키마가 필요한 소재·단계 테스트, 실제 HTTP API 및 SQL 실행 횟수 확인은 아직 완료하지 않았다.
 - Postman 검증 방법: 탈퇴 유예 계정의 재가입 거절, 복구 후 로그인, 기존 토큰 거절 및 관리자 권한 해제 반영을 확인한다.
+
+## 2026-12-08 기본 작업방 및 삭제 완료 회차 DB 준비
+- 목적: 회원별 기본방과 작업방별 삭제 완료 회차 누적 수 저장 기반을 추가한다.
+- AI작성: member.default_workspace_id와 team_workspace.deleted_completed_count를 추가하고 기본방 외래 키에 ON DELETE SET NULL을 적용했다. 기존 DB용 일회성 마이그레이션을 분리했다.
+- 개발자 검토·수정: 사용자 설계 및 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: git diff --check 및 SQL 구조 정적 확인. 실제 DB 실행은 하지 않았다.
+- Postman 검증: 이번 단계에는 API 변경 없음. 후속 API 구현 후 기본방 설정 및 누적 집계를 검증한다.
+- 주의사항: 참여 권한 상실 시 해제와 조회 검증, 삭제 트랜잭션은 후속 구현 대상이다. schema.sql은 신규 설치용이며 기존 DB에는 마이그레이션만 한 번 적용한다.
