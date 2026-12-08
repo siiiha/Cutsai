@@ -55,8 +55,8 @@ class StudioProfileIntegrationTest {
     @BeforeEach
     void setUp() {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
-        when(members.findTokenState(1)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
-        when(members.findTokenState(2)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
+        when(members.findAuthenticationState(1)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
+        when(members.findAuthenticationState(2)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
         ownerToken = "Bearer " + jwt.createAccessToken(1, Instant.now());
         otherToken = "Bearer " + jwt.createAccessToken(2, Instant.now());
         when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, null, false, false)));
@@ -141,7 +141,9 @@ class StudioProfileIntegrationTest {
     @Test
     void validatesStudioTitle() throws Exception {
         for (int length : new int[] {0, 20, 21}) {
-            String json = "{\"nickname\":\"작가\",\"studioTitle\":\"" + "a".repeat(length) + "\"}";
+            // AI작성: 제목 길이 검증이 누락된 primitive 플래그의 JSON 변환 실패와 섞이지 않게 한다.
+            String json = "{\"nickname\":\"작가\",\"studioTitle\":\"" + "a".repeat(length)
+                    + "\",\"resetAvatar\":false,\"resetCharacterImage\":false}";
             var part = new MockMultipartFile("settings", "settings.json", "application/json",
                     json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
             mvc.perform(multipart(PATH).file(part).header("Authorization", ownerToken))

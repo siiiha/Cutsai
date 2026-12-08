@@ -30,6 +30,12 @@ class StageNameValidationTest {
 
     /** AI작성: 개인·팀 회차와 방 기본 단계 편집은 8개 허용 및 9개 저장 차단을 공유한다. */
     @Test void validatesStageCountOnEditing() {
+        // AI작성: 실제 MyBatis처럼 신규 단계 저장 후 생성 ID를 반영한다.
+        doAnswer(call -> {
+            Stage stage = call.getArgument(3);
+            stage.stageId = 100L + stage.position;
+            return 1;
+        }).when(mapper).insert(anyString(), anyString(), anyLong(), any());
         var state = new StageMapper.State();
         when(mapper.lock(anyString(), anyLong())).thenReturn(state);
         when(mapper.lockWorkspace(7L)).thenReturn(state);
@@ -90,8 +96,40 @@ class StageNameValidationTest {
         verify(mapper, times(2)).insert(eq("workspace_stage"), eq("workspace_id"), eq(7L), captor.capture());
         assertEquals("first", captor.getAllValues().get(0).name);
         assertEquals("second", captor.getAllValues().get(1).name);
+        // AI작성: 공통 저장 흐름에서도 입력 순서와 신규 ID 상태를 유지한다.
+        assertEquals(0, captor.getAllValues().get(0).position);
+        assertEquals(1, captor.getAllValues().get(1).position);
+        assertNull(captor.getAllValues().get(0).stageId);
+        assertNull(captor.getAllValues().get(1).stageId);
+        verify(mapper, never()).update(anyString(), anyString(), anyLong(), any());
         assertThrows(ApiException.class, () -> service.initializeWorkspace(7L, List.of()));
         assertThrows(ApiException.class, () -> service.initializeWorkspace(7L, List.of("x".repeat(9))));
         assertEquals(5, service.defaultWorkspaceStages().size());
     }
+    /** AI작성: 개인·팀 회차 초기화는 저장 순서와 생성된 현재 단계 ID 연결을 유지한다. */
+    @Test void initializationLinksGeneratedCurrentStage() {
+        for (boolean team : new boolean[]{false, true}) {
+            StageMapper localMapper = mock(StageMapper.class);
+            var localService = new StageServiceImpl(localMapper, mock(WorkspaceAccessService.class));
+            String table = team ? "team_episode_stage" : "personal_episode_stage";
+            String parent = team ? "team_episode_schedule" : "episode_schedule";
+            doAnswer(call -> {
+                Stage stage = call.getArgument(3);
+                assertNull(stage.stageId);
+                stage.stageId = 100L + stage.position;
+                return 1;
+            }).when(localMapper).insert(eq(table), eq("episode_id"), eq(7L), any());
+            var plan = localService.prepare(false, null, List.of(" first ", "second"), "second");
+            localService.initialize(team, 7L, plan);
+            var captor = org.mockito.ArgumentCaptor.forClass(Stage.class);
+            var order = inOrder(localMapper);
+            order.verify(localMapper, times(2)).insert(eq(table), eq("episode_id"), eq(7L), captor.capture());
+            order.verify(localMapper).move(parent, 7L, 101L, "second");
+            assertEquals(List.of("first", "second"), captor.getAllValues().stream().map(stage -> stage.name).toList());
+            assertEquals(List.of(0, 1), captor.getAllValues().stream().map(stage -> stage.position).toList());
+            verify(localMapper, never()).update(anyString(), anyString(), anyLong(), any());
+            verifyNoMoreInteractions(localMapper);
+        }
+    }
+
 }

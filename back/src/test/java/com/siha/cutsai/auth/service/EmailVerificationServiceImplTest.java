@@ -81,6 +81,10 @@ class EmailVerificationServiceImplTest {
         service.send("TEST@example.com", Purpose.SIGNUP);
         String code = delivered.get(Purpose.SIGNUP);
         assertTrue(code.matches("[0-9]{6}"));
+        // AI작성: 저장된 최초 발송 시각과 만료 시각의 간격은 기존 5분을 유지한다.
+        Verification issued = state(Purpose.SIGNUP);
+        assertEquals(java.time.Duration.ofMinutes(5),
+                java.time.Duration.between(issued.resendWindowStartedAt(), issued.expiresAt()));
         service.verify("test@example.com", Purpose.SIGNUP, code);
         assertNotNull(state(Purpose.SIGNUP).verifiedAt());
     }

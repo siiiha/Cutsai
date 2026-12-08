@@ -19,8 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private static final SecureRandom RANDOM = new SecureRandom();
-    // AI작성: 인증 유효기간과 실패·재발송 제한을 각각 구분한다.
-    private static final int CODE_VALID_MINUTES = 5;
+    // AI작성: 유효기간은 공통 계약의 상수를 사용하고 실패·재발송 제한은 별도로 관리한다.
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final int RESEND_WINDOW_MINUTES = 10;
     private static final int MAX_SENDS_PER_WINDOW = 5;
@@ -58,8 +57,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         String normalized = normalize(email, purpose);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
-        if (code == null || !code.matches("[0-9]{6}") || state.failedAttempts() >= MAX_FAILED_ATTEMPTS
-                || !state.expiresAt().isAfter(now)) {
+        if (invalidState(code, state, now)) {
             throw invalidCode();
         }
         if (!encoder.matches(code, state.codeHash())) {
@@ -76,12 +74,17 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         String normalized = normalize(email, purpose);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
-        if (code == null || !code.matches("[0-9]{6}") || state.verifiedAt() == null
-                || state.failedAttempts() >= MAX_FAILED_ATTEMPTS || !state.expiresAt().isAfter(now)
+        if (invalidState(code, state, now) || state.verifiedAt() == null
                 || !encoder.matches(code, state.codeHash())
                 || mapper.consume(normalized, purpose.name(), now) != 1) {
             throw invalidCode();
         }
+    }
+
+    /** AI작성: 코드 형식·실패 제한·만료 조건을 공통 검사한다. */
+    private boolean invalidState(String code, Verification state, LocalDateTime now) {
+        return code == null || !code.matches("[0-9]{6}")
+                || state.failedAttempts() >= MAX_FAILED_ATTEMPTS || !state.expiresAt().isAfter(now);
     }
 
     /** AI작성: 행 잠금으로 동시 발송을 직렬화하고 코드 수명과 발송 제한을 따로 관리한다. */

@@ -8,7 +8,6 @@ import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.member.mapper.MemberMapper;
 import com.siha.cutsai.member.mapper.MemberMapper.AccountCredentials;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.regex.Pattern;
@@ -61,8 +60,9 @@ public class AccountServiceImpl implements AccountService {
     @Override
     @Transactional
     public void changePassword(long memberId, String currentPassword, String newPassword) {
+        // AI작성: 기존 검증 순서를 유지하며 공통 BCrypt 바이트 제한 검사를 적용한다.
         if (newPassword == null || newPassword.length() < PasswordPolicy.MIN_LENGTH || newPassword.length() > PasswordPolicy.MAX_LENGTH
-                || newPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES
+                || !PasswordPolicy.isWithinBcryptLimit(newPassword)
                 || !PASSWORD_FORMAT.matcher(newPassword).matches()) {
             throw invalid("새 비밀번호 형식을 확인해 주세요.");
         }
@@ -107,8 +107,9 @@ public class AccountServiceImpl implements AccountService {
 
     /** AI작성: 현재 비밀번호가 실제 저장된 해시와 일치하는지 확인한다. */
     private void requireCurrentPassword(String currentPassword, String passwordHash) {
+        // AI작성: 기존 검증 순서를 유지하며 공통 BCrypt 바이트 제한 검사를 적용한다.
         if (currentPassword == null || currentPassword.isBlank()
-                || currentPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES
+                || !PasswordPolicy.isWithinBcryptLimit(currentPassword)
                 || !encoder.matches(currentPassword, passwordHash)) {
             throw invalid("현재 비밀번호를 확인해 주세요.");
         }

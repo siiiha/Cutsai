@@ -37,10 +37,20 @@ public interface SoundEffectMapper {
      */
     long count(@Param("q") String q, @Param("tags") List<String> tags, @Param("category") String category);
 
-    /**
-     * AI작성: 소재의 검색 태그를 조회한다.
-     */
-    List<String> tags(@Param("id") long id);
+
+    /** AI작성: 목록에 포함된 소재들의 태그를 소재 ID와 태그 순으로 한 번에 조회한다. */
+    List<TagRow> tagsForIds(@Param("ids") List<Long> ids);
+
+    /** AI작성: 빈 목록은 조회하지 않고 태그를 소재별로 묶어 기존 정렬 순서를 유지한다. */
+    default java.util.Map<Long, List<String>> groupedTags(List<Long> ids) {
+        if (ids.isEmpty()) return java.util.Map.of();
+        return tagsForIds(ids).stream().collect(java.util.stream.Collectors.groupingBy(
+                TagRow::id, java.util.stream.Collectors.mapping(TagRow::tag, java.util.stream.Collectors.toList())));
+    }
+
+    /** AI작성: 일괄 조회한 태그와 해당 소재 식별자를 담는다. */
+    record TagRow(long id, String tag) {}
+
 
     /**
      * AI작성: 공개 소재의 저장 식별자를 조회한다.

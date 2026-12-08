@@ -325,3 +325,159 @@
 - AI작성: 공통 StageServiceImpl의 생성·편집 검증에 최대 8개 제한을 추가하고 개인·팀 회차와 방 기본 단계에 적용했다. API 명세와 8개 허용·9개 거절 경계 테스트를 갱신했다.
 - 개발자 검토·수정: 사용자 변경 범위 승인. 최종 코드 검토 대기.
 - 검증: git diff --check 및 변경 내용 정적 확인. StageNameValidationTest 실행은 Gradle 배포 파일 다운로드의 네트워크 접근 제한으로 완료하지 못했다. Postman에서 생성·편집 요청의 stages 8개 허용 및 9개 HTTP 400 응답 확인 필요.
+
+## 2026-12-08 서비스 중복 코드 정리
+- 목적: 기존 동작을 유지하며 승인된 세 서비스의 중복과 숫자 직접 사용을 정리한다.
+- AI작성: AuthServiceImpl의 신규 토큰 발급 시각 계산, EmailVerificationServiceImpl의 코드 상태 검증, SoundEffectAdminServiceImpl의 소재 없음 예외 생성을 공통 메소드로 추출했다. 이미지 픽셀 및 태그 제한을 상수화했다.
+- 개발자 검토·수정: 사용자 변경 범위 승인. 최종 코드 검토 대기.
+- 검증: 변경된 호출과 검증 조건을 정적으로 확인했다. 관련 Gradle 테스트는 실행 시 The system cannot find the path specified 오류로 시작하지 못했다.
+- Postman 검증 방법: 회원가입·로그인·복구 토큰 발급, 인증 코드 만료·불일치·5회 실패·인증 후 재사용 거절, 소재 수정·삭제 404와 태그 20개/21개 및 길이 50자/51자 경계를 확인한다.
+
+## 2026-12-08 개인·팀 회차 마감일 검증 공통화
+- 목적: 개인·팀 회차 수정에서 중복된 마감일 검증을 제거한다.
+- AI작성: EpisodeServiceImpl에 parseDueDate 공통 메소드를 추출하고 TeamWorkspaceServiceImpl에서 재사용한다. 회차명 최대 길이 50을 MAX_LABEL_LENGTH 상수로 관리하고 불필요해진 import를 제거했다.
+- 개발자 검토·수정: 사용자 3개 파일 변경 승인. 최종 코드 검토 대기.
+- 검증: 변경된 검증 분기와 호출을 정적으로 확인했다. 관련 테스트는 Wrapper 실행 경로 오류 이후 설치된 Java로 직접 재시도했으나 Gradle 배포 다운로드가 네트워크 제한(Permission denied: getsockopt)으로 실패하여 실행하지 못했다.
+- Postman 검증 방법: 개인·팀 회차 수정에서 dueDate 생략 시 유지, null이면 제거, 유효한 날짜면 저장, 잘못된 날짜·문자열 외 타입이면 HTTP 400을 확인한다. 회차명 50자 허용 및 51자 거절도 확인한다.
+
+## 2026-12-08 인증·계정 컨트롤러 입력 오류 처리 공통화
+- 목적: 네 컨트롤러에서 반복하던 동일 입력 오류 처리 메소드를 제거한다.
+- AI작성: GlobalExceptionHandler 내부의 공통 부모 InputValidationController로 동일 메소드를 이동하고 AuthController, EmailVerificationController, PasswordResetController, AccountController에서 상속한다. 기존 오류 코드·문구와 컨트롤러 로컬 예외 처리 우선순위를 유지하며 불필요한 import를 제거했다.
+- 개발자 검토·수정: 사용자 6개 파일 수정 승인. 최종 검토 대기.
+- 검증: 네 컨트롤러의 상속과 중복 메소드 제거를 정적으로 확인했다. 관련 컨트롤러 테스트는 Gradle 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 회원가입·이메일 인증·비밀번호 재설정·계정 변경 API에 필수값 누락 또는 잘못된 JSON을 보내 HTTP 400, VALIDATION-001, 기존 문구 '요청 필수값과 형식을 확인해 주세요.'를 확인한다. 정상 요청도 기존 응답을 유지하는지 확인한다.
+
+## 2026-12-08 닉네임 길이 제한 공통화
+- 목적: 가입·계정·작업실 요청에서 반복되는 닉네임 길이 제한을 공통 정책으로 관리한다.
+- AI작성: NicknamePolicy에 MIN_LENGTH=2, MAX_LENGTH=12를 정의하고 기존 허용 문자 정규식과 RegisterRequest, AccountController.NicknameRequest, StudioProfile.Update의 Size 검증에서 재사용했다. 허용 문자와 오류 응답은 변경하지 않았다.
+- 개발자 검토·수정: 사용자 5개 파일 변경 승인. 최종 검토 대기.
+- 검증: 설치된 JDK의 javac/java로 NicknamePolicy를 임시 경로에 컴파일하고 길이 경계·한글·영문·숫자·자모·공백·특수문자·null 등 12개 조건을 실행하여 통과했다. 세 요청 객체의 공통 상수 참조를 정적으로 확인했다. 전체 Spring 테스트는 실행하지 않았다.
+- Postman 검증 방법: 가입·닉네임 변경·작업실 수정에서 닉네임 2자와 12자 허용, 1자와 13자 거절을 확인한다. 기존 중복 닉네임 오류도 확인한다.
+
+## 2026-12-08 소재 목록 태그 N+1 조회 제거
+- 목적: 공개 검색과 관리자 목록에서 소재마다 반복하던 태그 조회를 일괄 처리한다.
+- AI작성: SoundEffectMapper와 XML에 ID 목록 기반 태그 조회를 추가하고 공통 default 메소드에서 소재별로 묶는다. 공개·관리자 서비스에서 재사용하며 빈 목록은 SQL을 생략한다. 기존 단건 tags 메소드는 유지한다. 태그 정렬과 응답 필드는 유지한다.
+- 개발자 검토·수정: 사용자 Mapper·서비스·관련 테스트·기록 변경 승인. 최종 검토 대기.
+- 검증: XML 파싱과 서비스의 단건 태그 조회 제거를 정적으로 확인했다. SoundEffectServiceTest에 관리자 복수 항목 태그 연결·태그 없는 항목·빈 목록 SQL 생략 검증을 추가하고 공개 검색 테스트를 갱신했다. 테스트 실행은 Gradle 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 완료하지 못했다.
+- Postman 검증 방법: 공개 검색과 관리자 목록의 항목별 태그·태그 정렬·태그 없는 항목·빈 결과를 확인한다. MyBatis SQL 로그에서 목록당 태그 SELECT가 한 번, 빈 목록에서는 0번인지 확인한다.
+
+## 2026-12-08 회차 검색어 반복 변환 제거
+- 목적: 회차 목록 필터에서 매 항목마다 수행하던 검색어 소문자 변환을 요청당 한 번으로 줄인다.
+- AI작성: EpisodeService.page의 필터 실행 전에 Locale.ROOT로 검색어를 변환하고 재사용한다. 검색어 생략·빈 문자열·공백 처리와 정렬·상태·단계·페이지 계산은 유지했다.
+- 개발자 검토·수정: 사용자 서비스·관련 테스트·작업 기록 변경 승인. 최종 검토 대기.
+- 검증: 변경 전후 필터 조건을 정적으로 확인했다. EpisodeServiceImplTest에 검색어 생략·빈 문자열·대소문자 혼합·페이지 순서·상태 및 단계 결합·검색 결과 없음 검증을 추가했다. Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 개인·팀 회차 목록에서 search 생략 및 빈 문자열의 전체 결과 유지, 영문 대소문자 혼합 검색, status/stage 결합 검색과 page/size에 따른 전체 건수·페이지 결과를 확인한다.
+
+## 2026-12-08 회원 Mapper 이메일 SQL 중복 제거
+- 목적: 반복 이메일 비교 조건과 일반·잠금 로그인 조회 SQL을 공통화한다.
+- AI작성: MemberMapper.xml에 emailCondition, credentialsByEmail 조각을 추출하고 이메일 중복 확인·로그인 조회에서 재사용했다. FOR UPDATE는 기존 잠금 조회에만 유지했다.
+- 개발자 검토·수정: 사용자 XML·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: 변경 전후 XML 파싱 및 include 재귀 확장 후 공백을 제외한 모든 SQL 본문과 매핑 속성의 동일성을 확인하여 통과했다. 일반·잠금 조회의 FOR UPDATE 차이도 확인했다. DB 연동 테스트는 실행하지 않았다.
+- Postman 검증 방법: 기존 계정 로그인, 중복 이메일 가입 거절, 이메일 인증 후 비밀번호 재설정의 기존 응답을 확인한다. MyBatis 로그에서 로그인 잠금 조회의 FOR UPDATE 유지 여부를 확인한다.
+
+## 2026-12-08 이메일 인증 유효시간 공통화
+- 목적: 실제 인증 만료 계산과 메일 안내의 유효시간이 달라지는 것을 방지한다.
+- AI작성: EmailVerificationService에 CODE_VALID_MINUTES=5를 정의하고 구현체의 중복 상수를 제거했다. 최초·재발송 만료 계산과 SMTP 안내에서 공통 상수를 사용한다. 메일 본문은 기존과 동일하다.
+- 개발자 검토·수정: 사용자 계약·구현·발송기·관련 테스트·기록 변경 승인. 최종 검토 대기.
+- 검증: 최초·재발송 및 메일의 공통 상수 사용을 정적으로 확인했다. 서비스 테스트에 발급 시각과 만료 시각 간격 5분 검증, SMTP 테스트에 가입·재설정 전체 문구 검증을 추가했다. Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 가입·비밀번호 재설정 인증 메일에 5분 안내가 표시되는지, 발송·재발송 후 만료 시각과 5분 이후 인증 거절이 유지되는지 확인한다. 실제 SMTP 발송은 수행하지 않았다.
+
+## 2026-12-08 BCrypt 비밀번호 바이트 제한 검사 공통화
+- 목적: 인증·계정 서비스 5곳에서 반복되는 UTF-8 72바이트 검사를 공통화한다.
+- AI작성: PasswordPolicy.isWithinBcryptLimit 메소드를 추가하고 AuthServiceImpl, LoginServiceImpl, PasswordResetServiceImpl, AccountServiceImpl에서 재사용했다. 기존 필수값·문자 길이·형식·로그인 실패 처리 순서와 오류 응답을 유지하고 불필요한 StandardCharsets import를 제거했다.
+- 개발자 검토·수정: 사용자 정책·서비스·관련 테스트·작업 기록 변경 승인. 최종 검토 대기.
+- 검증: 설치된 JDK로 실제 PasswordPolicy를 임시 경로에 컴파일하여 ASCII 72/73바이트, 한글·보조 문자 경계, 빈 문자열 및 기존 null 처리 등 9개 조건을 실행하여 통과했다. PasswordPolicyTest에 동일 경계 회귀 검증을 추가했다. 호출부 5곳 정적 확인 완료. 전체 Spring/JUnit 테스트는 실행하지 않았다.
+- Postman 검증 방법: 가입·로그인·비밀번호 변경·재설정의 정상 및 잘못된 입력 응답을 확인한다. 로그인에서는 UTF-8 72바이트 초과 입력이 기존 로그인 실패 응답과 실패 횟수 처리를 유지하는지 확인한다. 가입·새 비밀번호는 기존 8~16자 제한도 유지한다.
+
+## 2026-12-08 개인·팀 회차 목록 단계 N+1 조회 제거
+- 목적: 회차마다 반복하는 작업단계 조회를 목록당 한 번으로 줄인다.
+- AI작성: StageMapper와 XML에 회차 ID 목록 기반 단계 조회 및 소속 회차 ID 결과 타입을 추가했다. StageService/Impl에서 고정 개인·팀 테이블만 선택하여 회차별로 묶고 빈 목록은 SQL을 생략한다. EpisodeServiceImpl과 TeamWorkspaceServiceImpl 목록에서 재사용하며 단건 조회·권한·정렬·진행률은 유지한다.
+- 개발자 검토·수정: 사용자 Mapper·단계 서비스·개인/팀 서비스·관련 테스트·작업 기록 변경 승인. 최종 검토 대기.
+- 검증: XML 파싱 및 호출 경로 정적 확인 완료. StageBatchQueryTest에 개인/팀 묶음·순서·빈 목록·개인/팀 진행률·팀 권한 확인 순서를 추가하고 기존 EpisodeServiceImplTest의 목록 대역을 갱신했다. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 개인·팀 회차 목록과 대시보드의 단계 순서·현재 단계·진행률·빈 결과를 확인한다. 다른 회원/미참여자의 접근 거절도 확인한다. SQL 로그에서 목록 단계 SELECT가 한 번, 빈 목록에서는 0번인지 확인한다.
+
+## 2026-12-08 JWT 인증 회원 상태 조회 통합
+- 목적: 정상 액세스 토큰 인증 시 회원 상태·버전 조회와 관리자 권한 조회를 2회에서 1회로 줄인다.
+- AI작성: MemberMapper에 AuthenticationState와 findAuthenticationState를 추가하고 XML에서 활성 상태·토큰 버전·현재 관리자 권한을 함께 조회한다. JwtAuthenticationFilter에서 재사용한다. 기존 TokenState·토큰 발급용 조회·isAdmin은 유지한다. 비활성 또는 토큰 버전 불일치 시 기존 인증 실패 처리를 유지한다.
+- 개발자 검토·수정: 사용자 인증 전용 조회 추가 방식과 관련 보안 테스트 변경 승인. 최종 검토 대기.
+- 검증: XML 파싱과 필터 내 회원 조회 1회 및 기존 조회 유지 정적 확인 완료. 보안 테스트 3개의 대역을 갱신하고 관리자 권한 해제 반영·비활성·토큰 버전 불일치·없는 회원·조회 횟수 검증을 보강했다. MySQL 통합 테스트에 관리자 변경·탈퇴·복구 상태 매핑 검증을 추가했다. Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다. 실제 DB 변경·외부 호출은 하지 않았다.
+- Postman 검증 방법: 일반 회원의 관리자 API 403, 관리자의 성공, 관리자 해제 후 같은 토큰의 403, 탈퇴·구버전 토큰의 401을 확인한다. SQL 로그에서 정상 인증 회원 조회가 요청당 1회인지 확인한다. MySQL 통합 테스트는 기존 명시적 활성화 조건을 유지한다.
+
+## 2026-12-08 미사용 소재 태그 단건 조회 제거
+- 목적: 목록 태그 일괄 조회로 대체되어 운영 호출이 없는 단건 조회를 제거한다.
+- AI작성: SoundEffectMapper.tags 선언과 대응 XML select를 삭제하고 SoundEffectServiceTest의 제거된 메소드 호출 금지 검증 3곳을 정리했다. 일괄 조회 호출 횟수·태그 결과·빈 목록 검증은 유지한다.
+- 개발자 검토·수정: 사용자 Mapper·XML·테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
+- 검증: Java 참조 검색으로 기존 Mapper 호출 제거를 확인했다. XML 파싱 및 나머지 SQL 요소의 변경 전후 동일성 확인 완료. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 공개 소재 검색과 관리자 소재 목록에서 항목별 태그·정렬·태그 없는 항목·빈 결과가 유지되는지 확인한다.
+
+## 2026-12-08 미사용 관리자 권한 단건 조회 제거
+- 목적: 인증 상태 통합 조회로 대체되어 운영 호출이 없는 isAdmin 조회를 제거한다.
+- AI작성: MemberMapper.isAdmin 선언과 대응 XML SQL을 삭제했다. SoundEffectSecurityIntegrationTest에서 제거된 메소드의 호출 금지 검증 2곳만 정리하고 관리자·일반 회원·권한 해제·비활성·버전 불일치 검증 및 통합 조회 횟수 검증은 유지했다.
+- 개발자 검토·수정: 사용자 Mapper·XML·보안 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
+- 검증: src의 Java/XML 전체에서 isAdmin 참조가 사라진 것을 확인했다. XML 파싱 및 나머지 SQL 요소의 변경 전후 동일성 확인 완료. 관련 보안 테스트는 Gradle 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 관리자 소재 목록 API에서 비회원 401, 일반 회원 403, 관리자 성공, 권한 해제 후 같은 토큰의 403을 확인한다. 관리자 권한은 기존 findAuthenticationState의 현재 DB 값으로 판단한다.
+
+## 2026-12-08 미사용 회원 활성 상태 단건 조회 제거
+- 목적: 운영에서 호출하지 않고 MySQL 테스트에서만 쓰는 isActive 조회를 정리한다.
+- AI작성: MemberMapper.isActive 선언과 대응 XML SQL을 삭제했다. MapperMySqlIntegrationTest의 활성·탈퇴·복구 상태 검증 3곳을 운영에서 사용하는 findTokenState().active()로 변경했다.
+- 개발자 검토·수정: 사용자 Mapper·XML·MySQL 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java/XML 전체에 isActive 참조가 없는 것을 확인했다. XML 파싱과 나머지 매핑 요소의 변경 전후 동일성 확인 완료. 기존 활성·탈퇴·복구 검증 3곳 유지 확인. DB 연동 테스트는 실행하지 않았다. 이전 작업에서 확인한 Gradle 배포 다운로드 네트워크 제한은 해결되지 않았다.
+- Postman 검증 방법: 기존 계정 로그인·탈퇴 후 보호 API 거절·유예 기간 내 계정 복구 후 로그인 동작을 확인한다. MySQL 테스트는 기존 CUTSAI_MYSQL_INTEGRATION 활성화 조건과 승인 DB 확인 절차를 유지한다.
+
+## 2026-12-08 미사용 JWT 회원 번호 조회 보조 메소드 제거
+- 목적: 호출되지 않는 호환용 readAccessMember 메소드를 제거한다.
+- AI작성: JwtProvider.readAccessMember와 해당 주석만 삭제했다. 인증 필터의 readAccessClaims 사용 및 JWT 생성·서명·만료·버전 검증, refresh 처리 코드는 유지했다.
+- 개발자 검토·수정: JWT 기능 유지 설명 후 사용자 JwtProvider·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java 전체에서 삭제 대상 메소드 호출이 없는지 확인했다. 변경 전후 문자열 비교로 대상 블록 외 코드가 동일함을 확인하고 인증 필터의 readAccessClaims 호출도 확인했다. 테스트는 실행하지 않았다.
+- Postman 검증 방법: 로그인 토큰으로 보호 API 접근, 만료·잘못된 토큰 거절, refresh 재발급 및 로그아웃 후 refresh 재사용 거절을 확인한다.
+
+## 2026-12-08 신규 단계 생성·저장 흐름 공통화
+- 목적: 회차와 작업방 초기화에서 반복되는 신규 단계 객체 생성 및 저장 처리를 공통화한다.
+- AI작성: StageServiceImpl.newStages로 이름 순서에 따른 신규 단계 생성을 추출했다. 회차 초기화와 작업방 초기화가 이를 재사용하고 작업방도 기존 saveStages로 저장한다. 공백 제거 위치와 검증·기본값·현재 단계 ID 연결은 유지했다.
+- 개발자 검토·수정: 사용자 서비스·관련 테스트·작업 기록 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: 생성 목록의 ID 초기값과 순서, workspace 초기화의 사전 검증 및 공백 제거, 회차 저장 후 생성 ID로 현재 단계를 연결하는 호출 경로를 정적으로 확인했다. StageNameValidationTest에 작업방 저장 순서와 신규 ID 상태 확인, 개인·팀 회차의 생성 ID 및 현재 단계 연결 회귀 검증을 보강했다. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 사용자 지정 단계와 기본 단계로 작업방·개인·팀 회차를 생성하고 단계명 공백 제거·순서·현재 단계·진행률을 확인한다. 빈 목록 및 9개 단계 거절도 확인한다.
+
+## 2026-12-08 비밀번호 재설정 실패 예외 공통화
+- 목적: 회원 조회 실패와 비밀번호 저장 실패에서 반복되는 동일 인증 예외 생성을 공통화한다.
+- AI작성: PasswordResetServiceImpl.invalidVerification 메소드로 기존 HTTP 400·AUTH-005·문구를 유지한다. 인증 소비·회원 조회·암호화·저장·토큰 폐기 순서 및 트랜잭션은 변경하지 않았다.
+- 개발자 검토·수정: 사용자 서비스·관련 테스트·작업 기록 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: 공통 예외 생성과 호출 순서를 정적으로 확인했다. PasswordResetServiceImplTest에 회원 없음·저장 실패 각각의 상태·코드·문구·처리 순서·토큰 폐기 미호출 검증을 추가했다. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 정상 비밀번호 재설정과 인증 실패 응답을 확인한다. 회원 없음·저장 실패 경로는 추가한 단위 테스트로 확인하며 실제 DB에 실패를 유발하는 변경은 하지 않는다. 정상 재설정 후 기존 refresh 토큰 거절도 확인한다.
+
+## 2026-12-08 로그인 비교의 불필요한 삼항 분기 제거
+- 목적: 단락 평가로 도달할 수 없는 비밀번호 비교 인자 분기를 제거한다.
+- AI작성: LoginServiceImpl에서 withinLimit ? password : 빈 문자열을 password로 단순화했다. 앞의 !withinLimit 조건·비교 순서·미가입자 더미 해시 비교·실패 기록·잠금 규칙은 유지했다.
+- 개발자 검토·수정: 사용자 서비스·관련 테스트·작업 기록 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: 단락 평가에 따라 바이트 제한 통과 시에만 비교하는 기존 조건과 동일함을 정적으로 확인했다. LoginServiceImplTest에 73바이트 비교 생략·계정/IP 실패 기록, 한글 72바이트 원문 비교·성공 시 제한 해제, 다섯 번째 실패 잠금, 미가입자 더미 해시 비교 검증을 추가했다. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 정상 로그인·잘못된 비밀번호·미가입 계정의 기존 응답을 확인한다. 72바이트 초과 로그인 입력의 실패 처리와 5회 실패 시 잠금 응답도 확인한다.
+
+## 2026-12-08 작업방 권한 검사 중간 전달 메소드 제거
+- 목적: 공통 권한 서비스를 그대로 호출만 하는 불필요한 private 메소드 2개를 제거한다.
+- AI작성: TeamWorkspaceServiceImpl의 requireWorkspace, requireOwner를 제거하고 기존 호출부에서 access.requireMember와 access.requireOwner를 직접 호출한다. 기존 이름은 해당 private 전달 메소드 삭제 외 변경하지 않았다.
+- 개발자 검토·수정: 사용자 서비스·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: 참여자 검사 3곳·생성자 검사 4곳의 인자와 위치를 확인했다. 변경을 역치환한 문자열 비교로 승인한 메소드 삭제·직접 호출·주석 외 실행 코드와 순서가 동일한지 확인하여 통과했다. 테스트는 실행하지 않았다.
+- Postman 검증 방법: 참여자의 팀원·회차 목록 조회, 비참여자 접근 거절, 생성자 초대 조회·재발급·팀원 내보내기·작업방 삭제 및 일반 팀원의 생성자 전용 API 거절을 확인한다.
+
+## 2026-12-08 미사용 공통 페이징 생성 메소드 제거
+- 목적: 현재 호출하지 않는 페이징 응답 생성 경로를 정리한다.
+- AI작성: ApiResponse.ok(data, meta) 오버로드와 PageMeta.of 팩토리를 삭제했다. ApiResponse의 meta 필드·단건 성공·실패 응답 및 PageMeta 타입·필드·Lombok 생성자와 getter는 유지했다. 실제 회차 페이징의 EpisodePage는 변경하지 않았다.
+- 개발자 검토·수정: 사용자 응답 DTO 2개·작업 기록 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java 전체의 PageMeta 참조를 확인했다. 남은 참조는 타입 선언과 기존 응답 필드뿐이며, 제거한 팩토리 호출은 없다. 기존 응답 필드 및 생성자/getter 어노테이션 유지 정적 확인 완료. 테스트는 실행하지 않았다.
+- Postman 검증 방법: 회원 조회 등 공통 응답의 success/data/meta/error 필드와 개인·팀 회차 목록의 기존 페이지 정보가 유지되는지 확인한다.
+
+## 2026-12-08 누적 정리 전체 검증 및 테스트 실패 수정
+- 목적: 영문 경로의 검증용 Gradle 캐시로 전체 빌드·테스트를 실행하고 발견한 테스트 오류를 수정한다.
+- AI작성: 승인된 build/gradle-verification-home에 사용자 의존성 캐시를 복사하고 설치된 JDK17·Gradle9.9.1을 직접 실행했다. 프로젝트 설정은 변경하지 않았다. EpisodeServiceImplTest의 중첩 Mockito 설정을 분리하고 StageNameValidationTest의 저장 대역에 생성 ID 반영을 추가했다. SoundEffectServiceTest의 임시 경로를 워크스페이스 build 아래로 옮기고 정리한다. StudioProfileIntegrationTest의 제목 검증 요청에 초기화 boolean 두 값을 명시하여 누락값 JSON 변환 오류와 제목 검증을 분리했다.
+- 개발자 검토·수정: 사용자 캐시 폴더 생성 및 테스트 4개·작업 기록 변경 승인. 최종 검토 대기.
+- 검증: 수정 테스트 4개 클래스 실행 성공 후 전체 Gradle test BUILD SUCCESSFUL. 총 127개 중 109개 통과, 0개 실패, 18개 건너뜀. 명시 활성화가 필요한 MySQL 테스트는 활성화하지 않았다. 결과: build/reports/tests/test/index.html.
+- 재현: 설치된 GradleMain을 JDK17로 실행하고 --gradle-user-home C:/workspace/Cutsai/back/build/gradle-verification-home --offline --no-daemon test 인자를 사용했다.
+- Postman 검증 방법: 기존에 정리한 로그인·회원·회차·작업방·소재 API의 정상/실패·권한·목록 응답을 확인한다. 작업실 초기화 플래그 생략 시 400 동작은 변경하지 않았으며 생략 허용 여부는 별도 요구사항 확인 대상이다.
+
+## 2026-12-08 MySQL 회원 통합 테스트 보정
+- 목적: 실제 DB 검증에서 드러난 세션 캐시 영향과 기존 탈퇴 정책 불일치를 분리한다.
+- AI작성: MapperMySqlIntegrationTest에 SqlSession을 주입하고 JDBC 관리자 권한 변경 직후 clearCache를 호출한다. 탈퇴 테스트의 즉시 삭제 기대를 현재 유예 정책의 계정·원고·인증 기록 보존, 기존 토큰 폐기, 동일 이메일 가입 거절, 계정 복구로 변경했다. 운영 코드는 변경하지 않았다.
+- 개발자 검토·수정: 사용자 테스트·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 MapperMySqlIntegrationTest, EpisodeMySqlIntegrationTest, TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 10개 테스트 모두 통과. 각 클래스의 기존 트랜잭션 롤백을 유지했다. 관리자 권한 직접 변경 후 재조회 통과로 MyBatis 세션 캐시 영향 확인.
+- 남은 검증: 별도 스키마가 필요한 소재·단계 테스트, 실제 HTTP API 및 SQL 실행 횟수 확인은 아직 완료하지 않았다.
+- Postman 검증 방법: 탈퇴 유예 계정의 재가입 거절, 복구 후 로그인, 기존 토큰 거절 및 관리자 권한 해제 반영을 확인한다.

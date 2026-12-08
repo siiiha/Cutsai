@@ -29,6 +29,41 @@ class EpisodeServiceImplTest {
     private final com.siha.cutsai.episode.service.StageService stages=mock(com.siha.cutsai.episode.service.StageService.class);
     private final EpisodeServiceImpl service = new EpisodeServiceImpl(mapper,stages);
 
+    /** AI작성: 검색어 생략·빈 문자열은 전체 목록과 기존 페이지 정보를 유지한다. */
+    @Test void pagingWithoutSearchKeepsResults() {
+        var items = pagingItems();
+        for (String search : new String[]{null, ""}) {
+            var result = com.siha.cutsai.episode.service.EpisodeService.page(items, search, "all", null, 2, 2);
+            assertEquals(List.of(items.get(2)), result.items());
+            assertEquals(3, result.total());
+            assertEquals(2, result.totalPages());
+            assertEquals(2, result.page());
+        }
+    }
+
+    /** AI작성: 대소문자 혼합 검색도 필터 후 전체 건수와 페이지 순서를 유지한다. */
+    @Test void pagingSearchIgnoresCaseAndCombinesFilters() {
+        var items = pagingItems();
+        var result = com.siha.cutsai.episode.service.EpisodeService.page(items, "aLpHa", "all", null, 2, 1);
+        assertEquals(List.of(items.get(2)), result.items());
+        assertEquals(2, result.total());
+        assertEquals(2, result.totalPages());
+        var completed = com.siha.cutsai.episode.service.EpisodeService.page(items, "ALPHA", "completed", "선화", 1, 20);
+        assertEquals(List.of(items.get(2)), completed.items());
+        var missing = com.siha.cutsai.episode.service.EpisodeService.page(items, "missing", "all", null, 1, 20);
+        assertTrue(missing.items().isEmpty());
+        assertEquals(0, missing.total());
+        assertEquals(0, missing.totalPages());
+    }
+
+    /** AI작성: 검색·상태·단계 필터와 페이지 순서를 확인할 최소 회차 목록이다. */
+    private List<com.siha.cutsai.episode.dto.EpisodeResponse> pagingItems() {
+        return List.of(
+                new com.siha.cutsai.episode.dto.EpisodeResponse(1, "Alpha 1", "콘티", null, false, 0, 1L, 0, List.of()),
+                new com.siha.cutsai.episode.dto.EpisodeResponse(2, "Beta 2", "선화", null, false, 0, 2L, 0, List.of()),
+                new com.siha.cutsai.episode.dto.EpisodeResponse(3, "aLPHA 3", "선화", null, true, 100, 3L, 0, List.of()));
+    }
+
     /** AI작성: 완료 해제 후 기존 단계에 해당하는 진행률을 계산한다. */
     @Test void completionRestoresStageProgress() {
         EpisodeRow row = new EpisodeRow(); row.episodeId = 1L; row.stage = "채색"; row.currentStageId=3L;
@@ -41,6 +76,9 @@ class EpisodeServiceImplTest {
         when(mapper.find(7, 1)).thenReturn(Optional.of(row));
         when(mapper.complete(7, 1, false)).thenAnswer(call -> { row.completed = false; return 1; });
         when(mapper.findAll(7)).thenReturn(List.of(row));
+        // AI작성: 목록의 일괄 조회와 단일 완료 변경의 개별 조회를 각각 준비한다.
+        var storedStages = stages.stages(false, 1);
+        when(stages.stagesForEpisodes(false, List.of(1L))).thenReturn(Map.of(1L, storedStages));
         assertEquals(100, service.list(7).get(0).progress());
         assertEquals(40, service.complete(7, 1, false).progress());
     }

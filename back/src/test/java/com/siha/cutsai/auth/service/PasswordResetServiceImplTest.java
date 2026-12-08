@@ -140,4 +140,40 @@ class PasswordResetServiceImplTest {
         assertEquals(HttpStatus.UNAUTHORIZED, error.getStatus());
         verify(jwtProvider, never()).createRefreshToken(anyLong(), any(), any());
     }
+    /** AI작성: 인증 후 회원이 없으면 기존 오류를 반환하고 비밀번호·토큰 변경을 중단한다. */
+    @Test
+    void rejectsMissingMemberWithoutRevokingTokens() {
+        when(members.findCredentialsByEmail("writer@example.com")).thenReturn(Optional.empty());
+        ApiException error = assertThrows(ApiException.class,
+                () -> service.resetPassword("Writer@Example.com", "123456", "newpass1!"));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+        assertEquals("AUTH-005", error.getCode());
+        assertEquals("인증 정보를 확인해 주세요.", error.getMessage());
+        var order = inOrder(verification, members);
+        order.verify(verification).consumeVerified("writer@example.com", Purpose.PASSWORD_RESET, "123456");
+        order.verify(members).findCredentialsByEmail("writer@example.com");
+        verify(members, never()).updatePassword(anyLong(), anyString(), any());
+        verifyNoInteractions(encoder, tokens);
+    }
+
+    /** AI작성: 저장 결과가 1이 아니면 기존 오류를 반환하고 토큰을 폐기하지 않는다. */
+    @Test
+    void rejectsFailedPasswordUpdateWithoutRevokingTokens() {
+        when(members.findCredentialsByEmail("writer@example.com"))
+                .thenReturn(Optional.of(new MemberMapper.MemberCredentials(1L, "old-hash")));
+        when(encoder.encode("newpass1!")).thenReturn("new-hash");
+        when(members.updatePassword(eq(1L), eq("new-hash"), any())).thenReturn(0);
+        ApiException error = assertThrows(ApiException.class,
+                () -> service.resetPassword("writer@example.com", "123456", "newpass1!"));
+        assertEquals(HttpStatus.BAD_REQUEST, error.getStatus());
+        assertEquals("AUTH-005", error.getCode());
+        assertEquals("인증 정보를 확인해 주세요.", error.getMessage());
+        var order = inOrder(verification, members, encoder);
+        order.verify(verification).consumeVerified("writer@example.com", Purpose.PASSWORD_RESET, "123456");
+        order.verify(members).findCredentialsByEmail("writer@example.com");
+        order.verify(encoder).encode("newpass1!");
+        order.verify(members).updatePassword(eq(1L), eq("new-hash"), any());
+        verifyNoInteractions(tokens);
+    }
+
 }
