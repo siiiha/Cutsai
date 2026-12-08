@@ -29,6 +29,14 @@ public class SoundEffectServiceImpl implements SoundEffectService {
     }
 
     /**
+     * AI작성: 기존 분류 조회를 공개 화면에 제공한다.
+     */
+    @Override
+    public List<SoundEffectMapper.Category> categories() {
+        return mapper.categories();
+    }
+
+    /**
      * AI작성: 비공개이거나 파일이 없는 소재는 비회원에게 제공하지 않는다.
      */
     @Override

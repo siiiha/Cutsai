@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, BookOpenText, ImageOff, Search, X } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
-import { getSoundEffects } from "../api/soundEffectApi.js";
+import { getSoundCategories, getSoundEffects } from "../api/soundEffectApi.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
 import { useDictionary } from "./DictionaryPage.jsx";
@@ -47,6 +47,8 @@ function ExpressionDictionary({ open, onClose, onSearchMaterial }) {
 export default function SoundEffects() {
   const [query, setQuery] = useState("");
   const [criteria, setCriteria] = useState({ q: "", category: "", page: 1 });
+  const [categories, setCategories] = useState([]);
+  const [categoriesError, setCategoriesError] = useState(false);
   const [result, setResult] = useState({ items: [], total: 0, page: 1, size: 20 });
   const [status, setStatus] = useState("loading");
   const [preview, setPreview] = useState(null);
@@ -55,6 +57,14 @@ export default function SoundEffects() {
   const dictionaryButtonRef = useRef(null);
   const resultsRef = useRef(null);
   const admin = useSoundEffectAdmin(() => { setPreview(null); setCriteria(current => ({ ...current })); });
+
+  // AI작성: 비회원도 서버에서 효과음 분류를 불러온다.
+  useEffect(() => {
+    const controller = new AbortController();
+    getSoundCategories(controller.signal).then(({ data }) => setCategories(data))
+      .catch(() => { if (!controller.signal.aborted) setCategoriesError(true); });
+    return () => controller.abort();
+  }, []);
 
   // AI작성: 조건이 바뀌면 공개 API를 호출하고 이전 요청의 늦은 응답은 무시한다.
   useEffect(() => {
@@ -130,8 +140,9 @@ export default function SoundEffects() {
         <div className="sound-search-field"><Search aria-hidden="true" size={18} /><input aria-label="검색어" placeholder="소재 이름 또는 태그 검색" value={query} onChange={e => setQuery(e.target.value)} /></div>
         <button className="primary" type="submit">검색</button><button ref={dictionaryButtonRef} type="button" className="sound-dictionary-link" aria-expanded={dictionaryOpen} aria-controls="expression-dictionary" onClick={() => { setDictionaryMounted(true); setDictionaryOpen(true); }}>표현 사전 ›</button>
       </form>
-      {/* AI작성: 전체와 승인된 여섯 분류를 지정 순서로 표시한다. */}
-      <nav className="sound-categories" aria-label="소재 분류">{["전체", "동작", "충격", "감정·반응", "목소리·신체음", "사물·환경음", "연출"].map(category => <button key={category} type="button" aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
+      {/* AI작성: 서버에서 조회한 분류와 전체 검색을 표시한다. */}
+      <nav className="sound-categories" aria-label="소재 분류">{["전체", ...categories.map(category => category.name)].map(category => <button key={category} type="button" aria-pressed={(criteria.category || "전체") === category} onClick={() => selectCategory(category)}>{category}</button>)}</nav>
+      {categoriesError && <small role="alert">분류를 불러오지 못했어요. 페이지를 새로고침해 주세요.</small>}
     </section>
     <div ref={resultsRef} />
     {status === "loading" && <p role="status">소재를 불러오는 중입니다.</p>}

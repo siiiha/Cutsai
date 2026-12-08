@@ -1,6 +1,8 @@
 package com.siha.cutsai.soundeffect.controller;
 
 import com.siha.cutsai.soundeffect.dto.Result;
+import com.siha.cutsai.soundeffect.mapper.SoundEffectMapper.Category;
+import java.util.List;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.soundeffect.service.SoundEffectService;
 import org.springframework.core.io.Resource;
@@ -40,6 +42,14 @@ public class SoundEffectController {
                                             @RequestParam(defaultValue = "1") int page,
                                             @RequestParam(defaultValue = "20") int size) {
         return service.search(q, tags, category, page, size);
+    }
+
+    /**
+     * AI작성: 비회원에게 효과음 분류 목록을 제공한다.
+     */
+    @GetMapping("/categories")
+    public List<Category> categories() {
+        return service.categories();
     }
 
     /**

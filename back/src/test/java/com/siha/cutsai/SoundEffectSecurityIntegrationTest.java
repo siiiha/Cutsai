@@ -48,6 +48,18 @@ class SoundEffectSecurityIntegrationTest {
     }
 
     /**
+     * AI작성: 비회원도 서버에 등록된 분류를 조회할 수 있다.
+     */
+    @Test
+    void publicCategoriesAreAvailableWithoutLogin() throws Exception {
+        when(soundEffects.categories()).thenReturn(java.util.List.of(new SoundEffectMapper.Category(1, "동작")));
+        var mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
+        mvc.perform(get("/api/sound-effects/categories"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath("$[0].name").value("동작"));
+    }
+
+    /**
      * AI작성: 비회원·일반 회원·관리자와 권한 해제 후 같은 토큰의 접근을 비교한다.
      */
     @Test
