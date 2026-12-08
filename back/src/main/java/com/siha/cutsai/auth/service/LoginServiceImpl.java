@@ -6,7 +6,6 @@ import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.auth.mapper.LoginRateLimitMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.member.mapper.MemberMapper;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.UUID;
@@ -46,7 +45,8 @@ public class LoginServiceImpl implements LoginService {
 
         // AI작성: 비밀번호 확인부터 토큰 발급까지 회원 행 잠금을 유지해 재설정과 순서를 맞춘다.
         MemberMapper.MemberCredentials member = memberMapper.findCredentialsByEmailForUpdate(normalizedEmail).orElse(null);
-        boolean withinLimit = password.getBytes(StandardCharsets.UTF_8).length <= PasswordPolicy.MAX_BCRYPT_BYTES;
+        // AI작성: 기존 로그인 분기를 유지하고 공통 바이트 제한 검사만 재사용한다.
+        boolean withinLimit = PasswordPolicy.isWithinBcryptLimit(password);
         String hash = member == null ? unknownMemberHash : member.passwordHash();
         if (!withinLimit || !passwordEncoder.matches(withinLimit ? password : "", hash) || member == null) {
             int accountFailures = recordFailure(accountKey, account, now);

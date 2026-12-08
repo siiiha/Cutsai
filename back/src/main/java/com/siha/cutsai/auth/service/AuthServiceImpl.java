@@ -11,7 +11,6 @@ import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.common.jwt.JwtProvider;
 import com.siha.cutsai.member.mapper.MemberMapper;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -103,7 +102,8 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001",
                     "닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
         }
-        if (request.password().getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
+        // AI작성: 기존 검증 순서를 유지하며 공통 BCrypt 바이트 제한 검사를 적용한다.
+        if (!PasswordPolicy.isWithinBcryptLimit(request.password())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "비밀번호 형식을 확인해 주세요.");
         }
         if (memberMapper.existsByEmail(email)) {
