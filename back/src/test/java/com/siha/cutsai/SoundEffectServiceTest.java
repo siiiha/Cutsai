@@ -39,6 +39,32 @@ class SoundEffectServiceTest {
     private final SoundEffectMapper mapper = mock(SoundEffectMapper.class);
     private final SoundEffectStorage storage = mock(SoundEffectStorage.class);
 
+    /** AI작성: 관리자 목록에서 태그를 일괄 조회하고 태그 없는 항목도 유지한다. */
+    @Test
+    void batchesAdminTags() {
+        var first = new SoundEffectMapper.AdminRow(1, "첫째", 1, "분류", true, null, null, null, null, null);
+        var second = new SoundEffectMapper.AdminRow(2, "둘째", 1, "분류", true, null, null, null, null, null);
+        when(mapper.adminList()).thenReturn(List.of(first, second));
+        when(mapper.groupedTags(any())).thenCallRealMethod();
+        when(mapper.tagsForIds(List.of(1L, 2L))).thenReturn(List.of(
+                new SoundEffectMapper.TagRow(1, "a"), new SoundEffectMapper.TagRow(1, "b")));
+        var items = new SoundEffectAdminServiceImpl(mapper, storage).list();
+        assertEquals(List.of("a", "b"), items.get(0).tags());
+        assertEquals(List.of(), items.get(1).tags());
+        verify(mapper).tagsForIds(List.of(1L, 2L));
+        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
+    }
+
+    /** AI작성: 빈 공개·관리자 목록에서는 태그 SQL을 호출하지 않는다. */
+    @Test
+    void skipsTagsForEmptyLists() {
+        when(mapper.groupedTags(any())).thenCallRealMethod();
+        assertTrue(new SoundEffectServiceImpl(mapper, storage).search(null, null, null, 1, 20).items().isEmpty());
+        assertTrue(new SoundEffectAdminServiceImpl(mapper, storage).list().isEmpty());
+        verify(mapper, never()).tagsForIds(any());
+        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
+    }
+
     /**
      * AI작성: 검색어와 카테고리 필터 및 전체 개수가 조회에 전달되는지 확인한다.
      */
@@ -46,10 +72,14 @@ class SoundEffectServiceTest {
     void searchesByKeywordAndCategory() {
         when(mapper.search("강함", List.of(), "충격", 0, 20)).thenReturn(
                 List.of(new SoundEffectMapper.Row(7, "쾅", "웹툰 사용")));
-        when(mapper.tags(7)).thenReturn(List.of("강함"));
+        when(mapper.groupedTags(any())).thenCallRealMethod();
+        when(mapper.tagsForIds(List.of(7L))).thenReturn(List.of(new SoundEffectMapper.TagRow(7, "강함")));
         when(mapper.count("강함", List.of(), "충격")).thenReturn(1L);
         var result = new SoundEffectServiceImpl(mapper, storage).search("강함", null, "충격", 1, 20);
         assertEquals(1, result.total());
+        assertEquals(List.of("강함"), result.items().get(0).tags());
+        verify(mapper).tagsForIds(List.of(7L));
+        verify(mapper, never()).tags(org.mockito.ArgumentMatchers.anyLong());
         assertEquals("/api/sound-effects/7/file", result.items().get(0).downloadUrl());
     }
 

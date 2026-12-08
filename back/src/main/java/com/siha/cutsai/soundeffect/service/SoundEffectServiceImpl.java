@@ -69,9 +69,12 @@ public class SoundEffectServiceImpl implements SoundEffectService {
                 .map(String::trim).filter(tag -> !tag.isEmpty()).map(tag -> tag.toLowerCase(Locale.ROOT)).toList();
         long start = (long) (page - 1) * size;
         String selectedCategory = category == null ? "" : category.trim();
-        List<Item> items = mapper.search(keyword, filters, selectedCategory, start, size).stream().map(row -> {
+        var rows = mapper.search(keyword, filters, selectedCategory, start, size);
+        // AI작성: 검색 결과의 태그를 한 번에 조회해 항목별 추가 쿼리를 제거한다.
+        var tagsById = mapper.groupedTags(rows.stream().map(SoundEffectMapper.Row::id).toList());
+        List<Item> items = rows.stream().map(row -> {
             String url = "/api/sound-effects/" + row.id() + "/file";
-            return new Item(row.id(), row.name(), mapper.tags(row.id()), url, url, row.usageTerms());
+            return new Item(row.id(), row.name(), tagsById.getOrDefault(row.id(), List.of()), url, url, row.usageTerms());
         }).toList();
         return new Result(items, page, size, mapper.count(keyword, filters, selectedCategory));
     }

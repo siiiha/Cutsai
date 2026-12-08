@@ -181,7 +181,10 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
      */
     @Override
     public List<AdminItem> list() {
-        return mapper.adminList().stream().map(item -> new AdminItem(item, mapper.tags(item.id()))).toList();
+        var rows = mapper.adminList();
+        // AI작성: 관리자 목록도 태그를 일괄 조회하고 태그 없는 소재는 빈 목록을 유지한다.
+        var tagsById = mapper.groupedTags(rows.stream().map(SoundEffectMapper.AdminRow::id).toList());
+        return rows.stream().map(item -> new AdminItem(item, tagsById.getOrDefault(item.id(), List.of()))).toList();
     }
 
     /**
