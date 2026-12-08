@@ -10,20 +10,22 @@ function tokenData(response) { return response.data?.data; }
 // AI작성: 인증 토큰으로 내 정보를 조회한다.
 async function loadMember() { return tokenData(await client.get("/members/me")); }
 
-// AI작성: 로그인 성공 후 토큰과 내 정보를 Zustand store에 저장한다.
-export async function login(email, password) {
-  const tokens = tokenData(await client.post(AUTH_ENDPOINTS.login, { email, password }, REFRESH_OPTIONS));
+// AI작성: 인증 응답의 토큰과 회원 정보를 순서대로 저장한다.
+async function authenticate(endpoint, email, password) {
+  const tokens = tokenData(await client.post(endpoint, { email, password }, REFRESH_OPTIONS));
   useAuthStore.getState().setAuth({ accessToken: tokens.accessToken });
   useAuthStore.getState().setAuth({ accessToken: tokens.accessToken, member: await loadMember() });
   return tokens;
 }
 
+// AI작성: 로그인 성공 후 토큰과 내 정보를 Zustand store에 저장한다.
+export async function login(email, password) {
+  return authenticate(AUTH_ENDPOINTS.login, email, password);
+}
+
 // AI작성: 탈퇴 유예 계정을 복구한 뒤 새 인증 토큰과 회원 정보를 저장한다.
 export async function recoverAccount(email, password) {
-  const tokens = tokenData(await client.post(AUTH_ENDPOINTS.accountRecovery, { email, password }, REFRESH_OPTIONS));
-  useAuthStore.getState().setAuth({ accessToken: tokens.accessToken });
-  useAuthStore.getState().setAuth({ accessToken: tokens.accessToken, member: await loadMember() });
-  return tokens;
+  return authenticate(AUTH_ENDPOINTS.accountRecovery, email, password);
 }
 
 // AI작성: 앱 최초 실행 시 refresh 복원을 시도하고 완료 상태를 기록한다.
