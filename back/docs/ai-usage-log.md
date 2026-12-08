@@ -481,3 +481,108 @@
 - 검증: CUTSAI_MYSQL_INTEGRATION=true로 MapperMySqlIntegrationTest, EpisodeMySqlIntegrationTest, TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 10개 테스트 모두 통과. 각 클래스의 기존 트랜잭션 롤백을 유지했다. 관리자 권한 직접 변경 후 재조회 통과로 MyBatis 세션 캐시 영향 확인.
 - 남은 검증: 별도 스키마가 필요한 소재·단계 테스트, 실제 HTTP API 및 SQL 실행 횟수 확인은 아직 완료하지 않았다.
 - Postman 검증 방법: 탈퇴 유예 계정의 재가입 거절, 복구 후 로그인, 기존 토큰 거절 및 관리자 권한 해제 반영을 확인한다.
+
+## 2026-12-08 기본 작업방 및 삭제 완료 회차 DB 준비
+- 목적: 회원별 기본방과 작업방별 삭제 완료 회차 누적 수 저장 기반을 추가한다.
+- AI작성: member.default_workspace_id와 team_workspace.deleted_completed_count를 추가하고 기본방 외래 키에 ON DELETE SET NULL을 적용했다. 기존 DB용 일회성 마이그레이션을 분리했다.
+- 개발자 검토·수정: 사용자 설계 및 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: git diff --check 및 SQL 구조 정적 확인. 실제 DB 실행은 하지 않았다.
+- Postman 검증: 이번 단계에는 API 변경 없음. 후속 API 구현 후 기본방 설정 및 누적 집계를 검증한다.
+- 주의사항: 참여 권한 상실 시 해제와 조회 검증, 삭제 트랜잭션은 후속 구현 대상이다. schema.sql은 신규 설치용이며 기존 DB에는 마이그레이션만 한 번 적용한다.
+
+## 2026-12-08 회원별 기본 작업방 API
+- 목적: 계정별 기본방을 기기와 무관하게 조회·변경하고 참여 권한 상실 시 해제한다.
+- AI작성: 기존 TeamWorkspace Controller/Service/MyBatis 구조, WorkspaceAccessService 권한 검사·잠금, ApiResponse 및 기존 예외 처리를 재사용했다. 기본방 요청·응답 DTO를 추가하고 본인 설정만 저장한다. 내보내기 트랜잭션에 조건부 기본방 해제를 추가하고 조회 시 무효한 설정도 조건부 해제한다.
+- 개발자 검토·수정: 사용자 변경 파일 목록 승인 및 기존 기능 재사용 지시 반영. 최종 검토 대기.
+- 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 13개·HTTP 보안 4개 통과. MySQL 통합 테스트 2개는 CUTSAI_MYSQL_INTEGRATION 미설정으로 건너뜀. Mapper XML 파싱 및 git diff --check 통과. 실제 DB 마이그레이션·Postman·운영 배포는 수행하지 않았다.
+- Postman 검증: docs/workspace-preferences-completion.md의 본인 설정·회원 분리·비참여 방 거절·해제·내보내기·방 삭제 시나리오를 사용한다.
+- 주의사항: DB 마이그레이션 선행 필요. 완료 회차 누적 집계 API와 동시성 검증은 다음 커밋 범위다. 기본방 변경 본문에서 null 또는 빈 객체는 해제로 처리한다.
+
+## 2026-12-08 작업방별 완료 회차 누적 집계
+- 목적: 완료 상태로 삭제한 회차를 작업방별 완료 개수에 보존한다.
+- AI작성: 기존 작업방 권한 검사·행 잠금·트랜잭션을 재사용했다. 완료 변경과 삭제의 잠금 순서를 작업방→회차로 맞추고 완료 삭제만 누적 수를 원자적으로 증가시킨다. 삭제 실패 시 동일 트랜잭션에서 롤백한다. 공통 MyBatis 집계식을 작업방 응답과 팀 대시보드에서 재사용한다.
+- 개발자 검토·수정: 사용자 11개 파일 변경 범위 승인. 최종 검토 대기.
+- 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 16개·HTTP 보안 5개 통과. MySQL 통합 테스트 4개는 실행 조건 미설정으로 건너뜀. 실제 DB용 완료·취소·삭제·방별 분리 및 동시 삭제 테스트 추가. Mapper XML 파싱과 git diff --check 통과. 운영 DB 적용·배포·Postman 실행은 하지 않았다.
+- Postman 검증 방법: docs/workspace-preferences-completion.md의 방별 집계·완료 취소·삭제·중복 삭제·권한 거절 시나리오를 따른다.
+- 주의사항: 기본방 조회 후 받은 workspaceId로 대시보드를 호출한다. completedCount는 누적이므로 현재 남은 회차의 totalCount보다 클 수 있다. MySQL의 실제 잠금·롤백 검증은 테스트 DB에 선행 마이그레이션 적용 후 별도 실행이 필요하다.
+
+## 2026-12-08 기본방·완료 누적 로컬 MySQL 실검증
+- 목적: 미실행 상태였던 DB 저장·외래 키 해제·누적 집계·동시 삭제 통합 테스트를 검증한다.
+- AI작성: 사용자 승인에 따라 localhost:3306/cutsai에서 미적용 컬럼과 외래 키를 확인한 뒤 workspace-preferences-completion-migration.sql을 적용했다. 운영 RDS에는 접속하지 않았다. 코드 수정은 없다.
+- 개발자 검토·수정: 기존 로컬 cutsai DB 마이그레이션 및 테스트 사용 승인. 검증 기록 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 4개 모두 통과, 건너뜀·실패·오류 0. 회원별 기본방 저장·내보내기 및 작업방 삭제 시 해제, 완료 삭제 보존·완료 취소 후 삭제·방별 분리, 독립 트랜잭션 동시 삭제 시 한 번만 누적 확인.
+- 사후 확인: default_workspace_id nullable BIGINT, deleted_completed_count unsigned BIGINT NOT NULL DEFAULT 0, fk_member_default_workspace DELETE_RULE=SET NULL 확인. team-%@example.invalid 테스트 회원 잔여 0건 확인.
+- Postman 검증 방법: docs/workspace-preferences-completion.md에 기록된 요청 순서를 사용한다. 이번 검증은 실제 MySQL 서비스 통합 테스트이며 브라우저·Postman 수동 검증은 하지 않았다.
+- 주의사항: 로컬 DB 마이그레이션은 유지된다. 운영 반영 시 운영 DB에 마이그레이션을 먼저 한 번 적용한 뒤 백엔드를 배포한다. 운영 배포는 수행하지 않았다. 삭제 실패 강제 주입에 의한 롤백 검증은 별도로 수행하지 않았다.
+
+## 2026-12-08 작업방 서비스 명시적 타입 정리
+- 목적: 작업방 서비스에서 var 사용을 제거하고 응답 타입 표기를 통일한다.
+- AI작성: TeamWorkspaceServiceImpl의 var 3곳을 DashboardResponse, List<TeamEpisodeRow>, Map<Long, List<Stage>>로 변경했다. DashboardResponse 전체 패키지명 표기를 import로 통일했다. 처리 순서·SQL·트랜잭션·API 동작은 변경하지 않았다.
+- 개발자 검토·수정: 사용자 서비스 파일 및 작업 기록 2개 파일 변경 승인. 기존 미커밋 기록은 보존했다. 최종 검토 대기.
+- 검증: TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 서비스 파일 var 검색 결과 0곳, git diff --check 통과.
+- Postman 검증 방법: 기존 기본방 조회·변경과 작업방 목록·팀 대시보드 응답이 동일한지 확인한다. 타입 표기만 변경하여 실제 DB 테스트는 재실행하지 않았다.
+- 주의사항: 테스트 파일의 var와 앞서 확인한 불필요한 집계·미사용 생성자는 이번 범위에 포함하지 않았다.
+
+## 2026-12-08 작업방 MySQL 통합 테스트 명시적 타입 정리
+- 목적: 동시 삭제 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceMySqlIntegrationTest의 var 4곳을 ExecutorService, CountDownLatch, Future<Boolean>로 변경했다. 테스트 흐름·대기 시간·정리 로직은 유지했다.
+- 개발자 검토·수정: 사용자의 한 파일씩 정리 계속 지시에 따라 테스트 한 파일과 필수 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 기존 승인된 로컬 cutsai DB에서 CUTSAI_MYSQL_INTEGRATION=true로 해당 클래스 실행 BUILD SUCCESSFUL. 파일 내 var 검색 0곳 및 git diff --check 통과.
+- Postman 검증 방법: 테스트 코드 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방·완료 누적 API 검증 절차를 유지한다.
+- 주의사항: 서비스 단위 테스트 및 HTTP 보안 테스트의 var는 다음 정리 대상이다. DB 구조·운영 코드는 변경하지 않았다.
+
+## 2026-12-08 작업방 서비스 단위 테스트 명시적 타입 정리
+- 목적: 서비스 단위 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceServiceImplTest의 var 1곳을 TeamEpisodeRow로 변경하고 해당 타입을 import했다. 테스트 로직과 검증 내용은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 파일 정리 지시에 따라 테스트 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: TeamWorkspaceServiceImplTest 실행 BUILD SUCCESSFUL. 파일 내 var 0곳, git diff --check 통과.
+- Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 API 수동 검증은 수행하지 않았다.
+- 주의사항: HTTP 보안 테스트의 var 1곳은 다음 정리 대상이다. 운영 코드·DB 구조 변경 없음.
+
+## 2026-12-08 작업방 HTTP 보안 테스트 명시적 타입 정리
+- 목적: HTTP 보안 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceSecurityIntegrationTest의 var 1곳을 기존 import인 WorkspaceRow로 변경했다. 요청·응답 및 권한 검증 내용은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 파일 정리 지시에 따라 테스트 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 정리 대상 서비스 및 테스트 3개 파일 전체의 var 검색 0곳, git diff --check 통과.
+- Postman 검증 방법: 테스트 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방 및 대시보드 권한 검증 방법을 유지한다.
+- 주의사항: 이번 정리 대상 4개 파일의 var 제거 완료. 불필요한 완료 집계와 미사용 생성자는 별도 정리 대상으로 남아 있다. 운영 코드·DB 구조 변경 없음.
+
+## 2026-12-08 작업방 권한 조회의 불필요한 완료 집계 제거
+- 목적: 기본방·회차 권한 검사와 초대 미리보기에서 불필요한 COUNT 집계를 제거한다.
+- AI작성: TeamWorkspaceMapper.xml의 workspaceColumns를 기본 컬럼으로 분리하고 workspaceResponseColumns에서 기본 컬럼과 기존 completedCount 집계식을 재사용한다. 목록과 참여 응답만 집계 컬럼을 조회한다. 권한 조건·FOR UPDATE·트랜잭션·완료 집계식은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 Mapper XML 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 작업방 서비스·HTTP 보안·MySQL 통합 테스트 실행 BUILD SUCCESSFUL. XML include 확장 확인으로 findWorkspace 및 findWorkspaceByInviteToken의 COUNT 제거, 목록·참여·별도 집계 쿼리의 COUNT 유지 확인. git diff --check 통과.
+- Postman 검증 방법: 기존 기본방 조회·변경, 초대 미리보기·참여 및 작업방 목록·대시보드의 완료 개수가 동일한지 확인한다. 별도 수동 API 검증은 수행하지 않았다.
+- 주의사항: DB 구조 변경 없음. 실제 응답에 필요한 완료 집계와 권한 잠금은 유지한다. 미사용 응답 생성자는 다음 정리 대상이다.
+
+## 2026-12-08 작업방 응답 미사용 생성자 제거
+- 목적: 사용하지 않는 3개 인자 호환 생성자와 불필요한 완료 수 기본값을 제거한다.
+- AI작성: WorkspaceResponse에서 3개 인자 생성자를 삭제했다. 기존 호출은 모두 completedCount를 포함한 4개 인자 생성자를 사용한다. 응답 필드·직렬화 형태는 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 DTO 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 전체 src Java 호출 검색으로 4개 인자 생성 호출 1곳 확인. TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. git diff --check 통과.
+- Postman 검증 방법: 기존 작업방 목록·생성·참여 응답의 workspaceId, name, isOwner, completedCount를 확인한다. 이번에는 자동 서비스·HTTP 테스트로 검증하고 별도 수동 요청은 수행하지 않았다.
+- 주의사항: DB 구조 변경 없음. 기존에 식별한 var·불필요한 권한 집계·미사용 생성자 정리를 완료했다.
+
+## 2026-12-08 작업방 서비스 인터페이스 응답 타입 표기 정리
+- 목적: 서비스 계약과 구현체의 응답 타입 표기를 통일한다.
+- AI작성: TeamWorkspaceService의 DashboardResponse 전체 패키지명 표기를 import와 단순 타입명으로 변경했다. 메소드 계약·응답 타입·동작은 동일하다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 인터페이스 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: Gradle compileJava compileTestJava --offline 실행 BUILD SUCCESSFUL. git diff --check 통과. import 표기만 변경하여 테스트는 재실행하지 않았다.
+- Postman 검증 방법: API 동작 변경이 없어 별도 수동 검증은 수행하지 않았다. 기존 기본방·팀 대시보드 명세를 유지한다.
+- 주의사항: DB 구조·API 계약 변경 없음. 필드·생성자보다 앞에 추가된 메소드 배치는 다음 정리 대상이다.
+
+## 2026-12-08 작업방 서비스 필드·생성자 배치 정리
+- 목적: 클래스 선언 다음에 필드·생성자를 배치해 기존 코드 구조에 맞춘다.
+- AI작성: TeamWorkspaceServiceImpl의 상수·필드·생성자 블록을 대시보드 및 기본방 메소드 앞으로 이동했다. 원본 블록 내용과 메소드 순서는 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 서비스 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 이동을 역으로 복원한 바이트 비교가 원본과 일치했다. Gradle compileJava compileTestJava --offline 실행 BUILD SUCCESSFUL. git diff --check 통과. 순서 이동만 하여 테스트는 재실행하지 않았다.
+- Postman 검증 방법: 실행 코드 변경이 없어 별도 수동 API 검증은 수행하지 않았다. 기존 기본방·완료 누적 검증 절차를 유지한다.
+- 주의사항: API·DB·트랜잭션 동작 변경 없음. 컨트롤러에서 필드·생성자보다 앞에 있는 기본방 메소드 배치는 아직 유지되어 있다.
+
+## 2026-12-08 작업방 컨트롤러 필드·생성자 배치 정리
+- 목적: 컨트롤러의 필드·생성자를 요청 처리 메소드보다 먼저 배치한다.
+- AI작성: TeamWorkspaceController의 필드·생성자 블록을 기본방 조회·변경 메소드 앞으로 이동했다. 블록 내용·메소드 순서·매핑·검증·응답은 유지했다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 컨트롤러 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 블록 이동을 역으로 복원한 바이트 비교로 원본 일치 확인. Gradle compileJava compileTestJava --offline 실행 BUILD SUCCESSFUL. git diff --check 통과. 배치 이동만 하여 테스트는 재실행하지 않았다.
+- Postman 검증 방법: 실행 동작 변경이 없어 별도 수동 요청은 수행하지 않았다. 기존 기본방·작업방 API 명세를 유지한다.
+- 주의사항: DB·API 계약 변경 없음. 앞서 확인한 명시적 타입·불필요한 집계·미사용 생성자·필드 및 생성자 배치 정리를 완료했다.

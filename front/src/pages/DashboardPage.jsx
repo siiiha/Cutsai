@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
-import { getEpisodes } from "../api/episodeApi.js";
+import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } from "../api/episodeApi.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -43,21 +43,41 @@ export default function Dashboard() {
   // AI작성: 기존 요약과 회차 목록을 함께 조회해 동일한 기준으로 집계한다.
   async function load() {
     const requestVersion = ++loadVersion.current;
-    setLoading(true); setError("");
+    setLoading(true); setError(""); setView(null);
     try {
-      // AI작성: 내 작업실에는 개인 회차의 작업 현황을 표시한다.
-      const [summary, first] = await Promise.all([client.get("/dashboard"), getEpisodes({ page: 1, size: 100 })]);
-      const episodes = [...first.data.data.items];
-      for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await getEpisodes({ page, size: 100 })).data.data.items);
-      if (requestVersion === loadVersion.current) setView(buildDashboard(episodes, summary.data.data));
-    } catch { if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요."); }
+      // AI작성: 권한 상실로 404가 발생하면 기본방과 참여 목록을 다시 확인한다.
+      const fetchWorkspace = async retry => {
+        const [preference, rooms] = await Promise.all([getDefaultWorkspace(), getTeamWorkspaces()]);
+        const workspaceId = preference.data.data.workspaceId;
+        // AI작성: 현재 대시보드 범위의 작업방 이름을 제목에 사용한다.
+        const workspaceName = workspaceId == null ? "내 작업방" : rooms.data.data.items.find(room => String(room.workspaceId) === String(workspaceId))?.name || "작업방";
+        if (requestVersion !== loadVersion.current) return null;
+        // AI작성: 기본방이 없으면 개인 회차를 내 작업방의 기본 화면으로 사용한다.
+        const api = workspaceId == null ? { getEpisodes } : teamEpisodeApi(workspaceId);
+        try {
+          const [summary, first] = await Promise.all([client.get("/dashboard", workspaceId == null ? undefined : { params: { workspaceId } }), api.getEpisodes({ page: 1, size: 100 })]);
+          const episodes = [...first.data.data.items];
+          for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await api.getEpisodes({ page, size: 100 })).data.data.items);
+          return { summary, episodes, workspaceName };
+        } catch (error) {
+          if (workspaceId != null && retry && error.response?.status === 404) return fetchWorkspace(false);
+          throw error;
+        }
+      };
+      const result = await fetchWorkspace(true);
+      if (!result) return;
+      const { summary, episodes, workspaceName } = result;
+      if (requestVersion === loadVersion.current) setView({ ...buildDashboard(episodes, summary.data.data), workspaceName, inProgress: summary.data.data.inProgressCount, completed: summary.data.data.completedCount });
+    } catch (error) {
+      if (requestVersion === loadVersion.current) setError("작업실을 불러오지 못했습니다. 다시 시도해 주세요.");
+    }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
   useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, []);
 
   const active = view?.items.filter(item => !item.isCompleted) || [];
   // AI작성: 완료 처리된 회차 수를 요약에 표시한다.
-  const completed = view?.items.filter(item => item.isCompleted).length || 0;
+  const completed = view?.completed ?? 0;
   const soon = active.filter(item => item.dDay !== null && item.dDay >= 0 && item.dDay <= 2).length;
 
   return <div className="workspace dashboard-workspace"><main className="main dashboard-main">
@@ -145,6 +165,10 @@ export default function Dashboard() {
       .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:100%;overflow-wrap:anywhere;display:block;margin-top:16px;padding:30px 18px 24px;border:2px solid #79dea2;border-radius:12px;background:rgba(16,43,30,.94);box-shadow:0 5px 18px #173b2933;color:#fff}
       /* AI작성: 캐릭터 한마디 창 오른쪽 아래에 흰색 역삼각형을 표시한다. */
       .dashboard-top .dashboard-character-area .hero-dialogue::after{content:"▼";position:absolute;right:12px;bottom:7px;color:#fff;font-size:10px;line-height:1}
+      /* AI작성: 대사창의 진행 표시를 부드럽게 깜빡이며 움직임 최소화 설정을 존중한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue::after{animation:dashboard-dialogue-blink 1.2s ease-in-out infinite}
+      @keyframes dashboard-dialogue-blink{0%,100%{opacity:1}50%{opacity:.2}}
+      @media(prefers-reduced-motion:reduce){.dashboard-top .dashboard-character-area .hero-dialogue::after{animation:none}}
       .dashboard-top .dashboard-character-area .hero-name{position:absolute;left:14px;top:0;transform:translateY(-50%);padding:5px 14px;border:2px solid #79dea2;border-radius:8px;background:#173c29;color:#fff;font-size:18px;white-space:normal;overflow-wrap:anywhere}
       .dashboard-top .dashboard-character-area .hero-dialogue p{color:#fff;font-size:16px;line-height:1.5}
       @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary svg{width:16px;height:16px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
@@ -163,7 +187,7 @@ export default function Dashboard() {
       <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
       {/* AI작성: 캐릭터 사진이 없어도 같은 배너와 회차 현황을 표시한다. */}
-      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>회차 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span className={item.dDay === null ? "deadline-unset" : item.dDay > 0 ? "deadline-upcoming" : item.dDay === 0 ? "deadline-today" : "deadline-overdue"}>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.progress}%`} · {item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{characterUrl && <img className={!profile.hasCharacterImage ? "dashboard-default-character" : undefined} src={characterUrl} alt="" />}{profile && <div className="hero-dialogue"><span className="hero-name">✦ {characterName}</span><div className="hero-dialogue-content"><p>{characterDialogue}</p></div></div>}</div></section>}
+      {!loading && !error && view && <section className="dashboard-hero has-character" style={{ backgroundImage: `url(${defaultBackground})` }} aria-label="캐릭터와 회차 작업 현황"><div className="dashboard-banner-list"><div className="dashboard-banner-heading"><h2>{view.workspaceName} 작업 현황</h2><Link to="/episodes">전체 보기 ›</Link></div>{view.items.length ? <div>{view.items.slice(0, 7).map(item => <div className="dashboard-banner-row" key={item.episodeId}><strong>{item.episodeLabel}</strong><span className={item.dDay === null ? "deadline-unset" : item.dDay > 0 ? "deadline-upcoming" : item.dDay === 0 ? "deadline-today" : "deadline-overdue"}>{item.isCompleted ? "완료 · 100%" : `${item.stage} · ${item.progress}%`} · {item.dDay === null ? "마감일 미정" : formatDDay(item.dDay)}</span></div>)}</div> : <div className="dashboard-banner-empty"><strong>{view.items.length ? "진행 중인 회차가 없어요" : "아직 등록된 회차가 없어요"}</strong><p>{view.items.length ? "회차 관리에서 작업 현황을 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p><Link to={view.items.length ? "/episodes" : "/episodes/create"}>{view.items.length ? "회차 관리로 이동" : "첫 회차 등록"} ›</Link></div>}</div><div className="dashboard-character-area">{characterUrl && <img className={!profile.hasCharacterImage ? "dashboard-default-character" : undefined} src={characterUrl} alt="" />}{profile && <div className="hero-dialogue"><span className="hero-name">✦ {characterName}</span><div className="hero-dialogue-content"><p>{characterDialogue}</p></div></div>}</div></section>}
     </div>
     {(profileError || avatar?.error || character?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}

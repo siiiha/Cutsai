@@ -20,7 +20,7 @@ function prepareStages(stages) {
 
 // AI작성: 등록과 편집 모달의 여백, 항목 제목 크기와 작은 화면 스크롤을 동일하게 적용한다.
 function EpisodeFormStyles() {
-  return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700}`}</style>;
+  return <style>{`.episode-form{width:min(380px,calc(100vw - 32px));max-width:calc(100vw - 32px);min-width:0;max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack,.episode-form .episode-stage-fields{min-width:0}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700} /* AI작성: 작업방 관리와 같은 단계 펼침 및 아이콘 크기를 적용한다. */ .episode-form .episode-stage-toggle{display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;height:auto;padding:0;border:0;background:transparent;text-align:left;font-size:15px;font-weight:700}.episode-form .episode-stage-fields .stage-editor-create{margin-top:6px}.episode-form .episode-stage-fields .stage-editor-create legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.episode-form .episode-stage-fields .stage-editor-create .stage-editor-row button{width:32px;font-size:15px;font-weight:400}.episode-form .episode-stage-fields .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:2}`}</style>;
 }
 
 // AI작성: 회차 등록과 편집에서 동일한 회차명 입력과 글자 수 표시를 사용한다.
@@ -43,6 +43,8 @@ export default function EpisodeCreate({ episode, onSave, onClose, saving, loadDe
 function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   const [label, setLabel] = useState(episode?.episodeLabel || "");
   const [stages, setStages] = useState(null);
+  // AI작성: 접어도 편집 중인 단계는 유지한다.
+  const [stagesExpanded, setStagesExpanded] = useState(false);
   const [loadingStages, setLoadingStages] = useState(false);
   const [date, setDate] = useState(episode?.dueDate || "");
   const [error, setError] = useState("");
@@ -57,7 +59,7 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   // AI작성: 사용자가 편집을 선택한 경우에만 서버 기본 단계 목록을 불러온다.
   async function openStages() {
     setLoadingStages(true); setError("");
-    try { setStages((await loadDefaults()).map(name => ({ key: crypto.randomUUID(), name }))); }
+    try { setStages((await loadDefaults()).map(name => ({ key: crypto.randomUUID(), name }))); setStagesExpanded(true); }
     catch { setError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setLoadingStages(false); }
   }
@@ -69,7 +71,7 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
     {/* AI작성: 회원가입 오류 안내와 같은 글자 크기와 색상을 사용한다. */}
     {error && <small role="alert" className="episode-form-error">{error}</small>}
     {/* AI작성: 편집하지 않으면 서버가 기본 단계로 회차를 등록한다. */}
-    {stages ? <><StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} /><button type="button" onClick={() => setStages(null)} disabled={saving}>기본 단계로 등록</button></> : <button type="button" onClick={openStages} disabled={loadingStages || saving}>{loadingStages ? "불러오는 중" : "이 회차의 단계 편집"}</button>}
+    <div className="episode-stage-fields"><button type="button" className="episode-stage-toggle" aria-expanded={stagesExpanded} disabled={loadingStages || saving} onClick={() => { if (stages) setStagesExpanded(open => !open); else openStages(); }}>작업 단계 <span aria-hidden="true">{stagesExpanded ? "▴" : "▾"}</span></button>{stagesExpanded && stages && <StageEditor listLayout stages={stages} onChange={setStages} disabled={saving} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} />}</div>
     <EpisodeDateField value={date} onChange={setDate} disabled={saving} />
   </div><div className="actions"><button type="button" onClick={onClose} disabled={saving}>취소</button><button className="primary" disabled={saving}>{episode ? "저장" : "등록"}</button></div></form></div>;
 }
@@ -83,6 +85,8 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
   // AI작성: 회차 추가와 같이 사용자가 선택할 때 단계 편집 영역을 펼친다.
   const [stagesExpanded, setStagesExpanded] = useState(false);
   const [targetKey, setTargetKey] = useState("");
+  // AI작성: 단계 목록을 접어도 편집한 내용을 저장 대상으로 유지한다.
+  const [stagesEdited, setStagesEdited] = useState(false);
   const [error, setError] = useState("");
   const [conflict, setConflict] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -93,11 +97,11 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
     event.preventDefault();
     const labelError = validateEpisodeLabel(label);
     if (labelError) { setError(labelError); return; }
-    const validation = stagesExpanded ? validateStages(stages) : "";
+    const validation = stagesEdited ? validateStages(stages) : "";
     if (validation) { setError(validation); return; }
     const target = stages.find(stage => stage.key === targetKey);
     if (currentRemoved && !target) { setError("현재 단계를 삭제하려면 이동할 단계를 선택해 주세요."); return; }
-    const values = { version: current.version, episodeLabel: label.trim(), dueDate: date || null, ...(stagesExpanded ? { stages: stages.map(({ stageId, name }) => ({ ...(stageId != null ? { stageId } : {}), name: name.trim() })) } : {}) };
+    const values = { version: current.version, episodeLabel: label.trim(), dueDate: date || null, ...(stagesEdited ? { stages: stages.map(({ stageId, name }) => ({ ...(stageId != null ? { stageId } : {}), name: name.trim() })) } : {}) };
     if (currentRemoved) {
       if (target.stageId != null) values.currentStageId = target.stageId;
       else values.currentStagePosition = stages.indexOf(target);
@@ -117,5 +121,5 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
     catch { setError("최신 회차를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
-  return <div className="modalshade"><form className="card modal episode-form" role="dialog" aria-modal="true" aria-label="회차 단계 편집" onSubmit={submit}><h2>{current.episodeLabel} 단계 편집</h2><div className="stack"><EpisodeFormStyles /><EpisodeLabelField value={label} onChange={setLabel} disabled={busy || conflict} />{/* AI작성: 요청한 경우에만 기존 회차의 단계 목록을 표시한다. */}{stagesExpanded ? <StageEditor listLayout stages={stages} onChange={setStages} disabled={busy || conflict} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} /> : <button type="button" disabled={busy || conflict} onClick={() => setStagesExpanded(true)}>이 회차의 단계 편집</button>}<EpisodeDateField value={date} onChange={setDate} disabled={busy || conflict} />{currentRemoved && <label className="field">현재 단계를 삭제했어요. 이동할 단계<select value={targetKey} onChange={event => setTargetKey(event.target.value)} disabled={busy || conflict}><option value="">단계 선택</option>{stages.map((stage, index) => <option key={stage.key} value={stage.key}>{index + 1}. {stage.name || "이름 없는 단계"}</option>)}</select></label>}{error && <small role="alert" className="episode-form-error">{error}</small>}{conflict && <><p>최신 회차를 불러오면 작성 중인 변경 내용은 사라져요.</p><button type="button" onClick={reload} disabled={busy}>최신 회차 불러오기</button></>}</div><div className="actions">{/* AI작성: 삭제는 기존 확인 모달을 거쳐 실행한다. */}<button type="button" className="danger" onClick={onDelete} disabled={busy}>삭제</button><button type="button" onClick={onClose} disabled={busy}>취소</button><button className="primary" disabled={busy || conflict}>저장</button></div></form></div>;
+  return <div className="modalshade"><form className="card modal episode-form" role="dialog" aria-modal="true" aria-label="회차 단계 편집" onSubmit={submit}><h2>{current.episodeLabel} 단계 편집</h2><div className="stack"><EpisodeFormStyles /><EpisodeLabelField value={label} onChange={setLabel} disabled={busy || conflict} />{/* AI작성: 회차 추가와 같은 펼침 방식으로 작업 단계를 표시한다. */}<div className="episode-stage-fields"><button type="button" className="episode-stage-toggle" aria-expanded={stagesExpanded} disabled={busy || conflict} onClick={() => { setStagesExpanded(open => !open); }}>작업 단계 <span aria-hidden="true">{stagesExpanded ? "▴" : "▾"}</span></button>{stagesExpanded && <StageEditor listLayout stages={stages} onChange={next => { setStages(next); setStagesEdited(true); }} disabled={busy || conflict} maxStages={MAX_EPISODE_STAGES} description={`회차 단계는 최대 ${MAX_EPISODE_STAGES}개까지 추가할 수 있어요.`} />}</div><EpisodeDateField value={date} onChange={setDate} disabled={busy || conflict} />{currentRemoved && <label className="field">현재 단계를 삭제했어요. 이동할 단계<select value={targetKey} onChange={event => setTargetKey(event.target.value)} disabled={busy || conflict}><option value="">단계 선택</option>{stages.map((stage, index) => <option key={stage.key} value={stage.key}>{index + 1}. {stage.name || "이름 없는 단계"}</option>)}</select></label>}{error && <small role="alert" className="episode-form-error">{error}</small>}{conflict && <><p>최신 회차를 불러오면 작성 중인 변경 내용은 사라져요.</p><button type="button" onClick={reload} disabled={busy}>최신 회차 불러오기</button></>}</div><div className="actions">{/* AI작성: 삭제는 기존 확인 모달을 거쳐 실행한다. */}<button type="button" className="danger" onClick={onDelete} disabled={busy}>삭제</button><button type="button" onClick={onClose} disabled={busy}>취소</button><button className="primary" disabled={busy || conflict}>저장</button></div></form></div>;
 }

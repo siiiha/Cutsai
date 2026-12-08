@@ -1,5 +1,7 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.dto.InvitationPreview;
 import com.siha.cutsai.episode.dto.InvitationResponse;
@@ -9,6 +11,7 @@ import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.TeamEpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
+import com.siha.cutsai.episode.mapper.StageMapper.Stage;
 import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.security.SecureRandom;
 import java.time.LocalDate;
@@ -38,6 +41,40 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         this.access = access;
     }
 
+    /** AI작성: 방 잠금 안에서 기존 요약 계산과 공통 SQL 집계를 재사용한다. */
+    @Override
+    @Transactional
+    public DashboardResponse dashboard(long memberId, long workspaceId) {
+        DashboardResponse summary = EpisodeService.summarize(listEpisodes(memberId, workspaceId));
+        return new DashboardResponse(
+                summary.totalCount(), summary.inProgressCount(), mapper.countCompletedEpisodes(workspaceId),
+                summary.upcomingEpisodes());
+    }
+    /** AI작성: 권한 없는 기본방은 조건부 해제하며 다른 기기의 새 설정은 보존한다. */
+    @Override
+    @Transactional
+    public DefaultWorkspaceResponse getDefaultWorkspace(long memberId) {
+        Long workspaceId = mapper.findDefaultWorkspaceId(memberId);
+        if (workspaceId != null && mapper.findWorkspace(workspaceId, memberId).isEmpty()) {
+            mapper.clearDefaultWorkspace(memberId, workspaceId);
+            workspaceId = null;
+        }
+        return new DefaultWorkspaceResponse(workspaceId);
+    }
+
+    /** AI작성: 기존 참여 권한 검사와 방 잠금을 재사용해 내보내기·삭제와 직렬화한다. */
+    @Override
+    @Transactional
+    public DefaultWorkspaceResponse setDefaultWorkspace(long memberId, Long workspaceId) {
+        if (workspaceId != null) {
+            if (workspaceId <= 0) {
+                throw EpisodeServiceImpl.invalid();
+            }
+            access.requireMember(memberId, workspaceId);
+        }
+        mapper.setDefaultWorkspace(memberId, workspaceId);
+        return new DefaultWorkspaceResponse(workspaceId);
+    }
     /** AI작성: 로그인 회원의 작업방과 방별 생성자 여부를 반환한다. */
     @Override
     public List<WorkspaceResponse> listWorkspaces(long memberId) {
@@ -128,6 +165,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         if (mapper.removeMember(workspaceId, memberId, targetMemberId) == 0) {
             throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "팀원을 찾을 수 없습니다.");
         }
+        // AI작성: 참여 해제와 기본방 해제를 같은 트랜잭션으로 처리한다.
+        mapper.clearDefaultWorkspace(targetMemberId, workspaceId);
         return invitation;
     }
 
@@ -146,9 +185,9 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
         access.requireMember(memberId, workspaceId);
-        var rows = mapper.findEpisodes(workspaceId, memberId);
+        List<TeamEpisodeRow> rows = mapper.findEpisodes(workspaceId, memberId);
         // AI작성: 방 참여 확인 후 조회한 회차들에 한해서만 단계를 일괄 조회한다.
-        var grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
+        Map<Long, List<Stage>> grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
         return rows.stream().map(row -> episodeResponse(row, grouped.getOrDefault(row.episodeId, List.of()))).toList();
     }
 
@@ -208,6 +247,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public EpisodeResponse completeEpisode(long memberId, long workspaceId, long episodeId, boolean completed) {
+        // AI작성: 삭제와 동일하게 작업방 다음 회차 순서로 잠가 완료 취소 경합을 직렬화한다.
+        access.requireMember(memberId, workspaceId);
         requireEpisode(memberId, workspaceId, episodeId);
         if (mapper.completeEpisode(workspaceId, memberId, episodeId, completed) == 0) {
             throw EpisodeServiceImpl.missing();
@@ -219,6 +260,12 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public void deleteEpisode(long memberId, long workspaceId, long episodeId) {
+        // AI작성: 방 잠금으로 동시 삭제를 직렬화하고 잠근 회차의 최종 완료 상태만 누적한다.
+        access.requireMember(memberId, workspaceId);
+        TeamEpisodeRow row = requireEpisode(memberId, workspaceId, episodeId);
+        if (row.completed && mapper.incrementDeletedCompletedCount(workspaceId) != 1) {
+            throw missingWorkspace();
+        }
         if (mapper.deleteEpisode(workspaceId, memberId, episodeId) == 0) {
             throw EpisodeServiceImpl.missing();
         }
@@ -255,7 +302,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 방별 생성자 여부를 응답에 포함한다. */
     private static WorkspaceResponse workspaceResponse(WorkspaceRow row, long memberId) {
-        return new WorkspaceResponse(row.workspaceId, row.name, row.ownerId.longValue() == memberId);
+        return new WorkspaceResponse(row.workspaceId, row.name, row.ownerId.longValue() == memberId, row.completedCount);
     }
 
     /** AI작성: 개인 회차의 공통 진행률 계산과 응답 형식을 재사용한다. */
