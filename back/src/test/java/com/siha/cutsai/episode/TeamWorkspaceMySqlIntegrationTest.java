@@ -34,6 +34,68 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 @EnabledIfEnvironmentVariable(named = "CUTSAI_MYSQL_INTEGRATION", matches = "true")
 class TeamWorkspaceMySqlIntegrationTest {
+    /** AI작성: 독립 트랜잭션의 동시 삭제가 한 번만 누적되는지 확인하고 임시 회원을 정리한다. */
+    @Test
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.NOT_SUPPORTED)
+    void concurrentDeletionAccumulatesOnce() throws Exception {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        long owner = createMember("c", suffix);
+        var executor = java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            long room = workspaces.createWorkspace(owner, "동시 삭제").workspaceId();
+            long episode = workspaces.createEpisode(owner, room, "완료 회차", null, null).episodeId();
+            workspaces.completeEpisode(owner, room, episode, true);
+            var start = new java.util.concurrent.CountDownLatch(1);
+            java.util.concurrent.Callable<Boolean> deletion = () -> {
+                start.await();
+                try {
+                    workspaces.deleteEpisode(owner, room, episode);
+                    return true;
+                } catch (ApiException missing) {
+                    assertEquals(HttpStatus.NOT_FOUND, missing.getStatus());
+                    return false;
+                }
+            };
+            var first = executor.submit(deletion);
+            var second = executor.submit(deletion);
+            start.countDown();
+            int successes = (first.get(15, java.util.concurrent.TimeUnit.SECONDS) ? 1 : 0)
+                    + (second.get(15, java.util.concurrent.TimeUnit.SECONDS) ? 1 : 0);
+            assertEquals(1, successes);
+            assertEquals(1, workspaces.dashboard(owner, room).completedCount());
+            assertTrue(workspaces.listEpisodes(owner, room).isEmpty());
+        } finally {
+            executor.shutdownNow();
+            executor.awaitTermination(20, java.util.concurrent.TimeUnit.SECONDS);
+            jdbc.update("DELETE FROM member WHERE member_id = ?", owner);
+        }
+    }
+
+    /** AI작성: 완료 삭제 보존·완료 취소·작업방 분리를 실제 DB에서 검증한다. */
+    @Test
+    void accumulatesOnlyDeletedCompletedEpisodes() {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        long owner = createMember("a", suffix);
+        long first = workspaces.createWorkspace(owner, "누적 집계").workspaceId();
+        long second = workspaces.createWorkspace(owner, "다른 방").workspaceId();
+        long kept = workspaces.createEpisode(owner, first, "보존 회차", null, null).episodeId();
+        long removed = workspaces.createEpisode(owner, first, "삭제 회차", null, null).episodeId();
+        workspaces.completeEpisode(owner, first, kept, true);
+        workspaces.completeEpisode(owner, first, removed, true);
+        assertEquals(2, workspaces.dashboard(owner, first).completedCount());
+        workspaces.deleteEpisode(owner, first, removed);
+        assertEquals(2, workspaces.dashboard(owner, first).completedCount());
+        assertEquals(1, workspaces.dashboard(owner, first).totalCount());
+        workspaces.completeEpisode(owner, first, kept, false);
+        assertEquals(1, workspaces.dashboard(owner, first).completedCount());
+        workspaces.deleteEpisode(owner, first, kept);
+        assertEquals(1, workspaces.dashboard(owner, first).completedCount());
+        assertEquals(0, workspaces.dashboard(owner, second).completedCount());
+        assertEquals(1, workspaces.listWorkspaces(owner).stream()
+                .filter(room -> room.workspaceId() == first).findFirst().orElseThrow().completedCount());
+        assertEquals(1L, jdbc.queryForObject(
+                "SELECT deleted_completed_count FROM team_workspace WHERE workspace_id = ?", Long.class, first));
+    }
     /** AI작성: DB 저장·회원 간 분리·내보내기·방 삭제 시 기본방 해제를 검증한다. */
     @Test
     void persistsAndClearsDefaultWorkspace() {

@@ -24,6 +24,15 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 작업방 참여 권한과 초대 토큰, 팀 회차를 관리한다. */
 @Service
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
+    /** AI작성: 방 잠금 안에서 기존 요약 계산과 공통 SQL 집계를 재사용한다. */
+    @Override
+    @Transactional
+    public com.siha.cutsai.episode.dto.DashboardResponse dashboard(long memberId, long workspaceId) {
+        var summary = EpisodeService.summarize(listEpisodes(memberId, workspaceId));
+        return new com.siha.cutsai.episode.dto.DashboardResponse(
+                summary.totalCount(), summary.inProgressCount(), mapper.countCompletedEpisodes(workspaceId),
+                summary.upcomingEpisodes());
+    }
     /** AI작성: 권한 없는 기본방은 조건부 해제하며 다른 기기의 새 설정은 보존한다. */
     @Override
     @Transactional
@@ -236,6 +245,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public EpisodeResponse completeEpisode(long memberId, long workspaceId, long episodeId, boolean completed) {
+        // AI작성: 삭제와 동일하게 작업방 다음 회차 순서로 잠가 완료 취소 경합을 직렬화한다.
+        access.requireMember(memberId, workspaceId);
         requireEpisode(memberId, workspaceId, episodeId);
         if (mapper.completeEpisode(workspaceId, memberId, episodeId, completed) == 0) {
             throw EpisodeServiceImpl.missing();
@@ -247,6 +258,12 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Override
     @Transactional
     public void deleteEpisode(long memberId, long workspaceId, long episodeId) {
+        // AI작성: 방 잠금으로 동시 삭제를 직렬화하고 잠근 회차의 최종 완료 상태만 누적한다.
+        access.requireMember(memberId, workspaceId);
+        TeamEpisodeRow row = requireEpisode(memberId, workspaceId, episodeId);
+        if (row.completed && mapper.incrementDeletedCompletedCount(workspaceId) != 1) {
+            throw missingWorkspace();
+        }
         if (mapper.deleteEpisode(workspaceId, memberId, episodeId) == 0) {
             throw EpisodeServiceImpl.missing();
         }
@@ -283,7 +300,7 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
 
     /** AI작성: 방별 생성자 여부를 응답에 포함한다. */
     private static WorkspaceResponse workspaceResponse(WorkspaceRow row, long memberId) {
-        return new WorkspaceResponse(row.workspaceId, row.name, row.ownerId.longValue() == memberId);
+        return new WorkspaceResponse(row.workspaceId, row.name, row.ownerId.longValue() == memberId, row.completedCount);
     }
 
     /** AI작성: 개인 회차의 공통 진행률 계산과 응답 형식을 재사용한다. */

@@ -16,7 +16,24 @@
         WHERE member_id = #{memberId} AND default_workspace_id = #{workspaceId}
     </update>
     <!-- AI작성: 작업방과 회차의 공통 조회 컬럼을 재사용한다. -->
-    <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token</sql>
+    <!-- AI작성: 모든 작업방 응답에서 같은 완료 집계식을 재사용한다. -->
+    <sql id="completedCount">
+        w.deleted_completed_count + (SELECT COUNT(*) FROM team_episode_schedule completed
+        WHERE completed.workspace_id = w.workspace_id AND completed.completed_at IS NOT NULL)
+    </sql>
+    <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token,
+        <include refid="completedCount"/> AS completed_count
+    </sql>
+    <!-- AI작성: 방 잠금을 획득한 삭제 트랜잭션에서만 호출한다. -->
+    <update id="incrementDeletedCompletedCount">
+        UPDATE team_workspace SET deleted_completed_count = deleted_completed_count + 1
+        WHERE workspace_id = #{workspaceId}
+    </update>
+    <!-- AI작성: 서비스 권한 검사 후 동일한 집계식을 조회한다. -->
+    <select id="countCompletedEpisodes" resultType="long">
+        SELECT <include refid="completedCount"/> FROM team_workspace w
+        WHERE w.workspace_id = #{workspaceId}
+    </select>
     <sql id="episodeColumns">
         e.episode_id, e.workspace_id, e.episode_label, e.stage, e.current_stage_id, e.version, e.due_date,
         (e.completed_at IS NOT NULL) AS completed

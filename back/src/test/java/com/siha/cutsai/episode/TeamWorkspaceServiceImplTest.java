@@ -25,6 +25,43 @@ import org.springframework.http.HttpStatus;
 
 /** AI작성: 작업방 참여와 권한, 회차 소속 검증을 확인한다. */
 class TeamWorkspaceServiceImplTest {
+    /** AI작성: 완료 회차는 방·회차 잠금 후 누적 증가와 삭제 순서로 처리한다. */
+    @Test
+    void completedDeletionAccumulatesUnderLocks() {
+        when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(workspace()));
+        var row = new TeamWorkspaceMapper.TeamEpisodeRow();
+        row.completed = true;
+        long episodeId = 12L;
+        when(mapper.findEpisode(WORKSPACE_ID, MEMBER_ID, episodeId)).thenReturn(Optional.of(row));
+        when(mapper.incrementDeletedCompletedCount(WORKSPACE_ID)).thenReturn(1);
+        when(mapper.deleteEpisode(WORKSPACE_ID, MEMBER_ID, episodeId)).thenReturn(1);
+        service.deleteEpisode(MEMBER_ID, WORKSPACE_ID, episodeId);
+        InOrder order = inOrder(mapper);
+        order.verify(mapper).findWorkspace(WORKSPACE_ID, MEMBER_ID);
+        order.verify(mapper).findEpisode(WORKSPACE_ID, MEMBER_ID, episodeId);
+        order.verify(mapper).incrementDeletedCompletedCount(WORKSPACE_ID);
+        order.verify(mapper).deleteEpisode(WORKSPACE_ID, MEMBER_ID, episodeId);
+    }
+
+    /** AI작성: 미완료 또는 완료 취소 상태의 회차 삭제는 누적하지 않는다. */
+    @Test
+    void incompleteDeletionDoesNotAccumulate() {
+        when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(workspace()));
+        long episodeId = 12L;
+        when(mapper.findEpisode(WORKSPACE_ID, MEMBER_ID, episodeId))
+                .thenReturn(Optional.of(new TeamWorkspaceMapper.TeamEpisodeRow()));
+        when(mapper.deleteEpisode(WORKSPACE_ID, MEMBER_ID, episodeId)).thenReturn(1);
+        service.deleteEpisode(MEMBER_ID, WORKSPACE_ID, episodeId);
+        verify(mapper, never()).incrementDeletedCompletedCount(WORKSPACE_ID);
+    }
+
+    /** AI작성: 이미 삭제한 회차는 재삭제 시 누적 수를 증가시키지 않는다. */
+    @Test
+    void missingDeletionDoesNotAccumulate() {
+        when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(workspace()));
+        assertThrows(ApiException.class, () -> service.deleteEpisode(MEMBER_ID, WORKSPACE_ID, 12L));
+        verify(mapper, never()).incrementDeletedCompletedCount(WORKSPACE_ID);
+    }
     /** AI작성: 다른 회원의 설정을 변경하지 않고 본인 참여 방만 저장한다. */
     @Test
     void setsOwnDefaultWorkspaceAfterMembershipCheck() {

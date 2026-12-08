@@ -22,6 +22,7 @@ public class DashboardController {
     /** AI작성: 현재 회원의 회차 집계를 조회한다. */
     @GetMapping("/api/dashboard")
     public ApiResponse<DashboardResponse> dashboard(@AuthenticationPrincipal Long memberId, @RequestParam(required = false) Long workspaceId) {
-        return ApiResponse.ok(workspaceId == null ? service.dashboard(memberId) : EpisodeService.summarize(teams.listEpisodes(memberId, workspaceId)));
+        // AI작성: 팀 대시보드는 서비스 트랜잭션에서 삭제 완료분까지 합산한다.
+        return ApiResponse.ok(workspaceId == null ? service.dashboard(memberId) : teams.dashboard(memberId, workspaceId));
     }
 }

@@ -497,3 +497,11 @@
 - 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 13개·HTTP 보안 4개 통과. MySQL 통합 테스트 2개는 CUTSAI_MYSQL_INTEGRATION 미설정으로 건너뜀. Mapper XML 파싱 및 git diff --check 통과. 실제 DB 마이그레이션·Postman·운영 배포는 수행하지 않았다.
 - Postman 검증: docs/workspace-preferences-completion.md의 본인 설정·회원 분리·비참여 방 거절·해제·내보내기·방 삭제 시나리오를 사용한다.
 - 주의사항: DB 마이그레이션 선행 필요. 완료 회차 누적 집계 API와 동시성 검증은 다음 커밋 범위다. 기본방 변경 본문에서 null 또는 빈 객체는 해제로 처리한다.
+
+## 2026-12-08 작업방별 완료 회차 누적 집계
+- 목적: 완료 상태로 삭제한 회차를 작업방별 완료 개수에 보존한다.
+- AI작성: 기존 작업방 권한 검사·행 잠금·트랜잭션을 재사용했다. 완료 변경과 삭제의 잠금 순서를 작업방→회차로 맞추고 완료 삭제만 누적 수를 원자적으로 증가시킨다. 삭제 실패 시 동일 트랜잭션에서 롤백한다. 공통 MyBatis 집계식을 작업방 응답과 팀 대시보드에서 재사용한다.
+- 개발자 검토·수정: 사용자 11개 파일 변경 범위 승인. 최종 검토 대기.
+- 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 16개·HTTP 보안 5개 통과. MySQL 통합 테스트 4개는 실행 조건 미설정으로 건너뜀. 실제 DB용 완료·취소·삭제·방별 분리 및 동시 삭제 테스트 추가. Mapper XML 파싱과 git diff --check 통과. 운영 DB 적용·배포·Postman 실행은 하지 않았다.
+- Postman 검증 방법: docs/workspace-preferences-completion.md의 방별 집계·완료 취소·삭제·중복 삭제·권한 거절 시나리오를 따른다.
+- 주의사항: 기본방 조회 후 받은 workspaceId로 대시보드를 호출한다. completedCount는 누적이므로 현재 남은 회차의 totalCount보다 클 수 있다. MySQL의 실제 잠금·롤백 검증은 테스트 DB에 선행 마이그레이션 적용 후 별도 실행이 필요하다.
