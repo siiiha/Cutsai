@@ -35,7 +35,7 @@ function deadline(item) {
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
-function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, stageOptions, episodeCount, completedCount, bulkSaving, loading, loadError, onToggleAll, onRemoveCompleted }) {
+function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, onSearchInputChange, onSearch, filter, onFilterChange, stageOptions, completedCount, bulkSaving, loading, loadError, onRemoveCompleted }) {
   return <div className="episode-toolbar">
     <div className="episode-filters">
       {/* AI작성: 작업방 선택을 상태 필터와 검색 앞에 배치한다. */}
@@ -55,11 +55,8 @@ function EpisodeToolbar({ selector, statusFilter, onStatusChange, searchInput, o
       </select>
     </div>
     <div className="episode-bulk">
-      <button type="button" onClick={onToggleAll} disabled={bulkSaving || loading || loadError || !episodeCount}>
-        {episodeCount > 0 && completedCount === episodeCount ? "전체 완료 해제" : "전체 완료"}
-      </button>
       <button type="button" className="episode-bulk-delete" onClick={onRemoveCompleted} disabled={bulkSaving || loading || loadError || !completedCount}>
-        완료 회차 삭제 ({completedCount})
+        완료 회차 삭제
       </button>
     </div>
   </div>;
@@ -284,7 +281,6 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 방 생성자 여부에 따라 관리 또는 멤버 조회 버튼을 표시한다. */}
     {workspace && <button type="button" disabled={teamBusy} onClick={openMembers}>{workspace.isOwner ? "작업방 관리" : "작업방 멤버"}</button>}
     {/* AI작성: 조회할 방 전환과 기본방 지정·해제를 구분한다. */}
-    {workspace && <button type="button" disabled={defaultSaving} onClick={saveDefaultWorkspace}>{defaultSaving ? "저장 중..." : String(defaultWorkspaceId) === String(workspace.workspaceId) ? "기본방 해제" : "기본방으로 설정"}</button>}
     {/* AI작성: 초대와 팀원 처리 결과를 공통 안내 모달로 보여준다. */}
     {teamMessage && <ConfirmModal title="안내" showCancel={false} onConfirm={() => setTeamMessage("")} onClose={() => setTeamMessage("")}><p>{teamMessage}</p></ConfirmModal>}
     {/* AI작성: 작업방 관리 안에 팀원과 생성자 전용 기능을 모아 표시한다. */}
@@ -530,7 +526,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /><button type="button" className="primary episode-add" onClick={() => { setSelected(null); setModal("create"); }}>＋ 회차 추가</button></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} episodeCount={allItems.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 저장되지 않은 단계 변경을 사용자가 확인하도록 안내한다. */}
     {stageConflictNotice && <ConfirmModal title="회차 정보가 변경되었어요" showCancel={false} onConfirm={() => setStageConflictNotice(false)} onClose={() => setStageConflictNotice(false)}><p>요청한 작업 단계를 저장하지 못했어요. 최신 목록을 확인하고 다시 시도해 주세요.</p></ConfirmModal>}
