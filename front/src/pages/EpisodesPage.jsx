@@ -160,9 +160,13 @@ export default function Episodes({ initialMode }) {
   async function saveDefaultWorkspace() {
     if (!workspace || defaultSaving) return;
     const next = String(defaultWorkspaceId) === String(workspace.workspaceId) ? null : workspace.workspaceId;
+    // AI작성: 저장 전 시작된 조회가 성공 응답을 덮어쓰지 않도록 무효화한다.
+    workspaceRequest.current += 1;
     setDefaultSaving(true); setWorkspaceError("");
     try {
       const response = await updateDefaultWorkspace(next);
+      // AI작성: 저장 중 시작된 조회도 이전 설정을 덮어쓰지 못하게 한다.
+      workspaceRequest.current += 1;
       setDefaultWorkspaceId(response.data.data.workspaceId);
     } catch (error) {
       if (error.response?.status === 404) await refreshWorkspaces();
@@ -320,7 +324,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
   // AI작성: 사용자가 확인한 완료 회차만 삭제하도록 대상을 보관한다.
   const [bulkDeleteTargets, setBulkDeleteTargets] = useState(null);
 
-  // AI작성: 서버 목록을 다시 불러와 성공한 변경을 반영한다.
+  // AI작성: 서버 목록을 다시 불러와 성공한 변경과 작업방별 집계를 반영한다.
   async function load() {
     const requestVersion = ++loadVersion.current;
     setLoading(true); setError(""); setLoadError(false);
@@ -336,6 +340,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
       setItems(data.items); setAllItems(all); setStageOptions(options.data.data); setTotalPages(Math.max(1, data.totalPages));
       if (filter && !options.data.data.includes(filter)) setFilter("");
       if (page > Math.max(1, data.totalPages)) setPage(Math.max(1, data.totalPages));
+      if (workspace) await onWorkspaceRefresh();
     } catch (error) { if (requestVersion === loadVersion.current) { if (workspace && error.response?.status === 404) await onWorkspaceRefresh(); setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
