@@ -25,7 +25,8 @@ class SmtpEmailVerificationSenderTest {
         assertArrayEquals(new String[]{"recipient@example.com"}, message.getValue().getTo());
         assertTrue(message.getValue().getText().contains("회원가입"));
         assertTrue(message.getValue().getText().contains("012345"));
-        assertTrue(message.getValue().getText().contains("5분"));
+        // AI작성: 공통화 이후에도 기존 가입 안내 문구와 5분 기준을 유지한다.
+        assertEquals("회원가입 인증번호는 012345입니다. 인증번호는 5분 동안 유효합니다.", message.getValue().getText());
     }
 
     /** AI작성: 비밀번호 재설정 목적이 메일 내용에 표시되는지 확인한다. */
@@ -39,7 +40,8 @@ class SmtpEmailVerificationSenderTest {
         ArgumentCaptor<SimpleMailMessage> message = ArgumentCaptor.forClass(SimpleMailMessage.class);
         verify(mail).send(message.capture());
         assertTrue(message.getValue().getText().contains("비밀번호 재설정"));
-        assertTrue(message.getValue().getText().contains("123456"));
+        // AI작성: 비밀번호 재설정 안내도 기존 전체 문구를 유지한다.
+        assertEquals("비밀번호 재설정 인증번호는 123456입니다. 인증번호는 5분 동안 유효합니다.", message.getValue().getText());
     }
 
     /** AI작성: 발신 주소가 없으면 메일을 발송하지 않는다. */

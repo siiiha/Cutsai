@@ -19,8 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class EmailVerificationServiceImpl implements EmailVerificationService {
     private static final SecureRandom RANDOM = new SecureRandom();
-    // AI작성: 인증 유효기간과 실패·재발송 제한을 각각 구분한다.
-    private static final int CODE_VALID_MINUTES = 5;
+    // AI작성: 유효기간은 공통 계약의 상수를 사용하고 실패·재발송 제한은 별도로 관리한다.
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final int RESEND_WINDOW_MINUTES = 10;
     private static final int MAX_SENDS_PER_WINDOW = 5;

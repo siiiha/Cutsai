@@ -2,6 +2,9 @@ package com.siha.cutsai.auth.service;
 
 /** AI작성: 회원가입과 비밀번호 재설정에서 공통으로 사용하는 이메일 인증 계약이다. */
 public interface EmailVerificationService {
+    /** AI작성: 인증 코드 만료 계산과 발송 메일 안내에서 공유하는 유효시간(분)이다. */
+    int CODE_VALID_MINUTES = 5;
+
     /** AI작성: 이메일과 목적에 맞는 인증 코드를 발송한다. */
     void send(String email, Purpose purpose);
 
