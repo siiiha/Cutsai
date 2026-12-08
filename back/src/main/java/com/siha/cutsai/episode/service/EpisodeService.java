@@ -43,8 +43,10 @@ public interface EpisodeService {
         if (page<1 || size<1 || size>100 || !(status.equals("all") || status.equals("completed") || status.equals("inProgress"))) {
             throw EpisodeServiceImpl.invalid();
         }
+        // AI작성: 검색어는 회차마다 변환하지 않고 요청당 한 번만 소문자로 변환한다.
+        String keyword = search == null ? null : search.toLowerCase(java.util.Locale.ROOT);
         List<EpisodeResponse> filtered = items.stream()
-        .filter(e -> search == null || e.episodeLabel().toLowerCase(java.util.Locale.ROOT).contains(search.toLowerCase(java.util.Locale.ROOT)))
+        .filter(e -> keyword == null || e.episodeLabel().toLowerCase(java.util.Locale.ROOT).contains(keyword))
         .filter(e -> status.equals("all") || e.isCompleted() == status.equals("completed"))
         .filter(e -> stage == null || stage.equals(e.stage())).toList();
         int from = (int)Math.min((long)(page-1)*size, filtered.size()), to = Math.min(from+size, filtered.size());
