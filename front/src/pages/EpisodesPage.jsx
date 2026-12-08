@@ -27,8 +27,9 @@ function StageProgress({ item, onChange }) {
   })}</div></div>;
 }
 
-// AI작성: 서울 날짜 기준 남은 기간과 마감 상태별 색상을 구한다.
+// AI작성: 완료 상태와 서울 날짜 기준 남은 기간 및 색상을 구한다.
 function deadline(item) {
+  if (item.isCompleted) return { remaining: "완료", color: "#64776b" };
   const dDay = daysUntil(item.dueDate);
   return { remaining: dDay === null ? "—" : formatDDay(dDay), color: dDay === null ? "#64776b" : dDay > 0 ? "#087744" : dDay === 0 ? "#805500" : "#a52342" };
 }
