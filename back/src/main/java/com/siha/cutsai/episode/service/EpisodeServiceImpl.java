@@ -18,6 +18,8 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 회차 소유권과 입력값을 검증하고 진행률을 계산한다. */
 @Service
 public class EpisodeServiceImpl implements EpisodeService {
+    // AI작성: 회차명 검증에 사용하는 기존 최대 길이를 상수로 관리한다.
+    private static final int MAX_LABEL_LENGTH = 50;
     private final EpisodeMapper mapper;
     private final StageService stages;
 
@@ -77,12 +79,7 @@ public class EpisodeServiceImpl implements EpisodeService {
             row.episodeLabel = validLabel(asString(changes.get("episodeLabel")));
         }
         if (changes.containsKey("dueDate")) {
-            Object value = changes.get("dueDate");
-            try {
-                row.dueDate = value == null ? null : LocalDate.parse(asString(value));
-            } catch (DateTimeParseException e) {
-                throw invalid();
-            }
+            row.dueDate = parseDueDate(changes.get("dueDate"));
         }
         try {
             if (mapper.update(memberId, id, row.episodeLabel, row.stage, row.dueDate) == 0) {
@@ -153,10 +150,19 @@ public class EpisodeServiceImpl implements EpisodeService {
 
     /** AI작성: 회차명 길이와 공백을 검증한다. */
     static String validLabel(String value) {
-        if (value == null || value.isBlank() || value.length() > 50) {
+        if (value == null || value.isBlank() || value.length() > MAX_LABEL_LENGTH) {
             throw invalid();
         }
         return value;
+    }
+
+    /** AI작성: 개인·팀 회차의 마감일을 동일하게 검증하며 명시적 null은 제거 요청으로 처리한다. */
+    static LocalDate parseDueDate(Object value) {
+        try {
+            return value == null ? null : LocalDate.parse(asString(value));
+        } catch (DateTimeParseException e) {
+            throw invalid();
+        }
     }
 
     /** AI작성: 부분 수정 값의 타입을 검증한다. */

@@ -12,7 +12,6 @@ import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
 import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.security.SecureRandom;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
@@ -188,12 +187,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
             row.episodeLabel = EpisodeServiceImpl.validLabel(EpisodeServiceImpl.asString(changes.get("episodeLabel")));
         }
         if (changes.containsKey("dueDate")) {
-            Object value = changes.get("dueDate");
-            try {
-                row.dueDate = value == null ? null : LocalDate.parse(EpisodeServiceImpl.asString(value));
-            } catch (DateTimeParseException exception) {
-                throw EpisodeServiceImpl.invalid();
-            }
+            // AI작성: 개인 회차와 동일한 마감일 검증을 재사용한다.
+            row.dueDate = EpisodeServiceImpl.parseDueDate(changes.get("dueDate"));
         }
         try {
             if (mapper.updateEpisode(row, memberId) == 0) {
