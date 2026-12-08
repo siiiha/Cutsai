@@ -91,6 +91,8 @@ export default function Episodes({ initialMode }) {
   const [memberToRemove, setMemberToRemove] = useState(null);
   const [confirmDeleteWorkspace, setConfirmDeleteWorkspace] = useState(false);
   const [stageDraft, setStageDraft] = useState([]);
+  // AI작성: 닫을 때 실제로 변경된 단계만 저장한다.
+  const savedStageDraft = useRef("");
   const [stageVersion, setStageVersion] = useState(null);
   const [stageOpen, setStageOpen] = useState(false);
   const [stageError, setStageError] = useState("");
@@ -111,24 +113,34 @@ export default function Episodes({ initialMode }) {
   // AI작성: 편집 시작과 충돌 후 재조회에 서버 버전을 그대로 사용한다.
   async function loadWorkspaceStages() {
     setStageBusy(true); setStageError("");
-    try { const data = (await withWorkspaceRecovery(() => getWorkspaceStages(workspace.workspaceId))).data.data; setStageDraft(draftStages(data.stages)); setStageVersion(data.version); setStageConflict(false); }
+    try { const data = (await withWorkspaceRecovery(() => getWorkspaceStages(workspace.workspaceId))).data.data; const draft = draftStages(data.stages); setStageDraft(draft); savedStageDraft.current = JSON.stringify(draft); setStageVersion(data.version); setStageConflict(false); }
     catch { setStageError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setStageBusy(false); }
   }
 
   // AI작성: 생성자만 최신 조회 버전으로 단계 목록을 저장한다.
-  async function saveWorkspaceStages(event) {
-    event.preventDefault();
+  async function saveWorkspaceStages() {
     const validation = validateStages(stageDraft);
-    if (validation) { setStageError(validation); return; }
+    if (validation) { setStageOpen(true); setStageError(validation); return false; }
     setStageBusy(true); setStageError("");
     try {
       await withWorkspaceRecovery(() => updateWorkspaceStages(workspace.workspaceId, { version: stageVersion, stages: stageDraft.map(({ stageId, name: stageName }) => ({ ...(stageId != null ? { stageId } : {}), name: stageName.trim() })) }));
-      setStageOpen(false); setTeamMessage("기본 단계를 저장했어요.");
+      setStageOpen(false); setTeamMessage("기본 단계를 저장했어요."); return true;
     } catch (error) {
       if (error.response?.status === 409) { setStageConflict(true); setStageError("다른 곳에서 먼저 수정했어요. 최신 내용을 불러와 확인해 주세요."); }
       else setStageError(error.response?.data?.error?.message || "기본 단계를 저장하지 못했어요.");
+      setStageOpen(true); return false;
     } finally { setStageBusy(false); }
+  }
+
+  // AI작성: 변경한 단계는 닫기 전에 저장하고 실패하면 편집 화면을 유지한다.
+  async function closeWorkspaceManage() {
+    if (stageBusy || teamBusy) return;
+    if (stageVersion !== null && JSON.stringify(stageDraft) !== savedStageDraft.current) {
+      if (stageConflict) { setStageOpen(true); return; }
+      if (!await saveWorkspaceStages()) return;
+    }
+    setStageOpen(false); setStageVersion(null); setStageError(""); setShowMembers(false);
   }
 
   // AI작성: 기본방과 참여 목록을 함께 조회하고 접근할 수 없는 선택을 해제한다.
@@ -292,7 +304,7 @@ export default function Episodes({ initialMode }) {
       .workspace-manage-redesign .workspace-member-row+.workspace-member-row{border-top:1px solid #edf3ef}
       .workspace-manage-redesign .workspace-member-name{font-size:14px;font-weight:700}
       .workspace-manage-redesign .workspace-member-owner{margin-left:4px;font-size:12px;font-weight:400}
-      .workspace-manage-redesign .workspace-member-remove{padding:0;border:0;background:transparent;color:#718379;font-size:12px;font-weight:500}
+      .workspace-manage-redesign .workspace-member-remove{padding:0;margin-right:10px;border:0;background:transparent;color:#718379;font-size:12px;font-weight:500}
       .workspace-manage-redesign .workspace-manage-stages{margin-top:18px}
       /* AI작성: 회차 추가 모달의 단계 목록과 같은 제목 크기와 여백을 사용한다. */
       .workspace-manage-redesign .workspace-manage-stages .stage-editor-create{margin-top:6px}.workspace-manage-redesign .workspace-manage-stages .stage-editor-create legend{font-size:15px;font-weight:700}
@@ -301,11 +313,9 @@ export default function Episodes({ initialMode }) {
       .workspace-manage-redesign .workspace-stage-toggle{justify-content:flex-start;gap:8px;height:auto;padding:0;border:0;background:transparent;font-size:15px;font-weight:700}
       .workspace-manage-redesign .workspace-manage-stages .stage-editor-create legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
       /* AI작성: 목록 마지막 줄에 단계 추가와 저장을 양쪽으로 배치한다. */
-      .workspace-manage-redesign .stage-editor-create .stage-editor-add{width:65%}
-      .workspace-manage-redesign .workspace-stage-save{position:relative;display:flex;justify-content:flex-end;margin-top:-60px;margin-right:8px;margin-bottom:14px;pointer-events:none}
-      .workspace-manage-redesign .workspace-stage-save button{pointer-events:auto}
+      .workspace-manage-redesign .stage-editor-create .stage-editor-add{width:100%}
       .workspace-manage-redesign .stage-editor-create .stage-editor-row button{width:32px;font-size:15px;font-weight:400}
-      .workspace-manage-redesign .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:1.5}
+      .workspace-manage-redesign .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:2}
       .workspace-manage-redesign .workspace-manage-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
       .workspace-manage-redesign .workspace-delete-link{margin-right:auto;padding:0;border:0;background:transparent;color:#a6253b}
       @media(max-width:360px){.workspace-manage.workspace-manage-redesign{padding:18px}.workspace-manage-redesign .workspace-manage-heading{flex-wrap:wrap}}
@@ -314,10 +324,10 @@ export default function Episodes({ initialMode }) {
       <div className="workspace-manage-heading"><h2 id="team-members-title">작업방 관리</h2>{workspace.isOwner && <button type="button" className="primary" disabled={teamBusy} onClick={copyInvitation}>초대 링크 복사</button>}</div>
       <p className="workspace-manage-name">{workspace.name}</p>
       <ul className="workspace-member-list" aria-label="팀원 목록">{[...members].sort((a, b) => Number(b.isOwner) - Number(a.isOwner)).map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">방 생성자</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => setMemberToRemove(member)}>내보내기</button>}</li>)}</ul>
-      {workspace.isOwner && <div className="workspace-manage-stages"><button type="button" className="workspace-stage-toggle" aria-expanded={stageOpen} disabled={stageBusy} onClick={() => { if (stageOpen) { setStageOpen(false); return; } setStageOpen(true); setStageDraft([]); setStageVersion(null); setStageConflict(false); loadWorkspaceStages(); }}>작업 단계 <span aria-hidden="true">{stageOpen ? "▴" : "▾"}</span></button>
-        {stageOpen && <form onSubmit={saveWorkspaceStages}>{stageBusy && <p role="status">작업 단계를 불러오는 중이에요.</p>}{stageVersion !== null && <><StageEditor listLayout stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} description="변경한 기본 단계는 새로 만드는 회차부터 적용돼요." /><div className="workspace-stage-save"><button className="primary" disabled={stageBusy || stageConflict}>{stageBusy ? "저장 중" : "단계 저장"}</button></div></>}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && !stageBusy && <button type="button" onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}</form>}
+      {workspace.isOwner && <div className="workspace-manage-stages"><button type="button" className="workspace-stage-toggle" aria-expanded={stageOpen} disabled={stageBusy} onClick={() => { if (stageOpen) { setStageOpen(false); return; } setStageOpen(true); if (stageVersion === null) { setStageDraft([]); setStageConflict(false); loadWorkspaceStages(); } }}>작업 단계 <span aria-hidden="true">{stageOpen ? "▴" : "▾"}</span></button>
+        {stageOpen && <form onSubmit={event => event.preventDefault()}>{stageBusy && <p role="status">작업 단계를 불러오는 중이에요.</p>}{stageVersion !== null && <StageEditor listLayout stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} description="변경한 기본 단계는 새로 만드는 회차부터 적용돼요." />}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && !stageBusy && <button type="button" onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}</form>}
       </div>}
-      <div className="workspace-manage-footer">{workspace.isOwner && <button type="button" className="workspace-delete-link" disabled={teamBusy || stageBusy} onClick={() => setConfirmDeleteWorkspace(true)}>작업방 삭제</button>}<button type="button" disabled={teamBusy || stageBusy} onClick={() => { setStageOpen(false); setShowMembers(false); }}>닫기</button></div>
+      <div className="workspace-manage-footer">{workspace.isOwner && <button type="button" className="workspace-delete-link" disabled={teamBusy || stageBusy} onClick={() => setConfirmDeleteWorkspace(true)}>작업방 삭제</button>}<button type="button" disabled={teamBusy || stageBusy} onClick={closeWorkspaceManage}>{stageBusy ? "저장 중" : "닫기"}</button></div>
     </div></div>}
     {/* AI작성: 내보내기 전에 대상과 초대 링크 재발급을 확인한다. */}
     {memberToRemove && <ConfirmModal title="팀원 내보내기" confirmLabel="내보내기" onConfirm={removeMember} onClose={() => setMemberToRemove(null)} busy={teamBusy} danger><p><b>{memberToRemove.nickname || "팀원"}</b>님을 내보낼까요? 기존 초대 링크는 사용할 수 없게 됩니다.</p></ConfirmModal>}
