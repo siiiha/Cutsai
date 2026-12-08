@@ -1,15 +1,17 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes, useNavigate, useLocation } from "react-router-dom";
 import WorkLayout from "./components/WorkLayout.jsx";
 import NotFound from "./pages/NotFoundPage.jsx";
-import TeamInvitation from "./pages/TeamInvitationPage.jsx";
 import { screens } from "./screens.js";
 import { restoreSession } from "./api/authApi.js";
 import { useAuthStore } from "./stores/useAuthStore.js";
-import { DialogueProvider } from "./pages/DialoguePage.jsx";
-import { ManuscriptProvider } from "./pages/ManuscriptUploadPage.jsx";
 import "./styles/styles.css";
+
+// AI작성: 기능 화면과 공유 상태를 제공하는 Provider를 경로 진입 시 불러온다.
+const TeamInvitation = lazy(() => import("./pages/TeamInvitationPage.jsx"));
+const DialogueProvider = lazy(() => import("./pages/DialoguePage.jsx").then(({ DialogueProvider }) => ({ default: DialogueProvider })));
+const ManuscriptProvider = lazy(() => import("./pages/ManuscriptUploadPage.jsx").then(({ ManuscriptProvider }) => ({ default: ManuscriptProvider })));
 
 const workScreenIds = new Set([
   "Dashboard",
@@ -101,6 +103,7 @@ createRoot(document.getElementById("root")).render(
     {/* AI작성: 본문이 짧아도 후터가 화면 하단에 놓이도록 남는 높이를 본문에 배분한다. */}
     <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
     <div style={{ flex: "1 0 auto" }}>
+    <Suspense fallback={<div className="auth" role="status">화면을 불러오는 중입니다.</div>}>
     <Routes>
       <Route path="/" element={<HomeRoute />} />
       {/* AI작성: 비로그인 상태에서도 초대 안내를 열 수 있다. */}
@@ -125,6 +128,7 @@ createRoot(document.getElementById("root")).render(
       ))}
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </Suspense>
     </div>
     {/* AI작성: 모든 화면에서 저작권과 문의 이메일을 확인할 수 있도록 공통 후터를 표시한다. */}
     <footer style={{ background: "#edf1ee", borderTop: "1px solid #dfe6e1", color: "#5f6c64", fontSize: "12px", lineHeight: 1.6 }}>

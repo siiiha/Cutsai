@@ -1,24 +1,27 @@
+import { lazy } from "react";
 import Landing from "./pages/LandingPage.jsx";
-import Signup from "./pages/SignupPage.jsx";
-import SignupComplete from "./pages/SignupCompletePage.jsx";
-import Login from "./pages/LoginPage.jsx";
-import Dashboard from "./pages/DashboardPage.jsx";
-import PasswordReset from "./pages/PasswordResetPage.jsx";
-import PasswordChanged from "./pages/PasswordChangedPage.jsx";
-import DashboardAgain from "./pages/DashboardAgainPage.jsx";
-import Settings from "./pages/SettingsPage.jsx";
-import Withdrawal from "./pages/WithdrawalPage.jsx";
-import Episodes from "./pages/EpisodesPage.jsx";
-import EpisodeCreate from "./pages/EpisodeCreatePage.jsx";
-import EpisodeDelete from "./pages/EpisodeDeletePage.jsx";
-import LandingAgain from "./pages/LandingAgainPage.jsx";
-import Dialogue from "./pages/DialoguePage.jsx";
-import DialogueConsent from "./pages/DialogueConsentPage.jsx";
-import ManuscriptUpload from "./pages/ManuscriptUploadPage.jsx";
-import ManuscriptPreview from "./pages/ManuscriptPreviewPage.jsx";
-import DialogueResults from "./pages/DialogueResultsPage.jsx";
-import SoundEffects from "./pages/SoundEffectsPage.jsx";
-import Dictionary from "./pages/DictionaryPage.jsx";
+
+// AI작성: 랜딩 이외의 화면 코드는 해당 경로에 진입할 때 불러온다.
+const Signup = lazy(() => import("./pages/SignupPage.jsx"));
+const SignupComplete = lazy(() => import("./pages/SignupCompletePage.jsx"));
+const Login = lazy(() => import("./pages/LoginPage.jsx"));
+const Dashboard = lazy(() => import("./pages/DashboardPage.jsx"));
+const PasswordReset = lazy(() => import("./pages/PasswordResetPage.jsx"));
+const PasswordChanged = lazy(() => import("./pages/PasswordChangedPage.jsx"));
+const DashboardAgain = lazy(() => import("./pages/DashboardAgainPage.jsx"));
+const Settings = lazy(() => import("./pages/SettingsPage.jsx"));
+const Withdrawal = lazy(() => import("./pages/WithdrawalPage.jsx"));
+const Episodes = lazy(() => import("./pages/EpisodesPage.jsx"));
+const EpisodeCreate = lazy(() => import("./pages/EpisodeCreatePage.jsx"));
+const EpisodeDelete = lazy(() => import("./pages/EpisodeDeletePage.jsx"));
+const LandingAgain = lazy(() => import("./pages/LandingAgainPage.jsx"));
+const Dialogue = lazy(() => import("./pages/DialoguePage.jsx"));
+const DialogueConsent = lazy(() => import("./pages/DialogueConsentPage.jsx"));
+const ManuscriptUpload = lazy(() => import("./pages/ManuscriptUploadPage.jsx"));
+const ManuscriptPreview = lazy(() => import("./pages/ManuscriptPreviewPage.jsx"));
+const DialogueResults = lazy(() => import("./pages/DialogueResultsPage.jsx"));
+const SoundEffects = lazy(() => import("./pages/SoundEffectsPage.jsx"));
+const Dictionary = lazy(() => import("./pages/DictionaryPage.jsx"));
 
 export const screens = [
   { id: "Landing", path: "/", label: "랜딩", Component: Landing },
