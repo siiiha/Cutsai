@@ -11,7 +11,6 @@ import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.common.jwt.JwtProvider;
 import com.siha.cutsai.member.mapper.MemberMapper;
-import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -64,8 +63,7 @@ public class AuthServiceImpl implements AuthService {
             }
             throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH-LOGIN-INVALID", "이메일 또는 비밀번호를 확인해 주세요.");
         }
-        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
-        return issueTokens(memberId, now, now.plus(JwtProvider.REFRESH_VALIDITY));
+        return issueTokens(memberId);
     }
 
     /**
@@ -83,8 +81,7 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH-LOGIN-INVALID", "이메일 또는 비밀번호를 확인해 주세요.");
         }
         try {
-            Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
-            return issueTokens(memberId, now, now.plus(JwtProvider.REFRESH_VALIDITY));
+            return issueTokens(memberId);
         } catch (ApiException e) {
             // AI작성: 복구 후 토큰 발급에서 오류가 나면 계정 복구도 함께 되돌린다.
             TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
@@ -105,7 +102,8 @@ public class AuthServiceImpl implements AuthService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001",
                     "닉네임은 한글, 영문, 숫자만 사용하여 2~12자로 입력해 주세요.");
         }
-        if (request.password().getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
+        // AI작성: 기존 검증 순서를 유지하며 공통 BCrypt 바이트 제한 검사를 적용한다.
+        if (!PasswordPolicy.isWithinBcryptLimit(request.password())) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "비밀번호 형식을 확인해 주세요.");
         }
         if (memberMapper.existsByEmail(email)) {
@@ -137,8 +135,7 @@ public class AuthServiceImpl implements AuthService {
         // AI작성: 저장된 회원의 토큰과 응답을 가입 트랜잭션 안에서 함께 생성한다.
         long memberId = memberMapper.findCredentialsByEmail(email)
                 .orElseThrow(() -> new IllegalStateException("가입한 회원을 조회할 수 없습니다.")).memberId();
-        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
-        Tokens tokens = issueTokens(memberId, now, now.plus(JwtProvider.REFRESH_VALIDITY));
+        Tokens tokens = issueTokens(memberId);
         return new RegisterResponse(tokens.accessToken(), tokens.refreshToken(),
                 new RegisterResponse.Member(email, nickname));
     }
@@ -180,6 +177,12 @@ public class AuthServiceImpl implements AuthService {
      */
     private void revoke(long memberId, String hash, Instant now) {
         refreshTokenMapper.revoke(memberId, hash, LocalDateTime.ofInstant(now, ZoneOffset.UTC));
+    }
+
+    /** AI작성: 신규 세션의 발급 시각과 refresh 만료 시각을 공통 계산한다. */
+    private Tokens issueTokens(long memberId) {
+        Instant now = Instant.now().truncatedTo(ChronoUnit.SECONDS);
+        return issueTokens(memberId, now, now.plus(JwtProvider.REFRESH_VALIDITY));
     }
 
     /**

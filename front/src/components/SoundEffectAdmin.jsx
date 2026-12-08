@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
-import client from "../api/client.js";
+import { getAdminSoundCategories, getAdminSoundEffects, createSoundEffect, deleteSoundEffect, updateSoundEffect } from "../api/soundEffectApi.js";
 import { restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
+
+// AI작성: 소재 등록과 수정에서 동일한 입력 길이 제한을 사용한다.
+const SOUND_NAME_MAX_LENGTH = 12;
+const SOUND_TERMS_MAX_LENGTH = 500;
 
 // AI작성: 관리자 확인과 소재 등록·수정·삭제 상태를 공유한다.
 export function useSoundEffectAdmin(onChanged) {
@@ -43,15 +47,15 @@ export function useSoundEffectAdmin(onChanged) {
     if (!token) return;
     const controller = new AbortController();
     Promise.all([
-      client.get("/admin/sound-effects/categories", { signal: controller.signal }),
-      client.get("/admin/sound-effects", { signal: controller.signal }),
+      getAdminSoundCategories(controller.signal),
+      getAdminSoundEffects(controller.signal),
     ]).then(([a, b]) => { setCategories(a.data); setItems(b.data.map(({ item, tags }) => ({ ...item, tags }))); setAuthorizedToken(token); })
       .catch(err => { if (!controller.signal.aborted && err.response?.status !== 403 && err.response?.status !== 401) setError("관리 목록을 불러오지 못했습니다."); });
     return () => controller.abort();
   }, [token]);
 
   // AI작성: 소재 변경 후 관리자 목록과 검색 목록을 갱신한다.
-  async function refresh() { const response = await client.get("/admin/sound-effects"); setItems(response.data.map(({ item, tags }) => ({ ...item, tags }))); onChanged(); }
+  async function refresh() { const response = await getAdminSoundEffects(); setItems(response.data.map(({ item, tags }) => ({ ...item, tags }))); onChanged(); }
   // AI작성: PNG 소재를 등록 즉시 공개한다.
   async function create(event) {
     event.preventDefault();
@@ -63,7 +67,7 @@ export function useSoundEffectAdmin(onChanged) {
     if (!file || file.size > 10 * 1024 * 1024 || !file.name.toLowerCase().endsWith(".png")) { setError("10MB 이하 PNG 파일을 선택해 주세요."); return; }
     creating.current = true; setBusy(true);
     try {
-      await client.post("/admin/sound-effects", form);
+      await createSoundEffect(form);
       formElement.reset(); setOpen(false);
       try { await refresh(); } catch { setError("등록은 완료됐지만 목록을 불러오지 못했습니다. 새로고침해 주세요."); }
     }
@@ -74,7 +78,7 @@ export function useSoundEffectAdmin(onChanged) {
   async function remove(item) {
     if (!window.confirm(`'${item.name}' 소재를 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
     setBusy(true); setError("");
-    try { await client.delete(`/admin/sound-effects/${item.id}`); try { await refresh(); } catch { setError("삭제는 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
+    try { await deleteSoundEffect(item.id); try { await refresh(); } catch { setError("삭제는 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
     catch { setError("소재를 삭제하지 못했습니다. 다시 시도해 주세요."); }
     finally { setBusy(false); }
   }
@@ -84,7 +88,7 @@ export function useSoundEffectAdmin(onChanged) {
     const form = new FormData(event.currentTarget);
     const values = Object.fromEntries(form.entries());
     values.categoryId = Number(values.categoryId);
-    try { await client.patch(`/admin/sound-effects/${editing.id}`, values); setEditing(null); try { await refresh(); } catch { setError("수정은 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
+    try { await updateSoundEffect(editing.id, values); setEditing(null); try { await refresh(); } catch { setError("수정은 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
     catch { setError("수정하지 못했습니다. 입력 정보를 확인해 주세요."); }
     finally { setBusy(false); }
   }
@@ -146,10 +150,10 @@ function SoundEffectRegistrationForm({ admin }) {
     const tags = [...new Set(String(form.get("tags") || "").split(",").map(tag => tag.trim()).filter(Boolean))];
     const terms = String(form.get("usageTerms") || "").trim();
     const errors = {};
-    if (!name || name.length > 100) errors.name = "소재 이름은 1~100자로 입력해 주세요.";
+    if (!name || name.length > SOUND_NAME_MAX_LENGTH) errors.name = `소재 이름은 1~${SOUND_NAME_MAX_LENGTH}자로 입력해 주세요.`;
     if (!categories.some(category => String(category.id) === categoryId)) errors.categoryId = "카테고리를 선택해 주세요.";
     if (tags.length > 20 || tags.some(tag => tag.length > 50)) errors.tags = "태그는 각각 50자 이내, 최대 20개까지 입력해 주세요.";
-    if (terms.length > 4000) errors.usageTerms = "소재 이용 조건은 4,000자 이내로 입력해 주세요.";
+    if (terms.length > SOUND_TERMS_MAX_LENGTH) errors.usageTerms = `소재 이용 조건은 ${SOUND_TERMS_MAX_LENGTH.toLocaleString("ko-KR")}자 이내로 입력해 주세요.`;
     setFieldErrors(errors);
     if (!file && !fileError && !checkingFile) setFileError("PNG 파일을 선택해 주세요.");
     if (!file || fileError || checkingFile || !imageReady || Object.keys(errors).length) return;
@@ -179,10 +183,10 @@ function SoundEffectRegistrationForm({ admin }) {
       {fileError && <p id="sound-registration-file-error" className="sound-registration-error" role="alert">{fileError}</p>}
     </div>
     <div className="sound-registration-fields">
-      <label>소재 이름<input name="name" maxLength={100} required aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "sound-registration-name-error" : undefined} onChange={() => clearFieldError("name")} />{fieldErrors.name && <small id="sound-registration-name-error" className="sound-registration-error" role="alert">{fieldErrors.name}</small>}</label>
+      <label>소재 이름<input name="name" maxLength={SOUND_NAME_MAX_LENGTH} required aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "sound-registration-name-error" : undefined} onChange={() => clearFieldError("name")} />{fieldErrors.name && <small id="sound-registration-name-error" className="sound-registration-error" role="alert">{fieldErrors.name}</small>}</label>
       <label>카테고리<select name="categoryId" required aria-invalid={!!fieldErrors.categoryId} aria-describedby={fieldErrors.categoryId ? "sound-registration-category-error" : undefined} onChange={() => clearFieldError("categoryId")}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select>{fieldErrors.categoryId && <small id="sound-registration-category-error" className="sound-registration-error" role="alert">{fieldErrors.categoryId}</small>}</label>
       <label>태그<input name="tags" placeholder="예: 충격, 낙하, 무게감" aria-invalid={!!fieldErrors.tags} aria-describedby={fieldErrors.tags ? "sound-registration-tags-error" : undefined} onChange={() => clearFieldError("tags")} />{fieldErrors.tags && <small id="sound-registration-tags-error" className="sound-registration-error" role="alert">{fieldErrors.tags}</small>}</label>
-      <label>소재 이용 조건 (선택)<input name="usageTerms" maxLength={4000} aria-invalid={!!fieldErrors.usageTerms} aria-describedby={fieldErrors.usageTerms ? "sound-registration-terms-error" : undefined} onChange={() => clearFieldError("usageTerms")} />{fieldErrors.usageTerms && <small id="sound-registration-terms-error" className="sound-registration-error" role="alert">{fieldErrors.usageTerms}</small>}</label>
+      <label>소재 이용 조건 (선택)<input name="usageTerms" maxLength={SOUND_TERMS_MAX_LENGTH} aria-invalid={!!fieldErrors.usageTerms} aria-describedby={fieldErrors.usageTerms ? "sound-registration-terms-error" : undefined} onChange={() => clearFieldError("usageTerms")} />{fieldErrors.usageTerms && <small id="sound-registration-terms-error" className="sound-registration-error" role="alert">{fieldErrors.usageTerms}</small>}</label>
     </div>
     {error && <p className="sound-registration-error" role="alert">{error}</p>}
     <p className="sound-registration-notice">등록한 소재는 바로 공개됩니다.</p>
@@ -211,10 +215,10 @@ export default function SoundEffectAdmin({ admin }) {
       `}</style>
       <header className="sound-registration-header"><h2 id="sound-effect-edit-title">소재 정보 수정</h2><button type="button" className="sound-registration-close" aria-label="닫기" disabled={busy} onClick={() => { setEditing(null); setError(""); }}><X aria-hidden="true" size={20} /></button></header>
       <div className="sound-registration-fields">
-        <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={100} required /></label>
+        <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={SOUND_NAME_MAX_LENGTH} required /></label>
         <label>카테고리<select name="categoryId" defaultValue={editing.categoryId}>{categories.map(category => <option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
         <label>태그 (쉼표로 구분)<input name="tags" defaultValue={editing.tags.join(", ")} /></label>
-        <label>소재 이용 조건 (선택)<input name="usageTerms" defaultValue={editing.usageTerms || ""} maxLength={4000} /></label>
+        <label>소재 이용 조건 (선택)<input name="usageTerms" defaultValue={editing.usageTerms || ""} maxLength={SOUND_TERMS_MAX_LENGTH} /></label>
       </div>
       {error && <p className="sound-registration-error" role="alert">{error}</p>}
       <div className="actions"><button type="button" disabled={busy} onClick={() => { setEditing(null); setError(""); }}>취소</button><button type="submit" className="primary" disabled={busy}>{busy ? "저장 중…" : "저장"}</button></div>

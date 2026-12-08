@@ -47,7 +47,7 @@ public class SecurityConfig {
                                 "/api/auth/email-verifications/verify", "/api/auth/email-verifications/resend",
                                 "/api/auth/password-resets", "/api/dialogues/check", "/api/dialogues/split").permitAll()
                         // AI작성: 공개 카탈로그의 이미지도 로그인 없이 미리보고 내려받는다.
-                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects", "/api/sound-effects/*/file").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/onomatopoeias", "/api/sound-effects", "/api/sound-effects/categories", "/api/sound-effects/*/file").permitAll()
                         // AI작성: 초대 미리보기만 공개하며 참여 요청과 작업방 API는 인증을 요구한다.
                         .requestMatchers(HttpMethod.GET, "/api/team-invitations/*").permitAll()
                         // AI작성: 사전 JSON은 비회원 화면이 읽는 공개 정적 파일이다.

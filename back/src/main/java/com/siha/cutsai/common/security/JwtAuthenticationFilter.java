@@ -38,14 +38,14 @@ final class JwtAuthenticationFilter extends OncePerRequestFilter {
                 JwtProvider.AccessClaims claims = jwtProvider.readAccessClaims(authorization.substring(BEARER_PREFIX.length()));
                 long memberId = claims.memberId();
                 // AI작성: 비활성 회원과 탈퇴 전 버전의 토큰은 복구 후에도 보호 API에서 거부한다.
-                MemberMapper.TokenState state = memberMapper.findTokenState(memberId).orElse(null);
+                MemberMapper.AuthenticationState state = memberMapper.findAuthenticationState(memberId).orElse(null);
                 if (state == null || !state.active() || state.tokenVersion() != claims.tokenVersion()) {
                     throw new ApiException(HttpStatus.UNAUTHORIZED, "AUTH_REQUIRED", "로그인이 필요합니다.");
                 }
                 // AI작성: 요청별 인증 정보를 담을 보안 컨텍스트를 생성한다.
                 SecurityContext context = SecurityContextHolder.createEmptyContext();
-                // AI작성: 관리자 권한은 토큰의 오래된 값이 아니라 현재 DB 상태로 판단한다.
-                List<SimpleGrantedAuthority> authorities = memberMapper.isAdmin(memberId)
+                // AI작성: 한 번 조회한 현재 DB 상태에서 관리자 권한도 확인한다.
+                List<SimpleGrantedAuthority> authorities = state.admin()
                         ? List.of(new SimpleGrantedAuthority("ROLE_ADMIN")) : List.of();
                 context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(memberId, null, authorities));
                 SecurityContextHolder.setContext(context);

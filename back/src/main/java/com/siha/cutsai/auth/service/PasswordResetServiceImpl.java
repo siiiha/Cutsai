@@ -5,7 +5,6 @@ import com.siha.cutsai.auth.EmailNormalizer;
 import com.siha.cutsai.auth.mapper.RefreshTokenMapper;
 import com.siha.cutsai.common.exception.ApiException;
 import com.siha.cutsai.member.mapper.MemberMapper;
-import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import org.springframework.http.HttpStatus;
@@ -33,19 +32,25 @@ public class PasswordResetServiceImpl implements PasswordResetService {
     @Override
     @Transactional
     public void resetPassword(String email, String code, String newPassword) {
+        // AI작성: 기존 검증 순서를 유지하며 공통 BCrypt 바이트 제한 검사를 적용한다.
         if (email == null || email.isBlank() || newPassword == null || newPassword.length() < PasswordPolicy.MIN_LENGTH
                 || newPassword.length() > PasswordPolicy.MAX_LENGTH
-                || newPassword.getBytes(StandardCharsets.UTF_8).length > PasswordPolicy.MAX_BCRYPT_BYTES) {
+                || !PasswordPolicy.isWithinBcryptLimit(newPassword)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "요청 필수값과 형식을 확인해 주세요.");
         }
         String normalizedEmail = EmailNormalizer.normalize(email);
         verificationService.consumeVerified(normalizedEmail, EmailVerificationService.Purpose.PASSWORD_RESET, code);
         MemberMapper.MemberCredentials member = memberMapper.findCredentialsByEmail(normalizedEmail)
-                .orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요."));
+                .orElseThrow(this::invalidVerification);
         LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
         if (memberMapper.updatePassword(member.memberId(), passwordEncoder.encode(newPassword), now) != 1) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요.");
+            throw invalidVerification();
         }
         refreshTokenMapper.revokeAllForMember(member.memberId(), now);
     }
+    /** AI작성: 회원 조회와 비밀번호 저장 실패에 동일한 기존 인증 오류를 반환한다. */
+    private ApiException invalidVerification() {
+        return new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요.");
+    }
+
 }

@@ -31,7 +31,9 @@ public class SmtpEmailVerificationSender implements EmailVerificationSender {
         message.setTo(email);
         message.setSubject("[컷사이] 이메일 인증번호 안내");
         String action = purpose == Purpose.SIGNUP ? "회원가입" : "비밀번호 재설정";
-        message.setText(action + " 인증번호는 " + code + "입니다. 인증번호는 5분 동안 유효합니다.");
+        // AI작성: 실제 만료 계산과 같은 기준으로 유효시간을 안내한다.
+        message.setText(action + " 인증번호는 " + code + "입니다. 인증번호는 "
+                + EmailVerificationService.CODE_VALID_MINUTES + "분 동안 유효합니다.");
         mailSender.send(message);
     }
 }

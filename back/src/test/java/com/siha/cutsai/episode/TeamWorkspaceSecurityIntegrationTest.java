@@ -62,7 +62,7 @@ class TeamWorkspaceSecurityIntegrationTest {
     @BeforeEach
     void setUp() {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
-        when(members.findTokenState(MEMBER_ID)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
+        when(members.findAuthenticationState(MEMBER_ID)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
         memberToken = "Bearer " + jwt.createAccessToken(MEMBER_ID, Instant.now());
         WorkspaceRow workspace = new WorkspaceRow();
         workspace.workspaceId = WORKSPACE_ID;

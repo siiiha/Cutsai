@@ -11,6 +11,14 @@ public interface StageMapper {
     /** AI작성: 부모 ID에 속한 단계들을 순서대로 조회한다. */
     List<Stage> list(@Param("table") String table, @Param("ownerColumn") String column, @Param("ownerId") long id);
 
+    /** AI작성: 권한 확인된 회차 ID 목록의 단계를 한 번에 조회한다. */
+    List<EpisodeStage> listForEpisodes(@Param("table") String table, @Param("ids") List<Long> ids);
+
+    /** AI작성: 일괄 조회 단계에 소속 회차 ID를 추가한다. */
+    class EpisodeStage extends Stage {
+        public long episodeId;
+    }
+
     /** AI작성: 새 단계 ID를 생성해 복사본에 반환한다. */
     int insert(@Param("table") String table, @Param("ownerColumn") String column, @Param("ownerId") long id, @Param("stage") Stage stage);
 

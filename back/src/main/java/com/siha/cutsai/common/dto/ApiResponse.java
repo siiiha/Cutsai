@@ -22,11 +22,6 @@ public class ApiResponse<T> {
         return new ApiResponse<>(true, data, null, null);
     }
 
-    // 목록 조회 성공 (페이징 정보 포함)
-    public static <T> ApiResponse<T> ok(T data, PageMeta meta) {
-        return new ApiResponse<>(true, data, meta, null);
-    }
-
     // 실패
     public static ApiResponse<Void> fail(String code, String message) {
         return new ApiResponse<>(false, null, null, new ErrorInfo(code, message));

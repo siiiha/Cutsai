@@ -139,7 +139,7 @@ export default function EmailVerification({ purpose, onChange }) {
       </div>
       {/* AI작성: 두 화면에서 인증 결과와 오류를 같은 위치와 상태별 색상으로 표시한다. */}
       {message && (
-        <small role="status" style={{ color: messageKind === "error" ? "#A6253B" : "#006B3A" }}>
+        <small role="status" className={messageKind === "error" ? "auth-error" : undefined} style={messageKind === "error" ? undefined : { color: "#006B3A" }}>
           {message}{messageKind !== "error" && sent && !verified && remaining > 0 ? ` (남은 시간 ${minutes}:${seconds})` : ""}
         </small>
       )}

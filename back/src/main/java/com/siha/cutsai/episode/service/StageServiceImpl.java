@@ -61,10 +61,7 @@ public class StageServiceImpl implements StageService {
 
     /** AI작성: 미리 확정한 순서와 현재 위치를 사용해 단계 목록을 복사한다. */
     public void initialize(boolean team, long id, StagePlan plan) {
-        List<Stage> copied = new ArrayList<>();
-        for (int i = 0; i < plan.names().size(); i++) {
-            copied.add(new Stage(null, plan.names().get(i), i));
-        }
+        List<Stage> copied = newStages(plan.names());
         saveStages(table(team), EPISODE_ID_COLUMN, id, copied);
         Stage current = copied.get(plan.currentPosition());
         mapper.move(parent(team), id, current.stageId, current.name);
@@ -80,9 +77,20 @@ public class StageServiceImpl implements StageService {
     public void initializeWorkspace(long id, List<String> names) {
         List<String> values = names == null ? DEFAULTS : names;
         validateNames(values);
-        for (int i = 0; i < values.size(); i++) {
-            mapper.insert(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id, new Stage(null, values.get(i).trim(), i));
+        // AI작성: 기존 공백 제거를 유지하고 신규 단계 생성·저장을 공통 처리한다.
+        saveStages(WORKSPACE_STAGE_TABLE, WORKSPACE_ID_COLUMN, id,
+                newStages(values.stream().map(String::trim).toList()));
+    }
+
+    /** AI작성: 빈 목록은 SQL을 생략하고 회차별 단계 순서를 유지하며 일괄 조회한다. */
+    @Override
+    public Map<Long, List<Stage>> stagesForEpisodes(boolean team, List<Long> ids) {
+        if (ids.isEmpty()) return Map.of();
+        Map<Long, List<Stage>> grouped = new HashMap<>();
+        for (var stage : mapper.listForEpisodes(table(team), ids)) {
+            grouped.computeIfAbsent(stage.episodeId, ignored -> new ArrayList<>()).add(stage);
         }
+        return grouped;
     }
 
     /** AI작성: 회차별 실제 단계 목록을 저장 순서대로 조회한다. */
@@ -194,6 +202,15 @@ public class StageServiceImpl implements StageService {
             }
         }
         return removed;
+    }
+
+    /** AI작성: 확정된 이름 순서대로 아직 ID가 없는 신규 단계 목록을 생성한다. */
+    private List<Stage> newStages(List<String> names) {
+        List<Stage> result = new ArrayList<>();
+        for (int i = 0; i < names.size(); i++) {
+            result.add(new Stage(null, names.get(i), i));
+        }
+        return result;
     }
 
     /** AI작성: 방 기본 단계와 회차 단계의 신규 저장 및 기존 ID 유지 갱신을 공통 처리한다. */
