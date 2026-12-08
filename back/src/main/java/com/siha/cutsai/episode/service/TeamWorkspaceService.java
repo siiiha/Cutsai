@@ -1,5 +1,6 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.dto.InvitationPreview;
@@ -13,7 +14,7 @@ import java.util.Map;
 /** AI작성: 작업방과 초대, 팀 회차의 처리 계약이다. */
 public interface TeamWorkspaceService {
     /** AI작성: 선택 작업방의 현재 회차 요약과 삭제분을 포함한 완료 누적 수를 반환한다. */
-    com.siha.cutsai.episode.dto.DashboardResponse dashboard(long memberId, long workspaceId);
+    DashboardResponse dashboard(long memberId, long workspaceId);
     /** AI작성: 유효한 본인 기본방을 조회하고 무효한 설정은 해제한다. */
     DefaultWorkspaceResponse getDefaultWorkspace(long memberId);
 

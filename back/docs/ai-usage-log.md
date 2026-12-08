@@ -562,3 +562,11 @@
 - 검증: 전체 src Java 호출 검색으로 4개 인자 생성 호출 1곳 확인. TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. git diff --check 통과.
 - Postman 검증 방법: 기존 작업방 목록·생성·참여 응답의 workspaceId, name, isOwner, completedCount를 확인한다. 이번에는 자동 서비스·HTTP 테스트로 검증하고 별도 수동 요청은 수행하지 않았다.
 - 주의사항: DB 구조 변경 없음. 기존에 식별한 var·불필요한 권한 집계·미사용 생성자 정리를 완료했다.
+
+## 2026-12-08 작업방 서비스 인터페이스 응답 타입 표기 정리
+- 목적: 서비스 계약과 구현체의 응답 타입 표기를 통일한다.
+- AI작성: TeamWorkspaceService의 DashboardResponse 전체 패키지명 표기를 import와 단순 타입명으로 변경했다. 메소드 계약·응답 타입·동작은 동일하다.
+- 개발자 검토·수정: 사용자의 다음 정리 지시에 따라 인터페이스 한 파일과 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: Gradle compileJava compileTestJava --offline 실행 BUILD SUCCESSFUL. git diff --check 통과. import 표기만 변경하여 테스트는 재실행하지 않았다.
+- Postman 검증 방법: API 동작 변경이 없어 별도 수동 검증은 수행하지 않았다. 기존 기본방·팀 대시보드 명세를 유지한다.
+- 주의사항: DB 구조·API 계약 변경 없음. 필드·생성자보다 앞에 추가된 메소드 배치는 다음 정리 대상이다.
