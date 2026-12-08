@@ -409,3 +409,10 @@
 - 개발자 검토·수정: 사용자 Mapper·XML·테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
 - 검증: Java 참조 검색으로 기존 Mapper 호출 제거를 확인했다. XML 파싱 및 나머지 SQL 요소의 변경 전후 동일성 확인 완료. 관련 Gradle 테스트는 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
 - Postman 검증 방법: 공개 소재 검색과 관리자 소재 목록에서 항목별 태그·정렬·태그 없는 항목·빈 결과가 유지되는지 확인한다.
+
+## 2026-12-08 미사용 관리자 권한 단건 조회 제거
+- 목적: 인증 상태 통합 조회로 대체되어 운영 호출이 없는 isAdmin 조회를 제거한다.
+- AI작성: MemberMapper.isAdmin 선언과 대응 XML SQL을 삭제했다. SoundEffectSecurityIntegrationTest에서 제거된 메소드의 호출 금지 검증 2곳만 정리하고 관리자·일반 회원·권한 해제·비활성·버전 불일치 검증 및 통합 조회 횟수 검증은 유지했다.
+- 개발자 검토·수정: 사용자 Mapper·XML·보안 테스트·작업 기록 4개 파일 변경 승인. 최종 검토 대기.
+- 검증: src의 Java/XML 전체에서 isAdmin 참조가 사라진 것을 확인했다. XML 파싱 및 나머지 SQL 요소의 변경 전후 동일성 확인 완료. 관련 보안 테스트는 Gradle 배포 다운로드의 네트워크 제한(Permission denied: getsockopt)으로 실행하지 못했다.
+- Postman 검증 방법: 관리자 소재 목록 API에서 비회원 401, 일반 회원 403, 관리자 성공, 권한 해제 후 같은 토큰의 403을 확인한다. 관리자 권한은 기존 findAuthenticationState의 현재 DB 값으로 판단한다.

@@ -88,7 +88,6 @@ class SoundEffectSecurityIntegrationTest {
         org.mockito.Mockito.verify(members, org.mockito.Mockito.times(2)).findAuthenticationState(1);
         org.mockito.Mockito.verify(members, org.mockito.Mockito.times(2)).findAuthenticationState(2);
         org.mockito.Mockito.verify(members, org.mockito.Mockito.never()).findTokenState(org.mockito.ArgumentMatchers.anyLong());
-        org.mockito.Mockito.verify(members, org.mockito.Mockito.never()).isAdmin(org.mockito.ArgumentMatchers.anyLong());
     }
     /** AI작성: 탈퇴·버전 불일치·없는 회원은 관리자 플래그와 관계없이 인증을 거절한다. */
     @Test
@@ -105,7 +104,6 @@ class SoundEffectSecurityIntegrationTest {
         }
         org.mockito.Mockito.verify(members, org.mockito.Mockito.times(3)).findAuthenticationState(1);
         org.mockito.Mockito.verify(members, org.mockito.Mockito.never()).findTokenState(org.mockito.ArgumentMatchers.anyLong());
-        org.mockito.Mockito.verify(members, org.mockito.Mockito.never()).isAdmin(org.mockito.ArgumentMatchers.anyLong());
     }
 
 }
