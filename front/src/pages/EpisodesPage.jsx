@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard, UserRound, X } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
+import Pagination from "../components/Pagination.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages } from "../api/episodeApi.js";
@@ -11,9 +12,8 @@ import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import { daysUntil, formatDDay } from "./dashboardModel.js";
 
-// AI작성: 회차 목록과 페이지 번호 묶음의 표시 개수를 한곳에서 관리한다.
+// AI작성: 회차 목록의 페이지당 표시 개수를 관리한다.
 const EPISODES_PER_PAGE = 9;
-const PAGE_GROUP_SIZE = 5;
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 function StageProgress({ item, onChange }) {
@@ -31,11 +31,6 @@ function StageProgress({ item, onChange }) {
 function deadline(item) {
   const dDay = daysUntil(item.dueDate);
   return { remaining: dDay === null ? "—" : formatDDay(dDay), color: dDay === null ? "#64776b" : dDay > 0 ? "#087744" : dDay === 0 ? "#805500" : "#a52342" };
-}
-
-// AI작성: 회차 목록의 페이지 번호와 이전·다음 페이지를 표시한다.
-function EpisodePagination({ currentPage, firstPage, totalPages, onPageChange }) {
-  return <nav aria-label="회차 목록 페이지" className="episode-pagination"><button type="button" className="episode-page-group" aria-label="이전 페이지" disabled={currentPage === 1} onClick={() => onPageChange(currentPage - 1)}>‹ 이전</button>{Array.from({ length: Math.min(PAGE_GROUP_SIZE, totalPages - firstPage + 1) }, (_, index) => firstPage + index).map(number => <button key={number} type="button" className={`episode-page-number${number === currentPage ? " primary" : ""}`} aria-current={number === currentPage ? "page" : undefined} onClick={() => onPageChange(number)}>{number}</button>)}<button type="button" className="episode-page-group" aria-label="다음 페이지" disabled={currentPage >= totalPages} onClick={() => onPageChange(currentPage + 1)}>다음 ›</button></nav>;
 }
 
 // AI작성: 회차 검색과 필터, 전체 회차에 대한 일괄 작업 도구를 표시한다.
@@ -412,8 +407,6 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const currentPage = Math.min(page, totalPages);
   const pageItems = shown;
   const completedCount = allItems.filter(item => item.isCompleted).length;
-  // AI작성: 페이지 번호를 다섯 개씩 묶어 표시한다.
-  const firstPage = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
@@ -440,7 +433,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{allItems.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{allItems.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 9개를 넘으면 페이지를 이동한다. */}
-    {!loading && !loadError && totalPages > 1 && <EpisodePagination currentPage={currentPage} firstPage={firstPage} totalPages={totalPages} onPageChange={setPage} />}
+    {!loading && !loadError && totalPages > 1 && <Pagination label="회차 목록 페이지" currentPage={currentPage} totalPages={totalPages} onPageChange={setPage} />}
     {/* AI작성: 일괄 삭제도 개별 삭제와 같은 확인 모달을 사용한다. */}
     {bulkDeleteTargets && <ConfirmModal title="완료 회차 삭제 확인" confirmLabel="삭제" onConfirm={removeCompleted} onClose={() => setBulkDeleteTargets(null)} busy={bulkSaving} danger><p>완료된 회차 <b>{bulkDeleteTargets.length}개</b>를 모두 삭제합니다.</p></ConfirmModal>}
     {modal === "create" && <EpisodeCreate episode={selected} onSave={save} onClose={close} saving={saving} loadDefaults={loadEpisodeDefaults} />}
