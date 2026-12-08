@@ -278,9 +278,11 @@ export default function Episodes({ initialMode }) {
     {/* AI작성: 회차 추가와 같은 모달 안에서 작업방 정보와 기본 단계를 관리한다. */}
     <style>{`
       /* AI작성: 회차 추가 모달의 크기와 버튼 스타일에 맞춰 관리 화면을 정렬한다. */
-      .workspace-manage.workspace-manage-redesign{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:22px}
+      .workspace-manage.workspace-manage-redesign{width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto;padding:22px}
       .workspace-manage-redesign .workspace-manage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-      .workspace-manage-redesign .workspace-manage-heading h2{margin:0;text-align:left;font-size:17px;line-height:1.3}
+      /* AI작성: 작업방 관리와 회차 등록 제목의 크기와 굵기를 동일하게 표시한다. */
+      .workspace-manage-redesign .workspace-manage-heading h2,.episode-workspace .episode-form:not([aria-label])>h2{font-size:20px;font-weight:700;line-height:1.3}
+      .workspace-manage-redesign .workspace-manage-heading h2{margin:0;text-align:left}
       .workspace-manage-redesign .workspace-manage-heading button{flex:none;font-size:13px}
       /* AI작성: 초대 버튼에 옅은 테마 색상을 적용해 강조를 줄인다. */
       .workspace-manage-redesign .workspace-manage-heading .primary{background:#e8f9ef;border-color:#ccebd8;color:var(--studio-green)}
@@ -290,7 +292,7 @@ export default function Episodes({ initialMode }) {
       .workspace-manage-redesign .workspace-member-row+.workspace-member-row{border-top:1px solid #edf3ef}
       .workspace-manage-redesign .workspace-member-name{font-size:14px;font-weight:700}
       .workspace-manage-redesign .workspace-member-owner{margin-left:4px;font-size:12px;font-weight:400}
-      .workspace-manage-redesign .workspace-member-remove{font-size:12px}
+      .workspace-manage-redesign .workspace-member-remove{padding:0;border:0;background:transparent;color:#718379;font-size:12px;font-weight:500}
       .workspace-manage-redesign .workspace-manage-stages{margin-top:18px}
       /* AI작성: 회차 추가 모달의 단계 목록과 같은 제목 크기와 여백을 사용한다. */
       .workspace-manage-redesign .workspace-manage-stages .stage-editor-create{margin-top:6px}.workspace-manage-redesign .workspace-manage-stages .stage-editor-create legend{font-size:15px;font-weight:700}
@@ -298,7 +300,12 @@ export default function Episodes({ initialMode }) {
       /* AI작성: 작업 단계 제목 옆 화살표로 편집 영역을 접고 펼친다. */
       .workspace-manage-redesign .workspace-stage-toggle{justify-content:flex-start;gap:8px;height:auto;padding:0;border:0;background:transparent;font-size:15px;font-weight:700}
       .workspace-manage-redesign .workspace-manage-stages .stage-editor-create legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-      .workspace-manage-redesign .workspace-stage-save{display:flex;justify-content:flex-end;margin-top:10px}
+      /* AI작성: 목록 마지막 줄에 단계 추가와 저장을 양쪽으로 배치한다. */
+      .workspace-manage-redesign .stage-editor-create .stage-editor-add{width:65%}
+      .workspace-manage-redesign .workspace-stage-save{position:relative;display:flex;justify-content:flex-end;margin-top:-60px;margin-right:8px;margin-bottom:14px;pointer-events:none}
+      .workspace-manage-redesign .workspace-stage-save button{pointer-events:auto}
+      .workspace-manage-redesign .stage-editor-create .stage-editor-row button{width:32px;font-size:15px;font-weight:400}
+      .workspace-manage-redesign .stage-editor-create .stage-editor-row button svg{width:14px;height:14px;stroke-width:1.5}
       .workspace-manage-redesign .workspace-manage-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:20px}
       .workspace-manage-redesign .workspace-delete-link{margin-right:auto;padding:0;border:0;background:transparent;color:#a6253b}
       @media(max-width:360px){.workspace-manage.workspace-manage-redesign{padding:18px}.workspace-manage-redesign .workspace-manage-heading{flex-wrap:wrap}}
@@ -308,7 +315,7 @@ export default function Episodes({ initialMode }) {
       <p className="workspace-manage-name">{workspace.name}</p>
       <ul className="workspace-member-list" aria-label="팀원 목록">{[...members].sort((a, b) => Number(b.isOwner) - Number(a.isOwner)).map(member => <li className="workspace-member-row" key={member.memberId}><span className="workspace-member-icon"><UserRound size={20} aria-hidden="true" /></span><span className="workspace-member-name">{member.nickname || "팀원"} {member.isOwner && <span className="workspace-member-owner">방 생성자</span>}</span>{workspace.isOwner && !member.isOwner && <button type="button" className="workspace-member-remove" disabled={teamBusy} onClick={() => setMemberToRemove(member)}>내보내기</button>}</li>)}</ul>
       {workspace.isOwner && <div className="workspace-manage-stages"><button type="button" className="workspace-stage-toggle" aria-expanded={stageOpen} disabled={stageBusy} onClick={() => { if (stageOpen) { setStageOpen(false); return; } setStageOpen(true); setStageDraft([]); setStageVersion(null); setStageConflict(false); loadWorkspaceStages(); }}>작업 단계 <span aria-hidden="true">{stageOpen ? "▴" : "▾"}</span></button>
-        {stageOpen && <form onSubmit={saveWorkspaceStages}>{stageBusy && <p role="status">작업 단계를 불러오는 중이에요.</p>}{stageVersion !== null && <StageEditor listLayout stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} description="변경한 기본 단계는 새로 만드는 회차부터 적용돼요." />}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && !stageBusy && <button type="button" onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}<div className="workspace-stage-save"><button className="primary" disabled={stageBusy || stageConflict || stageVersion === null}>{stageBusy ? "저장 중" : "단계 저장"}</button></div></form>}
+        {stageOpen && <form onSubmit={saveWorkspaceStages}>{stageBusy && <p role="status">작업 단계를 불러오는 중이에요.</p>}{stageVersion !== null && <><StageEditor listLayout stages={stageDraft} onChange={setStageDraft} disabled={stageBusy || stageConflict} description="변경한 기본 단계는 새로 만드는 회차부터 적용돼요." /><div className="workspace-stage-save"><button className="primary" disabled={stageBusy || stageConflict}>{stageBusy ? "저장 중" : "단계 저장"}</button></div></>}{stageError && <p role="alert">{stageError}</p>}{(stageConflict || stageVersion === null) && !stageBusy && <button type="button" onClick={loadWorkspaceStages}>최신 내용 불러오기</button>}</form>}
       </div>}
       <div className="workspace-manage-footer">{workspace.isOwner && <button type="button" className="workspace-delete-link" disabled={teamBusy || stageBusy} onClick={() => setConfirmDeleteWorkspace(true)}>작업방 삭제</button>}<button type="button" disabled={teamBusy || stageBusy} onClick={() => { setStageOpen(false); setShowMembers(false); }}>닫기</button></div>
     </div></div>}
