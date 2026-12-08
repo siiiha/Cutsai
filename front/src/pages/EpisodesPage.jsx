@@ -190,6 +190,9 @@ export default function Episodes({ initialMode }) {
       // AI작성: 저장 중 시작된 조회도 이전 설정을 덮어쓰지 못하게 한다.
       workspaceRequest.current += 1;
       setDefaultWorkspaceId(response.data.data.workspaceId);
+      // AI작성: 기본방 저장 성공 후 선택한 방 이름을 안내한다.
+      const selectedName = next === null ? "내 작업방" : workspaces.find(room => String(room.workspaceId) === String(next))?.name || "작업방";
+      setMenuOpen(false); setTeamMessage(`${selectedName}을(를) 기본방으로 설정했어요.`);
     } catch (error) {
       if (error.response?.status === 404) await refreshWorkspaces();
       setWorkspaceError("기본 작업방을 저장하지 못했어요. 다시 확인해 주세요.");
