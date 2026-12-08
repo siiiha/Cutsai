@@ -6,6 +6,13 @@ import StageEditor, { validateStages } from "../components/StageEditor.jsx";
 // AI작성: 회차별 단계 추가는 최대 8개로 제한한다.
 const MAX_EPISODE_STAGES = 8;
 
+// AI작성: 회차 등록과 수정에 동일한 회차명 검증을 적용한다.
+function validateEpisodeLabel(label) {
+  return !label.trim() || label.length > MAX_EPISODE_LABEL_LENGTH
+    ? `회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`
+    : "";
+}
+
 // AI작성: 등록과 편집 모달의 여백, 항목 제목 크기와 작은 화면 스크롤을 동일하게 적용한다.
 function EpisodeFormStyles() {
   return <style>{`.episode-form{width:min(430px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow-y:auto}.episode-form .stack > .stage-editor-create{margin-top:6px}.episode-form .stack > .field,.episode-form .stage-editor-create legend{font-size:15px;font-weight:700}`}</style>;
@@ -36,7 +43,8 @@ function EpisodeForm({ episode, onSave, onClose, saving, loadDefaults }) {
   const [error, setError] = useState("");
   async function submit(event) {
     event.preventDefault(); setError("");
-    if (!label.trim() || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
+    const labelError = validateEpisodeLabel(label);
+    if (labelError) { setError(labelError); return; }
     if (stages) { const validation = validateStages(stages); if (validation) { setError(validation); return; } }
     try { await onSave({ episodeLabel: label.trim(), dueDate: date || null, ...(stages ? { stages: stages.map(stage => stage.name.trim()) } : {}) }); }
     catch (e) { setError(e.response?.data?.error?.code === "RESOURCE-002" ? "이미 존재하는 회차명입니다." : "저장하지 못했습니다. 다시 시도해 주세요."); }
@@ -78,7 +86,8 @@ export function EpisodeStageEditor({ episode, onSave, onReload, onClose, onDelet
   // AI작성: 기존 단계가 삭제됐을 때 사용자가 선택한 남은 단계로 현재 위치를 이동한다.
   async function submit(event) {
     event.preventDefault();
-    if (!label.trim() || label.length > MAX_EPISODE_LABEL_LENGTH) { setError(`회차명은 1~${MAX_EPISODE_LABEL_LENGTH}자로 입력해 주세요.`); return; }
+    const labelError = validateEpisodeLabel(label);
+    if (labelError) { setError(labelError); return; }
     const validation = stagesExpanded ? validateStages(stages) : "";
     if (validation) { setError(validation); return; }
     const target = stages.find(stage => stage.key === targetKey);
