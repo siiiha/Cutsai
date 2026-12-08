@@ -522,3 +522,11 @@
 - 검증: TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 서비스 파일 var 검색 결과 0곳, git diff --check 통과.
 - Postman 검증 방법: 기존 기본방 조회·변경과 작업방 목록·팀 대시보드 응답이 동일한지 확인한다. 타입 표기만 변경하여 실제 DB 테스트는 재실행하지 않았다.
 - 주의사항: 테스트 파일의 var와 앞서 확인한 불필요한 집계·미사용 생성자는 이번 범위에 포함하지 않았다.
+
+## 2026-12-08 작업방 MySQL 통합 테스트 명시적 타입 정리
+- 목적: 동시 삭제 테스트의 var를 제거한다.
+- AI작성: TeamWorkspaceMySqlIntegrationTest의 var 4곳을 ExecutorService, CountDownLatch, Future<Boolean>로 변경했다. 테스트 흐름·대기 시간·정리 로직은 유지했다.
+- 개발자 검토·수정: 사용자의 한 파일씩 정리 계속 지시에 따라 테스트 한 파일과 필수 작업 기록을 갱신했다. 최종 검토 대기.
+- 검증: 기존 승인된 로컬 cutsai DB에서 CUTSAI_MYSQL_INTEGRATION=true로 해당 클래스 실행 BUILD SUCCESSFUL. 파일 내 var 검색 0곳 및 git diff --check 통과.
+- Postman 검증 방법: 테스트 코드 타입 표기만 변경하여 별도 수동 API 검증은 수행하지 않았다. 기존 기본방·완료 누적 API 검증 절차를 유지한다.
+- 주의사항: 서비스 단위 테스트 및 HTTP 보안 테스트의 var는 다음 정리 대상이다. DB 구조·운영 코드는 변경하지 않았다.

@@ -19,6 +19,9 @@ import java.time.ZoneOffset;
 import java.util.Base64;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,12 +43,12 @@ class TeamWorkspaceMySqlIntegrationTest {
     void concurrentDeletionAccumulatesOnce() throws Exception {
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
         long owner = createMember("c", suffix);
-        var executor = java.util.concurrent.Executors.newFixedThreadPool(2);
+        ExecutorService executor = java.util.concurrent.Executors.newFixedThreadPool(2);
         try {
             long room = workspaces.createWorkspace(owner, "동시 삭제").workspaceId();
             long episode = workspaces.createEpisode(owner, room, "완료 회차", null, null).episodeId();
             workspaces.completeEpisode(owner, room, episode, true);
-            var start = new java.util.concurrent.CountDownLatch(1);
+            CountDownLatch start = new CountDownLatch(1);
             java.util.concurrent.Callable<Boolean> deletion = () -> {
                 start.await();
                 try {
@@ -56,8 +59,8 @@ class TeamWorkspaceMySqlIntegrationTest {
                     return false;
                 }
             };
-            var first = executor.submit(deletion);
-            var second = executor.submit(deletion);
+            Future<Boolean> first = executor.submit(deletion);
+            Future<Boolean> second = executor.submit(deletion);
             start.countDown();
             int successes = (first.get(15, java.util.concurrent.TimeUnit.SECONDS) ? 1 : 0)
                     + (second.get(15, java.util.concurrent.TimeUnit.SECONDS) ? 1 : 0);
