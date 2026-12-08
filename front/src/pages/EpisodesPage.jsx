@@ -266,6 +266,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
   const loadVersion = useRef(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // AI작성: 회차 변경 충돌을 확인 모달로 안내한다.
+  const [stageConflictNotice, setStageConflictNotice] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState("");
   // AI작성: 입력 중인 검색어와 실제 적용된 검색어를 구분한다.
@@ -390,7 +392,11 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
       if (target.stageId !== item.currentStageId) await api.updateEpisode(item.episodeId, { version: item.version, currentStageId: target.stageId });
       if (!!item.isCompleted !== finished) await api.updateEpisodeCompletion(item.episodeId, finished);
       await load();
-    } catch (e) { await load(); setError(e.response?.data?.error?.code === "STAGE-409" ? "다른 곳에서 회차가 변경되어 최신 목록을 불러왔어요. 다시 확인해 주세요." : "작업 단계를 변경하지 못했습니다. 다시 시도해 주세요."); }
+    } catch (e) {
+      await load();
+      if (e.response?.data?.error?.code === "STAGE-409") setStageConflictNotice(true);
+      else setError("작업 단계를 변경하지 못했습니다. 다시 시도해 주세요.");
+    }
   }
   // AI작성: 사용자가 확인한 회차만 삭제한다.
   async function remove() {
@@ -417,6 +423,8 @@ function WorkspaceEpisodes({ initialMode, workspace, selector }) {
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
     <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} episodeCount={allItems.length} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onToggleAll={toggleAll} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
+    {/* AI작성: 저장되지 않은 단계 변경을 사용자가 확인하도록 안내한다. */}
+    {stageConflictNotice && <ConfirmModal title="회차 정보가 변경되었어요" showCancel={false} onConfirm={() => setStageConflictNotice(false)} onClose={() => setStageConflictNotice(false)}><p>요청한 작업 단계를 저장하지 못했어요. 최신 목록을 확인하고 다시 시도해 주세요.</p></ConfirmModal>}
     {/* AI작성: 회차 목록의 제목과 내용을 열 가운데에 정렬한다. */}
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
     {loading ? <p role="status">회차 목록을 불러오는 중입니다.</p> : !loadError && <div className="card table episode-table-card"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "37%" }} /><col style={{ width: "14%" }} /><col style={{ width: "12%" }} /><col style={{ width: "12%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>관리</th></tr></thead><tbody>
