@@ -41,11 +41,16 @@ public class PasswordResetServiceImpl implements PasswordResetService {
         String normalizedEmail = EmailNormalizer.normalize(email);
         verificationService.consumeVerified(normalizedEmail, EmailVerificationService.Purpose.PASSWORD_RESET, code);
         MemberMapper.MemberCredentials member = memberMapper.findCredentialsByEmail(normalizedEmail)
-                .orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요."));
+                .orElseThrow(this::invalidVerification);
         LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
         if (memberMapper.updatePassword(member.memberId(), passwordEncoder.encode(newPassword), now) != 1) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요.");
+            throw invalidVerification();
         }
         refreshTokenMapper.revokeAllForMember(member.memberId(), now);
     }
+    /** AI작성: 회원 조회와 비밀번호 저장 실패에 동일한 기존 인증 오류를 반환한다. */
+    private ApiException invalidVerification() {
+        return new ApiException(HttpStatus.BAD_REQUEST, "AUTH-005", "인증 정보를 확인해 주세요.");
+    }
+
 }
