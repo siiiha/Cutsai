@@ -1,5 +1,6 @@
 package com.siha.cutsai.member.controller;
 
+import com.siha.cutsai.member.NicknamePolicy;
 import com.siha.cutsai.auth.PasswordPolicy;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.common.exception.GlobalExceptionHandler;
@@ -66,7 +67,8 @@ public class AccountController extends GlobalExceptionHandler.InputValidationCon
     public record AccountResponse(String email, String nickname) {}
 
     /** AI작성: 변경할 닉네임 입력이다. */
-    public record NicknameRequest(@NotBlank @Size(min = 2, max = 12) String nickname) {}
+    public record NicknameRequest(/* AI작성: 공통 닉네임 길이 기준을 재사용한다. */
+                         @NotBlank @Size(min = NicknamePolicy.MIN_LENGTH, max = NicknamePolicy.MAX_LENGTH) String nickname) {}
 
     /** AI작성: 현재 비밀번호와 새 비밀번호 입력이다. */
     public record PasswordRequest(@NotBlank String currentPassword,
