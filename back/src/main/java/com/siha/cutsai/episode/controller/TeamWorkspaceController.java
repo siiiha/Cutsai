@@ -38,6 +38,15 @@ import com.siha.cutsai.episode.service.StageService;
 @RestController
 @RequestMapping("/api")
 public class TeamWorkspaceController {
+    private final TeamWorkspaceService service;
+    private final StageService stages;
+
+    /** AI작성: 작업방 서비스와 컨트롤러를 연결한다. */
+    public TeamWorkspaceController(TeamWorkspaceService service, StageService stages) {
+        this.service = service;
+        this.stages = stages;
+    }
+
     /** AI작성: 로그인 회원의 기본방을 공통 응답으로 반환한다. */
     @GetMapping("/members/me/default-workspace")
     public ApiResponse<DefaultWorkspaceResponse> defaultWorkspace(
@@ -52,15 +61,6 @@ public class TeamWorkspaceController {
             @Valid @RequestBody DefaultWorkspaceRequest request) {
         return ApiResponse.ok(service.setDefaultWorkspace(memberId, request.workspaceId()));
     }
-    private final TeamWorkspaceService service;
-    private final StageService stages;
-
-    /** AI작성: 작업방 서비스와 컨트롤러를 연결한다. */
-    public TeamWorkspaceController(TeamWorkspaceService service, StageService stages) {
-        this.service = service;
-        this.stages = stages;
-    }
-
     /** AI작성: 로그인 회원이 참여한 작업방 목록을 반환한다. */
     @GetMapping("/team-workspaces")
     public ApiResponse<Items<WorkspaceResponse>> listWorkspaces(@AuthenticationPrincipal Long memberId) {
