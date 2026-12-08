@@ -109,7 +109,7 @@ export default function Episodes({ initialMode }) {
   // AI작성: 편집 시작과 충돌 후 재조회에 서버 버전을 그대로 사용한다.
   async function loadWorkspaceStages() {
     setStageBusy(true); setStageError("");
-    try { const data = (await getWorkspaceStages(workspace.workspaceId)).data.data; setStageDraft(draftStages(data.stages)); setStageVersion(data.version); setStageConflict(false); }
+    try { const data = (await withWorkspaceRecovery(() => getWorkspaceStages(workspace.workspaceId))).data.data; setStageDraft(draftStages(data.stages)); setStageVersion(data.version); setStageConflict(false); }
     catch { setStageError("기본 단계를 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { setStageBusy(false); }
   }
@@ -121,7 +121,7 @@ export default function Episodes({ initialMode }) {
     if (validation) { setStageError(validation); return; }
     setStageBusy(true); setStageError("");
     try {
-      await updateWorkspaceStages(workspace.workspaceId, { version: stageVersion, stages: stageDraft.map(({ stageId, name: stageName }) => ({ ...(stageId != null ? { stageId } : {}), name: stageName.trim() })) });
+      await withWorkspaceRecovery(() => updateWorkspaceStages(workspace.workspaceId, { version: stageVersion, stages: stageDraft.map(({ stageId, name: stageName }) => ({ ...(stageId != null ? { stageId } : {}), name: stageName.trim() })) }));
       setStageOpen(false); setTeamMessage("기본 단계를 저장했어요.");
     } catch (error) {
       if (error.response?.status === 409) { setStageConflict(true); setStageError("다른 곳에서 먼저 수정했어요. 최신 내용을 불러와 확인해 주세요."); }
@@ -147,6 +147,15 @@ export default function Episodes({ initialMode }) {
       setWorkspaceError("");
     } catch { if (version === workspaceRequest.current) setWorkspaceError("작업방 설정을 불러오지 못했어요. 다시 시도해 주세요."); }
     finally { if (version === workspaceRequest.current) setWorkspaceLoading(false); }
+  }
+
+  // AI작성: 작업방 API에서 404가 발생하면 참여 목록과 기본방을 다시 확인한다.
+  async function withWorkspaceRecovery(operation) {
+    try { return await operation(); }
+    catch (error) {
+      if (error.response?.status === 404) await refreshWorkspaces();
+      throw error;
+    }
   }
 
   // AI작성: 진입과 창 복귀 시 계정의 최신 기본방 및 참여 상태를 확인한다.
@@ -183,7 +192,7 @@ export default function Episodes({ initialMode }) {
     let issued = false;
     try {
       if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
-      const token = (await rotateTeamInvitation(workspace.workspaceId)).data.data.token;
+      const token = (await withWorkspaceRecovery(() => rotateTeamInvitation(workspace.workspaceId))).data.data.token;
       issued = true;
       await navigator.clipboard.writeText(`${window.location.origin}/team-invitations/${token}`);
       setTeamMessage("새 초대 링크를 복사했어요. 이전 링크는 사용할 수 없어요.");
@@ -195,7 +204,7 @@ export default function Episodes({ initialMode }) {
   // AI작성: 참여 권한이 있는 회원에게만 팀원 목록을 보여준다.
   async function openMembers() {
     setTeamBusy(true); setTeamMessage("");
-    try { setMembers((await getTeamMembers(workspace.workspaceId)).data.data.items); setShowMembers(true); }
+    try { setMembers((await withWorkspaceRecovery(() => getTeamMembers(workspace.workspaceId))).data.data.items); setShowMembers(true); }
     catch { setTeamMessage("팀원 목록을 불러오지 못했어요."); }
     finally { setTeamBusy(false); }
   }
@@ -204,7 +213,7 @@ export default function Episodes({ initialMode }) {
   async function removeMember(member) {
     if (!window.confirm(`이 팀원을 내보내고 초대 링크를 재발급할까요?`)) return;
     setTeamBusy(true); setTeamMessage("");
-    try { await removeTeamMember(workspace.workspaceId, member.memberId); setMembers(previous => previous.filter(item => item.memberId !== member.memberId)); setTeamMessage("팀원을 내보내고 초대 링크를 재발급했어요."); }
+    try { await withWorkspaceRecovery(() => removeTeamMember(workspace.workspaceId, member.memberId)); setMembers(previous => previous.filter(item => item.memberId !== member.memberId)); setTeamMessage("팀원을 내보내고 초대 링크를 재발급했어요."); }
     catch { setTeamMessage("팀원을 내보내지 못했어요."); }
     finally { setTeamBusy(false); }
   }
@@ -214,7 +223,7 @@ export default function Episodes({ initialMode }) {
     if (!workspace || teamBusy) return;
     setTeamBusy(true);
     try {
-      await deleteTeamWorkspace(workspace.workspaceId);
+      await withWorkspaceRecovery(() => deleteTeamWorkspace(workspace.workspaceId));
       setWorkspaces(previous => previous.filter(room => room.workspaceId !== workspace.workspaceId));
       setConfirmDeleteWorkspace(false); setShowMembers(false); setWorkspace(null);
       await refreshWorkspaces();
@@ -288,12 +297,13 @@ export default function Episodes({ initialMode }) {
   </>;
   if (workspaceLoading) return <p role="status">작업방을 불러오는 중입니다.</p>;
   if (!workspaceInitialized.current) return <p role="alert">{workspaceError} <button type="button" onClick={() => { setWorkspaceLoading(true); refreshWorkspaces(); }}>다시 시도</button></p>;
-  return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} onWorkspaceRefresh={refreshWorkspaces} />;
+  return <WorkspaceEpisodes key={workspace?.workspaceId ?? "personal"} workspace={workspace} selector={selector} initialMode={initialMode} onWorkspaceRefresh={refreshWorkspaces} withWorkspaceRecovery={withWorkspaceRecovery} />;
 }
 
 // AI작성: 선택 범위의 회차 목록과 등록·수정·완료·삭제 흐름을 연결한다.
-function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefresh }) {
-  const api = workspace ? teamEpisodeApi(workspace.workspaceId) : { getEpisodes, getStageOptions: getEpisodeStageOptions, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
+function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefresh, withWorkspaceRecovery }) {
+  // AI작성: 팀 회차 API의 모든 404에서 작업방 접근 상태를 다시 확인한다.
+  const api = workspace ? Object.fromEntries(Object.entries(teamEpisodeApi(workspace.workspaceId)).map(([key, call]) => [key, (...args) => withWorkspaceRecovery(() => call(...args))])) : { getEpisodes, getStageOptions: getEpisodeStageOptions, createEpisode, updateEpisode, updateEpisodeCompletion, deleteEpisode };
   const navigate = useNavigate();
   const location = useLocation();
   const [items, setItems] = useState([]);
@@ -341,7 +351,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
       if (filter && !options.data.data.includes(filter)) setFilter("");
       if (page > Math.max(1, data.totalPages)) setPage(Math.max(1, data.totalPages));
       if (workspace) await onWorkspaceRefresh();
-    } catch (error) { if (requestVersion === loadVersion.current) { if (workspace && error.response?.status === 404) await onWorkspaceRefresh(); setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
+    } catch (error) { if (requestVersion === loadVersion.current) { setLoadError(true); setError("회차 목록을 불러오지 못했습니다. 다시 시도해 주세요."); } }
     finally { if (requestVersion === loadVersion.current) setLoading(false); }
   }
   useEffect(() => { load(); return () => { loadVersion.current += 1; }; }, [page, search, filter, statusFilter]);
@@ -362,7 +372,7 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
 
   // AI작성: 개인 기본값과 선택한 방 기본값을 서버에서 조회한다.
   async function loadEpisodeDefaults() {
-    if (workspace) return (await getWorkspaceStages(workspace.workspaceId)).data.data.stages.map(stage => stage.name);
+    if (workspace) return (await withWorkspaceRecovery(() => getWorkspaceStages(workspace.workspaceId))).data.data.stages.map(stage => stage.name);
     return (await getDefaultWorkspaceStages()).data.data;
   }
 
