@@ -115,7 +115,6 @@ export default function Dashboard() {
       .dashboard-top .dashboard-hero{min-height:240px;display:flex;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden;padding:16px;background-size:cover;background-position:center}
       .dashboard-top .dashboard-hero.has-character{min-height:370px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:16px}
       .dashboard-top .hero-art{position:relative;grid-column:2;grid-row:1;top:auto;right:auto;bottom:auto;width:100%;max-width:100%;height:340px;opacity:1;display:flex;justify-content:flex-end;align-items:flex-end}
-      .dashboard-top .hero-art img{display:block;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:right bottom}
       .dashboard-top .hero-dialogue{position:relative;z-index:1;width:min(100%,520px);min-width:0;align-self:end}
       .dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:1}
       @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px;gap:10px}.dashboard-top .dashboard-profile-info{gap:10px}.dashboard-top .dashboard-avatar{width:52px;height:52px}.dashboard-top .dashboard-profile h1{font-size:17px}.dashboard-top .dashboard-outline{padding:8px;font-size:12px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);gap:8px}.dashboard-top .hero-art{grid-column:1;grid-row:1;height:240px}.dashboard-top .has-character .hero-dialogue{grid-column:1;grid-row:2}.dashboard-top .dashboard-hero{min-height:200px}}
@@ -134,7 +133,7 @@ export default function Dashboard() {
       /* AI작성: 회차 목록 구분선의 최종 색상을 한곳에서 지정한다. */
       .dashboard-banner-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e5eee8;font-size:13px}.dashboard-banner-row:first-child{margin-top:8px}.dashboard-banner-row strong{min-width:0;overflow-wrap:anywhere}.dashboard-banner-row strong::before{content:"·";margin-right:7px;color:#087744;font-weight:700}.dashboard-banner-row span{white-space:nowrap}.dashboard-banner-empty{padding:18px 0 4px;font-size:13px}.dashboard-banner-empty p{margin:8px 0}
       /* AI작성: 회차 현황 카드에 기존 민트색 포인트와 단계 배지를 적용한다. */
-      .dashboard-banner-list{background:rgba(255,255,255,.96);box-shadow:0 8px 24px #173b2926}
+      .dashboard-banner-list{box-shadow:0 8px 24px #173b2926}
       .dashboard-banner-heading h2{display:flex;align-items:center;gap:8px;color:#263d2e}.dashboard-banner-heading h2::before{content:"✦";color:#00a953;font-size:17px}.dashboard-banner-heading a{padding:7px 9px;border-radius:9px;background:#f1faf4}
       /* AI작성: 작업 진행률과 남은 기간을 한 배지에 표시한다. */
       .dashboard-banner-row strong{color:#263d2e}.dashboard-banner-row span:nth-child(2){padding:4px 9px;border-radius:999px;background:#e5f9ec;color:#087744;font-weight:700}.dashboard-banner-row span.deadline-today:nth-child(2){background:#fff3d6;color:#805500}.dashboard-banner-row span.deadline-overdue:nth-child(2){background:#ffeaee;color:#a52342}.dashboard-banner-row span.deadline-unset:nth-child(2){background:#edf2ee;color:#64776b}
@@ -143,10 +142,8 @@ export default function Dashboard() {
       /* AI작성: 이미지의 비율과 전체 높이를 유지하며 배너 오른쪽에 맞춘다. */
       .dashboard-character-area img{position:absolute;top:0;right:-24px;bottom:0;left:auto;display:block;width:calc(100% + 24px);height:100%;max-width:none;max-height:none;object-fit:contain;object-position:right center}
       @media(max-width:600px){.dashboard-character-area img{right:-20px;width:calc(100% + 20px)}}
-      /* AI작성: 캐릭터 대사가 더 넓은 말풍선에 표시되도록 한다. */
-      .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:100%;overflow-wrap:anywhere}
-      /* AI작성: 캐릭터 이름표를 말풍선 상단에 걸쳐 표시한다. */
-      .dashboard-top .dashboard-character-area .hero-dialogue{display:block;margin-top:16px;padding:30px 18px 24px;border:2px solid #79dea2;border-radius:12px;background:rgba(16,43,30,.94);box-shadow:0 5px 18px #173b2933;color:#fff}
+      /* AI작성: 캐릭터 대사를 넓은 말풍선에 표시하고 이름표 공간을 확보한다. */
+      .dashboard-top .dashboard-character-area .hero-dialogue{position:relative;flex:none;align-self:flex-end;width:100%;overflow-wrap:anywhere;display:block;margin-top:16px;padding:30px 18px 24px;border:2px solid #79dea2;border-radius:12px;background:rgba(16,43,30,.94);box-shadow:0 5px 18px #173b2933;color:#fff}
       /* AI작성: 캐릭터 한마디 창 오른쪽 아래에 흰색 역삼각형을 표시한다. */
       .dashboard-top .dashboard-character-area .hero-dialogue::after{content:"▼";position:absolute;right:12px;bottom:7px;color:#fff;font-size:10px;line-height:1}
       .dashboard-top .dashboard-character-area .hero-name{position:absolute;left:14px;top:0;transform:translateY(-50%);padding:5px 14px;border:2px solid #79dea2;border-radius:8px;background:#173c29;color:#fff;font-size:18px;white-space:normal;overflow-wrap:anywhere}
