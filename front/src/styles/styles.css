@@ -10,7 +10,8 @@
 html{scrollbar-gutter:auto}
 body {
   margin: 0;
-  background: #F5F7F5;
+  /* AI작성: 모든 페이지의 기본 배경을 흰색으로 표시한다. */
+  background: #fff;
   color: #151A17;
   font: 14px "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
 }
@@ -134,7 +135,8 @@ input{width:100%;min-width:0}
 .not-found h1{font-size:24px}
 .not-found a{margin-top:8px;color:#006B3A;font-weight:bold}
 /* AI작성: 작업실과 상단 메뉴에서 공통으로 사용할 색상과 간격을 정의한다. */
-:root{--content-width:1120px;--studio-bg:#f2f7f4;--studio-border:#cddfd7;--studio-mint:#00dc64;--studio-ink:#17231d;--studio-green:#087744}
+/* AI작성: 작업실과 회차 화면의 배경도 흰색으로 통일한다. */
+:root{--content-width:1120px;--studio-bg:#fff;--studio-border:#cddfd7;--studio-mint:#00dc64;--studio-ink:#17231d;--studio-green:#087744}
 /* AI작성: 프로필, 대화 배너와 현황 카드를 시안의 순서로 구성한다. */
 .dashboard-workspace{background:var(--studio-bg);padding:20px 32px 40px}.dashboard-main{width:min(100%,var(--content-width))}.dashboard-main .card{border-color:var(--studio-border)}.dashboard-profile{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;margin-bottom:14px}.dashboard-profile-info{display:flex;align-items:center;gap:16px;min-width:0}.dashboard-avatar{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:14px;background:linear-gradient(145deg,#e3d9fa,#b8a4e2);color:#fff;font-size:30px}.dashboard-eyebrow{margin:0 0 4px;color:#778a80;font-size:10px;letter-spacing:2px;font-weight:700}.dashboard-profile h1{font-size:22px}.dashboard-outline{padding:10px 14px;border:1px solid var(--studio-green);border-radius:8px;color:var(--studio-green);text-decoration:none;white-space:nowrap;font-weight:700}
 .dashboard-hero{position:relative;overflow:hidden;min-height:300px;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:60px;background:radial-gradient(circle at 75% 20%,#bfa5ea 0,transparent 20%),linear-gradient(120deg,#2a2a43 0%,#51416f 50%,#282338 100%)}.dashboard-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,20,32,.42),transparent 80%),repeating-linear-gradient(90deg,transparent 0 15%,rgba(255,255,255,.035) 15% 15.3%);pointer-events:none}.hero-labels,.hero-dialogue{position:relative;z-index:1}.hero-labels{display:flex;gap:8px;flex-wrap:wrap}.hero-labels span{border-radius:22px;padding:8px 14px;font-size:13px;font-weight:700}.hero-date{background:#ffe4a0;color:#513d12}.hero-episode{background:#fff;color:#26342d}.hero-art{position:absolute;right:12%;top:10%;height:80%;aspect-ratio:1;border:1px solid #d5c4ff55;border-radius:50%;background:radial-gradient(circle,#cdb0ff55,transparent 65%);color:#f8e2a2;font-size:35px}.hero-art span:first-child{position:absolute;right:12%;top:10%}.hero-art span:last-child{position:absolute;left:10%;bottom:20%}.hero-dialogue{width:min(700px,75%);border:1px solid #79e49d;border-radius:12px;background:rgba(16,43,30,.94);padding:16px 20px}.hero-name{color:#99f4b8;font-size:12px;font-weight:700}.hero-dialogue-content{display:flex;align-items:center;justify-content:space-between;gap:18px}.hero-dialogue p{margin:8px 0 0;color:#fff;font-size:17px;font-weight:700}.hero-action{flex:none;display:inline-flex;align-items:center;gap:16px;padding:10px 16px;border-radius:8px;background:var(--studio-mint);color:#102218;font-weight:700;text-decoration:none}.hero-action span{font-size:20px;line-height:1}
