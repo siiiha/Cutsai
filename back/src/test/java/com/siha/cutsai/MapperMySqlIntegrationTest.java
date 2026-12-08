@@ -263,4 +263,26 @@ class MapperMySqlIntegrationTest {
         assertEquals(1, members.markWithdrawn(memberId, now));
         assertEquals(2L, members.findTokenState(memberId).orElseThrow().tokenVersion());
     }
+    /** AI작성: 인증 전용 조회가 현재 관리자 권한·활성 상태·토큰 버전을 함께 매핑한다. */
+    @Test
+    void authenticationStateReflectsCurrentDatabaseValues() {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        String email = "auth-state-" + suffix + "@example.invalid";
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
+        members.insert(email, "test-password-hash", "s" + suffix, now);
+        long memberId = members.findCredentialsByEmail(email).orElseThrow().memberId();
+        assertEquals(new MemberMapper.AuthenticationState(true, 0, false),
+                members.findAuthenticationState(memberId).orElseThrow());
+        jdbc.update("UPDATE member SET is_admin = TRUE WHERE member_id = ?", memberId);
+        assertEquals(new MemberMapper.AuthenticationState(true, 0, true),
+                members.findAuthenticationState(memberId).orElseThrow());
+        members.markWithdrawn(memberId, now);
+        assertEquals(new MemberMapper.AuthenticationState(false, 1, false),
+                members.findAuthenticationState(memberId).orElseThrow());
+        members.restoreWithinGrace(memberId, now.minusSeconds(1));
+        assertEquals(new MemberMapper.AuthenticationState(true, 1, true),
+                members.findAuthenticationState(memberId).orElseThrow());
+        assertTrue(members.findAuthenticationState(-1).isEmpty());
+    }
+
 }

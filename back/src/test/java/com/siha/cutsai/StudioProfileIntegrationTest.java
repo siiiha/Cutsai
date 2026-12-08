@@ -55,8 +55,8 @@ class StudioProfileIntegrationTest {
     @BeforeEach
     void setUp() {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
-        when(members.findTokenState(1)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
-        when(members.findTokenState(2)).thenReturn(Optional.of(new MemberMapper.TokenState(true, 0)));
+        when(members.findAuthenticationState(1)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
+        when(members.findAuthenticationState(2)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
         ownerToken = "Bearer " + jwt.createAccessToken(1, Instant.now());
         otherToken = "Bearer " + jwt.createAccessToken(2, Instant.now());
         when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, null, false, false)));
