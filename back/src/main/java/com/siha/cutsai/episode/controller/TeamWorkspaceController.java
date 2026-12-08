@@ -1,5 +1,7 @@
 package com.siha.cutsai.episode.controller;
 
+import com.siha.cutsai.episode.dto.DefaultWorkspaceRequest;
+import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
 import com.siha.cutsai.episode.dto.CreateWorkspaceRequest;
 import com.siha.cutsai.episode.dto.Items;
 import com.siha.cutsai.episode.dto.EpisodePage;
@@ -24,6 +26,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -35,6 +38,20 @@ import com.siha.cutsai.episode.service.StageService;
 @RestController
 @RequestMapping("/api")
 public class TeamWorkspaceController {
+    /** AI작성: 로그인 회원의 기본방을 공통 응답으로 반환한다. */
+    @GetMapping("/members/me/default-workspace")
+    public ApiResponse<DefaultWorkspaceResponse> defaultWorkspace(
+            @AuthenticationPrincipal Long memberId) {
+        return ApiResponse.ok(service.getDefaultWorkspace(memberId));
+    }
+
+    /** AI작성: 회원 ID를 입력받지 않고 인증된 본인의 기본방만 변경한다. */
+    @PutMapping("/members/me/default-workspace")
+    public ApiResponse<DefaultWorkspaceResponse> setDefaultWorkspace(
+            @AuthenticationPrincipal Long memberId,
+            @Valid @RequestBody DefaultWorkspaceRequest request) {
+        return ApiResponse.ok(service.setDefaultWorkspace(memberId, request.workspaceId()));
+    }
     private final TeamWorkspaceService service;
     private final StageService stages;
 

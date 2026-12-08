@@ -9,6 +9,14 @@ import org.apache.ibatis.annotations.Param;
 /** AI작성: 작업방과 구성원, 방별 회차에 접근하는 MyBatis 계약이다. */
 @Mapper
 public interface TeamWorkspaceMapper {
+    /** AI작성: 회원의 저장된 기본방 ID를 조회한다. */
+    Long findDefaultWorkspaceId(@Param("memberId") long memberId);
+
+    /** AI작성: 본인 기본방만 변경한다. */
+    int setDefaultWorkspace(@Param("memberId") long memberId, @Param("workspaceId") Long workspaceId);
+
+    /** AI작성: 지정한 방이 여전히 기본방일 때만 해제하여 다른 설정을 보존한다. */
+    int clearDefaultWorkspace(@Param("memberId") long memberId, @Param("workspaceId") long workspaceId);
     /** AI작성: 회원이 참여한 작업방을 조회한다. */
     List<WorkspaceRow> findWorkspaces(@Param("memberId") long memberId);
 

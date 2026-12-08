@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.siha.cutsai.episode.mapper.TeamWorkspaceMapper">
+    <!-- AI작성: 저장된 기본방을 조회하고 서비스에서 참여 권한을 재검사한다. -->
+    <select id="findDefaultWorkspaceId" resultType="java.lang.Long">
+        SELECT default_workspace_id FROM member WHERE member_id = #{memberId}
+    </select>
+    <!-- AI작성: 로그인 회원 한 명의 설정만 저장한다. -->
+    <update id="setDefaultWorkspace">
+        UPDATE member SET default_workspace_id = #{workspaceId,jdbcType=BIGINT}
+        WHERE member_id = #{memberId}
+    </update>
+    <!-- AI작성: 조회 또는 내보내기 중 새로 지정된 다른 기본방은 지우지 않는다. -->
+    <update id="clearDefaultWorkspace">
+        UPDATE member SET default_workspace_id = NULL
+        WHERE member_id = #{memberId} AND default_workspace_id = #{workspaceId}
+    </update>
     <!-- AI작성: 작업방과 회차의 공통 조회 컬럼을 재사용한다. -->
     <sql id="workspaceColumns">w.workspace_id, w.owner_id, w.name, w.invite_token</sql>
     <sql id="episodeColumns">

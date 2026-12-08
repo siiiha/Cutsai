@@ -34,6 +34,25 @@ import org.springframework.web.context.WebApplicationContext;
 /** AI작성: 실제 JWT 필터와 보안 설정으로 작업방 HTTP 요청을 검증한다. */
 @SpringBootTest
 class TeamWorkspaceSecurityIntegrationTest {
+    /** AI작성: 본인 ID는 JWT에서만 가져오고 양수가 아닌 방 ID를 거절한다. */
+    @Test
+    void defaultWorkspaceUsesAuthenticatedMemberAndValidatesInput() throws Exception {
+        String path = "/api/members/me/default-workspace";
+        mvc.perform(get(path)).andExpect(status().isUnauthorized());
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put(path)
+                .header("Authorization", memberToken).contentType("application/json")
+                .content("{\"workspaceId\":" + WORKSPACE_ID + "}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.workspaceId").value(WORKSPACE_ID));
+        verify(workspaces).setDefaultWorkspace(MEMBER_ID, WORKSPACE_ID);
+        mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put(path)
+                .header("Authorization", memberToken).contentType("application/json")
+                .content("{\"workspaceId\":0}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get(path).header("Authorization", memberToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.workspaceId").doesNotExist());
+    }
     private static final long WORKSPACE_ID = 10L;
     private static final long OWNER_ID = 1L;
     private static final long MEMBER_ID = 2L;

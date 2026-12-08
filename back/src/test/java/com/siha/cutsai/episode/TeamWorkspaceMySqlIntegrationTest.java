@@ -34,6 +34,26 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 @EnabledIfEnvironmentVariable(named = "CUTSAI_MYSQL_INTEGRATION", matches = "true")
 class TeamWorkspaceMySqlIntegrationTest {
+    /** AI작성: DB 저장·회원 간 분리·내보내기·방 삭제 시 기본방 해제를 검증한다. */
+    @Test
+    void persistsAndClearsDefaultWorkspace() {
+        String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        long owner = createMember("a", suffix);
+        long teammate = createMember("b", suffix);
+        WorkspaceResponse room = workspaces.createWorkspace(owner, "기본방 테스트");
+        workspaces.joinWorkspace(teammate, workspaces.getInvitation(owner, room.workspaceId()).token());
+        workspaces.setDefaultWorkspace(owner, room.workspaceId());
+        workspaces.setDefaultWorkspace(teammate, room.workspaceId());
+        assertEquals(room.workspaceId(), jdbc.queryForObject(
+                "SELECT default_workspace_id FROM member WHERE member_id = ?", Long.class, teammate));
+        workspaces.removeMemberAndRotateInvitation(owner, room.workspaceId(), teammate);
+        org.junit.jupiter.api.Assertions.assertNull(workspaces.getDefaultWorkspace(teammate).workspaceId());
+        assertEquals(room.workspaceId(), workspaces.getDefaultWorkspace(owner).workspaceId());
+        assertThrows(ApiException.class, () -> workspaces.setDefaultWorkspace(teammate, room.workspaceId()));
+        workspaces.deleteWorkspace(owner, room.workspaceId());
+        org.junit.jupiter.api.Assertions.assertNull(jdbc.queryForObject(
+                "SELECT default_workspace_id FROM member WHERE member_id = ?", Long.class, owner));
+    }
     @Autowired TeamWorkspaceService workspaces;
     @Autowired EpisodeService personalEpisodes;
     @Autowired MemberMapper members;

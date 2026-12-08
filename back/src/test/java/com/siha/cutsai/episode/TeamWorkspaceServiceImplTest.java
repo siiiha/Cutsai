@@ -25,6 +25,41 @@ import org.springframework.http.HttpStatus;
 
 /** AI작성: 작업방 참여와 권한, 회차 소속 검증을 확인한다. */
 class TeamWorkspaceServiceImplTest {
+    /** AI작성: 다른 회원의 설정을 변경하지 않고 본인 참여 방만 저장한다. */
+    @Test
+    void setsOwnDefaultWorkspaceAfterMembershipCheck() {
+        when(mapper.findWorkspace(WORKSPACE_ID, MEMBER_ID)).thenReturn(Optional.of(workspace()));
+        assertEquals(WORKSPACE_ID, service.setDefaultWorkspace(MEMBER_ID, WORKSPACE_ID).workspaceId());
+        InOrder order = inOrder(mapper);
+        order.verify(mapper).findWorkspace(WORKSPACE_ID, MEMBER_ID);
+        order.verify(mapper).setDefaultWorkspace(MEMBER_ID, WORKSPACE_ID);
+        verify(mapper, never()).setDefaultWorkspace(OWNER_ID, WORKSPACE_ID);
+    }
+
+    /** AI작성: 비참여 방은 기존 권한 오류로 거절하고 저장하지 않는다. */
+    @Test
+    void rejectsUnjoinedDefaultWorkspace() {
+        ApiException error = assertThrows(ApiException.class,
+                () -> service.setDefaultWorkspace(MEMBER_ID, WORKSPACE_ID));
+        assertEquals(HttpStatus.NOT_FOUND, error.getStatus());
+        verify(mapper, never()).setDefaultWorkspace(MEMBER_ID, WORKSPACE_ID);
+    }
+
+    /** AI작성: 미설정과 명시적 해제를 null로 구분해 제공한다. */
+    @Test
+    void returnsUnsetAndAllowsClear() {
+        org.junit.jupiter.api.Assertions.assertNull(service.getDefaultWorkspace(MEMBER_ID).workspaceId());
+        org.junit.jupiter.api.Assertions.assertNull(service.setDefaultWorkspace(MEMBER_ID, null).workspaceId());
+        verify(mapper).setDefaultWorkspace(MEMBER_ID, null);
+    }
+
+    /** AI작성: 무효한 기존 기본방만 조건부 해제한다. */
+    @Test
+    void clearsLostMembershipOnRead() {
+        when(mapper.findDefaultWorkspaceId(MEMBER_ID)).thenReturn(WORKSPACE_ID);
+        org.junit.jupiter.api.Assertions.assertNull(service.getDefaultWorkspace(MEMBER_ID).workspaceId());
+        verify(mapper).clearDefaultWorkspace(MEMBER_ID, WORKSPACE_ID);
+    }
     private static final long WORKSPACE_ID = 10L;
     private static final long OWNER_ID = 1L;
     private static final long MEMBER_ID = 2L;

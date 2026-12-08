@@ -1,5 +1,6 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.dto.InvitationPreview;
 import com.siha.cutsai.episode.dto.InvitationResponse;
@@ -11,6 +12,11 @@ import java.util.Map;
 
 /** AI작성: 작업방과 초대, 팀 회차의 처리 계약이다. */
 public interface TeamWorkspaceService {
+    /** AI작성: 유효한 본인 기본방을 조회하고 무효한 설정은 해제한다. */
+    DefaultWorkspaceResponse getDefaultWorkspace(long memberId);
+
+    /** AI작성: 참여 중인 방을 본인 기본방으로 지정하거나 해제한다. */
+    DefaultWorkspaceResponse setDefaultWorkspace(long memberId, Long workspaceId);
     /** AI작성: 로그인 회원이 참여한 작업방을 조회한다. */
     List<WorkspaceResponse> listWorkspaces(long memberId);
 

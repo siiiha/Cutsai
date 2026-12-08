@@ -489,3 +489,11 @@
 - 검증: git diff --check 및 SQL 구조 정적 확인. 실제 DB 실행은 하지 않았다.
 - Postman 검증: 이번 단계에는 API 변경 없음. 후속 API 구현 후 기본방 설정 및 누적 집계를 검증한다.
 - 주의사항: 참여 권한 상실 시 해제와 조회 검증, 삭제 트랜잭션은 후속 구현 대상이다. schema.sql은 신규 설치용이며 기존 DB에는 마이그레이션만 한 번 적용한다.
+
+## 2026-12-08 회원별 기본 작업방 API
+- 목적: 계정별 기본방을 기기와 무관하게 조회·변경하고 참여 권한 상실 시 해제한다.
+- AI작성: 기존 TeamWorkspace Controller/Service/MyBatis 구조, WorkspaceAccessService 권한 검사·잠금, ApiResponse 및 기존 예외 처리를 재사용했다. 기본방 요청·응답 DTO를 추가하고 본인 설정만 저장한다. 내보내기 트랜잭션에 조건부 기본방 해제를 추가하고 조회 시 무효한 설정도 조건부 해제한다.
+- 개발자 검토·수정: 사용자 변경 파일 목록 승인 및 기존 기능 재사용 지시 반영. 최종 검토 대기.
+- 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 13개·HTTP 보안 4개 통과. MySQL 통합 테스트 2개는 CUTSAI_MYSQL_INTEGRATION 미설정으로 건너뜀. Mapper XML 파싱 및 git diff --check 통과. 실제 DB 마이그레이션·Postman·운영 배포는 수행하지 않았다.
+- Postman 검증: docs/workspace-preferences-completion.md의 본인 설정·회원 분리·비참여 방 거절·해제·내보내기·방 삭제 시나리오를 사용한다.
+- 주의사항: DB 마이그레이션 선행 필요. 완료 회차 누적 집계 API와 동시성 검증은 다음 커밋 범위다. 기본방 변경 본문에서 null 또는 빈 객체는 해제로 처리한다.

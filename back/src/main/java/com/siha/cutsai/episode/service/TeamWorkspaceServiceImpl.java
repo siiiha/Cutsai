@@ -1,5 +1,6 @@
 package com.siha.cutsai.episode.service;
 
+import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.dto.InvitationPreview;
 import com.siha.cutsai.episode.dto.InvitationResponse;
@@ -23,6 +24,31 @@ import org.springframework.transaction.annotation.Transactional;
 /** AI작성: 작업방 참여 권한과 초대 토큰, 팀 회차를 관리한다. */
 @Service
 public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
+    /** AI작성: 권한 없는 기본방은 조건부 해제하며 다른 기기의 새 설정은 보존한다. */
+    @Override
+    @Transactional
+    public DefaultWorkspaceResponse getDefaultWorkspace(long memberId) {
+        Long workspaceId = mapper.findDefaultWorkspaceId(memberId);
+        if (workspaceId != null && mapper.findWorkspace(workspaceId, memberId).isEmpty()) {
+            mapper.clearDefaultWorkspace(memberId, workspaceId);
+            workspaceId = null;
+        }
+        return new DefaultWorkspaceResponse(workspaceId);
+    }
+
+    /** AI작성: 기존 참여 권한 검사와 방 잠금을 재사용해 내보내기·삭제와 직렬화한다. */
+    @Override
+    @Transactional
+    public DefaultWorkspaceResponse setDefaultWorkspace(long memberId, Long workspaceId) {
+        if (workspaceId != null) {
+            if (workspaceId <= 0) {
+                throw EpisodeServiceImpl.invalid();
+            }
+            access.requireMember(memberId, workspaceId);
+        }
+        mapper.setDefaultWorkspace(memberId, workspaceId);
+        return new DefaultWorkspaceResponse(workspaceId);
+    }
     private static final int TOKEN_BYTES = 32;
     private static final int MAX_NAME_LENGTH = 10;
     private static final SecureRandom RANDOM = new SecureRandom();
@@ -128,6 +154,8 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
         if (mapper.removeMember(workspaceId, memberId, targetMemberId) == 0) {
             throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "팀원을 찾을 수 없습니다.");
         }
+        // AI작성: 참여 해제와 기본방 해제를 같은 트랜잭션으로 처리한다.
+        mapper.clearDefaultWorkspace(targetMemberId, workspaceId);
         return invitation;
     }
 
