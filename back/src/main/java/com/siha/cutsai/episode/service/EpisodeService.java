@@ -58,7 +58,8 @@ public interface EpisodeService {
     /** AI작성: 개인 또는 선택한 방의 실제 단계 목록을 포함해 집계한다. */
     static DashboardResponse summarize(List<EpisodeResponse> items) {
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Seoul"));
-        var upcoming = items.stream().sorted(java.util.Comparator.comparing(EpisodeResponse::dueDate, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())))
+        // AI??: ?? ???? ???? ?? ??? ????.
+        var upcoming = items.stream().filter(e -> !e.isCompleted()).sorted(java.util.Comparator.comparing(EpisodeResponse::dueDate, java.util.Comparator.nullsLast(java.util.Comparator.naturalOrder())))
         .map(e -> new DashboardEpisode(e.episodeId(), e.episodeLabel(), e.dueDate(), e.dueDate() == null ? null : java.time.temporal.ChronoUnit.DAYS.between(today, e.dueDate()), e.stage(), e.progress(), e.isCompleted(), e.currentStageId(), e.version(), e.stages())).toList();
         long completed = items.stream().filter(EpisodeResponse::isCompleted).count();
         return new DashboardResponse(items.size(), items.size()-completed, completed, upcoming);
