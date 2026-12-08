@@ -48,7 +48,8 @@ public class LoginServiceImpl implements LoginService {
         // AI작성: 기존 로그인 분기를 유지하고 공통 바이트 제한 검사만 재사용한다.
         boolean withinLimit = PasswordPolicy.isWithinBcryptLimit(password);
         String hash = member == null ? unknownMemberHash : member.passwordHash();
-        if (!withinLimit || !passwordEncoder.matches(withinLimit ? password : "", hash) || member == null) {
+        // AI작성: 바이트 제한을 통과해야 비교하므로 도달 불가능한 빈 문자열 분기를 제거한다.
+        if (!withinLimit || !passwordEncoder.matches(password, hash) || member == null) {
             int accountFailures = recordFailure(accountKey, account, now);
             int ipFailures = recordFailure(ipKey, ip, now);
             if (accountFailures >= MAX_FAILURES || ipFailures >= MAX_FAILURES) throw locked();
