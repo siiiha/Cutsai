@@ -141,7 +141,9 @@ class StudioProfileIntegrationTest {
     @Test
     void validatesStudioTitle() throws Exception {
         for (int length : new int[] {0, 20, 21}) {
-            String json = "{\"nickname\":\"작가\",\"studioTitle\":\"" + "a".repeat(length) + "\"}";
+            // AI작성: 제목 길이 검증이 누락된 primitive 플래그의 JSON 변환 실패와 섞이지 않게 한다.
+            String json = "{\"nickname\":\"작가\",\"studioTitle\":\"" + "a".repeat(length)
+                    + "\",\"resetAvatar\":false,\"resetCharacterImage\":false}";
             var part = new MockMultipartFile("settings", "settings.json", "application/json",
                     json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
             mvc.perform(multipart(PATH).file(part).header("Authorization", ownerToken))

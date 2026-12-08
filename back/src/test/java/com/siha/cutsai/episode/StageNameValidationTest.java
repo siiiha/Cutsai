@@ -30,6 +30,12 @@ class StageNameValidationTest {
 
     /** AI작성: 개인·팀 회차와 방 기본 단계 편집은 8개 허용 및 9개 저장 차단을 공유한다. */
     @Test void validatesStageCountOnEditing() {
+        // AI작성: 실제 MyBatis처럼 신규 단계 저장 후 생성 ID를 반영한다.
+        doAnswer(call -> {
+            Stage stage = call.getArgument(3);
+            stage.stageId = 100L + stage.position;
+            return 1;
+        }).when(mapper).insert(anyString(), anyString(), anyLong(), any());
         var state = new StageMapper.State();
         when(mapper.lock(anyString(), anyLong())).thenReturn(state);
         when(mapper.lockWorkspace(7L)).thenReturn(state);

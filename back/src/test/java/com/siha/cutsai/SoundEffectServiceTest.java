@@ -13,7 +13,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 import tools.jackson.databind.ObjectMapper;
@@ -131,7 +130,10 @@ class SoundEffectServiceTest {
      * AI작성: 임시 로컬 저장소에서 실제 파일의 저장·조회·삭제가 같은 바이트를 유지한다.
      */
     @Test
-    void localStorageRoundTrip(@TempDir Path directory) throws Exception {
+    void localStorageRoundTrip() throws Exception {
+        // AI작성: 접근 가능한 워크스페이스 안에 임시 폴더를 만들고 정리한다.
+        Path directory = Files.createTempDirectory(Path.of("build"), "soundeffect-storage-");
+        try {
         var local = new LocalSoundEffectStorage(directory.toString());
         byte[] content = {1, 2, 3, 4};
         String key = local.save(new MockMultipartFile("file", "input.png", "image/png", content));
@@ -139,6 +141,12 @@ class SoundEffectServiceTest {
         assertThrows(java.io.IOException.class, () -> local.load("../outside.png"));
         local.delete(key);
         assertFalse(local.load(key).exists());
+        } finally {
+            try (var files = Files.list(directory)) {
+                for (Path file : files.toList()) Files.deleteIfExists(file);
+            }
+            Files.deleteIfExists(directory);
+        }
     }
 
     /**

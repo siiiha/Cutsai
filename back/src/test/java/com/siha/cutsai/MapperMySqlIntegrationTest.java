@@ -37,6 +37,8 @@ import org.springframework.transaction.annotation.Transactional;
 @EnabledIfEnvironmentVariable(named = "CUTSAI_MYSQL_INTEGRATION", matches = "true")
 class MapperMySqlIntegrationTest {
     @Autowired private JdbcTemplate jdbc;
+    // AI작성: JDBC 직접 변경을 검증할 때 MyBatis 세션 캐시를 명시적으로 비운다.
+    @Autowired private org.apache.ibatis.session.SqlSession sqlSession;
     @Autowired private MemberMapper members;
     @Autowired private EmailVerificationMapper verifications;
     @Autowired private LoginRateLimitMapper limits;
@@ -124,7 +126,7 @@ class MapperMySqlIntegrationTest {
         assertFalse(members.existsByEmail(email));
     }
 
-    /** AI작성: 실제 탈퇴 후 관련 기록이 정리되고 같은 이메일로 다시 가입할 수 있는지 확인한다. */
+    /** AI작성: 탈퇴 유예 중 계정·원고·인증 기록을 보존하고 토큰 폐기와 계정 복구를 검증한다. */
     @Test
     void withdrawalRemovesRelatedDataAndAllowsSameEmailSignup() {
         String suffix = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
@@ -145,16 +147,20 @@ class MapperMySqlIntegrationTest {
 
         accounts.withdraw(memberId, currentPassword);
 
-        assertFalse(members.existsByEmail(email));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM episode_schedule WHERE member_id = ?", Integer.class, memberId));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM refresh_token WHERE member_id = ?", Integer.class, memberId));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM email_verification WHERE email = ?", Integer.class, email));
-
-        verifications.insertIfAbsent(email, "SIGNUP", encoder.encode(code), now.plusMinutes(5), now);
-        assertEquals(1, verifications.markVerified(email, "SIGNUP", now));
-        var response = authService.register(new RegisterRequest(email, newPassword, nickname, code));
-        assertEquals(email, response.member().email());
         assertTrue(members.existsByEmail(email));
+        assertFalse(members.findTokenState(memberId).orElseThrow().active());
+        assertNotNull(members.findWithdrawalForUpdate(memberId).orElseThrow().withdrawnAt());
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM episode_schedule WHERE member_id = ?", Integer.class, memberId));
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM email_verification WHERE email = ?", Integer.class, email));
+        assertNotNull(tokens.findForUpdate(memberId, AuthHash.sha256("withdraw-token-" + suffix)).orElseThrow().revokedAt());
+        ApiException duplicate = assertThrows(ApiException.class,
+                () -> authService.register(new RegisterRequest(email, newPassword, nickname, code)));
+        assertEquals("AUTH-003", duplicate.getCode());
+        var recovered = authService.recoverAccount(email, currentPassword, "127.0.0.1");
+        assertNotNull(recovered.accessToken());
+        assertTrue(members.findTokenState(memberId).orElseThrow().active());
+        assertNull(members.findWithdrawalForUpdate(memberId).orElseThrow().withdrawnAt());
+        assertNotNull(tokens.findForUpdate(memberId, AuthHash.sha256("withdraw-token-" + suffix)).orElseThrow().revokedAt());
     }
 
     /** AI작성: 잘못된 현재 비밀번호로는 비밀번호 변경과 탈퇴가 처리되지 않는다. */
@@ -277,6 +283,8 @@ class MapperMySqlIntegrationTest {
         assertEquals(new MemberMapper.AuthenticationState(true, 0, false),
                 members.findAuthenticationState(memberId).orElseThrow());
         jdbc.update("UPDATE member SET is_admin = TRUE WHERE member_id = ?", memberId);
+        // AI작성: JDBC 변경은 MyBatis 캐시를 무효화하지 않으므로 새 DB 상태로 검증한다.
+        sqlSession.clearCache();
         assertEquals(new MemberMapper.AuthenticationState(true, 0, true),
                 members.findAuthenticationState(memberId).orElseThrow());
         members.markWithdrawn(memberId, now);

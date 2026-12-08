@@ -458,3 +458,26 @@
 - 개발자 검토·수정: 사용자 서비스·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
 - 검증: 참여자 검사 3곳·생성자 검사 4곳의 인자와 위치를 확인했다. 변경을 역치환한 문자열 비교로 승인한 메소드 삭제·직접 호출·주석 외 실행 코드와 순서가 동일한지 확인하여 통과했다. 테스트는 실행하지 않았다.
 - Postman 검증 방법: 참여자의 팀원·회차 목록 조회, 비참여자 접근 거절, 생성자 초대 조회·재발급·팀원 내보내기·작업방 삭제 및 일반 팀원의 생성자 전용 API 거절을 확인한다.
+
+## 2026-12-08 미사용 공통 페이징 생성 메소드 제거
+- 목적: 현재 호출하지 않는 페이징 응답 생성 경로를 정리한다.
+- AI작성: ApiResponse.ok(data, meta) 오버로드와 PageMeta.of 팩토리를 삭제했다. ApiResponse의 meta 필드·단건 성공·실패 응답 및 PageMeta 타입·필드·Lombok 생성자와 getter는 유지했다. 실제 회차 페이징의 EpisodePage는 변경하지 않았다.
+- 개발자 검토·수정: 사용자 응답 DTO 2개·작업 기록 3개 파일 변경 승인. 최종 검토 대기.
+- 검증: src Java 전체의 PageMeta 참조를 확인했다. 남은 참조는 타입 선언과 기존 응답 필드뿐이며, 제거한 팩토리 호출은 없다. 기존 응답 필드 및 생성자/getter 어노테이션 유지 정적 확인 완료. 테스트는 실행하지 않았다.
+- Postman 검증 방법: 회원 조회 등 공통 응답의 success/data/meta/error 필드와 개인·팀 회차 목록의 기존 페이지 정보가 유지되는지 확인한다.
+
+## 2026-12-08 누적 정리 전체 검증 및 테스트 실패 수정
+- 목적: 영문 경로의 검증용 Gradle 캐시로 전체 빌드·테스트를 실행하고 발견한 테스트 오류를 수정한다.
+- AI작성: 승인된 build/gradle-verification-home에 사용자 의존성 캐시를 복사하고 설치된 JDK17·Gradle9.9.1을 직접 실행했다. 프로젝트 설정은 변경하지 않았다. EpisodeServiceImplTest의 중첩 Mockito 설정을 분리하고 StageNameValidationTest의 저장 대역에 생성 ID 반영을 추가했다. SoundEffectServiceTest의 임시 경로를 워크스페이스 build 아래로 옮기고 정리한다. StudioProfileIntegrationTest의 제목 검증 요청에 초기화 boolean 두 값을 명시하여 누락값 JSON 변환 오류와 제목 검증을 분리했다.
+- 개발자 검토·수정: 사용자 캐시 폴더 생성 및 테스트 4개·작업 기록 변경 승인. 최종 검토 대기.
+- 검증: 수정 테스트 4개 클래스 실행 성공 후 전체 Gradle test BUILD SUCCESSFUL. 총 127개 중 109개 통과, 0개 실패, 18개 건너뜀. 명시 활성화가 필요한 MySQL 테스트는 활성화하지 않았다. 결과: build/reports/tests/test/index.html.
+- 재현: 설치된 GradleMain을 JDK17로 실행하고 --gradle-user-home C:/workspace/Cutsai/back/build/gradle-verification-home --offline --no-daemon test 인자를 사용했다.
+- Postman 검증 방법: 기존에 정리한 로그인·회원·회차·작업방·소재 API의 정상/실패·권한·목록 응답을 확인한다. 작업실 초기화 플래그 생략 시 400 동작은 변경하지 않았으며 생략 허용 여부는 별도 요구사항 확인 대상이다.
+
+## 2026-12-08 MySQL 회원 통합 테스트 보정
+- 목적: 실제 DB 검증에서 드러난 세션 캐시 영향과 기존 탈퇴 정책 불일치를 분리한다.
+- AI작성: MapperMySqlIntegrationTest에 SqlSession을 주입하고 JDBC 관리자 권한 변경 직후 clearCache를 호출한다. 탈퇴 테스트의 즉시 삭제 기대를 현재 유예 정책의 계정·원고·인증 기록 보존, 기존 토큰 폐기, 동일 이메일 가입 거절, 계정 복구로 변경했다. 운영 코드는 변경하지 않았다.
+- 개발자 검토·수정: 사용자 테스트·작업 기록 2개 파일 변경 승인. 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 MapperMySqlIntegrationTest, EpisodeMySqlIntegrationTest, TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 10개 테스트 모두 통과. 각 클래스의 기존 트랜잭션 롤백을 유지했다. 관리자 권한 직접 변경 후 재조회 통과로 MyBatis 세션 캐시 영향 확인.
+- 남은 검증: 별도 스키마가 필요한 소재·단계 테스트, 실제 HTTP API 및 SQL 실행 횟수 확인은 아직 완료하지 않았다.
+- Postman 검증 방법: 탈퇴 유예 계정의 재가입 거절, 복구 후 로그인, 기존 토큰 거절 및 관리자 권한 해제 반영을 확인한다.

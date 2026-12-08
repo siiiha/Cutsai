@@ -15,8 +15,4 @@ public class PageMeta {
     private final int total;
     private final int totalPages;
 
-    public static PageMeta of(int page, int size, int total) {
-        int totalPages = (total + size - 1) / size; // 올림 나눗셈
-        return new PageMeta(page, size, total, totalPages);
-    }
 }
