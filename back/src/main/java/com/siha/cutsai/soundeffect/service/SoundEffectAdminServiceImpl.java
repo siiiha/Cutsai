@@ -23,6 +23,10 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     private static final long MAX_BYTES = 10L * 1024 * 1024;
+    // AI작성: 이미지와 태그의 기존 제한값을 상수로 관리한다.
+    private static final long MAX_IMAGE_PIXELS = 40_000_000L;
+    private static final int MAX_TAG_COUNT = 20;
+    private static final int MAX_TAG_LENGTH = 50;
     private static final int MAX_NAME_LENGTH = 100;
     private static final int MAX_TERMS_LENGTH = 4000;
     private final SoundEffectMapper mapper;
@@ -50,7 +54,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         List<String> tagList = parseTags(tags);
         try {
             // AI작성: 소재의 PNG 전용 제한을 공통 이미지 검증기에 전달한다.
-            ImageValidator.validate(file, MAX_BYTES, 40_000_000L, Set.of("png"), false);
+            ImageValidator.validate(file, MAX_BYTES, MAX_IMAGE_PIXELS, Set.of("png"), false);
         } catch (IOException | RuntimeException ex) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "올바른 PNG 파일을 선택해 주세요.");
         }
@@ -108,7 +112,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     private List<String> parseTags(String tags) {
         List<String> result = Arrays.stream((tags == null ? "" : tags).split(","))
                 .map(String::trim).filter(tag -> !tag.isEmpty()).distinct().toList();
-        if (result.size() > 20 || result.stream().anyMatch(tag -> tag.length() > 50)) {
+        if (result.size() > MAX_TAG_COUNT || result.stream().anyMatch(tag -> tag.length() > MAX_TAG_LENGTH)) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION-001", "태그는 각각 50자 이내, 최대 20개까지 입력해 주세요.");
         }
         return result;
@@ -125,7 +129,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
         }
         List<String> tagList = parseTags(tags);
         if (mapper.update(id, categoryId, name.trim(), normalizeTerms(terms)) == 0) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+            throw missing();
         }
         mapper.deleteTags(id);
         tagList.forEach(tag -> mapper.insertTag(id, tag));
@@ -139,7 +143,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
     public void delete(long id) {
         String key = mapper.storageKeyForUpdate(id);
         if (key == null) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+            throw missing();
         }
         // AI작성: DB 파일은 소재와 함께 롤백되도록 커밋 전에 삭제한다.
         if (storage.transactional()) {
@@ -150,7 +154,7 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
             }
         }
         if (mapper.delete(id) != 1) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
+            throw missing();
         }
         if (!storage.transactional()) {
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -165,6 +169,11 @@ public class SoundEffectAdminServiceImpl implements SoundEffectAdminService {
                 }
             });
         }
+    }
+
+    /** AI작성: 존재하지 않는 소재의 오류 응답을 공통 생성한다. */
+    private ApiException missing() {
+        return new ApiException(HttpStatus.NOT_FOUND, "RESOURCE-001", "소재를 찾을 수 없습니다.");
     }
 
     /**

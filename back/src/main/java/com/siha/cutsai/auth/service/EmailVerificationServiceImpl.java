@@ -58,8 +58,7 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         String normalized = normalize(email, purpose);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
-        if (code == null || !code.matches("[0-9]{6}") || state.failedAttempts() >= MAX_FAILED_ATTEMPTS
-                || !state.expiresAt().isAfter(now)) {
+        if (invalidState(code, state, now)) {
             throw invalidCode();
         }
         if (!encoder.matches(code, state.codeHash())) {
@@ -76,12 +75,17 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
         String normalized = normalize(email, purpose);
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
-        if (code == null || !code.matches("[0-9]{6}") || state.verifiedAt() == null
-                || state.failedAttempts() >= MAX_FAILED_ATTEMPTS || !state.expiresAt().isAfter(now)
+        if (invalidState(code, state, now) || state.verifiedAt() == null
                 || !encoder.matches(code, state.codeHash())
                 || mapper.consume(normalized, purpose.name(), now) != 1) {
             throw invalidCode();
         }
+    }
+
+    /** AI작성: 코드 형식·실패 제한·만료 조건을 공통 검사한다. */
+    private boolean invalidState(String code, Verification state, LocalDateTime now) {
+        return code == null || !code.matches("[0-9]{6}")
+                || state.failedAttempts() >= MAX_FAILED_ATTEMPTS || !state.expiresAt().isAfter(now);
     }
 
     /** AI작성: 행 잠금으로 동시 발송을 직렬화하고 코드 수명과 발송 제한을 따로 관리한다. */
