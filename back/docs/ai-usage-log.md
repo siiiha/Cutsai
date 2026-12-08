@@ -505,3 +505,20 @@
 - 검증: Gradle 관련 테스트 BUILD SUCCESSFUL. 서비스 16개·HTTP 보안 5개 통과. MySQL 통합 테스트 4개는 실행 조건 미설정으로 건너뜀. 실제 DB용 완료·취소·삭제·방별 분리 및 동시 삭제 테스트 추가. Mapper XML 파싱과 git diff --check 통과. 운영 DB 적용·배포·Postman 실행은 하지 않았다.
 - Postman 검증 방법: docs/workspace-preferences-completion.md의 방별 집계·완료 취소·삭제·중복 삭제·권한 거절 시나리오를 따른다.
 - 주의사항: 기본방 조회 후 받은 workspaceId로 대시보드를 호출한다. completedCount는 누적이므로 현재 남은 회차의 totalCount보다 클 수 있다. MySQL의 실제 잠금·롤백 검증은 테스트 DB에 선행 마이그레이션 적용 후 별도 실행이 필요하다.
+
+## 2026-12-08 기본방·완료 누적 로컬 MySQL 실검증
+- 목적: 미실행 상태였던 DB 저장·외래 키 해제·누적 집계·동시 삭제 통합 테스트를 검증한다.
+- AI작성: 사용자 승인에 따라 localhost:3306/cutsai에서 미적용 컬럼과 외래 키를 확인한 뒤 workspace-preferences-completion-migration.sql을 적용했다. 운영 RDS에는 접속하지 않았다. 코드 수정은 없다.
+- 개발자 검토·수정: 기존 로컬 cutsai DB 마이그레이션 및 테스트 사용 승인. 검증 기록 최종 검토 대기.
+- 검증: CUTSAI_MYSQL_INTEGRATION=true로 TeamWorkspaceMySqlIntegrationTest 실행 BUILD SUCCESSFUL. 4개 모두 통과, 건너뜀·실패·오류 0. 회원별 기본방 저장·내보내기 및 작업방 삭제 시 해제, 완료 삭제 보존·완료 취소 후 삭제·방별 분리, 독립 트랜잭션 동시 삭제 시 한 번만 누적 확인.
+- 사후 확인: default_workspace_id nullable BIGINT, deleted_completed_count unsigned BIGINT NOT NULL DEFAULT 0, fk_member_default_workspace DELETE_RULE=SET NULL 확인. team-%@example.invalid 테스트 회원 잔여 0건 확인.
+- Postman 검증 방법: docs/workspace-preferences-completion.md에 기록된 요청 순서를 사용한다. 이번 검증은 실제 MySQL 서비스 통합 테스트이며 브라우저·Postman 수동 검증은 하지 않았다.
+- 주의사항: 로컬 DB 마이그레이션은 유지된다. 운영 반영 시 운영 DB에 마이그레이션을 먼저 한 번 적용한 뒤 백엔드를 배포한다. 운영 배포는 수행하지 않았다. 삭제 실패 강제 주입에 의한 롤백 검증은 별도로 수행하지 않았다.
+
+## 2026-12-08 작업방 서비스 명시적 타입 정리
+- 목적: 작업방 서비스에서 var 사용을 제거하고 응답 타입 표기를 통일한다.
+- AI작성: TeamWorkspaceServiceImpl의 var 3곳을 DashboardResponse, List<TeamEpisodeRow>, Map<Long, List<Stage>>로 변경했다. DashboardResponse 전체 패키지명 표기를 import로 통일했다. 처리 순서·SQL·트랜잭션·API 동작은 변경하지 않았다.
+- 개발자 검토·수정: 사용자 서비스 파일 및 작업 기록 2개 파일 변경 승인. 기존 미커밋 기록은 보존했다. 최종 검토 대기.
+- 검증: TeamWorkspaceServiceImplTest 및 TeamWorkspaceSecurityIntegrationTest 실행 BUILD SUCCESSFUL. 서비스 파일 var 검색 결과 0곳, git diff --check 통과.
+- Postman 검증 방법: 기존 기본방 조회·변경과 작업방 목록·팀 대시보드 응답이 동일한지 확인한다. 타입 표기만 변경하여 실제 DB 테스트는 재실행하지 않았다.
+- 주의사항: 테스트 파일의 var와 앞서 확인한 불필요한 집계·미사용 생성자는 이번 범위에 포함하지 않았다.

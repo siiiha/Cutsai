@@ -1,6 +1,7 @@
 package com.siha.cutsai.episode.service;
 
 import com.siha.cutsai.episode.dto.DefaultWorkspaceResponse;
+import com.siha.cutsai.episode.dto.DashboardResponse;
 import com.siha.cutsai.episode.dto.WorkspaceResponse;
 import com.siha.cutsai.episode.dto.InvitationPreview;
 import com.siha.cutsai.episode.dto.InvitationResponse;
@@ -10,6 +11,7 @@ import com.siha.cutsai.episode.mapper.EpisodeMapper.EpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.TeamEpisodeRow;
 import com.siha.cutsai.episode.mapper.TeamWorkspaceMapper.WorkspaceRow;
+import com.siha.cutsai.episode.mapper.StageMapper.Stage;
 import com.siha.cutsai.episode.dto.EpisodeResponse;
 import java.security.SecureRandom;
 import java.time.LocalDate;
@@ -27,9 +29,9 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     /** AI작성: 방 잠금 안에서 기존 요약 계산과 공통 SQL 집계를 재사용한다. */
     @Override
     @Transactional
-    public com.siha.cutsai.episode.dto.DashboardResponse dashboard(long memberId, long workspaceId) {
-        var summary = EpisodeService.summarize(listEpisodes(memberId, workspaceId));
-        return new com.siha.cutsai.episode.dto.DashboardResponse(
+    public DashboardResponse dashboard(long memberId, long workspaceId) {
+        DashboardResponse summary = EpisodeService.summarize(listEpisodes(memberId, workspaceId));
+        return new DashboardResponse(
                 summary.totalCount(), summary.inProgressCount(), mapper.countCompletedEpisodes(workspaceId),
                 summary.upcomingEpisodes());
     }
@@ -183,9 +185,9 @@ public class TeamWorkspaceServiceImpl implements TeamWorkspaceService {
     @Transactional
     public List<EpisodeResponse> listEpisodes(long memberId, long workspaceId) {
         access.requireMember(memberId, workspaceId);
-        var rows = mapper.findEpisodes(workspaceId, memberId);
+        List<TeamEpisodeRow> rows = mapper.findEpisodes(workspaceId, memberId);
         // AI작성: 방 참여 확인 후 조회한 회차들에 한해서만 단계를 일괄 조회한다.
-        var grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
+        Map<Long, List<Stage>> grouped = stages.stagesForEpisodes(true, rows.stream().map(row -> row.episodeId).toList());
         return rows.stream().map(row -> episodeResponse(row, grouped.getOrDefault(row.episodeId, List.of()))).toList();
     }
 
