@@ -105,6 +105,25 @@ function findBubbleBoundary(value) {
   return best;
 }
 
+// AI작성: 공백만 바뀐 대사에서 기존 교정 위치를 찾고 원문이 정확히 일치할 때만 반환한다.
+function findSpellingStart(source, current, block) {
+  const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;
+  const original = block.origin?.content;
+  if (!Number.isInteger(start) || start < 0 || typeof original !== "string" || !original || source.slice(start, start + original.length) !== original) return null;
+  if (source === current) return start;
+  if (source.replace(/\s/gu, "") !== current.replace(/\s/gu, "") || /\s/u.test(source[start])) return null;
+  let sourceIndex = 0;
+  let currentIndex = 0;
+  while (sourceIndex < source.length && currentIndex < current.length) {
+    if (/\s/u.test(source[sourceIndex])) { sourceIndex++; continue; }
+    if (/\s/u.test(current[currentIndex])) { currentIndex++; continue; }
+    if (sourceIndex === start) return current.slice(currentIndex, currentIndex + original.length) === original ? currentIndex : null;
+    sourceIndex++;
+    currentIndex++;
+  }
+  return null;
+}
+
 // AI작성: 문장 끝과 쉼표를 우선하고 긴 대사는 자연스러운 호흡에서 분리한다.
 function suggestBubbles(value) {
   const bubbles = [];
@@ -177,10 +196,9 @@ export default function DialoguePage() {
 
   // AI작성: 검사 당시 원문의 위치와 내용이 일치할 때만 선택한 교정안을 반영한다.
   function applySpelling(block, replacement) {
-    const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;
-    const original = block.origin?.content;
-    if (text !== spellCheck.source || !Number.isInteger(start) || start < 0 || typeof original !== "string" || text.slice(start, start + original.length) !== original) return;
-    apply(text.slice(0, start) + replacement + text.slice(start + original.length));
+    const start = findSpellingStart(spellCheck.source, text, block);
+    if (text !== checked || start === null) return;
+    apply(text.slice(0, start) + replacement + text.slice(start + block.origin.content.length));
   }
 
   // AI작성: 분할을 먼저 반영한 뒤 각 말풍선을 기준으로 줄바꿈 제안을 다시 계산한다.
@@ -215,11 +233,10 @@ export default function DialoguePage() {
     </section><section className="card dialogue-card"><h2 className="dialogue-card-title"><ClipboardCheck aria-hidden="true" size={25} />점검 결과</h2>
       <div className="dialogue-results">
         {/* AI작성: 맞춤법 결과와 원문 위치를 함께 확인하고 사용자가 선택한 제안만 적용한다. */}
-        <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3>{!result || stale || spellCheck.source !== checked ? <p className="dialogue-muted">대사를 점검하면 맞춤법 제안을 확인할 수 있어요.</p> : spellCheck.status === "loading" ? <p role="status">맞춤법을 확인하고 있어요.</p> : spellCheck.status === "error" ? <p role="status">맞춤법 검사를 불러오지 못했어요. 잠시 후 다시 점검해 주세요.</p> : spellCheck.status !== "success" ? <p className="dialogue-muted">대사를 점검해 주세요.</p> : spellCheck.result.revisedBlocks.length === 0 ? <>{spellCheck.result.revised !== checked ? <><p>교정 제안</p><p className="dialogue-prose">{spellCheck.result.revised}</p><div className="dialogue-result-actions"><button type="button" onClick={() => apply(spellCheck.result.revised)}>교정 적용</button></div></> : <p>수정 제안이 없어요.</p>}</> : spellCheck.result.revisedBlocks.map((block, index) => {
+        <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3>{!result || stale || spellCheck.source.replace(/\s/gu, "") !== (checked || "").replace(/\s/gu, "") ? <p className="dialogue-muted">대사를 점검하면 맞춤법 제안을 확인할 수 있어요.</p> : spellCheck.status === "loading" ? <p role="status">맞춤법을 확인하고 있어요.</p> : spellCheck.status === "error" ? <p role="status">맞춤법 검사를 불러오지 못했어요. 잠시 후 다시 점검해 주세요.</p> : spellCheck.status !== "success" ? <p className="dialogue-muted">대사를 점검해 주세요.</p> : spellCheck.result.revisedBlocks.length === 0 ? <>{spellCheck.result.revised !== spellCheck.source ? <><p>교정 제안</p><p className="dialogue-prose">{spellCheck.result.revised}</p><div className="dialogue-result-actions"><button type="button" disabled={spellCheck.source !== checked} onClick={() => apply(spellCheck.result.revised)}>교정 적용</button></div>{spellCheck.source !== checked && <p className="dialogue-muted">분할된 대사에 전체 교정을 적용하려면 다시 점검해 주세요.</p>}</> : <p>수정 제안이 없어요.</p>}</> : spellCheck.result.revisedBlocks.map((block, index) => {
           const original = block.origin?.content;
-          const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;
           const candidates = [...new Set([block.revised, ...(Array.isArray(block.revisions) ? block.revisions.map((item) => item.revised) : [])].filter((candidate) => typeof candidate === "string" && candidate !== original))];
-          const canApply = typeof original === "string" && Number.isInteger(start) && start >= 0 && checked.slice(start, start + original.length) === original;
+          const canApply = findSpellingStart(spellCheck.source, checked, block) !== null;
           const revision = Array.isArray(block.revisions) ? block.revisions[0] : null;
           const helpId = revision?.helpId ?? revision?.help_id;
           const help = spellCheck.result.helps?.[helpId]?.comment;
