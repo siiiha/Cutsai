@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from "react";
+import { createContext, useContext, useMemo, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { BookOpenText, ClipboardCheck, Copy, Eye, MessageCircleMore, PencilLine, Split, TextQuote } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
@@ -34,39 +34,46 @@ function suggestLines(value, preferFour = true) {
   const words = value.trim().split(/\s+/u).filter(Boolean);
   if (!words.length) return [];
   const n = words.length;
-  const total = [...words.join(" ")].length;
+  // AI작성: 어절 길이와 경계 규칙을 한 번만 계산해 후보별 문자열 재생성을 피한다.
+  const lengths = words.map((word) => [...word].length);
+  const prefix = [0];
+  for (const length of lengths) prefix.push(prefix[prefix.length - 1] + length);
+  const total = prefix[n] + n - 1;
+  const endings = words.map((word, index) => {
+    const next = words[index + 1];
+    const punctuation = /[.!?。！？,，]$/u.test(word);
+    return {
+      punctuation,
+      short: next !== undefined && lengths[index] === 1 && !punctuation,
+      natural: next !== undefined && /(?:고|뒤에)$/u.test(word),
+      joined: next !== undefined && (/^(?:뒤에|후에|준|따라|보니[,，]?)$/u.test(next) || /^(?:작은|큰)$/u.test(word) || (word === "날" && /^(?:아침|저녁|밤)$/u.test(next)) || (/지$/u.test(word) && /^않/u.test(next))),
+    };
+  });
   const preferred = Math.max(total >= 15 ? 3 : 1, Math.ceil(total / 8));
   let best = null;
   for (let count = 1; count <= Math.min(n, Math.max(5, preferred + 1)); count++) {
     const dp = Array.from({ length: count + 1 }, () => Array(n + 1).fill(null));
-    dp[0][0] = { score: 0, lines: [] };
+    dp[0][0] = { score: 0, firstLength: 0, middleMax: 0 };
     for (let line = 0; line < count; line++) {
+      const center = (count - 1) / 2;
+      const shape = count === 1 ? 1 : 1.2 - 0.4 * Math.abs(line - center) / Math.max(center, 1);
       for (let start = 0; start < n; start++) {
         const prev = dp[line][start];
         if (!prev) continue;
         for (let end = start + 1; end <= n - (count - line - 1); end++) {
-          const text = words.slice(start, end).join(" ");
-          const length = [...text].length;
+          const length = prefix[end] - prefix[start] + end - start - 1;
           if (length > 22 && end > start + 1) break;
-          // AI작성: 가운데 줄을 길게, 위아래 줄을 짧게 배치해 둥근 형태를 만든다.
-          const center = (count - 1) / 2;
-          const shape = count === 1 ? 1 : 1.2 - 0.4 * Math.abs(line - center) / Math.max(center, 1);
-          const punctuation = /[.!?。！？,，]$/u.test(words[end - 1]);
-          // AI작성: 한 글자 어절이 줄 끝에서 다음 표현과 갈라지는 경우를 줄인다.
-          const shortEnding = end < n && [...words[end - 1]].length === 1 && !punctuation;
-          // AI작성: 연결 어미와 시간 표현 뒤는 호흡이 끊기기 쉬운 경계로 고려한다.
-          const naturalBreak = end < n && /(?:고|뒤에)$/u.test(words[end - 1]);
-          const joinedPhrase = end < n && (/^(?:뒤에|후에|준|따라|보니[,，]?)$/u.test(words[end]) || /^(?:작은|큰)$/u.test(words[end - 1]) || (words[end - 1] === "날" && /^(?:아침|저녁|밤)$/u.test(words[end])) || (/지$/u.test(words[end - 1]) && /^않/u.test(words[end])));
-          // AI작성: 마지막 줄을 고를 때 위아래가 가운데보다 길어지는 배치를 피한다.
-          const middleLengths = prev.lines.slice(1).map((item) => [...item].length);
-          const edgeOverflow = line === count - 1 && count >= 3 && middleLengths.length
-            ? Math.max(0, [...prev.lines[0]].length - Math.max(...middleLengths), length - Math.max(...middleLengths))
+          const ending = endings[end - 1];
+          // AI작성: 앞선 줄의 길이만 보관해 기존 모양 점수를 동일하게 계산한다.
+          const edgeOverflow = line === count - 1 && count >= 3 && line > 1
+            ? Math.max(0, prev.firstLength - prev.middleMax, length - prev.middleMax)
             : 0;
-          // AI작성: 여러 줄에서 짧은 마지막 한 어절이 분리되는 배치를 줄인다.
           const isolatedLastWord = line === count - 1 && count >= 4 && end - start === 1 && length <= 4;
           const isolatedFirstWord = line === 0 && count >= 4 && end - start === 1 && length <= 2;
-          const score = prev.score + (length - total / count * shape) ** 2 + Math.max(0, length - 10) ** 2 * 5 + (length < 4 && count > 1 ? 5 : 0) + (shortEnding ? 45 : 0) + (joinedPhrase ? 60 : 0) + edgeOverflow ** 2 * 2 + (isolatedLastWord ? 80 : 0) + (isolatedFirstWord ? 60 : 0) - (punctuation && end < n ? 5 : 0) - (naturalBreak ? 25 : 0);
-          if (!dp[line + 1][end] || score < dp[line + 1][end].score) dp[line + 1][end] = { score, lines: [...prev.lines, text] };
+          const score = prev.score + (length - total / count * shape) ** 2 + Math.max(0, length - 10) ** 2 * 5 + (length < 4 && count > 1 ? 5 : 0) + (ending.short ? 45 : 0) + (ending.joined ? 60 : 0) + edgeOverflow ** 2 * 2 + (isolatedLastWord ? 80 : 0) + (isolatedFirstWord ? 60 : 0) - (ending.punctuation && end < n ? 5 : 0) - (ending.natural ? 25 : 0);
+          if (!dp[line + 1][end] || score < dp[line + 1][end].score) {
+            dp[line + 1][end] = { score, prev, start, end, firstLength: line === 0 ? length : prev.firstLength, middleMax: line === 0 ? 0 : Math.max(prev.middleMax, length) };
+          }
         }
       }
     }
@@ -74,9 +81,13 @@ function suggestLines(value, preferFour = true) {
     if (!candidate) continue;
     // AI작성: 읽기 어려울 만큼 길어지지 않는다면 네 줄 이하의 배치를 우선한다.
     const score = candidate.score + (count - preferred) ** 2 * 24 + (preferFour ? Math.max(0, count - 4) * 100 : Math.max(0, count - 5) * 15);
-    if (!best || score < best.score) best = { score, lines: candidate.lines };
+    if (!best || score < best.score) best = { score, candidate };
   }
-  return best?.lines || [value.trim()];
+  if (!best) return [value.trim()];
+  // AI작성: 최종 선택된 경로만 실제 줄 문자열로 복원한다.
+  const lines = [];
+  for (let node = best.candidate; node?.prev; node = node.prev) lines.push(words.slice(node.start, node.end).join(" "));
+  return lines.reverse();
 }
 
 // AI작성: 긴 대사는 연결 어미를 기준으로 앞뒤 길이가 비슷한 분할 지점을 찾는다.
@@ -150,12 +161,13 @@ export default function DialoguePage() {
   const [splitApplied, setSplitApplied] = useState(false);
   const consent = pathname.endsWith("/consent");
   const result = pathname.endsWith("/results");
+  // AI작성: 점검한 대사가 같으면 입력과 요청 상태가 바뀌어도 말풍선을 다시 계산하지 않는다.
+  const bubbles = useMemo(() => suggestBubbles(checked || ""), [checked]);
   if (consent || (result && checked === null)) return <Navigate to="/dialogue" replace />;
   const stale = result && text !== checked;
   // AI작성: 가독성 점검을 잠시 제외하여 관련 계산을 보관한다.
   // const sentences = (checked || "").match(/[^.!?。！？\n]+[.!?。！？]*/gu) || [];
   // const longSentences = sentences.map((sentence) => sentence.trim()).filter((sentence) => [...sentence].length >= 28);
-  const bubbles = suggestBubbles(checked || "");
   const wrapped = bubbles.join("\n\n");
 
   // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
