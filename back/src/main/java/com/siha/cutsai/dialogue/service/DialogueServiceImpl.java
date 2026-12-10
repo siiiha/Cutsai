@@ -15,10 +15,12 @@ import org.springframework.web.client.RestClient;
 public class DialogueServiceImpl implements DialogueService {
     private final String apiKey;
     private final RestClient client;
+    private final DialogueRequestLimiter limiter;
 
     /** AI작성: API 키는 환경 설정에서만 읽고 HTTP 요청 시간을 제한한다. */
-    public DialogueServiceImpl(@Value("${BAREUN_API_KEY:}") String apiKey) {
+    public DialogueServiceImpl(@Value("${BAREUN_API_KEY:}") String apiKey, DialogueRequestLimiter limiter) {
         this.apiKey = apiKey;
+        this.limiter = limiter;
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory();
         factory.setReadTimeout(Duration.ofSeconds(15));
         this.client = RestClient.builder().baseUrl("https://api.bareun.ai")
@@ -27,10 +29,12 @@ public class DialogueServiceImpl implements DialogueService {
 
     /** AI작성: 원문과 교정문이 정상인 경우에만 교정 정보를 반환한다. */
     @Override
-    public Map<String, Object> check(String text) {
+    public Map<String, Object> check(String text, String remoteAddress) {
         if (apiKey.isBlank()) {
             throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "SPELL-001", "맞춤법 검사 설정을 확인해 주세요.");
         }
+        // AI작성: 바른 API 호출 전에 접속자별 및 전체 요청 제한을 확인한다.
+        limiter.check(remoteAddress);
         try {
             Map<?, ?> response = client.post().uri("/bareun.RevisionService/CorrectError")
                     .header("api-key", apiKey)

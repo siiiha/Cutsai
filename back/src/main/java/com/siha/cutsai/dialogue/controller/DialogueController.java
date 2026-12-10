@@ -3,6 +3,7 @@ package com.siha.cutsai.dialogue.controller;
 import com.siha.cutsai.common.dto.ApiResponse;
 import com.siha.cutsai.dialogue.dto.DialogueCheckRequest;
 import com.siha.cutsai.dialogue.service.DialogueService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +22,7 @@ public class DialogueController {
 
     /** AI작성: 대사를 검증하고 점검 결과를 공통 응답으로 반환한다. */
     @PostMapping("/check")
-    public ApiResponse<Map<String, Object>> check(@Valid @RequestBody DialogueCheckRequest request) {
-        return ApiResponse.ok(service.check(request.text()));
+    public ApiResponse<Map<String, Object>> check(@Valid @RequestBody DialogueCheckRequest request, HttpServletRequest servletRequest) {
+        return ApiResponse.ok(service.check(request.text(), servletRequest.getRemoteAddr()));
     }
 }
