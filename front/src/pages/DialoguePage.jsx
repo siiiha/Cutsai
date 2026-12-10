@@ -29,6 +29,31 @@ export function DialogueProvider({ children }) {
   return <DialogueContext.Provider value={{ text, setText, checked, setChecked, spellCheck, runSpellCheck }}>{children}</DialogueContext.Provider>;
 }
 
+// AI작성: 줄바꿈 길이와 말풍선 분할 기준을 한곳에서 관리한다.
+const BUBBLE_MAX_LINES = 5;
+const BUBBLE_PREFERRED_LINES = 4;
+const MIN_SPLIT_PART_LENGTH = 8;
+const LINE_TARGET_LENGTH = 8;
+const LINE_MAX_LENGTH = 22;
+const LINE_COMFORT_LENGTH = 10;
+const LINE_LONG_TEXT_THRESHOLD = 15;
+
+// AI작성: 줄바꿈 후보에 적용하는 가중치를 의미별로 구분한다.
+const LINE_SCORE = Object.freeze({
+  longLine: 5,
+  shortLine: 5,
+  shortEnding: 45,
+  joinedPhrase: 60,
+  edgeOverflow: 2,
+  isolatedLastWord: 80,
+  isolatedFirstWord: 60,
+  punctuation: 5,
+  naturalBreak: 25,
+  lineCount: 24,
+  preferredOverflow: 100,
+  maximumOverflow: 15,
+});
+
 // AI작성: 어절 경계에서 둥근 말풍선 형태와 읽는 호흡을 함께 고려한다.
 function suggestLines(value, preferFour = true) {
   const words = value.trim().split(/\s+/u).filter(Boolean);
@@ -49,9 +74,9 @@ function suggestLines(value, preferFour = true) {
       joined: next !== undefined && (/^(?:뒤에|후에|준|따라|보니[,，]?)$/u.test(next) || /^(?:작은|큰)$/u.test(word) || (word === "날" && /^(?:아침|저녁|밤)$/u.test(next)) || (/지$/u.test(word) && /^않/u.test(next))),
     };
   });
-  const preferred = Math.max(total >= 15 ? 3 : 1, Math.ceil(total / 8));
+  const preferred = Math.max(total >= LINE_LONG_TEXT_THRESHOLD ? 3 : 1, Math.ceil(total / LINE_TARGET_LENGTH));
   let best = null;
-  for (let count = 1; count <= Math.min(n, Math.max(5, preferred + 1)); count++) {
+  for (let count = 1; count <= Math.min(n, Math.max(BUBBLE_MAX_LINES, preferred + 1)); count++) {
     const dp = Array.from({ length: count + 1 }, () => Array(n + 1).fill(null));
     dp[0][0] = { score: 0, firstLength: 0, middleMax: 0 };
     for (let line = 0; line < count; line++) {
@@ -62,7 +87,7 @@ function suggestLines(value, preferFour = true) {
         if (!prev) continue;
         for (let end = start + 1; end <= n - (count - line - 1); end++) {
           const length = prefix[end] - prefix[start] + end - start - 1;
-          if (length > 22 && end > start + 1) break;
+          if (length > LINE_MAX_LENGTH && end > start + 1) break;
           const ending = endings[end - 1];
           // AI작성: 앞선 줄의 길이만 보관해 기존 모양 점수를 동일하게 계산한다.
           const edgeOverflow = line === count - 1 && count >= 3 && line > 1
@@ -70,7 +95,16 @@ function suggestLines(value, preferFour = true) {
             : 0;
           const isolatedLastWord = line === count - 1 && count >= 4 && end - start === 1 && length <= 4;
           const isolatedFirstWord = line === 0 && count >= 4 && end - start === 1 && length <= 2;
-          const score = prev.score + (length - total / count * shape) ** 2 + Math.max(0, length - 10) ** 2 * 5 + (length < 4 && count > 1 ? 5 : 0) + (ending.short ? 45 : 0) + (ending.joined ? 60 : 0) + edgeOverflow ** 2 * 2 + (isolatedLastWord ? 80 : 0) + (isolatedFirstWord ? 60 : 0) - (ending.punctuation && end < n ? 5 : 0) - (ending.natural ? 25 : 0);
+          const score = prev.score + (length - total / count * shape) ** 2
+            + Math.max(0, length - LINE_COMFORT_LENGTH) ** 2 * LINE_SCORE.longLine
+            + (length < 4 && count > 1 ? LINE_SCORE.shortLine : 0)
+            + (ending.short ? LINE_SCORE.shortEnding : 0)
+            + (ending.joined ? LINE_SCORE.joinedPhrase : 0)
+            + edgeOverflow ** 2 * LINE_SCORE.edgeOverflow
+            + (isolatedLastWord ? LINE_SCORE.isolatedLastWord : 0)
+            + (isolatedFirstWord ? LINE_SCORE.isolatedFirstWord : 0)
+            - (ending.punctuation && end < n ? LINE_SCORE.punctuation : 0)
+            - (ending.natural ? LINE_SCORE.naturalBreak : 0);
           if (!dp[line + 1][end] || score < dp[line + 1][end].score) {
             dp[line + 1][end] = { score, prev, start, end, firstLength: line === 0 ? length : prev.firstLength, middleMax: line === 0 ? 0 : Math.max(prev.middleMax, length) };
           }
@@ -80,7 +114,9 @@ function suggestLines(value, preferFour = true) {
     const candidate = dp[count][n];
     if (!candidate) continue;
     // AI작성: 읽기 어려울 만큼 길어지지 않는다면 네 줄 이하의 배치를 우선한다.
-    const score = candidate.score + (count - preferred) ** 2 * 24 + (preferFour ? Math.max(0, count - 4) * 100 : Math.max(0, count - 5) * 15);
+    const score = candidate.score + (count - preferred) ** 2 * LINE_SCORE.lineCount + (preferFour
+      ? Math.max(0, count - BUBBLE_PREFERRED_LINES) * LINE_SCORE.preferredOverflow
+      : Math.max(0, count - BUBBLE_MAX_LINES) * LINE_SCORE.maximumOverflow);
     if (!best || score < best.score) best = { score, candidate };
   }
   if (!best) return [value.trim()];
@@ -98,7 +134,7 @@ function findBubbleBoundary(value) {
     if (!/(?:고|서|면)[,，]?$/u.test(words[i - 1])) continue;
     const before = words.slice(0, i).join(" ");
     const after = words.slice(i).join(" ");
-    if ([...before].length < 8 || [...after].length < 8) continue;
+    if ([...before].length < MIN_SPLIT_PART_LENGTH || [...after].length < MIN_SPLIT_PART_LENGTH) continue;
     const score = Math.abs([...before].length - [...after].length);
     if (!best || score < best.score) best = { before, after, score };
   }
@@ -127,10 +163,19 @@ function findSpellingStart(source, current, block) {
 // AI작성: 문장 끝과 쉼표를 우선하고 긴 대사는 자연스러운 호흡에서 분리한다.
 function suggestBubbles(value) {
   const bubbles = [];
+  const lineCache = new Map();
+
+  // AI작성: 같은 문장과 배치 기준의 줄바꿈을 분할 판단과 출력에 재사용한다.
+  function cachedLines(text, preferFour = true) {
+    const key = `${preferFour ? "preferred" : "original"}:${text.trim()}`;
+    if (!lineCache.has(key)) lineCache.set(key, suggestLines(text, preferFour));
+    return lineCache.get(key);
+  }
+
   for (const paragraph of value.trim().split(/\n[ \t]*\n/u).filter(Boolean)) {
     const sentences = paragraph.match(/\S[\s\S]*?(?:[.!?。！？]+["'”’」』]*(?=\s|$)|$)/gu) || [];
     for (const sentence of sentences) {
-      const lineCount = suggestLines(sentence, false).length;
+      const lineCount = cachedLines(sentence, false).length;
       const clauses = sentence.split(/(?<=[,，])\s*/u).filter(Boolean);
       const parts = [];
       let pending = "";
@@ -139,7 +184,7 @@ function suggestBubbles(value) {
         const rest = clauses.slice(i + 1).join(" ");
         const naturalPause = /(?:니까|하고|보니)[,，]$/u.test(pending);
         // AI작성: 짧은 문장이나 지나치게 짧은 조각은 쉼표에서 나누지 않는다.
-        if (rest && lineCount >= 3 && [...pending.trim()].length >= 8 && [...rest.trim()].length >= 8 && (naturalPause || lineCount > 5)) {
+        if (rest && lineCount >= 3 && [...pending.trim()].length >= MIN_SPLIT_PART_LENGTH && [...rest.trim()].length >= MIN_SPLIT_PART_LENGTH && (naturalPause || lineCount > BUBBLE_MAX_LINES)) {
           parts.push(pending);
           pending = "";
         }
@@ -149,10 +194,11 @@ function suggestBubbles(value) {
         const remaining = [part];
         while (remaining.length) {
           const current = remaining.shift();
-          const lines = current.trim().split(/\r?\n/u).flatMap((line) => suggestLines(line));
+          const paragraphLines = current.trim().split(/\r?\n/u);
+          const lines = paragraphLines.flatMap((line) => cachedLines(line));
           // AI작성: 분할 여부는 압축 전 줄 수로 판단해 기존 말풍선 경계를 유지한다.
-          const originalLines = current.trim().split(/\r?\n/u).flatMap((line) => suggestLines(line, false));
-          if (originalLines.length <= 5 && lines.length <= 5) {
+          const originalLines = paragraphLines.flatMap((line) => cachedLines(line, false));
+          if (originalLines.length <= BUBBLE_MAX_LINES && lines.length <= BUBBLE_MAX_LINES) {
             if (lines.length) bubbles.push(lines.join("\n"));
             continue;
           }
@@ -160,8 +206,8 @@ function suggestBubbles(value) {
           if (boundary) {
             remaining.unshift(boundary.before, boundary.after);
           } else {
-            bubbles.push(lines.slice(0, 5).join("\n"));
-            remaining.unshift(lines.slice(5).join("\n"));
+            bubbles.push(lines.slice(0, BUBBLE_MAX_LINES).join("\n"));
+            remaining.unshift(lines.slice(BUBBLE_MAX_LINES).join("\n"));
           }
         }
       }
