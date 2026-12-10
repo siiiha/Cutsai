@@ -1,7 +1,8 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { BookOpenText, ClipboardCheck, Copy, Eye, MessageCircleMore, PencilLine, Split, TextQuote } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
+import { checkDialogue } from "../api/dialogueApi.js";
 
 const DialogueContext = createContext(null);
 
@@ -9,7 +10,23 @@ const DialogueContext = createContext(null);
 export function DialogueProvider({ children }) {
   const [text, setText] = useState("");
   const [checked, setChecked] = useState(null);
-  return <DialogueContext.Provider value={{ text, setText, checked, setChecked }}>{children}</DialogueContext.Provider>;
+  const [spellCheck, setSpellCheck] = useState({ status: "idle", source: "", result: null });
+  const requestId = useRef(0);
+
+  // AI작성: 화면 이동 중에도 점검 상태를 보관하고 이전 요청의 늦은 응답은 무시한다.
+  async function runSpellCheck(source) {
+    const id = ++requestId.current;
+    setSpellCheck({ status: "loading", source, result: null });
+    try {
+      const result = await checkDialogue(source);
+      if (result.origin !== source) throw new Error("원문이 일치하지 않습니다.");
+      if (id === requestId.current) setSpellCheck({ status: "success", source, result });
+    } catch {
+      if (id === requestId.current) setSpellCheck({ status: "error", source, result: null });
+    }
+  }
+
+  return <DialogueContext.Provider value={{ text, setText, checked, setChecked, spellCheck, runSpellCheck }}>{children}</DialogueContext.Provider>;
 }
 
 // AI작성: 어절 경계에서 둥근 말풍선 형태와 읽는 호흡을 함께 고려한다.
@@ -128,7 +145,7 @@ export default function DialoguePage() {
   const state = useContext(DialogueContext);
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { text, setText, checked, setChecked } = state;
+  const { text, setText, checked, setChecked, spellCheck, runSpellCheck } = state;
   const [copyNotice, setCopyNotice] = useState("");
   const [splitApplied, setSplitApplied] = useState(false);
   const consent = pathname.endsWith("/consent");
@@ -142,9 +159,17 @@ export default function DialoguePage() {
   const wrapped = bubbles.join("\n\n");
 
   // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
-  function runCheck() { if (!text.trim()) return; setChecked(text); setCopyNotice(""); setSplitApplied(false); navigate("/dialogue/results"); }
+  function runCheck() { if (!text.trim()) return; setChecked(text); setCopyNotice(""); setSplitApplied(false); runSpellCheck(text); navigate("/dialogue/results"); }
   // AI작성: 선택한 제안만 현재 입력에 반영하고 이전 결과를 재적용하지 못하게 한다.
   function apply(value) { setText(value); setCopyNotice(""); }
+
+  // AI작성: 검사 당시 원문의 위치와 내용이 일치할 때만 선택한 교정안을 반영한다.
+  function applySpelling(block, replacement) {
+    const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;
+    const original = block.origin?.content;
+    if (text !== spellCheck.source || !Number.isInteger(start) || start < 0 || typeof original !== "string" || text.slice(start, start + original.length) !== original) return;
+    apply(text.slice(0, start) + replacement + text.slice(start + original.length));
+  }
 
   // AI작성: 분할을 먼저 반영한 뒤 각 말풍선을 기준으로 줄바꿈 제안을 다시 계산한다.
   function applySplit() {
@@ -170,14 +195,24 @@ export default function DialoguePage() {
       @media(max-width:700px){.dialogue-pair{grid-template-columns:1fr}.dialogue-card{padding:18px}.dialogue-input-card{min-height:0}.dialogue-input{min-height:180px}}
     `}</style>
     <div className="pair dialogue-pair"><section className="card dialogue-card dialogue-input-card"><h2 className="dialogue-card-title"><PencilLine aria-hidden="true" size={25} />대사 입력</h2>
-      <p className="dialogue-help">점검하고 싶은 대사를 입력하세요.</p>
+      <p className="dialogue-help">점검하고 싶은 대사를 입력하세요. 맞춤법 검사 시 대사가 바른 맞춤법 검사 서비스로 전송돼요.</p>
       {/* AI작성: 대사 입력을 500자로 제한하고 현재 글자 수와 제한을 함께 표시한다. */}
       <textarea aria-label="대사 입력" id="dialogue-text" className="textarea dialogue-input" maxLength={500} value={text} onChange={(event) => { setText(event.target.value); setCopyNotice(""); }} placeholder="점검할 대사를 입력하세요." />
-      <div className="dialogue-input-meta"><small>입력한 대사는 저장되지 않습니다.</small><small>{text.length}자 / 500자</small></div>
+      <div className="dialogue-input-meta"><small>입력한 대사는 이 화면에만 보관됩니다.</small><small>{text.length}자 / 500자</small></div>
       <button type="button" className="primary dialogue-check" disabled={!text.trim()} onClick={runCheck}>{result ? "다시 점검" : "대사 점검"}</button>
     </section><section className="card dialogue-card"><h2 className="dialogue-card-title"><ClipboardCheck aria-hidden="true" size={25} />점검 결과</h2>
       <div className="dialogue-results">
-        <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3><p className="dialogue-muted">맞춤법 검사는 아직 연동되지 않았어요.</p></div>
+        {/* AI작성: 맞춤법 결과와 원문 위치를 함께 확인하고 사용자가 선택한 제안만 적용한다. */}
+        <div className="dialogue-result"><h3><BookOpenText aria-hidden="true" size={19} />맞춤법·띄어쓰기</h3>{!result || stale || spellCheck.source !== checked ? <p className="dialogue-muted">대사를 점검하면 맞춤법 제안을 확인할 수 있어요.</p> : spellCheck.status === "loading" ? <p role="status">맞춤법을 확인하고 있어요.</p> : spellCheck.status === "error" ? <p role="status">맞춤법 검사를 불러오지 못했어요. 잠시 후 다시 점검해 주세요.</p> : spellCheck.status !== "success" ? <p className="dialogue-muted">대사를 점검해 주세요.</p> : spellCheck.result.revisedBlocks.length === 0 ? <>{spellCheck.result.revised !== checked ? <><p>교정 제안</p><p className="dialogue-prose">{spellCheck.result.revised}</p><div className="dialogue-result-actions"><button type="button" onClick={() => apply(spellCheck.result.revised)}>교정 적용</button></div></> : <p>수정 제안이 없어요.</p>}</> : spellCheck.result.revisedBlocks.map((block, index) => {
+          const original = block.origin?.content;
+          const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;
+          const candidates = [...new Set([block.revised, ...(Array.isArray(block.revisions) ? block.revisions.map((item) => item.revised) : [])].filter((candidate) => typeof candidate === "string" && candidate !== original))];
+          const canApply = typeof original === "string" && Number.isInteger(start) && start >= 0 && checked.slice(start, start + original.length) === original;
+          const revision = Array.isArray(block.revisions) ? block.revisions[0] : null;
+          const helpId = revision?.helpId ?? revision?.help_id;
+          const help = spellCheck.result.helps?.[helpId]?.comment;
+          return <div key={index}><div className="dialogue-split-item"><strong>원문</strong><span>{original || "(원문 확인 필요)"}</span></div>{help && <p>{help}</p>}<div className="dialogue-result-actions">{candidates.map((candidate, candidateIndex) => <button type="button" key={candidateIndex} disabled={!canApply} onClick={() => applySpelling(block, candidate)}>{candidate} 적용</button>)}</div>{!canApply && <p className="dialogue-muted">원문 위치를 확인할 수 없어 직접 수정해 주세요.</p>}</div>;
+        })}</div>
         {/* AI작성: 가독성 점검 화면을 잠시 제외한다.
         <div className="dialogue-result"><h3><Eye aria-hidden="true" size={19} />가독성 점검</h3>{!result || stale ? <p className="dialogue-muted">읽기 긴 문장이 있는지 확인해요.</p> : longSentences.length ? longSentences.map((sentence, index) => <div key={index}><p className="dialogue-prose">{sentence}</p><div className="dialogue-split-item"><strong>가독성</strong><span>28자 이상으로 한 호흡에 읽기 길 수 있어요.</span></div></div>) : <p>제안 없음</p>}</div>
         */}
