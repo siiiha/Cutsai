@@ -667,3 +667,13 @@
 - 검증 결과: 10개 항목 PASS. 이미지 전용·대사 전용·둘 다 있는 회원은 첫 장면으로 이전됐다. 빈 프로필·아바타 전용·공백 대사만 있는 회원은 장면이 생성되지 않았다. 장면 3개와 이미지 2개를 확인했다. 기존 프로필과 이미지 원본 보존, 복사된 이미지 MIME·바이트 일치, 다른 회원 이미지 참조의 외래 키 거절(ERROR 1452)을 확인했다.
 - 실행 방법: python build/stage-verification/scene_migration_check.py. 매번 별도의 테스트 스키마를 생성한다. 결과: build/stage-verification/scene-migration-result.json. 스크립트는 포트와 실제 데이터 디렉터리가 격리 테스트 환경인지 검사한 뒤 실행한다.
 - 주의사항: 최초 준비에서 schema.sql에 이미 포함된 제목 마이그레이션을 중복 실행해 실패했으며, 검증 준비 코드를 수정해 새 테스트 스키마에서 최종 성공했다. 실패한 임시 스키마 cutsai_scene_test_fab6183d53d3에는 테스트 기본 테이블만 남아 있다. 실제 API와 MyBatis의 MySQL 연동·실패 시 롤백·동시성 검증은 다음 2단계이며 이번에는 실행하지 않았다. 테스트 스키마와 서버는 후속 검증을 위해 유지한다. 커밋은 수행하지 않았다.
+
+## 2026-12-12 캐릭터 장면 실제 MySQL 연동 검증
+- 목적: 사용자 요청의 다음 단계인 실제 JWT·API·Service·MyBatis·MySQL 연동, 롤백, 동시 저장 검증을 수행한다.
+- AI작성: StudioSceneMySqlIntegrationTest.java를 추가했다. 기본 실행에서는 건너뛰며 CUTSAI_SCENE_MYSQL_TEST=true일 때만 실행한다. CUTSAI_SCENE_TEST_DB_URL은 127.0.0.1:13327의 cutsai_scene_test_ 접두사와 12자리 식별자만 허용한다. 실제 MySQL 데이터 디렉터리도 기존 build/stage-verification/data인지 확인한다.
+- 개발자 검토·수정: 앞서 승인된 테스트 범위에서 진행했으며 개발 DB와 기존 마이그레이션 검증 데이터를 변경하지 않았다. 구현 코드 변경은 없고 최종 검토 대기다.
+- 검증: 실제 DB 통합 테스트 4개 통과. API 저장·조회·이미지 조회·순서 변경·삭제·전체 초기화, 공유 이미지 보존 및 미사용 이미지 정리, 타인 이미지 조회·장면 삭제·이미지 참조 차단, 저장 후 상위 트랜잭션 실패 시 기존 장면·이미지와 생성 번호 참조 복원, 동시 저장 시 회원 행 잠금 대기와 최종 10개 장면·순서 보존을 확인했다. Mapper나 트랜잭션 관리자를 Mock으로 대체하지 않는다.
+- 실행: CUTSAI_SCENE_MYSQL_TEST=true, CUTSAI_SCENE_TEST_DB_URL=jdbc:mysql://127.0.0.1:13327/cutsai_scene_test_23e902bbd078 환경에서 Gradle test --offline --no-problems-report --tests '*StudioSceneMySqlIntegrationTest' -g build/gradle-verification-home.
+- Postman 검증: 기존 docs/studio-profile.md의 장면 API 절차와 같다. 이번 검증은 실제 HTTP 서버를 띄우는 대신 MockMvc에 실제 JWT·서비스·DB를 연결해 수행했다.
+- 주의사항: 테스트 회원과 장면·이미지는 매번 정리하며 완료 후 기존 검증 데이터인 회원 6개·장면 3개·이미지 2개가 유지됨을 확인했다. 최초 Gradle 실행에서는 테스트 4개 성공 후 problems-report.html 접근 거절로 빌드가 실패했으므로 보고서 생성을 끈 옵션으로 최종 상태를 확인한다. 롤백 테스트는 저장 후 상위 트랜잭션에서 의도적 예외를 발생시키는 방식이다. 커밋은 수행하지 않는다.
+- 최종 확인: --no-problems-report 재실행 BUILD SUCCESSFUL(테스트는 직전 성공 결과를 재사용하여 UP-TO-DATE). 최초 실행의 JUnit XML은 tests=4, failures=0, errors=0이다. git diff --check 통과.
