@@ -629,3 +629,14 @@
 - 검증: git diff --check 통과. 신규 필터 테스트와 AccountServiceImplTest, PasswordResetServiceImplTest 실행을 시도했으나 Java 17 도구 체인이 없어 실행 전 실패했다. 테스트 통과를 확인하지 못했다. Mapper와 DB는 신규 필터 테스트에서 대체하므로 실제 비밀번호 갱신 SQL 및 새 로그인·refresh 폐기는 별도 검증해야 한다.
 - Postman 검증: 테스트 계정 로그인 후 기존 토큰 보관 → 비밀번호 변경 또는 이메일 인증 후 재설정 → 이전 토큰으로 GET /api/members/me 요청 시 401 → 새 비밀번호로 로그인한 토큰은 정상 접근. 이전 refresh 토큰의 재발급도 거부되는지 확인한다.
 - 주의사항: 운영 DB·실제 메일 발송·배포는 수행하지 않았다. SEC-02 이후 이슈는 미수정이다.
+
+## 2026-12-12 SEC-02 최종 인증코드 확인 실패 제한
+- 목적: 회원가입·비밀번호 재설정의 최종 인증코드 확인에서도 기존 5회 실패 제한을 적용한다.
+- AI작성: EmailVerificationServiceImpl에 REQUIRES_NEW TransactionTemplate 검증을 추가했다. 유효하고 확인 완료된 코드의 불일치 횟수를 독립 커밋한 뒤 오류를 반환한다. 가입·재설정 트랜잭션은 그대로 롤백되며 성공한 코드 사용 완료도 기존 업무 트랜잭션에서 처리한다. 별도 확인 후에는 행을 다시 잠그고 코드 교체·만료·차단·사용 완료 여부를 재검사한다.
+- 변경 파일: EmailVerificationServiceImpl.java, EmailVerificationServiceImplTest.java, EmailVerificationTransactionTest.java, docs/ai-usage-log.md. Notion SEC-02에도 결과를 기록한다.
+- 개발자 검토·수정: 사용자가 별도 트랜잭션 방식과 다중 파일 변경 범위를 승인했다. 최종 코드 검토 대기.
+- 검증 결과: 인증 서비스 13개, 트랜잭션 2개, 가입 서비스 7개, 비밀번호 재설정 서비스 7개 총 29개 통과. git diff --check 통과. 실제 Spring DataSourceTransactionManager와 연결별 DB 대역으로 독립 커밋·상위 롤백을 확인했다. 실제 DB SQL 실행·행 잠금·동시성은 검증하지 않았다.
+- 실행 환경: 기본 Java 17 도구 체인이 없어 build/sec02-test-init.gradle로 설치된 JDK 25에서 --release 17 컴파일·테스트했다. 기존 검증 캐시와 별도 build/sec02-verification 출력 경로를 사용했다. 저장소 build.gradle 및 의존성은 변경하지 않았다. Java 17 런타임 실행 검증은 남아 있다.
+- 재현 명령: 설치된 Gradle에서 --offline --gradle-user-home build/gradle-verification-home -I build/sec02-test-init.gradle test --tests com.siha.cutsai.auth.service.EmailVerificationServiceImplTest --tests com.siha.cutsai.auth.service.EmailVerificationTransactionTest --tests com.siha.cutsai.auth.service.PasswordResetServiceImplTest --tests com.siha.cutsai.auth.service.AuthServiceRegisterTest 실행. 임시 init 스크립트는 build 산출물로 커밋 대상이 아니다.
+- Postman 검증: 격리된 테스트 계정으로 이메일 코드 확인 완료 후 가입 또는 재설정 최종 API에 다른 6자리 코드를 5회 제출한다. 이후 올바른 코드도 기존 오류로 거부되는지 확인한다. 재발송·재확인한 새 코드는 정상 사용되고 성공 후 재사용은 거부되는지 확인한다. 실제 메일 발송과 운영 API 호출은 이번 작업에서 하지 않았다.
+- 주의사항: 기존 인증 행을 상위 트랜잭션에서 잠그기 전에 별도 검증해야 한다. REQUIRES_NEW는 추가 DB 연결을 사용하므로 운영 연결 풀·동시 요청 검증이 필요하다. 공식 근거: https://docs.spring.io/spring/reference/7.0/data-access/transaction/declarative/tx-propagation.html . DB 스키마 및 실제 DB 변경·배포·커밋은 하지 않았다.
