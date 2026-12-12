@@ -612,3 +612,50 @@
 - 개발자 검토·수정: 검토 대기.
 - 검증: 접속자별 및 전체 제한, 제한 구간 초기화와 동시 요청 검증 통과. 실제 서버를 통한 429 응답은 아직 확인하지 않았다.
 - 주의사항: 단일 서버 메모리 기준이며 서버 재시작 시 초기화된다. 여러 서버나 역방향 프록시 환경에서는 별도 설정이 필요하며 월 사용량 한도를 보장하지 않는다.
+
+## 2026-12-12 작업실 캐릭터 장면 백엔드
+- 목적: 승인된 규칙에 따라 본인 장면 최대 10개의 조회·저장·삭제·순서 변경 API를 구현한다.
+- AI작성: StudioScene DTO, Controller, Service·구현체, MyBatis Mapper·XML을 추가했다. 이미지 또는 대사 필수, 대사 100자, PNG/JPEG 5MiB·1,600만 픽셀 제한과 본인 소유권을 검증한다. 회원 행 잠금으로 전체 교체를 직렬화하고 미사용 이미지를 정리한다. 기존 프로필 API는 유지한다.
+- 개발자 검토·수정: 사용자가 여러 파일 변경과 입력 규칙을 승인했다. 코드 최종 검토는 대기 중이다.
+- 검증 방법: StudioSceneServiceTest, StudioSceneIntegrationTest, 기존 StudioProfileIntegrationTest를 실행한다. 결과는 아래에 기록한다.
+- Postman 검증: docs/studio-profile.md의 캐릭터 장면 절차에 따라 저장·조회·이미지 공유·순서 변경·삭제와 400/401/404를 확인한다.
+- 주의사항: DB 마이그레이션과 실제 MySQL 검증은 실행하지 않았다. 배포 전 기존 studio-character-scene-migration.sql을 한 번 적용해야 한다. 저장·삭제 시 sceneId가 재발급되므로 응답 목록으로 상태를 갱신한다. 요청 전체 11MiB 제한과 기존 프로필과의 별도 저장을 API 문서에 명시했다. 커밋은 수행하지 않는다.
+- 검증 결과: 기존 build/gradle-verification-home 캐시를 사용한 Gradle 오프라인 실행 BUILD SUCCESSFUL. 장면 서비스 8개, JWT·HTTP 통합 4개, 기존 프로필 통합 4개로 총 16개 통과했다. 통합 테스트는 Mapper와 트랜잭션 관리자를 대체하므로 실제 MySQL SQL 실행·롤백·동시성은 검증하지 않았다. git diff --check 통과. 기본 사용자 캐시는 Boot SNAPSHOT 플러그인 미보유로 실패했으나 프로젝트 검증 캐시로 해결했으며 의존성·설정 파일은 변경하지 않았다.
+
+## 2026-12-12 SEC-01 비밀번호 변경 후 액세스 토큰 무효화
+- 목적: 비밀번호 변경·재설정 후 기존 액세스 토큰의 사용을 차단한다.
+- AI작성: 공통 MemberMapper.updatePassword SQL에서 token_version을 원자적으로 증가시킨다. 실제 JWT 필터로 이전 버전 거부와 새 버전 허용을 확인하는 PasswordChangeTokenInvalidationTest를 추가했다.
+- 개발자 검토·수정: 사용자가 Notion 이슈 기록과 단계별 수정을 요청했다. 최종 코드 검토 대기.
+- 검증: git diff --check 통과. 신규 필터 테스트와 AccountServiceImplTest, PasswordResetServiceImplTest 실행을 시도했으나 Java 17 도구 체인이 없어 실행 전 실패했다. 테스트 통과를 확인하지 못했다. Mapper와 DB는 신규 필터 테스트에서 대체하므로 실제 비밀번호 갱신 SQL 및 새 로그인·refresh 폐기는 별도 검증해야 한다.
+- Postman 검증: 테스트 계정 로그인 후 기존 토큰 보관 → 비밀번호 변경 또는 이메일 인증 후 재설정 → 이전 토큰으로 GET /api/members/me 요청 시 401 → 새 비밀번호로 로그인한 토큰은 정상 접근. 이전 refresh 토큰의 재발급도 거부되는지 확인한다.
+- 주의사항: 운영 DB·실제 메일 발송·배포는 수행하지 않았다. SEC-02 이후 이슈는 미수정이다.
+
+## 2026-12-12 SEC-02 최종 인증코드 확인 실패 제한
+- 목적: 회원가입·비밀번호 재설정의 최종 인증코드 확인에서도 기존 5회 실패 제한을 적용한다.
+- AI작성: EmailVerificationServiceImpl에 REQUIRES_NEW TransactionTemplate 검증을 추가했다. 유효하고 확인 완료된 코드의 불일치 횟수를 독립 커밋한 뒤 오류를 반환한다. 가입·재설정 트랜잭션은 그대로 롤백되며 성공한 코드 사용 완료도 기존 업무 트랜잭션에서 처리한다. 별도 확인 후에는 행을 다시 잠그고 코드 교체·만료·차단·사용 완료 여부를 재검사한다.
+- 변경 파일: EmailVerificationServiceImpl.java, EmailVerificationServiceImplTest.java, EmailVerificationTransactionTest.java, docs/ai-usage-log.md. Notion SEC-02에도 결과를 기록한다.
+- 개발자 검토·수정: 사용자가 별도 트랜잭션 방식과 다중 파일 변경 범위를 승인했다. 최종 코드 검토 대기.
+- 검증 결과: 인증 서비스 13개, 트랜잭션 2개, 가입 서비스 7개, 비밀번호 재설정 서비스 7개 총 29개 통과. git diff --check 통과. 실제 Spring DataSourceTransactionManager와 연결별 DB 대역으로 독립 커밋·상위 롤백을 확인했다. 실제 DB SQL 실행·행 잠금·동시성은 검증하지 않았다.
+- 실행 환경: 기본 Java 17 도구 체인이 없어 build/sec02-test-init.gradle로 설치된 JDK 25에서 --release 17 컴파일·테스트했다. 기존 검증 캐시와 별도 build/sec02-verification 출력 경로를 사용했다. 저장소 build.gradle 및 의존성은 변경하지 않았다. Java 17 런타임 실행 검증은 남아 있다.
+- 재현 명령: 설치된 Gradle에서 --offline --gradle-user-home build/gradle-verification-home -I build/sec02-test-init.gradle test --tests com.siha.cutsai.auth.service.EmailVerificationServiceImplTest --tests com.siha.cutsai.auth.service.EmailVerificationTransactionTest --tests com.siha.cutsai.auth.service.PasswordResetServiceImplTest --tests com.siha.cutsai.auth.service.AuthServiceRegisterTest 실행. 임시 init 스크립트는 build 산출물로 커밋 대상이 아니다.
+- Postman 검증: 격리된 테스트 계정으로 이메일 코드 확인 완료 후 가입 또는 재설정 최종 API에 다른 6자리 코드를 5회 제출한다. 이후 올바른 코드도 기존 오류로 거부되는지 확인한다. 재발송·재확인한 새 코드는 정상 사용되고 성공 후 재사용은 거부되는지 확인한다. 실제 메일 발송과 운영 API 호출은 이번 작업에서 하지 않았다.
+- 주의사항: 기존 인증 행을 상위 트랜잭션에서 잠그기 전에 별도 검증해야 한다. REQUIRES_NEW는 추가 DB 연결을 사용하므로 운영 연결 풀·동시 요청 검증이 필요하다. 공식 근거: https://docs.spring.io/spring/reference/7.0/data-access/transaction/declarative/tx-propagation.html . DB 스키마 및 실제 DB 변경·배포·커밋은 하지 않았다.
+
+## 2026-12-12 SEC-03 인증메일 발송 요청 제한
+- 목적: 이메일 주소·목적·발송 경로를 바꾼 반복 요청을 단일 서버에서 제한한다.
+- AI작성: EmailVerificationRequestLimiter 인터페이스·구현체를 추가하고 최초 발송·재발송 Controller에 연결했다. IP별 10분 10회, 서버 전체 10분 50회를 합산하며 기존 이메일별 제한을 유지한다. 초과 시 기존 AUTH-006 코드와 HTTP 429를 반환하고 메일 서비스를 호출하지 않는다. 발송 서비스가 실패한 시도도 횟수에 포함한다.
+- 변경 파일: EmailVerificationController.java, EmailVerificationRequestLimiter.java, EmailVerificationRequestLimiterImpl.java, EmailVerificationControllerTest.java, EmailVerificationRequestLimiterTest.java, docs/ai-usage-log.md. API 동작과 검증 결과는 기존 Notion 보안 이슈 문서에도 기록한다.
+- 개발자 검토·수정: 사용자가 단일 서버 운영임을 확인하고 메모리 방식과 제안된 제한값 적용을 승인했다. 최종 코드 검토 대기.
+- 검증 결과: Temurin 17.0.21.1에서 Controller 8개, 제한 Service 7개, 기존 인증 Service 13개, 트랜잭션 2개로 총 30개 통과. 동일 IP·다른 IP·전체 한도·제한 경계·만료되지 않은 IP 구간·동시 요청·전달 헤더 변경·실패 발송 시도 집계·코드 확인 요청 제외를 확인했다. git diff --check 통과. 메일 Service 및 JDBC 연결은 테스트 대역으로 실제 SMTP·DB·운영 API를 호출하지 않았다.
+- 재현 명령: JAVA_HOME=C:/dev_tool/jdk-17.0.21.1-temurin으로 설치된 Gradle에서 --offline --gradle-user-home build/gradle-verification-home -I build/sec03-test-init.gradle test --tests com.siha.cutsai.auth.controller.EmailVerificationControllerTest --tests com.siha.cutsai.auth.service.EmailVerificationRequestLimiterTest --tests com.siha.cutsai.auth.service.EmailVerificationServiceImplTest --tests com.siha.cutsai.auth.service.EmailVerificationTransactionTest 실행. 임시 init 스크립트와 검증 출력은 build 산출물이며 저장소 설정·의존성은 변경하지 않았다.
+- Postman 검증: 실제 SMTP 대신 테스트 발송 대역을 사용한 격리 환경에서 한 IP로 주소·목적·발송 경로를 바꿔 10회 요청 후 11번째 요청의 429/AUTH-006을 확인한다. 기존 주소별 제한에 먼저 걸리지 않게 테스트 주소를 분리한다. 다른 IP는 허용되고 서버 전체 50회 후에는 모든 IP가 차단되는지, 해당 제한 구간 만료 후 다시 허용되는지 확인한다.
+- 주의사항: 고정 시간 구간 집계이며 계정 영구 차단이 아니다. 서버 재시작 시 초기화되고 여러 인스턴스가 한도를 공유하지 않는다. 동일 네트워크 사용자는 IP 한도를 공유한다. 서버가 시작한 전체 10분 구간과 IP별 첫 요청의 10분 구간은 서로 다를 수 있다. IP 원문은 저장하지 않고 해시만 메모리에 보관한다. getRemoteAddr만 사용하며 전달 헤더를 직접 신뢰하지 않는다. 운영 프록시가 실제 사용자 주소를 올바르게 전달·해석하는지는 SEC-04에서 확인해야 한다. DB 변경·배포·커밋은 수행하지 않았다.
+
+## 2026-12-12 SEC-03 IP별 인증메일 제한 임시 중단
+- 목적: 실제 사용자 IP 보정이 미확인인 프록시 환경에서 전체 사용자가 IP별 10회 한도를 공유할 가능성을 제거한다.
+- AI작성: EmailVerificationRequestLimiterImpl의 IP별 집계와 관련 메모리 상태를 제거하고 인터페이스 설명을 갱신했다. 기존 호출 계약은 유지한다. 이메일별 제한과 서버 전체 10분 50회 제한은 유지하며 발송·재발송·인증 목적 및 실패 발송 시도를 합산한다.
+- 변경 파일: EmailVerificationRequestLimiter.java, EmailVerificationRequestLimiterImpl.java, EmailVerificationRequestLimiterTest.java, EmailVerificationControllerTest.java, docs/ai-usage-log.md. 기존 Notion 문서에도 현재 정책을 기록한다.
+- 개발자 검토·수정: 사용자가 IP별 제한 임시 중단을 요청했다. 코드 최종 검토 대기.
+- 검증: Temurin 17.0.21.1에서 Controller 8개, 전체 제한 Service 4개, 기존 이메일 인증 Service 13개 총 25개 통과. 같은 127.0.0.1 주소에서도 50회 허용·51번째 차단, IP 변경으로 전체 한도 우회 불가, 10분 경계 초기화와 동시 요청을 확인했다. git diff --check 통과. 실제 메일·운영 API·DB는 호출하지 않았다.
+- Postman 검증: 격리 환경에서 메일 발송 대역을 사용하고 이메일별 한도에 먼저 도달하지 않도록 주소를 바꿔 동일 접속자로 11번째 요청이 허용되는지, 전체 51번째부터 429/AUTH-006인지 확인한다. 실제 운영에서 메일을 반복 발송하지 않는다.
+- 주의사항: 서버 전체 50회는 모든 사용자가 공유하고 재시작 시 초기화된다. 실제 사용자 IP·신뢰 프록시 검증 후에만 IP별 제한 재도입을 검토한다. 사용자가 운영 쿠키 Secure 적용 완료를 보고했으며 여기서 독립 검증한 결과는 아니다. DB 변경·배포·커밋은 하지 않았다.

@@ -13,7 +13,10 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** AI작성: 이메일 인증 코드와 목적별 발송 제한을 관리한다. */
 @Service
@@ -27,13 +30,18 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
     private final MemberMapper memberMapper;
     private final PasswordEncoder encoder;
     private final ObjectProvider<EmailVerificationSender> mailSender;
+    private final TransactionTemplate verificationAttempts;
 
+    /** AI작성: 최종 확인 실패는 상위 작업과 독립적으로 커밋하도록 트랜잭션을 준비한다. */
     public EmailVerificationServiceImpl(EmailVerificationMapper mapper, MemberMapper memberMapper,
-                                        PasswordEncoder encoder, ObjectProvider<EmailVerificationSender> mailSender) {
+                                        PasswordEncoder encoder, ObjectProvider<EmailVerificationSender> mailSender,
+                                        PlatformTransactionManager transactionManager) {
         this.mapper = mapper;
         this.memberMapper = memberMapper;
         this.encoder = encoder;
         this.mailSender = mailSender;
+        this.verificationAttempts = new TransactionTemplate(transactionManager);
+        this.verificationAttempts.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     /** AI작성: 최초 발송과 반복 발송에 동일한 제한을 적용한다. */
@@ -72,13 +80,28 @@ public class EmailVerificationServiceImpl implements EmailVerificationService {
     @Transactional
     public void consumeVerified(String email, Purpose purpose, String code) {
         String normalized = normalize(email, purpose);
+        // AI작성: 상위 트랜잭션이 인증 행을 잠그기 전에 실패 횟수를 별도 커밋해 롤백 유실과 자기 잠금 대기를 막는다.
+        String checkedHash = verificationAttempts.execute(status -> checkVerifiedCode(normalized, purpose, code));
+        if (checkedHash == null) throw invalidCode();
         Verification state = mapper.findForUpdate(normalized, purpose.name()).orElseThrow(this::invalidCode);
         LocalDateTime now = now();
         if (invalidState(code, state, now) || state.verifiedAt() == null
-                || !encoder.matches(code, state.codeHash())
+                // AI작성: 별도 검증 이후 재발송·차단·다른 요청의 사용이 발생했으면 최신 잠금 상태에서 거부한다.
+                || !checkedHash.equals(state.codeHash())
                 || mapper.consume(normalized, purpose.name(), now) != 1) {
             throw invalidCode();
         }
+    }
+
+    /** AI작성: 유효하고 확인 완료된 코드의 오입력만 누적하며 오류는 커밋 이후 호출자가 반환한다. */
+    private String checkVerifiedCode(String email, Purpose purpose, String code) {
+        Verification state = mapper.findForUpdate(email, purpose.name()).orElse(null);
+        if (state == null || invalidState(code, state, now()) || state.verifiedAt() == null) return null;
+        if (!encoder.matches(code, state.codeHash())) {
+            mapper.updateFailedAttempts(email, purpose.name(), state.failedAttempts() + 1);
+            return null;
+        }
+        return state.codeHash();
     }
 
     /** AI작성: 코드 형식·실패 제한·만료 조건을 공통 검사한다. */
