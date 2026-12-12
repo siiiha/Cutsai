@@ -612,3 +612,12 @@
 - 개발자 검토·수정: 검토 대기.
 - 검증: 접속자별 및 전체 제한, 제한 구간 초기화와 동시 요청 검증 통과. 실제 서버를 통한 429 응답은 아직 확인하지 않았다.
 - 주의사항: 단일 서버 메모리 기준이며 서버 재시작 시 초기화된다. 여러 서버나 역방향 프록시 환경에서는 별도 설정이 필요하며 월 사용량 한도를 보장하지 않는다.
+
+## 2026-12-12 작업실 캐릭터 장면 백엔드
+- 목적: 승인된 규칙에 따라 본인 장면 최대 10개의 조회·저장·삭제·순서 변경 API를 구현한다.
+- AI작성: StudioScene DTO, Controller, Service·구현체, MyBatis Mapper·XML을 추가했다. 이미지 또는 대사 필수, 대사 100자, PNG/JPEG 5MiB·1,600만 픽셀 제한과 본인 소유권을 검증한다. 회원 행 잠금으로 전체 교체를 직렬화하고 미사용 이미지를 정리한다. 기존 프로필 API는 유지한다.
+- 개발자 검토·수정: 사용자가 여러 파일 변경과 입력 규칙을 승인했다. 코드 최종 검토는 대기 중이다.
+- 검증 방법: StudioSceneServiceTest, StudioSceneIntegrationTest, 기존 StudioProfileIntegrationTest를 실행한다. 결과는 아래에 기록한다.
+- Postman 검증: docs/studio-profile.md의 캐릭터 장면 절차에 따라 저장·조회·이미지 공유·순서 변경·삭제와 400/401/404를 확인한다.
+- 주의사항: DB 마이그레이션과 실제 MySQL 검증은 실행하지 않았다. 배포 전 기존 studio-character-scene-migration.sql을 한 번 적용해야 한다. 저장·삭제 시 sceneId가 재발급되므로 응답 목록으로 상태를 갱신한다. 요청 전체 11MiB 제한과 기존 프로필과의 별도 저장을 API 문서에 명시했다. 커밋은 수행하지 않는다.
+- 검증 결과: 기존 build/gradle-verification-home 캐시를 사용한 Gradle 오프라인 실행 BUILD SUCCESSFUL. 장면 서비스 8개, JWT·HTTP 통합 4개, 기존 프로필 통합 4개로 총 16개 통과했다. 통합 테스트는 Mapper와 트랜잭션 관리자를 대체하므로 실제 MySQL SQL 실행·롤백·동시성은 검증하지 않았다. git diff --check 통과. 기본 사용자 캐시는 Boot SNAPSHOT 플러그인 미보유로 실패했으나 프로젝트 검증 캐시로 해결했으며 의존성·설정 파일은 변경하지 않았다.

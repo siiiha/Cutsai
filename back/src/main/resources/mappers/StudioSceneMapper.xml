@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.siha.cutsai.member.mapper.StudioSceneMapper">
+    <!-- AI작성: 탈퇴 회원을 제외하고 동일 회원의 저장 요청을 직렬화한다. -->
+    <select id="lockMember" resultType="long">
+        SELECT member_id FROM member WHERE member_id = #{memberId} AND deleted_at IS NULL FOR UPDATE
+    </select>
+    <!-- AI작성: 기존 프로필과 분리된 장면 목록을 순서대로 반환한다. -->
+    <select id="findAll" resultType="com.siha.cutsai.member.dto.StudioScene">
+        SELECT s.scene_id, s.image_id, s.dialogue, s.display_order
+        FROM studio_character_scene s JOIN member m ON m.member_id = s.member_id
+        WHERE s.member_id = #{memberId} AND m.deleted_at IS NULL ORDER BY s.display_order
+    </select>
+    <!-- AI작성: 다른 회원의 이미지 번호 참조를 거절한다. -->
+    <select id="ownsImage" resultType="boolean">
+        SELECT EXISTS(SELECT 1 FROM studio_character_image WHERE member_id = #{memberId} AND image_id = #{imageId})
+    </select>
+    <!-- AI작성: 이미지 조회에도 회원 소유권과 탈퇴 여부를 확인한다. -->
+    <select id="findImage" resultType="com.siha.cutsai.member.dto.StudioProfile$Image">
+        SELECT i.media_type, i.content FROM studio_character_image i JOIN member m ON m.member_id = i.member_id
+        WHERE i.member_id = #{memberId} AND i.image_id = #{imageId} AND m.deleted_at IS NULL
+    </select>
+    <!-- AI작성: 검증된 이미지 원본만 저장한다. -->
+    <insert id="insertImage">
+        INSERT INTO studio_character_image(member_id, media_type, content)
+        VALUES(#{memberId}, #{image.mediaType}, #{image.content})
+    </insert>
+    <!-- AI작성: 트랜잭션에 바인딩된 연결에서 생성 번호를 읽는다. -->
+    <select id="lastImageId" resultType="long">SELECT LAST_INSERT_ID()</select>
+    <!-- AI작성: 본인 장면만 교체한다. -->
+    <delete id="deleteAll">DELETE FROM studio_character_scene WHERE member_id = #{memberId}</delete>
+    <!-- AI작성: 이미지 공유는 소유권 복합 외래 키로도 보호한다. -->
+    <insert id="insertScene">
+        INSERT INTO studio_character_scene(member_id, image_id, dialogue, display_order)
+        VALUES(#{memberId}, #{imageId}, #{dialogue}, #{position})
+    </insert>
+    <!-- AI작성: 공유 중인 이미지는 보존하고 미사용 이미지만 삭제한다. -->
+    <delete id="deleteUnusedImages">
+        DELETE i FROM studio_character_image i LEFT JOIN studio_character_scene s
+        ON s.member_id = i.member_id AND s.image_id = i.image_id
+        WHERE i.member_id = #{memberId} AND s.scene_id IS NULL
+    </delete>
+</mapper>
