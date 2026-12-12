@@ -621,3 +621,11 @@
 - Postman 검증: docs/studio-profile.md의 캐릭터 장면 절차에 따라 저장·조회·이미지 공유·순서 변경·삭제와 400/401/404를 확인한다.
 - 주의사항: DB 마이그레이션과 실제 MySQL 검증은 실행하지 않았다. 배포 전 기존 studio-character-scene-migration.sql을 한 번 적용해야 한다. 저장·삭제 시 sceneId가 재발급되므로 응답 목록으로 상태를 갱신한다. 요청 전체 11MiB 제한과 기존 프로필과의 별도 저장을 API 문서에 명시했다. 커밋은 수행하지 않는다.
 - 검증 결과: 기존 build/gradle-verification-home 캐시를 사용한 Gradle 오프라인 실행 BUILD SUCCESSFUL. 장면 서비스 8개, JWT·HTTP 통합 4개, 기존 프로필 통합 4개로 총 16개 통과했다. 통합 테스트는 Mapper와 트랜잭션 관리자를 대체하므로 실제 MySQL SQL 실행·롤백·동시성은 검증하지 않았다. git diff --check 통과. 기본 사용자 캐시는 Boot SNAPSHOT 플러그인 미보유로 실패했으나 프로젝트 검증 캐시로 해결했으며 의존성·설정 파일은 변경하지 않았다.
+
+## 2026-12-12 SEC-01 비밀번호 변경 후 액세스 토큰 무효화
+- 목적: 비밀번호 변경·재설정 후 기존 액세스 토큰의 사용을 차단한다.
+- AI작성: 공통 MemberMapper.updatePassword SQL에서 token_version을 원자적으로 증가시킨다. 실제 JWT 필터로 이전 버전 거부와 새 버전 허용을 확인하는 PasswordChangeTokenInvalidationTest를 추가했다.
+- 개발자 검토·수정: 사용자가 Notion 이슈 기록과 단계별 수정을 요청했다. 최종 코드 검토 대기.
+- 검증: git diff --check 통과. 신규 필터 테스트와 AccountServiceImplTest, PasswordResetServiceImplTest 실행을 시도했으나 Java 17 도구 체인이 없어 실행 전 실패했다. 테스트 통과를 확인하지 못했다. Mapper와 DB는 신규 필터 테스트에서 대체하므로 실제 비밀번호 갱신 SQL 및 새 로그인·refresh 폐기는 별도 검증해야 한다.
+- Postman 검증: 테스트 계정 로그인 후 기존 토큰 보관 → 비밀번호 변경 또는 이메일 인증 후 재설정 → 이전 토큰으로 GET /api/members/me 요청 시 401 → 새 비밀번호로 로그인한 토큰은 정상 접근. 이전 refresh 토큰의 재발급도 거부되는지 확인한다.
+- 주의사항: 운영 DB·실제 메일 발송·배포는 수행하지 않았다. SEC-02 이후 이슈는 미수정이다.
