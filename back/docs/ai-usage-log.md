@@ -650,3 +650,12 @@
 - 재현 명령: JAVA_HOME=C:/dev_tool/jdk-17.0.21.1-temurin으로 설치된 Gradle에서 --offline --gradle-user-home build/gradle-verification-home -I build/sec03-test-init.gradle test --tests com.siha.cutsai.auth.controller.EmailVerificationControllerTest --tests com.siha.cutsai.auth.service.EmailVerificationRequestLimiterTest --tests com.siha.cutsai.auth.service.EmailVerificationServiceImplTest --tests com.siha.cutsai.auth.service.EmailVerificationTransactionTest 실행. 임시 init 스크립트와 검증 출력은 build 산출물이며 저장소 설정·의존성은 변경하지 않았다.
 - Postman 검증: 실제 SMTP 대신 테스트 발송 대역을 사용한 격리 환경에서 한 IP로 주소·목적·발송 경로를 바꿔 10회 요청 후 11번째 요청의 429/AUTH-006을 확인한다. 기존 주소별 제한에 먼저 걸리지 않게 테스트 주소를 분리한다. 다른 IP는 허용되고 서버 전체 50회 후에는 모든 IP가 차단되는지, 해당 제한 구간 만료 후 다시 허용되는지 확인한다.
 - 주의사항: 고정 시간 구간 집계이며 계정 영구 차단이 아니다. 서버 재시작 시 초기화되고 여러 인스턴스가 한도를 공유하지 않는다. 동일 네트워크 사용자는 IP 한도를 공유한다. 서버가 시작한 전체 10분 구간과 IP별 첫 요청의 10분 구간은 서로 다를 수 있다. IP 원문은 저장하지 않고 해시만 메모리에 보관한다. getRemoteAddr만 사용하며 전달 헤더를 직접 신뢰하지 않는다. 운영 프록시가 실제 사용자 주소를 올바르게 전달·해석하는지는 SEC-04에서 확인해야 한다. DB 변경·배포·커밋은 수행하지 않았다.
+
+## 2026-12-12 SEC-03 IP별 인증메일 제한 임시 중단
+- 목적: 실제 사용자 IP 보정이 미확인인 프록시 환경에서 전체 사용자가 IP별 10회 한도를 공유할 가능성을 제거한다.
+- AI작성: EmailVerificationRequestLimiterImpl의 IP별 집계와 관련 메모리 상태를 제거하고 인터페이스 설명을 갱신했다. 기존 호출 계약은 유지한다. 이메일별 제한과 서버 전체 10분 50회 제한은 유지하며 발송·재발송·인증 목적 및 실패 발송 시도를 합산한다.
+- 변경 파일: EmailVerificationRequestLimiter.java, EmailVerificationRequestLimiterImpl.java, EmailVerificationRequestLimiterTest.java, EmailVerificationControllerTest.java, docs/ai-usage-log.md. 기존 Notion 문서에도 현재 정책을 기록한다.
+- 개발자 검토·수정: 사용자가 IP별 제한 임시 중단을 요청했다. 코드 최종 검토 대기.
+- 검증: Temurin 17.0.21.1에서 Controller 8개, 전체 제한 Service 4개, 기존 이메일 인증 Service 13개 총 25개 통과. 같은 127.0.0.1 주소에서도 50회 허용·51번째 차단, IP 변경으로 전체 한도 우회 불가, 10분 경계 초기화와 동시 요청을 확인했다. git diff --check 통과. 실제 메일·운영 API·DB는 호출하지 않았다.
+- Postman 검증: 격리 환경에서 메일 발송 대역을 사용하고 이메일별 한도에 먼저 도달하지 않도록 주소를 바꿔 동일 접속자로 11번째 요청이 허용되는지, 전체 51번째부터 429/AUTH-006인지 확인한다. 실제 운영에서 메일을 반복 발송하지 않는다.
+- 주의사항: 서버 전체 50회는 모든 사용자가 공유하고 재시작 시 초기화된다. 실제 사용자 IP·신뢰 프록시 검증 후에만 IP별 제한 재도입을 검토한다. 사용자가 운영 쿠키 Secure 적용 완료를 보고했으며 여기서 독립 검증한 결과는 아니다. DB 변경·배포·커밋은 하지 않았다.

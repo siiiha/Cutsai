@@ -80,10 +80,10 @@ class EmailVerificationControllerTest {
         verifyNoInteractions(service);
     }
 
-    /** AI작성: 주소·목적·발송 경로·위조 전달 헤더를 바꿔도 동일 접속자의 열한 번째 요청은 발송 전에 차단한다. */
+    /** AI작성: 동일 IP도 열 회를 넘어 허용하고 발송·재발송을 합산한 쉰한 번째 요청은 차단한다. */
     @Test
     void combinesSendAndResendAcrossEmailsAndPurposes() throws Exception {
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 50; i++) {
             String path = i % 2 == 0 ? "/api/auth/email-verifications" : "/api/auth/email-verifications/resend";
             String purpose = i % 2 == 0 ? "SIGNUP" : "PASSWORD_RESET";
             mvc.perform(post(path).contentType(MediaType.APPLICATION_JSON)
@@ -95,13 +95,13 @@ class EmailVerificationControllerTest {
                         .content("{\"email\":\"another@example.com\",\"purpose\":\"SIGNUP\"}"))
                 .andExpect(status().isTooManyRequests())
                 .andExpect(jsonPath("$.error.code").value("AUTH-006"));
-        verify(service, times(5)).send(anyString(), any());
-        verify(service, times(5)).resend(anyString(), any());
+        verify(service, times(25)).send(anyString(), any());
+        verify(service, times(25)).resend(anyString(), any());
         mvc.perform(post("/api/auth/email-verifications").with(request -> {
                     request.setRemoteAddr("192.0.2.100"); return request;
                 }).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"other@example.com\",\"purpose\":\"SIGNUP\"}"))
-                .andExpect(status().isCreated());
+                .andExpect(status().isTooManyRequests());
     }
 
     /** AI작성: SMTP 등 서비스 오류로 발송이 실패해도 시도 횟수를 되돌리지 않는다. */
@@ -109,7 +109,7 @@ class EmailVerificationControllerTest {
     void failedSendsStillConsumeRequestLimit() throws Exception {
         doThrow(new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "AUTH-MAIL-UNAVAILABLE", "테스트용 발송 실패"))
                 .when(service).send(anyString(), any());
-        for (int i = 0; i < 10; i++) {
+        for (int i = 0; i < 50; i++) {
             mvc.perform(post("/api/auth/email-verifications").contentType(MediaType.APPLICATION_JSON)
                             .content("{\"email\":\"test@example.com\",\"purpose\":\"SIGNUP\"}"))
                     .andExpect(status().isServiceUnavailable());
