@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AudioLines, ImageOff, Search } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
+import ConfirmModal from "../components/ConfirmModal.jsx";
 import { getSoundCategories, getSoundEffects } from "../api/soundEffectApi.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin from "../components/SoundEffectAdmin.jsx";
@@ -24,6 +25,8 @@ export default function SoundEffects() {
   const [result, setResult] = useState({ items: [], total: 0, page: 1, size: 20 });
   const [status, setStatus] = useState("loading");
   const [preview, setPreview] = useState(null);
+  // AI작성: 다운로드 실패를 공통 안내 모달로 표시한다.
+  const [downloadError, setDownloadError] = useState(false);
   const [dictionaryOpen, setDictionaryOpen] = useState(false);
   const [dictionaryMounted, setDictionaryMounted] = useState(false);
   const dictionaryButtonRef = useRef(null);
@@ -65,11 +68,11 @@ export default function SoundEffects() {
   }
   // AI작성: 소재 미리보기 위에서는 사전 창이 닫히지 않도록 Escape를 구분한다.
   useEffect(() => {
-    if (!dictionaryOpen || preview) return;
+    if (!dictionaryOpen || preview || downloadError) return;
     function onKeyDown(event) { if (event.key === "Escape") closeDictionary(); }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [dictionaryOpen, preview]);
+  }, [dictionaryOpen, preview, downloadError]);
   // AI작성: 파일 응답을 받아 브라우저에서 실제 다운로드를 시작한다.
   async function download(item) {
     try {
@@ -80,7 +83,7 @@ export default function SoundEffects() {
       link.download = `${item.name.replace(/[\\/:*?"<>|]/g, "_")}.png`;
       document.body.appendChild(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch { window.alert("다운로드하지 못했습니다. 다시 시도해 주세요."); }
+    } catch { setDownloadError(true); }
   }
   return <div className="workspace page-workspace"><main className="main">
     {/* AI작성: 검색과 이미지 중심 목록을 작업실의 민트색 카드 스타일로 표시한다. */}
@@ -129,5 +132,7 @@ export default function SoundEffects() {
     </>}
     {dictionaryMounted && <ExpressionDictionary open={dictionaryOpen} onClose={closeDictionary} onSearchMaterial={searchExpression} />}
     {preview && <div className="sound-dialog" role="dialog" aria-modal="true" aria-label={`${preview.name} 미리보기`}><div className="card"><h2>{preview.name}</h2><div className="sound-preview-image" tabIndex={0} aria-label="소재 미리보기"><SoundImage key={preview.previewUrl || "missing"} className="sound-preview-fallback" src={preview.previewUrl} alt={preview.name} /></div>{preview.usageTerms && <p>이용 조건: {preview.usageTerms}</p>}<div className="sound-dialog-actions"><button type="button" onClick={() => setPreview(null)}>닫기</button><button type="button" className="primary" onClick={() => download(preview)}>다운로드</button></div></div></div>}
+    {/* AI작성: 실패 안내는 미리보기 위에 표시하고 확인 또는 Escape로 닫는다. */}
+    {downloadError && <ConfirmModal title="다운로드 실패" showCancel={false} onConfirm={() => setDownloadError(false)} onClose={() => setDownloadError(false)}><p>다운로드하지 못했습니다. 다시 시도해 주세요.</p></ConfirmModal>}
   </main></div>;
 }
