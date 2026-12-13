@@ -169,14 +169,7 @@ function SoundEffectRegistrationForm({ admin }) {
   function clearFieldError(name) { setFieldErrors(previous => ({ ...previous, [name]: "" })); }
 
   return <form onSubmit={submit} noValidate className="card modal sound-registration">
-    {/* AI작성: 모달 크기와 업로드 미리보기를 기존 카드·민트색에 맞춘다. */}
-    <style>{`
-      .sound-registration{width:min(480px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border-color:var(--studio-border)}
-      .sound-registration-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.sound-registration-header h2{margin:0;font-size:19px}.sound-registration-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}
-      .sound-registration-upload{display:grid;justify-items:center;gap:9px;padding:18px;border:1px dashed #9fcdb0;border-radius:11px;background:#f7fcf8;text-align:center}.sound-registration-upload p{margin:0;font-size:12px}.sound-registration-upload button{height:34px;cursor:pointer}.sound-registration-upload button:disabled{cursor:not-allowed;opacity:.5}.sound-registration-image{width:100%;height:150px;object-fit:contain;border:1px solid #e1eae4;border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#e9eeeb 25%,transparent 25%),linear-gradient(-45deg,#e9eeeb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9eeeb 75%),linear-gradient(-45deg,transparent 75%,#e9eeeb 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
-      .sound-registration-file{max-width:100%;overflow-wrap:anywhere;color:#34483a;font-size:13px;font-weight:700}.sound-registration-fields{display:grid;gap:12px;margin-top:16px}.sound-registration-fields label{gap:6px}.sound-registration-fields input,.sound-registration-fields select{width:100%;height:38px;border:1px solid #e0e7e2;border-radius:8px;background:#fff;padding:0 13px;color:#151a17;font:inherit;font-weight:normal}.sound-registration-fields select{cursor:pointer}.sound-registration-optional{color:#84948a;font-weight:normal}.sound-registration-error{margin:0;color:#a6253b;font-size:12px}.sound-registration-notice{margin:16px 0 0;font-size:12px}.sound-registration .actions{margin-top:16px}.sound-registration .actions button{min-width:72px;height:38px;cursor:pointer}.sound-registration .actions button:disabled{cursor:not-allowed;opacity:.6}
-      @media(max-width:480px){.sound-registration{padding:18px}.sound-registration-image{height:120px}}
-    `}</style>
+
     <header className="sound-registration-header"><h2 id="sound-effect-registration-title">효과음 소재 등록</h2><button type="button" className="sound-registration-close" aria-label="닫기" disabled={busy} onClick={close}><X aria-hidden="true" size={20} /></button></header>
     <input ref={fileInput} type="file" name="file" accept="image/png,.png" hidden onChange={chooseFile} aria-describedby="sound-registration-file-error" />
     <div className="sound-registration-upload">
@@ -202,6 +195,15 @@ export default function SoundEffectAdmin({ admin }) {
   const { categories, open, setOpen, error, setError, busy, editing, setEditing, registrationDialog, editingDialog, create, saveEdit } = admin;
   if (!categories) return error ? <p role="alert">{error}</p> : null;
   return <section style={{ marginBottom: 20 }}>
+    {/* AI작성: 등록과 수정 모달에서 공통 스타일을 사용하고 오류 여백은 구분한다. */}
+    <style>{`
+      .sound-registration{width:min(480px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border-color:var(--studio-border)}
+      .sound-registration-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.sound-registration-header h2{margin:0;font-size:19px}.sound-registration-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}
+      .sound-registration-upload{display:grid;justify-items:center;gap:9px;padding:18px;border:1px dashed #9fcdb0;border-radius:11px;background:#f7fcf8;text-align:center}.sound-registration-upload p{margin:0;font-size:12px}.sound-registration-upload button{height:34px;cursor:pointer}.sound-registration-upload button:disabled{cursor:not-allowed;opacity:.5}.sound-registration-image{width:100%;height:150px;object-fit:contain;border:1px solid #e1eae4;border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,#e9eeeb 25%,transparent 25%),linear-gradient(-45deg,#e9eeeb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9eeeb 75%),linear-gradient(-45deg,transparent 75%,#e9eeeb 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0}
+      .sound-registration-file{max-width:100%;overflow-wrap:anywhere;color:#34483a;font-size:13px;font-weight:700}.sound-registration-fields{display:grid;gap:12px;margin-top:16px}.sound-registration-fields label{gap:6px}.sound-registration-fields input,.sound-registration-fields select{width:100%;height:38px;border:1px solid #e0e7e2;border-radius:8px;background:#fff;padding:0 13px;color:#151a17;font:inherit;font-weight:normal}.sound-registration-fields select{cursor:pointer}.sound-registration-optional{color:#84948a;font-weight:normal}.sound-registration-error{margin:0;color:#a6253b;font-size:12px}.sound-registration-notice{margin:16px 0 0;font-size:12px}.sound-registration .actions{margin-top:16px}.sound-registration .actions button{min-width:72px;height:38px;cursor:pointer}.sound-registration .actions button:disabled{cursor:not-allowed;opacity:.6}
+      @media(max-width:480px){.sound-registration{padding:18px}.sound-registration-image{height:120px}}
+          .sound-registration-edit .sound-registration-error{margin:12px 0 0}
+    `}</style>
     <button type="button" onClick={() => { setError(""); setOpen(true); }}>소재 등록</button>
     {!open && error && <p role="alert">{error}</p>}
     <dialog ref={registrationDialog} aria-labelledby="sound-effect-registration-title" onClose={() => setOpen(false)} onCancel={event => { if (busy) event.preventDefault(); }} style={{ border: 0, padding: 0, background: "transparent", maxWidth: "calc(100vw - 32px)", maxHeight: "calc(100vh - 32px)" }}>
@@ -209,13 +211,8 @@ export default function SoundEffectAdmin({ admin }) {
     </dialog>
     <dialog ref={editingDialog} aria-labelledby="sound-effect-edit-title" onClose={() => setEditing(null)} onCancel={event => { if (busy) event.preventDefault(); }} style={{ border: 0, padding: 0, background: "transparent", maxWidth: "calc(100vw - 32px)", maxHeight: "calc(100vh - 32px)" }}>
     {/* AI작성: 등록 모달과 같은 입력 필드와 버튼 배치를 사용한다. */}
-    {editing && <form key={editing.id} onSubmit={saveEdit} className="card modal sound-registration">
-      <style>{`
-        .sound-registration{width:min(480px,calc(100vw - 32px));max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;border-color:var(--studio-border)}
-        .sound-registration-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.sound-registration-header h2{margin:0;font-size:19px}.sound-registration-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;cursor:pointer}
-        .sound-registration-fields{display:grid;gap:12px;margin-top:16px}.sound-registration-fields label{gap:6px}.sound-registration-fields input,.sound-registration-fields select{width:100%;height:38px;border:1px solid #e0e7e2;border-radius:8px;background:#fff;padding:0 13px;color:#151a17;font:inherit;font-weight:normal}.sound-registration-fields select{cursor:pointer}.sound-registration-optional{color:#84948a;font-weight:normal}.sound-registration-error{margin:12px 0 0;color:#a6253b;font-size:12px}.sound-registration .actions{margin-top:16px}.sound-registration .actions button{min-width:72px;height:38px;cursor:pointer}.sound-registration .actions button:disabled{cursor:not-allowed;opacity:.6}
-        @media(max-width:480px){.sound-registration{padding:18px}}
-      `}</style>
+    {editing && <form key={editing.id} onSubmit={saveEdit} className="card modal sound-registration sound-registration-edit">
+
       <header className="sound-registration-header"><h2 id="sound-effect-edit-title">소재 정보 수정</h2><button type="button" className="sound-registration-close" aria-label="닫기" disabled={busy} onClick={() => { setEditing(null); setError(""); }}><X aria-hidden="true" size={20} /></button></header>
       <div className="sound-registration-fields">
         <label>소재 이름<input name="name" defaultValue={editing.name} maxLength={SOUND_NAME_MAX_LENGTH} required /></label>
