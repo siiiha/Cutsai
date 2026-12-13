@@ -38,9 +38,6 @@ export default function DialoguePage() {
   const bubbles = useMemo(() => suggestBubbles(checked || ""), [checked]);
   if (consent || (result && checked === null)) return <Navigate to="/dialogue" replace />;
   const stale = result && text !== checked;
-  // AI작성: 가독성 점검을 잠시 제외하여 관련 계산을 보관한다.
-  // const sentences = (checked || "").match(/[^.!?。！？\n]+[.!?。！？]*/gu) || [];
-  // const longSentences = sentences.map((sentence) => sentence.trim()).filter((sentence) => [...sentence].length >= 28);
   const wrapped = bubbles.join("\n\n");
 
   // AI작성: 빈 입력은 점검하지 않고 현재 대사를 기준으로 통합 결과를 표시한다.
