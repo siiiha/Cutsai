@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clapperboard } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
-import Pagination from "../components/Pagination.jsx";
-import ConfirmModal from "../components/ConfirmModal.jsx";
-import { getDefaultWorkspaceStages, getWorkspaceStages, getEpisodeStageOptions, createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, teamEpisodeApi } from "../api/episodeApi.js";
-import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../api/episodePagination.js";
+import PageTitle from "../../components/PageTitle.jsx";
+import Pagination from "../../components/Pagination.jsx";
+import ConfirmModal from "../../components/ConfirmModal.jsx";
+import { getDefaultWorkspaceStages, getWorkspaceStages, getEpisodeStageOptions, createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, teamEpisodeApi } from "../../api/episodeApi.js";
+import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../../api/episodePagination.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import StageProgress, { deadline } from "./EpisodeProgress.jsx";

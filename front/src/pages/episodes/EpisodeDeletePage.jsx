@@ -1,4 +1,4 @@
-import ConfirmModal from "../components/ConfirmModal.jsx";
+import ConfirmModal from "../../components/ConfirmModal.jsx";
 
 // AI작성: 삭제 전 대상 회차를 확인하고 사용자 확인 시에만 삭제한다.
 export default function EpisodeDelete({ episode, onDelete, onClose, saving }) {

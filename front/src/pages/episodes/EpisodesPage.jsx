@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { UserRound } from "lucide-react";
-import ConfirmModal from "../components/ConfirmModal.jsx";
-import StageEditor from "../components/StageEditor.jsx";
-import { validateStages } from "../components/stageValidation.js";
+import ConfirmModal from "../../components/ConfirmModal.jsx";
+import StageEditor from "../../components/StageEditor.jsx";
+import { validateStages } from "../../components/stageValidation.js";
 // AI작성: 작업방과 단계 관리에 사용하는 회차 API를 한곳에서 가져온다.
-import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages, getTeamWorkspaces, getDefaultWorkspace, updateDefaultWorkspace, createTeamWorkspace, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../api/episodeApi.js";
+import { getDefaultWorkspaceStages, getWorkspaceStages, updateWorkspaceStages, getTeamWorkspaces, getDefaultWorkspace, updateDefaultWorkspace, createTeamWorkspace, rotateTeamInvitation, getTeamMembers, removeTeamMember, deleteTeamWorkspace } from "../../api/episodeApi.js";
 import WorkspaceEpisodes from "./WorkspaceEpisodes.jsx";
 
 // AI작성: 참여 작업방을 불러오고 선택한 범위마다 회차 화면 상태를 분리한다.
