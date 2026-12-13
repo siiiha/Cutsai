@@ -101,10 +101,8 @@ export default function Dashboard() {
       @media(max-width:800px){.dashboard-top .dashboard-profile{min-height:0}.dashboard-top .dashboard-profile-info{flex:1}.dashboard-top .dashboard-profile h1{order:0}.dashboard-top .dashboard-avatar{width:64px;height:64px}.dashboard-top .dashboard-hero{min-height:180px}.dashboard-main .dashboard-list{padding:14px}}
       /* AI작성: 작업실 제목 아래에 사진, 닉네임, 상태 메시지를 순서대로 표시한다. */
       .dashboard-top .dashboard-profile{background:white;border-color:var(--studio-border);text-align:center}.dashboard-top .dashboard-profile-info{width:100%;flex-direction:column;align-items:center}.dashboard-top .dashboard-profile .dashboard-profile-name{color:#263d2e;font-weight:700;font-size:14px}
-      /* AI작성: 프로필 사진과 텍스트 사이에 여백을 둔다. */
-      .dashboard-top .dashboard-profile-info{gap:9px}
-      /* AI작성: 프로필 카드의 제목, 사진과 텍스트를 조금 더 크게 표시한다. */
-      .dashboard-top .dashboard-profile h1{font-size:21px}.dashboard-top .dashboard-avatar{width:104px;height:104px}.dashboard-top .dashboard-profile .dashboard-profile-name{font-size:16px}.dashboard-top .dashboard-profile p{font-size:14px}
+      /* AI작성: 프로필 카드의 문단 글자 크기를 지정한다. */
+      .dashboard-top .dashboard-profile p{font-size:14px}
       /* AI작성: 사진이 없을 때 설정과 같은 보라색 사람 아이콘을 표시한다. */
       .dashboard-top .dashboard-avatar.dashboard-default-avatar{background:#eee8fa;color:#6c538e}
       /* AI작성: 상단 프로필과 캐릭터 영역에 동일한 높이 여유를 준다. */
