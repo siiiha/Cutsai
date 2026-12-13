@@ -2,6 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { getStudioScenes, saveStudioScenes } from "../api/studioProfileApi.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 
+// AI작성: 장면과 대사 제한을 입력 검증 및 안내에서 함께 사용한다.
+const SCENE_MAX_COUNT = 10;
+const SCENE_DIALOGUE_MAX_LENGTH = 100;
+
 // AI작성: 장면 저장소는 프로필과 별도이므로 독립된 저장·취소 상태를 사용한다.
 export default function SceneEditor() {
   const [drafts, setDrafts] = useState([]);
@@ -49,7 +53,7 @@ export default function SceneEditor() {
   // AI작성: 아직 저장하지 않은 장면도 최대 열 개까지만 추가한다.
   function add() {
     setNotice("");
-    setDrafts(current => current.length >= 10 ? current : [...current,
+    setDrafts(current => current.length >= SCENE_MAX_COUNT ? current : [...current,
       { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
   }
 
@@ -74,9 +78,9 @@ export default function SceneEditor() {
   async function save(event) {
     event.preventDefault();
     if (busy || loading || !loaded || !dirty || invalidImage) return;
-    if (drafts.length > 10 || drafts.some(scene => scene.dialogue.length > 100
+    if (drafts.length > SCENE_MAX_COUNT || drafts.some(scene => scene.dialogue.length > SCENE_DIALOGUE_MAX_LENGTH
       || (!scene.imageId && !scene.file && !scene.dialogue.trim()))) {
-      setError("장면은 최대 10개이며, 각 장면에 이미지 또는 100자 이하 대사가 필요합니다.");
+      setError(`장면은 최대 ${SCENE_MAX_COUNT}개이며, 각 장면에 이미지 또는 ${SCENE_DIALOGUE_MAX_LENGTH}자 이하 대사가 필요합니다.`);
       return;
     }
     // AI작성: 서버의 요청 전체 제한을 넘기기 전에 파일을 나누어 저장하도록 안내한다.
@@ -96,7 +100,7 @@ export default function SceneEditor() {
   return <form className="settings-scene-editor" onSubmit={save}>
     {/* AI작성: 캐릭터 카드 안에서 장면을 별도로 저장한다. */}
     <h3>캐릭터 장면</h3>
-    <p>이미지 또는 대사로 최대 10개의 장면을 만들 수 있어요. 장면 변경은 아래 ‘장면 저장’을 눌러 적용해 주세요.</p>
+    <p>이미지 또는 대사로 최대 {SCENE_MAX_COUNT}개의 장면을 만들 수 있어요. 장면 변경은 아래 ‘장면 저장’을 눌러 적용해 주세요.</p>
     {loading ? <p role="status">장면을 불러오는 중입니다.</p> : <>
       {error && <p className="settings-error" role="alert">{error}</p>}
       {!loaded && error && <button type="button" disabled={busy} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
@@ -113,12 +117,12 @@ export default function SceneEditor() {
               label={`장면 ${index + 1} 이미지`} selection={scene.file} error={scene.error}
               onError={value => update(scene.key, { error: value })}
               onChange={file => update(scene.key, file === false ? { imageId: null, file: null } : { file })} />
-            <div className="settings-fields"><label><span>장면 대사</span><input value={scene.dialogue} maxLength={100}
+            <div className="settings-fields"><label><span>장면 대사</span><input value={scene.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH}
               onChange={event => update(scene.key, { dialogue: event.target.value })} /></label>
-              <small>{scene.dialogue.length}/100자</small></div>
+              <small>{scene.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></div>
           </div>
         </section>)}
-        <button type="button" disabled={drafts.length >= 10} onClick={add}>장면 추가 ({drafts.length}/10)</button>
+        <button type="button" disabled={drafts.length >= SCENE_MAX_COUNT} onClick={add}>장면 추가 ({drafts.length}/{SCENE_MAX_COUNT})</button>
         <div className="row settings-actions"><button type="button" onClick={cancel} disabled={!dirty && !invalidImage}>장면 취소</button>
           <button type="submit" className="primary" disabled={!dirty || invalidImage}>{busy ? "장면 저장 중" : "장면 저장"}</button></div>
       </fieldset>
