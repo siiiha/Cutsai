@@ -162,8 +162,9 @@ function SceneEditor() {
     } finally { if (alive.current) setBusy(false); }
   }
 
-  return <form className="card settings-card settings-scene-editor" onSubmit={save}>
-    <h2><Heart aria-hidden="true" size={25} />캐릭터 장면</h2>
+  return <form className="settings-scene-editor" onSubmit={save}>
+    {/* AI작성: 캐릭터 카드 안에서 장면을 별도로 저장한다. */}
+    <h3>캐릭터 장면</h3>
     <p>이미지 또는 대사로 최대 10개의 장면을 만들 수 있어요. 장면 변경은 아래 ‘장면 저장’을 눌러 적용해 주세요.</p>
     {loading ? <p role="status">장면을 불러오는 중입니다.</p> : <>
       {error && <p className="settings-error" role="alert">{error}</p>}
@@ -242,13 +243,17 @@ function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) 
       const saved = response.data.data;
       const auth = useAuthStore.getState();
       if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
+      // AI작성: 프로필 저장 후 이미지 선택을 초기화하면서 장면 편집 내용은 유지한다.
+      setNickname(saved.nickname || ""); setStudioTitle(saved.studioTitle || ""); setMessage(saved.statusMessage || "");
+      setCharacter(saved.characterName || ""); setDialogue(saved.characterDialogue || "");
+      setAvatarFile(null); setCharacterFile(null); setImageRevision(value => value + 1);
       onSaved(saved);
     } catch (requestError) {
       setError(requestError.response?.data?.error?.message || "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
     } finally { setBusy(false); }
   }
 
-  return <form onSubmit={save} className="settings-form">
+  return <><form id="settings-profile-form" onSubmit={save} className="settings-form">
     <fieldset disabled={busy} className="settings-fieldset">
       <section className="card settings-card">
         {/* AI작성: 카드의 목적을 공통 아이콘으로 구분한다. */}
@@ -270,19 +275,21 @@ function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) 
           </div>
         </div>
       </section>
-      <section className="card settings-card">
-        {/* AI작성: 작업실 캐릭터 카드에 구분 아이콘을 표시한다. */}
-        <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
-        <div className="settings-layout">
-          <div className="settings-fields">
-            <label><span>캐릭터 이름</span><input value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
-          </div>
-        </div>
-      </section>
     </fieldset>
     {error && <p role="alert" className="settings-error">{error}</p>}
     <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중" : "저장"}</button></div>
-  </form>;
+  </form>
+    {/* AI작성: 캐릭터 정보와 장면 편집을 하나의 카드에 표시한다. */}
+    <section className="card settings-card">
+      <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
+      <div className="settings-layout">
+        <div className="settings-fields">
+          <label><span>캐릭터 이름</span><input form="settings-profile-form" disabled={busy} value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
+        </div>
+      </div>
+      <SceneEditor />
+    </section>
+  </>;
 }
 
 // AI작성: 비밀번호만 별도로 검증하고 기존 변경 API에 제출한다.
@@ -381,7 +388,6 @@ export default function Settings() {
   const [error, setError] = useState("");
   const [savedModal, setSavedModal] = useState(false);
   const [reload, setReload] = useState(0);
-  const [revision, setRevision] = useState(0);
   const [modal, setModal] = useState(false);
   const [withdrawalOpen, setWithdrawalOpen] = useState(false);
 
@@ -423,9 +429,7 @@ export default function Settings() {
     <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
-    {!loading && account && profile && <ProfileEditor key={revision} profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={saved => { setProfile(saved); setRevision(value => value + 1); setSavedModal(true); }} />}
-    {/* AI작성: 프로필과 별도 저장되는 장면 편집을 같은 설정 화면에서 제공한다. */}
-    {!loading && account && profile && <SceneEditor />}
+    {!loading && account && profile && <ProfileEditor profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={saved => { setProfile(saved); setSavedModal(true); }} />}
     {/* AI작성: 설정 화면을 다시 불러오지 않고 탈퇴 모달을 표시한다. */}
     {withdrawalOpen && <WithdrawalModal onClose={() => setWithdrawalOpen(false)} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}
