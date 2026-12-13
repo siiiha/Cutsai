@@ -1,14 +1,8 @@
-import client, { refreshAccessToken } from "./client.js";
+import client, { refreshAccessToken, tokenData, loadMember } from "./client.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
 const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
 const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
-
-// AI작성: 공통 API 응답 봉투에서 data 값을 꺼낸다.
-function tokenData(response) { return response.data?.data; }
-
-// AI작성: 인증 토큰으로 내 정보를 조회한다.
-async function loadMember() { return tokenData(await client.get("/members/me")); }
 
 // AI작성: 인증 응답의 토큰과 회원 정보를 순서대로 저장한다.
 async function authenticate(endpoint, email, password) {
