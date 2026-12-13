@@ -1,46 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { AudioLines, BookOpenText, ImageOff, Search, X } from "lucide-react";
+import { AudioLines, ImageOff, Search } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
 import { getSoundCategories, getSoundEffects } from "../api/soundEffectApi.js";
 import { backendUrl } from "../api/backendUrl.js";
 import SoundEffectAdmin, { useSoundEffectAdmin } from "../components/SoundEffectAdmin.jsx";
-import { useDictionary } from "./DictionaryPage.jsx";
-import dictionaryBat from "./dictionary-bat.webp";
+import ExpressionDictionary from "./ExpressionDictionary.jsx";
 
 // AI작성: 이미지 주소가 없거나 불러오지 못하면 대체 안내를 표시한다.
 function SoundImage({ src, alt, className }) {
   const [failed, setFailed] = useState(false);
   if (!src || failed) return <span className={`${className} sound-image-fallback`} role="img" aria-label="이미지를 불러올 수 없음"><ImageOff aria-hidden="true" size={24} /><span>이미지 없음</span></span>;
   return <img className={className} src={backendUrl(src)} alt={alt} onError={() => setFailed(true)} />;
-}
-
-// AI작성: 소재 검색과 독립된 표현 사전 상태를 유지하며 결과를 표시한다.
-function ExpressionDictionary({ open, onClose, onSearchMaterial }) {
-  const { entries, query, setQuery, type, setType, status, results } = useDictionary();
-  const inputRef = useRef(null);
-  useEffect(() => { if (open) inputRef.current?.focus({ preventScroll: true }); }, [open]);
-
-  return <aside id="expression-dictionary" className="dictionary-panel" role="dialog" aria-label="표현 사전" aria-modal="false" hidden={!open}>
-    <div className="dictionary-panel-header"><h2><BookOpenText aria-hidden="true" size={21} />표현 사전</h2><button type="button" aria-label="표현 사전 닫기" onClick={onClose}><X aria-hidden="true" size={20} /></button></div>
-    <div className="dictionary-panel-body">
-      {/* AI작성: 박쥐 캐릭터가 표현 사전의 안내 문구를 말하는 형태로 표시한다. */}
-      <div className="dictionary-greeting"><img className="dictionary-guide-bat" src={dictionaryBat} alt="" /><div className="dictionary-greeting-content"><p>어떤 표현을 찾고 있어요?</p><nav className="dictionary-types" aria-label="표현 유형 필터">{["전체", "의성어", "의태어"].map(option => <button key={option} type="button" aria-pressed={type === option} onClick={() => setType(option)}>{option}</button>)}</nav></div></div>
-      {/* AI작성: 돋보기 아이콘을 표시하면서 검색창의 접근성 이름을 유지한다. */}
-      <div className="dictionary-search-field"><Search size={18} aria-hidden="true" /><input ref={inputRef} id="expression-dictionary-search" type="search" aria-label="표현·뜻·태그 검색" placeholder="예: 두근, 설렘, 긴장" value={query} onChange={event => setQuery(event.target.value)} /></div>
-      {status === "loading" && <p role="status">사전을 불러오는 중입니다.</p>}
-      {status === "error" && <p role="alert">사전 파일을 불러오지 못했어요. 페이지를 새로고침해 주세요.</p>}
-      {status === "ready" && entries.length === 0 && <p>아직 등록된 표현이 없어요.</p>}
-      {status === "ready" && entries.length > 0 && results.length === 0 && <p>검색 결과가 없어요. 검색어나 분류를 바꿔 보세요.</p>}
-      {status === "ready" && results.length > 0 && <section className="dictionary-results" aria-label="표현 검색 결과" aria-live="polite">{results.map(entry => <article className="dictionary-result" key={entry.id}>
-        <div className="dictionary-result-title"><h3>{entry.expression}</h3><span>{entry.type}</span></div>
-        {entry.meaning && <p><strong>뜻</strong> {entry.meaning}</p>}
-        {entry.example && <p><strong>예문</strong> {entry.example}</p>}
-        {(entry.coreMeaning || entry.derivedForms.length > 0 || entry.semanticPath?.length > 0 || entry.tags?.length > 0) && <details><summary>자세히 보기</summary>{entry.coreMeaning && <p><strong>핵심 뜻</strong> {entry.coreMeaning}</p>}{entry.derivedForms.length > 0 && <p><strong>활용형</strong> {entry.derivedForms.join(", ")}</p>}{entry.semanticPath?.length > 0 && <p><strong>분류</strong> {entry.semanticPath.join(" › ")}</p>}{entry.tags?.length > 0 && <p><strong>태그</strong> {entry.tags.map(tag => `#${tag}`).join(" ")}</p>}</details>}
-        <button type="button" className="dictionary-search-material" onClick={() => onSearchMaterial(entry.expression)}>이 표현으로 소재 검색</button>
-      </article>)}</section>}
-    </div>
-  </aside>;
 }
 
 // AI작성: 비회원이 효과음 목록을 검색하고 파일을 미리보거나 다운로드한다.
