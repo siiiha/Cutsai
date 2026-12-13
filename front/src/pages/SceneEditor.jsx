@@ -5,6 +5,9 @@ import ImagePicker from "./SettingsImagePicker.jsx";
 // AI작성: 장면과 대사 제한을 입력 검증 및 안내에서 함께 사용한다.
 const SCENE_MAX_COUNT = 10;
 const SCENE_DIALOGUE_MAX_LENGTH = 100;
+// AI작성: 장면 이미지 합계 제한을 저장 검증과 안내에 함께 사용한다.
+const SCENE_UPLOAD_MAX_MB = 10;
+const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
 
 // AI작성: 장면 저장소는 프로필과 별도이므로 독립된 저장·취소 상태를 사용한다.
 export default function SceneEditor() {
@@ -84,8 +87,8 @@ export default function SceneEditor() {
       return;
     }
     // AI작성: 서버의 요청 전체 제한을 넘기기 전에 파일을 나누어 저장하도록 안내한다.
-    if (drafts.reduce((sum, scene) => sum + (scene.file?.size || 0), 0) > 10 * 1024 * 1024) {
-      setError("한 번에 업로드하는 이미지 합계는 10MB 이하로 선택해 주세요. 일부 장면을 먼저 저장한 뒤 나머지를 추가할 수 있습니다.");
+    if (drafts.reduce((sum, scene) => sum + (scene.file?.size || 0), 0) > SCENE_UPLOAD_MAX_BYTES) {
+      setError(`한 번에 업로드하는 이미지 합계는 ${SCENE_UPLOAD_MAX_MB}MB 이하로 선택해 주세요. 일부 장면을 먼저 저장한 뒤 나머지를 추가할 수 있습니다.`);
       return;
     }
     setBusy(true); setError(""); setNotice("");
