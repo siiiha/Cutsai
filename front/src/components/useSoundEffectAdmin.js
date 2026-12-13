@@ -18,6 +18,8 @@ export function useSoundEffectAdmin(onChanged) {
   const registrationDialog = useRef(null);
   const editingDialog = useRef(null);
   const creating = useRef(false);
+  // AI작성: 삭제 확인을 연속으로 눌러도 요청을 한 번만 보낸다.
+  const removing = useRef(false);
 
   // AI작성: 등록 상태에 맞춰 브라우저의 모달 대화상자를 열고 닫는다.
   useEffect(() => {
@@ -72,11 +74,12 @@ export function useSoundEffectAdmin(onChanged) {
   }
   // AI작성: 사용자 확인 후 관리자 삭제 API를 호출한다.
   async function remove(item) {
-    if (!window.confirm(`'${item.name}' 소재를 삭제할까요? 삭제 후 복구할 수 없습니다.`)) return;
+    if (removing.current) return;
+    removing.current = true;
     setBusy(true); setError("");
     try { await deleteSoundEffect(item.id); try { await refresh(); } catch { setError("삭제는 완료됐지만 목록 갱신에 실패했습니다. 새로고침해 주세요."); } }
     catch { setError("소재를 삭제하지 못했습니다. 다시 시도해 주세요."); }
-    finally { setBusy(false); }
+    finally { removing.current = false; setBusy(false); }
   }
   // AI작성: 소재 정보를 수정하고 검색 목록을 갱신한다.
   async function saveEdit(event) {

@@ -27,6 +27,9 @@ export default function SoundEffects() {
   const [preview, setPreview] = useState(null);
   // AI작성: 다운로드 실패를 공통 안내 모달로 표시한다.
   const [downloadError, setDownloadError] = useState(false);
+  // AI작성: 사용자가 확인한 소재만 삭제하도록 대상을 보관한다.
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const deletePending = useRef(false);
   const [dictionaryOpen, setDictionaryOpen] = useState(false);
   const [dictionaryMounted, setDictionaryMounted] = useState(false);
   const dictionaryButtonRef = useRef(null);
@@ -57,6 +60,13 @@ export default function SoundEffects() {
   function selectCategory(category) { setCriteria({ ...criteria, category: category === "전체" ? "" : category, page: 1 }); }
   // AI작성: 사전 창을 닫을 때 화면 스크롤은 유지하고 연 버튼으로 초점을 돌린다.
   function closeDictionary() { setDictionaryOpen(false); dictionaryButtonRef.current?.focus({ preventScroll: true }); }
+  // AI작성: 중복 확인을 막고 삭제 요청이 끝난 뒤 확인 모달을 닫는다.
+  async function confirmDelete() {
+    if (!deleteTarget || deletePending.current) return;
+    deletePending.current = true;
+    try { await admin.remove(deleteTarget); setDeleteTarget(null); }
+    finally { deletePending.current = false; }
+  }
   // AI작성: 선택한 표제어로 전체 분류의 첫 페이지부터 소재를 검색한다.
   function searchExpression(expression) {
     setQuery(expression);
@@ -68,11 +78,11 @@ export default function SoundEffects() {
   }
   // AI작성: 소재 미리보기 위에서는 사전 창이 닫히지 않도록 Escape를 구분한다.
   useEffect(() => {
-    if (!dictionaryOpen || preview || downloadError) return;
+    if (!dictionaryOpen || preview || downloadError || deleteTarget) return;
     function onKeyDown(event) { if (event.key === "Escape") closeDictionary(); }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [dictionaryOpen, preview, downloadError]);
+  }, [dictionaryOpen, preview, downloadError, deleteTarget]);
   // AI작성: 파일 응답을 받아 브라우저에서 실제 다운로드를 시작한다.
   async function download(item) {
     try {
@@ -125,7 +135,7 @@ export default function SoundEffects() {
     {status === "ready" && <><h2 className="sound-result-heading">검색 결과 {result.total}개</h2>
       {!result.items.length ? <div className="sound-state"><p>검색 결과가 없습니다. 검색어나 분류를 바꿔 보세요.</p></div> : <div className="sound-grid">{result.items.map(item => { const managed = admin.categories && admin.items.find(entry => entry.id === item.id); return <article className="card sound-card" key={item.id}>
         <button type="button" className="sound-thumb-button" aria-label={`${item.name} 미리보기 및 다운로드`} onClick={() => setPreview(item)}><SoundImage key={item.previewUrl || "missing"} className="sound-thumb" src={item.previewUrl} alt="" /></button><p className="sound-name">{item.name}</p><div className="sound-tags">{(item.tags || []).map((tag, index) => <span className="sound-tag" key={`${tag}-${index}`}>#{tag}</span>)}</div>
-        {managed && <div className="sound-actions"><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(managed); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => admin.remove(managed)}>삭제</button></div>}
+        {managed && <div className="sound-actions"><button type="button" disabled={admin.busy} onClick={() => { admin.setError(""); admin.setEditing(managed); }}>수정</button><button type="button" disabled={admin.busy} onClick={() => setDeleteTarget(managed)}>삭제</button></div>}
       </article>; })}</div>}
       {/* AI작성: 회차 관리와 같은 버튼으로 페이지를 다섯 개씩 표시한다. */}
       {result.total > 0 && <Pagination label="소재 목록 페이지" currentPage={criteria.page} totalPages={Math.ceil(result.total / result.size)} onPageChange={page => setCriteria(current => ({ ...current, page }))} />}
@@ -134,5 +144,7 @@ export default function SoundEffects() {
     {preview && <div className="sound-dialog" role="dialog" aria-modal="true" aria-label={`${preview.name} 미리보기`}><div className="card"><h2>{preview.name}</h2><div className="sound-preview-image" tabIndex={0} aria-label="소재 미리보기"><SoundImage key={preview.previewUrl || "missing"} className="sound-preview-fallback" src={preview.previewUrl} alt={preview.name} /></div>{preview.usageTerms && <p>이용 조건: {preview.usageTerms}</p>}<div className="sound-dialog-actions"><button type="button" onClick={() => setPreview(null)}>닫기</button><button type="button" className="primary" onClick={() => download(preview)}>다운로드</button></div></div></div>}
     {/* AI작성: 실패 안내는 미리보기 위에 표시하고 확인 또는 Escape로 닫는다. */}
     {downloadError && <ConfirmModal title="다운로드 실패" showCancel={false} onConfirm={() => setDownloadError(false)} onClose={() => setDownloadError(false)}><p>다운로드하지 못했습니다. 다시 시도해 주세요.</p></ConfirmModal>}
+    {/* AI작성: 삭제 확인 전에는 요청하지 않고 처리 중에는 모달을 닫지 않는다. */}
+    {deleteTarget && <ConfirmModal title="소재 삭제 확인" confirmLabel="삭제" danger busy={admin.busy} onConfirm={confirmDelete} onClose={() => setDeleteTarget(null)}><p>'{deleteTarget.name}' 소재를 삭제할까요? 삭제 후 복구할 수 없습니다.</p></ConfirmModal>}
   </main></div>;
 }
