@@ -1,8 +1,5 @@
-import client, { refreshAccessToken, tokenData, loadMember } from "./client.js";
+import client, { AUTH_ENDPOINTS, REFRESH_OPTIONS, refreshAccessToken, tokenData, loadMember } from "./client.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
-
-const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
-const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
 
 // AI작성: 인증 응답의 토큰과 회원 정보를 순서대로 저장한다.
 async function authenticate(endpoint, email, password) {

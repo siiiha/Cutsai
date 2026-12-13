@@ -2,8 +2,9 @@ import axios from "axios";
 import { backendUrl } from "./backendUrl.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
-const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", refresh: "/auth/refresh", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
-const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
+// AI작성: 인증 요청과 인터셉터에서 같은 경로 및 쿠키 전송 설정을 사용한다.
+export const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", refresh: "/auth/refresh", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
+export const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
 const client = axios.create({ baseURL: backendUrl("/api"), timeout: 10000, withCredentials: true });
 let refreshInFlight = null;
 
