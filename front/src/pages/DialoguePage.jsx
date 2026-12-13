@@ -5,9 +5,6 @@ import PageTitle from "../components/PageTitle.jsx";
 import { DialogueContext } from "./DialogueContext.jsx";
 import { suggestLines, suggestBubbles } from "./dialogueLayout.js";
 
-// AI작성: 기존 지연 로딩 경로에서 상태 제공자를 계속 사용할 수 있게 한다.
-export { DialogueProvider } from "./DialogueContext.jsx";
-
 // AI작성: 공백만 바뀐 대사에서 기존 교정 위치를 찾고 원문이 정확히 일치할 때만 반환한다.
 function findSpellingStart(source, current, block) {
   const start = block.origin?.beginOffset ?? block.origin?.begin_offset ?? 0;

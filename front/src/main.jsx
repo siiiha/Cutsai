@@ -10,7 +10,8 @@ import "./styles/styles.css";
 
 // AI작성: 기능 화면과 공유 상태를 제공하는 Provider를 경로 진입 시 불러온다.
 const TeamInvitation = lazy(() => import("./pages/TeamInvitationPage.jsx"));
-const DialogueProvider = lazy(() => import("./pages/DialoguePage.jsx").then(({ DialogueProvider }) => ({ default: DialogueProvider })));
+// AI작성: 대사 화면과 별도로 공유 상태 제공자를 지연 로딩한다.
+const DialogueProvider = lazy(() => import("./pages/DialogueContext.jsx").then(({ DialogueProvider }) => ({ default: DialogueProvider })));
 // AI작성: 원고 화면과 별도로 공유 상태 제공자를 지연 로딩한다.
 const ManuscriptProvider = lazy(() => import("./pages/ManuscriptContext.jsx").then(({ ManuscriptProvider }) => ({ default: ManuscriptProvider })));
 
