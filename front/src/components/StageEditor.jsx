@@ -1,9 +1,6 @@
 import { X } from "lucide-react";
 import { useRef } from "react";
 
-// AI작성: 기존 단계 검증 가져오기 경로를 유지한다.
-export { validateStages } from "./stageValidation.js";
-
 // AI작성: 기존 ID를 유지하면서 단계 이름과 순서를 변경한다.
 export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, listLayout = false, maxStages, description }) {
   const addedStageKey = useRef(null);

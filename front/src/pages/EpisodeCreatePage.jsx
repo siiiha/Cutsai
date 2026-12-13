@@ -1,7 +1,8 @@
 import { useState } from "react";
 import Episodes from "./EpisodesPage.jsx";
 import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
-import StageEditor, { validateStages } from "../components/StageEditor.jsx";
+import StageEditor from "../components/StageEditor.jsx";
+import { validateStages } from "../components/stageValidation.js";
 
 // AI작성: 회차별 단계 추가는 최대 8개로 제한한다.
 const MAX_EPISODE_STAGES = 8;
