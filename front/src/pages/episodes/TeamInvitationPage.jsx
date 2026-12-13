@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { joinTeamWorkspace, previewTeamInvitation } from "../api/episodeApi.js";
-import { useAuthStore } from "../stores/useAuthStore.js";
+import { joinTeamWorkspace, previewTeamInvitation } from "../../api/episodeApi.js";
+import { useAuthStore } from "../../stores/useAuthStore.js";
 
 const EXPIRED = "초대 링크가 만료됐어요. 방을 만든 사람에게 새 링크를 요청해 주세요.";
 
