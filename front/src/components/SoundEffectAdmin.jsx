@@ -7,6 +7,9 @@ import { useAuthStore } from "../stores/useAuthStore.js";
 // AI작성: 소재 등록과 수정에서 동일한 입력 길이 제한을 사용한다.
 const SOUND_NAME_MAX_LENGTH = 12;
 const SOUND_TERMS_MAX_LENGTH = 500;
+// AI작성: 파일 선택과 등록 검증 및 안내에 같은 이미지 용량 제한을 사용한다.
+const SOUND_IMAGE_MAX_MB = 10;
+const SOUND_IMAGE_MAX_BYTES = SOUND_IMAGE_MAX_MB * 1024 * 1024;
 
 // AI작성: 관리자 확인과 소재 등록·수정·삭제 상태를 공유한다.
 export function useSoundEffectAdmin(onChanged) {
@@ -64,7 +67,7 @@ export function useSoundEffectAdmin(onChanged) {
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
     const file = form.get("file");
-    if (!file || file.size > 10 * 1024 * 1024 || !file.name.toLowerCase().endsWith(".png")) { setError("10MB 이하 PNG 파일을 선택해 주세요."); return; }
+    if (!file || file.size > SOUND_IMAGE_MAX_BYTES || !file.name.toLowerCase().endsWith(".png")) { setError(`${SOUND_IMAGE_MAX_MB}MB 이하 PNG 파일을 선택해 주세요.`); return; }
     creating.current = true; setBusy(true);
     try {
       await createSoundEffect(form);
@@ -126,7 +129,7 @@ function SoundEffectRegistrationForm({ admin }) {
     if (!next) return;
     if (!next.name.toLowerCase().endsWith(".png") || (next.type && next.type !== "image/png")) { setFileError("PNG 파일을 선택해 주세요."); return; }
     if (!next.size) { setFileError("비어 있는 파일은 사용할 수 없습니다."); return; }
-    if (next.size > 10 * 1024 * 1024) { setFileError("10MB 이하 PNG 파일을 선택해 주세요."); return; }
+    if (next.size > SOUND_IMAGE_MAX_BYTES) { setFileError(`${SOUND_IMAGE_MAX_MB}MB 이하 PNG 파일을 선택해 주세요.`); return; }
     setCheckingFile(true);
     try {
       const bytes = new Uint8Array(await next.slice(0, 8).arrayBuffer());
@@ -177,7 +180,7 @@ function SoundEffectRegistrationForm({ admin }) {
     <header className="sound-registration-header"><h2 id="sound-effect-registration-title">효과음 소재 등록</h2><button type="button" className="sound-registration-close" aria-label="닫기" disabled={busy} onClick={close}><X aria-hidden="true" size={20} /></button></header>
     <input ref={fileInput} type="file" name="file" accept="image/png,.png" hidden onChange={chooseFile} aria-describedby="sound-registration-file-error" />
     <div className="sound-registration-upload">
-      {file && previewUrl && !fileError ? <><img className="sound-registration-image" src={previewUrl} alt="선택한 PNG 미리보기" onLoad={event => { if (event.currentTarget.naturalWidth * event.currentTarget.naturalHeight > 40_000_000) { setImageReady(false); setFileError("이미지 크기는 4,000만 픽셀 이하여야 합니다."); } else setImageReady(true); }} onError={() => { setImageReady(false); setFileError("이미지를 읽을 수 없습니다. 올바른 PNG 파일을 선택해 주세요."); }} /><span className="sound-registration-file">{file.name}</span><p>{(file.size / (1024 * 1024)).toFixed(2)}MB</p></> : <><ImagePlus aria-hidden="true" size={26} color="#087744" /><p>PNG · 최대 10MB</p></>}
+      {file && previewUrl && !fileError ? <><img className="sound-registration-image" src={previewUrl} alt="선택한 PNG 미리보기" onLoad={event => { if (event.currentTarget.naturalWidth * event.currentTarget.naturalHeight > 40_000_000) { setImageReady(false); setFileError("이미지 크기는 4,000만 픽셀 이하여야 합니다."); } else setImageReady(true); }} onError={() => { setImageReady(false); setFileError("이미지를 읽을 수 없습니다. 올바른 PNG 파일을 선택해 주세요."); }} /><span className="sound-registration-file">{file.name}</span><p>{(file.size / (1024 * 1024)).toFixed(2)}MB</p></> : <><ImagePlus aria-hidden="true" size={26} color="#087744" /><p>PNG · 최대 {SOUND_IMAGE_MAX_MB}MB</p></>}
       <button type="button" disabled={busy} onClick={() => fileInput.current?.click()}>{file && previewUrl && !fileError ? "파일 변경" : "PNG 파일 선택"}</button>
       {checkingFile && <p role="status">파일을 확인하고 있습니다.</p>}
       {fileError && <p id="sound-registration-file-error" className="sound-registration-error" role="alert">{fileError}</p>}
