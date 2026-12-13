@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { BookOpenText, ClipboardCheck, Copy, Eye, MessageCircleMore, PencilLine, Split, TextQuote } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle from "../../components/PageTitle.jsx";
 import { DialogueContext } from "./DialogueContext.jsx";
 import { suggestLines, suggestBubbles } from "./dialogueLayout.js";
 

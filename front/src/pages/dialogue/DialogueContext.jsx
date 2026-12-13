@@ -1,5 +1,5 @@
 import { createContext, useRef, useState } from "react";
-import { checkDialogue } from "../api/dialogueApi.js";
+import { checkDialogue } from "../../api/dialogueApi.js";
 
 export const DialogueContext = createContext(null);
 
