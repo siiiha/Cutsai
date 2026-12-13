@@ -1,4 +1,4 @@
-import { daysUntil, formatDDay } from "../dashboardModel.js";
+import { daysUntil, formatDDay } from "../dashboard/dashboardModel.js";
 
 // AI작성: 선택한 단계까지 완료 표시하며 단계 버튼을 연결선 위에 표시한다.
 export default function StageProgress({ item, onChange }) {

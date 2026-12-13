@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
-import client from "../api/client.js";
-import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } from "../api/episodeApi.js";
-import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../api/episodePagination.js";
+import client from "../../api/client.js";
+import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } from "../../api/episodeApi.js";
+import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../../api/episodePagination.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
-import { getStudioProfile } from "../api/studioProfileApi.js";
-import { useStudioImage } from "./studioProfileImages.js";
-import { useAuthStore } from "../stores/useAuthStore.js";
+import { getStudioProfile } from "../../api/studioProfileApi.js";
+import { useStudioImage } from "../studioProfileImages.js";
+import { useAuthStore } from "../../stores/useAuthStore.js";
 import defaultBackground from "./dashboard-background.webp";
 import defaultCharacter from "./dashboard-default-character.webp";
 
