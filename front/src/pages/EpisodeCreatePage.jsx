@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Episodes from "./EpisodesPage.jsx";
 import { MAX_EPISODE_LABEL_LENGTH } from "./episodeConstants.js";
 import StageEditor from "../components/StageEditor.jsx";
 import { validateStages } from "../components/stageValidation.js";
@@ -36,7 +35,6 @@ function EpisodeDateField({ value, onChange, disabled }) {
 
 // AI작성: 등록과 수정에 동일한 입력 모달을 사용한다.
 export default function EpisodeCreate({ episode, onSave, onClose, saving, loadDefaults }) {
-  if (!onSave) return <Episodes initialMode="create" />;
   return <EpisodeForm episode={episode} onSave={onSave} onClose={onClose} saving={saving} loadDefaults={loadDefaults} />;
 }
 

@@ -12,8 +12,9 @@ const DashboardAgain = lazy(() => import("./pages/DashboardAgainPage.jsx"));
 const Settings = lazy(() => import("./pages/SettingsPage.jsx"));
 const Withdrawal = lazy(() => import("./pages/WithdrawalPage.jsx"));
 const Episodes = lazy(() => import("./pages/EpisodesPage.jsx"));
-const EpisodeCreate = lazy(() => import("./pages/EpisodeCreatePage.jsx"));
-const EpisodeDelete = lazy(() => import("./pages/EpisodeDeletePage.jsx"));
+// AI작성: 독립 회차 경로를 모달과 분리해 상위 화면의 순환 참조를 막는다.
+const EpisodeCreate = lazy(() => import("./pages/EpisodeRoutes.jsx").then(({ EpisodeCreateRoute }) => ({ default: EpisodeCreateRoute })));
+const EpisodeDelete = lazy(() => import("./pages/EpisodeRoutes.jsx").then(({ EpisodeDeleteRoute }) => ({ default: EpisodeDeleteRoute })));
 const LandingAgain = lazy(() => import("./pages/LandingAgainPage.jsx"));
 const Dialogue = lazy(() => import("./pages/DialoguePage.jsx"));
 const DialogueConsent = lazy(() => import("./pages/DialogueConsentPage.jsx"));
