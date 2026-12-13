@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioLines, ImageOff, Search } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
-import Pagination from "../components/Pagination.jsx";
-import ConfirmModal from "../components/ConfirmModal.jsx";
-import { getSoundCategories, getSoundEffects } from "../api/soundEffectApi.js";
-import { backendUrl } from "../api/backendUrl.js";
-import SoundEffectAdmin from "../components/SoundEffectAdmin.jsx";
-import { useSoundEffectAdmin } from "../components/useSoundEffectAdmin.js";
+import PageTitle from "../../components/PageTitle.jsx";
+import Pagination from "../../components/Pagination.jsx";
+import ConfirmModal from "../../components/ConfirmModal.jsx";
+import { getSoundCategories, getSoundEffects } from "../../api/soundEffectApi.js";
+import { backendUrl } from "../../api/backendUrl.js";
+import SoundEffectAdmin from "../../components/SoundEffectAdmin.jsx";
+import { useSoundEffectAdmin } from "../../components/useSoundEffectAdmin.js";
 import ExpressionDictionary from "./ExpressionDictionary.jsx";
 
 // AI작성: 이미지 주소가 없거나 불러오지 못하면 대체 안내를 표시한다.

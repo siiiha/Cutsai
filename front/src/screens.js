@@ -21,7 +21,7 @@ const DialogueConsent = lazy(() => import("./pages/dialogue/DialogueConsentPage.
 const ManuscriptUpload = lazy(() => import("./pages/manuscript/ManuscriptUploadPage.jsx"));
 const ManuscriptPreview = lazy(() => import("./pages/manuscript/ManuscriptPreviewPage.jsx"));
 const DialogueResults = lazy(() => import("./pages/dialogue/DialogueResultsPage.jsx"));
-const SoundEffects = lazy(() => import("./pages/SoundEffectsPage.jsx"));
+const SoundEffects = lazy(() => import("./pages/soundEffects/SoundEffectsPage.jsx"));
 const Dictionary = lazy(() => import("./pages/dictionary/DictionaryPage.jsx"));
 
 export const screens = [
