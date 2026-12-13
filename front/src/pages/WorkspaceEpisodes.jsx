@@ -159,7 +159,9 @@ export default function WorkspaceEpisodes({ initialMode, workspace, selector, on
   const shown = items;
   const currentPage = Math.min(page, totalPages);
   const pageItems = shown;
-  const completedCount = allItems.filter(item => item.isCompleted).length;
+  // AI작성: 완료 회차 수와 삭제 확인에 같은 목록을 사용한다.
+  const completedItems = allItems.filter(item => item.isCompleted);
+  const completedCount = completedItems.length;
   useEffect(() => { setPage(currentPage); }, [currentPage]);
   // AI작성: 작업 화면 공통 여백을 사용해 다른 메뉴와 제목 위치를 맞춘다.
   return <div className="workspace page-workspace episode-workspace" onClick={event => event.stopPropagation()}><main className="main">
@@ -168,7 +170,7 @@ export default function WorkspaceEpisodes({ initialMode, workspace, selector, on
     {/* AI작성: 회차 관리 제목에 클랩보드 아이콘과 민트색 포인트를 더한다. */}
     <div className="episode-heading"><PageTitle icon={Clapperboard} title="회차 관리" description="작업 단계와 마감일을 관리하세요." /></div>
     {/* AI작성: 완료 상태 탭과 검색을 제목 아래에 두고 기존 단계 필터와 일괄 관리도 제공한다. */}
-    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onRemoveCompleted={() => setBulkDeleteTargets(allItems.filter(item => item.isCompleted))} onAdd={() => { setSelected(null); setModal("create"); }} />
+    <EpisodeToolbar selector={selector} statusFilter={statusFilter} onStatusChange={setStatusFilter} searchInput={searchInput} onSearchInputChange={setSearchInput} onSearch={setSearch} filter={filter} onFilterChange={setFilter} stageOptions={stageOptions} completedCount={completedCount} bulkSaving={bulkSaving} loading={loading} loadError={loadError} onRemoveCompleted={() => setBulkDeleteTargets(completedItems)} onAdd={() => { setSelected(null); setModal("create"); }} />
     {error && <p role="alert">{error} <button onClick={load}>다시 시도</button></p>}
     {/* AI작성: 저장되지 않은 단계 변경을 사용자가 확인하도록 안내한다. */}
     {stageConflictNotice && <ConfirmModal title="회차 정보가 변경되었어요" showCancel={false} onConfirm={() => setStageConflictNotice(false)} onClose={() => setStageConflictNotice(false)}><p>요청한 작업 단계를 저장하지 못했어요. 최신 목록을 확인하고 다시 시도해 주세요.</p></ConfirmModal>}
