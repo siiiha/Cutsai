@@ -5,7 +5,7 @@ import { getAccount } from "../api/accountApi.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import ProfileEditor from "./SettingsProfileEditor.jsx";
 import PasswordModal from "./SettingsPasswordModal.jsx";
-import { WithdrawalModal } from "./WithdrawalPage.jsx";
+import WithdrawalModal from "./WithdrawalModal.jsx";
 
 // AI작성: 저장 성공을 모달로 알리고 닫으면 이전 위치로 포커스를 돌린다.
 function SavedModal({ onClose }) {
