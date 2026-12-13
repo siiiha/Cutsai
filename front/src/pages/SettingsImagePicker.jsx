@@ -4,8 +4,10 @@ import { useStudioImage } from "./studioProfileImages.js";
 
 // AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
 const IMAGE_TYPES = ["image/png", "image/jpeg"];
-const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
-const IMAGE_MAX_PIXELS = 16_000_000;
+const IMAGE_MAX_MB = 5;
+const IMAGE_MAX_BYTES = IMAGE_MAX_MB * 1024 * 1024;
+const IMAGE_MAX_MEGAPIXELS = 16;
+const IMAGE_MAX_PIXELS = IMAGE_MAX_MEGAPIXELS * 1_000_000;
 
 // AI작성: 이미지 선택과 제거를 구분하여 저장 전 미리보기를 표시한다.
 export default function ImagePicker({ kind, exists, selection, onChange, error, onError, label }) {
@@ -24,7 +26,7 @@ export default function ImagePicker({ kind, exists, selection, onChange, error, 
     if (!file) return;
     const version = ++selectionVersion.current;
     if (!IMAGE_TYPES.includes(file.type) || file.size > IMAGE_MAX_BYTES || !file.size) {
-      onError("PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
+      onError(`PNG 또는 JPEG 이미지(파일당 ${IMAGE_MAX_MB}MB, ${(IMAGE_MAX_PIXELS / 10_000).toLocaleString("ko-KR")}만 픽셀 이하)를 선택해 주세요.`);
       return;
     }
     // AI작성: 이미지 크기를 확인하는 동안 저장을 막고 최신 선택만 반영한다.
@@ -35,7 +37,7 @@ export default function ImagePicker({ kind, exists, selection, onChange, error, 
       URL.revokeObjectURL(url);
       if (version !== selectionVersion.current) return;
       if (image.naturalWidth * image.naturalHeight > IMAGE_MAX_PIXELS) {
-        onError("이미지는 1,600만 픽셀 이하여야 합니다.");
+        onError(`이미지는 ${(IMAGE_MAX_PIXELS / 10_000).toLocaleString("ko-KR")}만 픽셀 이하여야 합니다.`);
         return;
       }
       onError("");
