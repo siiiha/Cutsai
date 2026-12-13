@@ -1,12 +1,8 @@
 import { X } from "lucide-react";
 import { useRef } from "react";
 
-// AI작성: 방과 회차에서 재사용할 단계 입력 검증과 편집 UI를 제공한다.
-export function validateStages(stages) {
-  if (!stages.length) return "작업 단계는 최소 1개가 필요해요.";
-  if (stages.some(stage => !stage.name.trim() || stage.name.length > 8)) return "단계 이름은 앞뒤 공백을 포함해 8자 이하로 입력하고, 공백만 입력하지 마세요.";
-  return "";
-}
+// AI작성: 기존 단계 검증 가져오기 경로를 유지한다.
+export { validateStages } from "./stageValidation.js";
 
 // AI작성: 기존 ID를 유지하면서 단계 이름과 순서를 변경한다.
 export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, listLayout = false, maxStages, description }) {
