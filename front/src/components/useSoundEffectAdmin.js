@@ -2,10 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getAdminSoundCategories, getAdminSoundEffects, createSoundEffect, deleteSoundEffect, updateSoundEffect } from "../api/soundEffectApi.js";
 import { restoreSession } from "../api/authApi.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
-
-// AI작성: 파일 선택과 등록 검증 및 안내에 같은 이미지 용량 제한을 사용한다.
-export const SOUND_IMAGE_MAX_MB = 10;
-export const SOUND_IMAGE_MAX_BYTES = SOUND_IMAGE_MAX_MB * 1024 * 1024;
+import { SOUND_IMAGE_MAX_MB, SOUND_IMAGE_MAX_BYTES } from "./soundEffectConstants.js";
 
 // AI작성: 관리자 확인과 소재 등록·수정·삭제 상태를 공유한다.
 export function useSoundEffectAdmin(onChanged) {
