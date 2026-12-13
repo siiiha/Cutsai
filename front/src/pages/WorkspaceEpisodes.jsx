@@ -5,6 +5,7 @@ import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, getEpisodeStageOptions, createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, teamEpisodeApi } from "../api/episodeApi.js";
+import { getAllEpisodes } from "../api/episodePagination.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import StageProgress, { deadline } from "./EpisodeProgress.jsx";
@@ -54,10 +55,8 @@ export default function WorkspaceEpisodes({ initialMode, workspace, selector, on
     try {
       const params = { page, size: EPISODES_PER_PAGE, ...(search ? { search } : {}), ...(filter ? { stage: filter } : {}), status: statusFilter === "완료" ? "completed" : statusFilter === "작업 중" ? "inProgress" : "all" };
       const [response, options] = await Promise.all([api.getEpisodes(params), api.getStageOptions()]);
-      const all = [];
-      let number = 1;
-      let pages = 1;
-      do { const result = (await api.getEpisodes({ page: number, size: 100 })).data.data; all.push(...result.items); pages = result.totalPages; number += 1; } while (number <= pages);
+      // AI작성: 각 페이지 응답의 최신 전체 페이지 수를 반영한다.
+      const all = await getAllEpisodes(api.getEpisodes);
       if (requestVersion !== loadVersion.current) return;
       const data = response.data.data;
       setItems(data.items); setAllItems(all); setStageOptions(options.data.data); setTotalPages(Math.max(1, data.totalPages));

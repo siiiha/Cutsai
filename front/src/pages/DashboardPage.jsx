@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
 import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } from "../api/episodeApi.js";
+import { getAllEpisodes } from "../api/episodePagination.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -56,8 +57,8 @@ export default function Dashboard() {
         const api = workspaceId == null ? { getEpisodes } : teamEpisodeApi(workspaceId);
         try {
           const [summary, first] = await Promise.all([client.get("/dashboard", workspaceId == null ? undefined : { params: { workspaceId } }), api.getEpisodes({ page: 1, size: 100 })]);
-          const episodes = [...first.data.data.items];
-          for (let page = 2; page <= first.data.data.totalPages; page += 1) episodes.push(...(await api.getEpisodes({ page, size: 100 })).data.data.items);
+          // AI작성: 병렬 조회한 첫 페이지를 재사용하고 최초 페이지 수를 유지한다.
+          const episodes = await getAllEpisodes(api.getEpisodes, { firstPage: first.data.data, refreshTotalPages: false });
           return { summary, episodes, workspaceName };
         } catch (error) {
           if (workspaceId != null && retry && error.response?.status === 404) return fetchWorkspace(false);
