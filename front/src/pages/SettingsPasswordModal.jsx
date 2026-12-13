@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import PasswordInput from "../components/PasswordInput.jsx";
 import { updatePassword } from "../api/accountApi.js";
@@ -51,9 +52,11 @@ export default function PasswordModal({ onClose }) {
     try {
       const response = await updatePassword(current, password);
       if (response.status !== 204) throw new Error();
-      useAuthStore.getState().clearAuth();
-      window.alert("비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.");
-      navigate("/login", { replace: true });
+      // AI작성: 인증 해제와 로그인 이동을 함께 반영해 보호 화면의 리다이렉트와 충돌하지 않게 한다.
+      flushSync(() => {
+        navigate("/login", { replace: true, state: { passwordChanged: true } });
+        useAuthStore.getState().clearAuth();
+      });
     } catch (requestError) { setError(requestError.response?.data?.error?.message || "비밀번호를 변경하지 못했습니다."); }
     finally { setBusy(false); }
   }
