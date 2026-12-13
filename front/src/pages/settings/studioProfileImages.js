@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getStudioImage, getStudioSceneImage } from "../api/studioProfileApi.js";
+import { getStudioImage, getStudioSceneImage } from "../../api/studioProfileApi.js";
 
 // AI작성: JWT로 받은 이미지나 선택한 파일의 미리보기 URL 수명을 관리한다.
 export function useStudioImage(kind, exists, selection = null) {

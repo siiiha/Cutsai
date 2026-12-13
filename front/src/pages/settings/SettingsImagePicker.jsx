@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Pencil, UserRound } from "lucide-react";
-import { useStudioImage } from "../studioProfileImages.js";
+import { useStudioImage } from "./studioProfileImages.js";
 
 // AI작성: 이미지 선택과 검증에서 같은 허용 형식과 용량을 사용한다.
 const IMAGE_TYPES = ["image/png", "image/jpeg"];

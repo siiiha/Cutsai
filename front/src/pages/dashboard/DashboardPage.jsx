@@ -6,7 +6,7 @@ import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } f
 import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../../api/episodePagination.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../../api/studioProfileApi.js";
-import { useStudioImage } from "../studioProfileImages.js";
+import { useStudioImage } from "../settings/studioProfileImages.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
 import defaultBackground from "./dashboard-background.webp";
 import defaultCharacter from "./dashboard-default-character.webp";
