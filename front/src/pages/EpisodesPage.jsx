@@ -480,15 +480,18 @@ function WorkspaceEpisodes({ initialMode, workspace, selector, onWorkspaceRefres
     <p className="episode-scroll-hint">표를 좌우로 스크롤해 더 보기 ↔</p>
     {loading ? <p role="status">회차 목록을 불러오는 중입니다.</p> : !loadError && <div className="card table episode-table-card"><table className="episode-list-table"><colgroup><col style={{ width: "25%" }} /><col style={{ width: "37%" }} /><col style={{ width: "14%" }} /><col style={{ width: "12%" }} /><col style={{ width: "12%" }} /></colgroup><thead><tr><th>회차명</th><th>작업 단계</th><th>마감일</th><th>남은 기간</th><th>관리</th></tr></thead><tbody>
       {/* AI작성: 회차 정보는 읽기 전용으로 표시하고 편집은 관리 모달에서 처리한다. */}
-      {pageItems.map(item => (
+      {pageItems.map(item => {
+        // AI작성: 같은 회차의 마감 표시값을 한 번 계산해 색상과 문구에 함께 사용한다.
+        const deadlineDisplay = deadline(item);
+        return (
         <tr key={item.episodeId} className={item.isCompleted ? "episode-completed" : undefined}>
           <td><div className="episode-label-cell"><span className="episode-label"><span className="episode-label-text">{item.episodeLabel}</span></span></div></td>
           <td><StageProgress item={item} onChange={changeStage} /></td>
           <td>{item.dueDate ? item.dueDate.replaceAll("-", ".") : "미정"}</td>
-          <td><span style={{ color: deadline(item).color, fontWeight: 700 }}>{deadline(item).remaining}</span></td>
+          <td><span style={{ color: deadlineDisplay.color, fontWeight: 700 }}>{deadlineDisplay.remaining}</span></td>
           <td>{/* AI작성: 기존 삭제 버튼의 크기와 모양을 편집 버튼에 적용한다. */}<button type="button" className="episode-delete-button" style={{ background: "white", color: "var(--studio-ink)" }} disabled={saving} onClick={() => openEpisodeStages(item)}>수정</button></td>
         </tr>
-      ))}
+      ); })}
     </tbody></table>{/* AI작성: 빈 목록을 안내 문구와 충분한 여백으로 표시한다. */}
     {shown.length === 0 && <div className="episode-empty"><p className="episode-empty-title">{allItems.length ? "조건에 맞는 회차가 없어요" : "아직 등록된 회차가 없어요"}</p><p className="episode-empty-description">{allItems.length ? "검색어나 작업 단계를 바꿔 다시 확인해 보세요." : "첫 회차를 등록하고 작업을 시작해 보세요."}</p></div>}</div>}
     {/* AI작성: 검색 결과가 9개를 넘으면 페이지를 이동한다. */}
