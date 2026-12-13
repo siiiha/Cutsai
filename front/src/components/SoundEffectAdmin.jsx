@@ -7,6 +7,9 @@ import { useAuthStore } from "../stores/useAuthStore.js";
 // AI작성: 소재 등록과 수정에서 동일한 입력 길이 제한을 사용한다.
 const SOUND_NAME_MAX_LENGTH = 12;
 const SOUND_TERMS_MAX_LENGTH = 500;
+// AI작성: 태그 검증과 오류 안내에 같은 개수·길이 제한을 사용한다.
+const SOUND_TAG_MAX_COUNT = 20;
+const SOUND_TAG_MAX_LENGTH = 50;
 // AI작성: 파일 선택과 등록 검증 및 안내에 같은 이미지 용량 제한을 사용한다.
 const SOUND_IMAGE_MAX_MB = 10;
 const SOUND_IMAGE_MAX_BYTES = SOUND_IMAGE_MAX_MB * 1024 * 1024;
@@ -155,7 +158,7 @@ function SoundEffectRegistrationForm({ admin }) {
     const errors = {};
     if (!name || name.length > SOUND_NAME_MAX_LENGTH) errors.name = `소재 이름은 1~${SOUND_NAME_MAX_LENGTH}자로 입력해 주세요.`;
     if (!categories.some(category => String(category.id) === categoryId)) errors.categoryId = "카테고리를 선택해 주세요.";
-    if (tags.length > 20 || tags.some(tag => tag.length > 50)) errors.tags = "태그는 각각 50자 이내, 최대 20개까지 입력해 주세요.";
+    if (tags.length > SOUND_TAG_MAX_COUNT || tags.some(tag => tag.length > SOUND_TAG_MAX_LENGTH)) errors.tags = `태그는 각각 ${SOUND_TAG_MAX_LENGTH}자 이내, 최대 ${SOUND_TAG_MAX_COUNT}개까지 입력해 주세요.`;
     if (terms.length > SOUND_TERMS_MAX_LENGTH) errors.usageTerms = `소재 이용 조건은 ${SOUND_TERMS_MAX_LENGTH.toLocaleString("ko-KR")}자 이내로 입력해 주세요.`;
     setFieldErrors(errors);
     if (!file && !fileError && !checkingFile) setFileError("PNG 파일을 선택해 주세요.");
