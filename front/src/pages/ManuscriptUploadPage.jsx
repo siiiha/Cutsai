@@ -3,9 +3,6 @@ import { GripVertical, ImagePlus, MonitorPlay } from "lucide-react";
 import PageTitle from "../components/PageTitle.jsx";
 import { useManuscript } from "./ManuscriptContext.jsx";
 
-// AI작성: 기존 미리보기와 지연 로딩 경로에서 공유 상태를 사용할 수 있게 한다.
-export { ManuscriptProvider, useManuscript } from "./ManuscriptContext.jsx";
-
 // AI작성: 원고를 추가하고 읽는 순서를 정리하는 화면이다.
 export default function ManuscriptUpload() {
   const { files, errors, loading, addFiles, removeFile, clearFiles, moveFile } = useManuscript();
