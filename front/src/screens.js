@@ -22,7 +22,7 @@ const ManuscriptUpload = lazy(() => import("./pages/manuscript/ManuscriptUploadP
 const ManuscriptPreview = lazy(() => import("./pages/manuscript/ManuscriptPreviewPage.jsx"));
 const DialogueResults = lazy(() => import("./pages/dialogue/DialogueResultsPage.jsx"));
 const SoundEffects = lazy(() => import("./pages/SoundEffectsPage.jsx"));
-const Dictionary = lazy(() => import("./pages/DictionaryPage.jsx"));
+const Dictionary = lazy(() => import("./pages/dictionary/DictionaryPage.jsx"));
 
 export const screens = [
   { id: "Landing", path: "/", label: "랜딩", Component: Landing },

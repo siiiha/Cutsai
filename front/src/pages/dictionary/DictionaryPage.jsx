@@ -1,5 +1,5 @@
 import { BookOpenText } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle from "../../components/PageTitle.jsx";
 import { useDictionary } from "./useDictionary.js";
 
 // AI작성: 독립 사전 경로에서 기존 검색과 결과를 표시한다.

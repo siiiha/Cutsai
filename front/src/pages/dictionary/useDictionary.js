@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { backendUrl } from "../api/backendUrl.js";
+import { backendUrl } from "../../api/backendUrl.js";
 import { filterDictionary } from "./dictionaryFilter.js";
 
 const DICTIONARY_INDEX_URL = backendUrl("/dictionary-index.json");
