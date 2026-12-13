@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
-import PasswordInput from "../components/PasswordInput.jsx";
-import { updatePassword } from "../api/accountApi.js";
-import { useAuthStore } from "../stores/useAuthStore.js";
-import { validatePassword } from "./passwordValidation.js";
+import PasswordInput from "../../components/PasswordInput.jsx";
+import { updatePassword } from "../../api/accountApi.js";
+import { useAuthStore } from "../../stores/useAuthStore.js";
+import { validatePassword } from "../passwordValidation.js";
 
 // AI작성: 비밀번호만 별도로 검증하고 기존 변경 API에 제출한다.
 export default function PasswordModal({ onClose }) {

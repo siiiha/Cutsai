@@ -9,8 +9,8 @@ const Dashboard = lazy(() => import("./pages/DashboardPage.jsx"));
 const PasswordReset = lazy(() => import("./pages/PasswordResetPage.jsx"));
 const PasswordChanged = lazy(() => import("./pages/PasswordChangedPage.jsx"));
 const DashboardAgain = lazy(() => import("./pages/DashboardAgainPage.jsx"));
-const Settings = lazy(() => import("./pages/SettingsPage.jsx"));
-const Withdrawal = lazy(() => import("./pages/WithdrawalPage.jsx"));
+const Settings = lazy(() => import("./pages/settings/SettingsPage.jsx"));
+const Withdrawal = lazy(() => import("./pages/settings/WithdrawalPage.jsx"));
 const Episodes = lazy(() => import("./pages/EpisodesPage.jsx"));
 // AI작성: 독립 회차 경로를 모달과 분리해 상위 화면의 순환 참조를 막는다.
 const EpisodeCreate = lazy(() => import("./pages/EpisodeRoutes.jsx").then(({ EpisodeCreateRoute }) => ({ default: EpisodeCreateRoute })));

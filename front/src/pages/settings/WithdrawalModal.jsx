@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { flushSync } from "react-dom";
-import PasswordInput from "../components/PasswordInput.jsx";
+import PasswordInput from "../../components/PasswordInput.jsx";
 import { Link, useNavigate } from "react-router-dom";
-import { deleteAccount } from "../api/accountApi.js";
-import { useAuthStore } from "../stores/useAuthStore.js";
+import { deleteAccount } from "../../api/accountApi.js";
+import { useAuthStore } from "../../stores/useAuthStore.js";
 
 // AI작성: 회원 탈퇴 안내 확인과 현재 비밀번호 입력을 처리한다.
 export default function WithdrawalModal({ onClose }) {

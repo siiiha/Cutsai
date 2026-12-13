@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getStudioScenes, saveStudioScenes } from "../api/studioProfileApi.js";
+import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 
 // AI작성: 장면과 대사 제한을 입력 검증 및 안내에서 함께 사용한다.

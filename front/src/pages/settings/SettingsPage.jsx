@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Settings2 } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
-import { getAccount } from "../api/accountApi.js";
-import { getStudioProfile } from "../api/studioProfileApi.js";
+import PageTitle from "../../components/PageTitle.jsx";
+import { getAccount } from "../../api/accountApi.js";
+import { getStudioProfile } from "../../api/studioProfileApi.js";
 import ProfileEditor from "./SettingsProfileEditor.jsx";
 import PasswordModal from "./SettingsPasswordModal.jsx";
 import WithdrawalModal from "./WithdrawalModal.jsx";
