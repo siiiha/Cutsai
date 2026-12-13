@@ -1,0 +1,107 @@
+import { useState } from "react";
+import { Heart, UserRound } from "lucide-react";
+import { saveStudioProfile } from "../api/studioProfileApi.js";
+import { useAuthStore } from "../stores/useAuthStore.js";
+import ImagePicker from "./SettingsImagePicker.jsx";
+import SceneEditor from "./SceneEditor.jsx";
+import { validateNickname } from "./nicknameValidation.js";
+
+// AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
+export default function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) {
+  const [nickname, setNickname] = useState(profile.nickname || "");
+  // AI작성: 닉네임과 별도로 설정하는 작업실 제목을 관리한다.
+  const [studioTitle, setStudioTitle] = useState(profile.studioTitle || "");
+  const [message, setMessage] = useState(profile.statusMessage || "");
+  const [character, setCharacter] = useState(profile.characterName || "");
+  const [dialogue, setDialogue] = useState(profile.characterDialogue || "");
+  const [avatarFile, setAvatarFile] = useState(null);
+  const [characterFile, setCharacterFile] = useState(null);
+  const [avatarError, setAvatarError] = useState("");
+  const [characterError, setCharacterError] = useState("");
+  const [imageRevision, setImageRevision] = useState(0);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
+  const hasChanges = nickname !== (profile.nickname || "")
+    || studioTitle !== (profile.studioTitle || "")
+    || message !== (profile.statusMessage || "")
+    || character !== (profile.characterName || "")
+    || dialogue !== (profile.characterDialogue || "")
+    || Boolean(avatarFile) || (avatarFile === false && profile.hasAvatar)
+    || Boolean(characterFile) || (characterFile === false && profile.hasCharacterImage);
+
+  // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
+  function cancel() {
+    setNickname(profile.nickname || ""); setStudioTitle(profile.studioTitle || ""); setMessage(profile.statusMessage || "");
+    setCharacter(profile.characterName || ""); setDialogue(profile.characterDialogue || "");
+    setAvatarFile(null); setCharacterFile(null); setAvatarError(""); setCharacterError(""); setError("");
+    setImageRevision(value => value + 1);
+  }
+
+  // AI작성: 변경하지 않은 이미지는 생략하고 제거는 별도 플래그로 전송한다.
+  async function save(event) {
+    event.preventDefault();
+    if (busy || !hasChanges || avatarError || characterError) return;
+    // AI작성: 프로필 저장 API도 기존 닉네임을 포함해 서버와 같은 규칙으로 검증한다.
+    const nicknameError = validateNickname(nickname);
+    if (nicknameError) { setError(nicknameError); return; }
+    // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
+    if (message !== (profile.statusMessage || "") && message.length > 22) {
+      setError("한 줄 메시지는 22자 이내로 입력해 주세요.");
+      return;
+    }
+    setBusy(true); setError("");
+    try {
+      const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
+      const saved = response.data.data;
+      const auth = useAuthStore.getState();
+      if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
+      // AI작성: 프로필 저장 후 이미지 선택을 초기화하면서 장면 편집 내용은 유지한다.
+      setNickname(saved.nickname || ""); setStudioTitle(saved.studioTitle || ""); setMessage(saved.statusMessage || "");
+      setCharacter(saved.characterName || ""); setDialogue(saved.characterDialogue || "");
+      setAvatarFile(null); setCharacterFile(null); setImageRevision(value => value + 1);
+      onSaved(saved);
+    } catch (requestError) {
+      setError(requestError.response?.data?.error?.message || "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
+    } finally { setBusy(false); }
+  }
+
+  return <><form id="settings-profile-form" onSubmit={save} className="settings-form">
+    <fieldset disabled={busy} className="settings-fieldset">
+      <section className="card settings-card">
+        {/* AI작성: 카드의 목적을 공통 아이콘으로 구분한다. */}
+        <h2><UserRound aria-hidden="true" size={25} />프로필 및 계정</h2>
+        <div className="settings-layout">
+          <ImagePicker key={`avatar-${imageRevision}`} kind="AVATAR" label="프로필 사진" exists={profile.hasAvatar} selection={avatarFile} onChange={setAvatarFile} error={avatarError} onError={setAvatarError} />
+          <div className="settings-fields">
+            <label><span>닉네임</span><input value={nickname} maxLength={12} onChange={event => setNickname(event.target.value)} required /></label>
+            {/* AI작성: 제목을 비우면 닉네임을 사용한 기본 작업실 제목으로 돌아간다. */}
+            <label><span>작업실 제목</span><input value={studioTitle} maxLength={20} onChange={event => setStudioTitle(event.target.value)} placeholder="비워 두면 기본 제목 사용" /></label>
+            {/* AI작성: 한 줄 메시지 입력을 22자로 제한한다. */}
+            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /></label>
+            {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
+            <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
+            {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
+            <div className="settings-account-row"><span>비밀번호</span><div><button type="button" onClick={onPassword}>비밀번호 변경</button></div></div>
+            {/* AI작성: 탈퇴 진입을 계정 정보 아래에 배치한다. */}
+            <div className="settings-account-row"><span>회원 탈퇴</span><div><button type="button" className="settings-withdrawal-button danger" onClick={onWithdrawal}>탈퇴</button></div></div>
+          </div>
+        </div>
+      </section>
+    </fieldset>
+    {error && <p role="alert" className="settings-error">{error}</p>}
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중" : "저장"}</button></div>
+  </form>
+    {/* AI작성: 캐릭터 정보와 장면 편집을 하나의 카드에 표시한다. */}
+    <section className="card settings-card">
+      <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
+      <div className="settings-layout">
+        <div className="settings-fields">
+          <label><span>캐릭터 이름</span><input form="settings-profile-form" disabled={busy} value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
+        </div>
+      </div>
+      <SceneEditor />
+    </section>
+  </>;
+}
+
