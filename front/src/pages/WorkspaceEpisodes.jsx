@@ -5,7 +5,7 @@ import PageTitle from "../components/PageTitle.jsx";
 import Pagination from "../components/Pagination.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import { getDefaultWorkspaceStages, getWorkspaceStages, getEpisodeStageOptions, createEpisode, deleteEpisode, getEpisodes, updateEpisode, updateEpisodeCompletion, teamEpisodeApi } from "../api/episodeApi.js";
-import { getAllEpisodes } from "../api/episodePagination.js";
+import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../api/episodePagination.js";
 import EpisodeCreate, { EpisodeStageEditor } from "./EpisodeCreatePage.jsx";
 import EpisodeDelete from "./EpisodeDeletePage.jsx";
 import StageProgress, { deadline } from "./EpisodeProgress.jsx";
@@ -73,7 +73,7 @@ export default function WorkspaceEpisodes({ initialMode, workspace, selector, on
     let pageNumber = 1;
     let totalPages = 1;
     do {
-      const data = (await api.getEpisodes({ page: pageNumber, size: 100 })).data.data;
+      const data = (await api.getEpisodes({ page: pageNumber, size: EPISODE_FETCH_PAGE_SIZE })).data.data;
       const found = data.items.find(item => item.episodeId === episodeId);
       if (found) return found;
       totalPages = data.totalPages;

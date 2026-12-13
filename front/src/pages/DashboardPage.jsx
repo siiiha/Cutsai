@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucide-react";
 import client from "../api/client.js";
 import { getDefaultWorkspace, getTeamWorkspaces, getEpisodes, teamEpisodeApi } from "../api/episodeApi.js";
-import { getAllEpisodes } from "../api/episodePagination.js";
+import { EPISODE_FETCH_PAGE_SIZE, getAllEpisodes } from "../api/episodePagination.js";
 import { buildDashboard, formatDDay } from "./dashboardModel.js";
 import { getStudioProfile } from "../api/studioProfileApi.js";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -56,7 +56,7 @@ export default function Dashboard() {
         // AI작성: 기본방이 없으면 개인 회차를 내 작업방의 기본 화면으로 사용한다.
         const api = workspaceId == null ? { getEpisodes } : teamEpisodeApi(workspaceId);
         try {
-          const [summary, first] = await Promise.all([client.get("/dashboard", workspaceId == null ? undefined : { params: { workspaceId } }), api.getEpisodes({ page: 1, size: 100 })]);
+          const [summary, first] = await Promise.all([client.get("/dashboard", workspaceId == null ? undefined : { params: { workspaceId } }), api.getEpisodes({ page: 1, size: EPISODE_FETCH_PAGE_SIZE })]);
           // AI작성: 병렬 조회한 첫 페이지를 재사용하고 최초 페이지 수를 유지한다.
           const episodes = await getAllEpisodes(api.getEpisodes, { firstPage: first.data.data, refreshTotalPages: false });
           return { summary, episodes, workspaceName };
