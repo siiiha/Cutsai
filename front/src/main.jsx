@@ -13,7 +13,7 @@ const TeamInvitation = lazy(() => import("./pages/TeamInvitationPage.jsx"));
 // AI작성: 대사 화면과 별도로 공유 상태 제공자를 지연 로딩한다.
 const DialogueProvider = lazy(() => import("./pages/dialogue/DialogueContext.jsx").then(({ DialogueProvider }) => ({ default: DialogueProvider })));
 // AI작성: 원고 화면과 별도로 공유 상태 제공자를 지연 로딩한다.
-const ManuscriptProvider = lazy(() => import("./pages/ManuscriptContext.jsx").then(({ ManuscriptProvider }) => ({ default: ManuscriptProvider })));
+const ManuscriptProvider = lazy(() => import("./pages/manuscript/ManuscriptContext.jsx").then(({ ManuscriptProvider }) => ({ default: ManuscriptProvider })));
 
 const workScreenIds = new Set([
   "Dashboard",

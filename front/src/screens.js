@@ -18,8 +18,8 @@ const EpisodeDelete = lazy(() => import("./pages/episodes/EpisodeRoutes.jsx").th
 const LandingAgain = lazy(() => import("./pages/LandingAgainPage.jsx"));
 const Dialogue = lazy(() => import("./pages/dialogue/DialoguePage.jsx"));
 const DialogueConsent = lazy(() => import("./pages/dialogue/DialogueConsentPage.jsx"));
-const ManuscriptUpload = lazy(() => import("./pages/ManuscriptUploadPage.jsx"));
-const ManuscriptPreview = lazy(() => import("./pages/ManuscriptPreviewPage.jsx"));
+const ManuscriptUpload = lazy(() => import("./pages/manuscript/ManuscriptUploadPage.jsx"));
+const ManuscriptPreview = lazy(() => import("./pages/manuscript/ManuscriptPreviewPage.jsx"));
 const DialogueResults = lazy(() => import("./pages/dialogue/DialogueResultsPage.jsx"));
 const SoundEffects = lazy(() => import("./pages/SoundEffectsPage.jsx"));
 const Dictionary = lazy(() => import("./pages/DictionaryPage.jsx"));

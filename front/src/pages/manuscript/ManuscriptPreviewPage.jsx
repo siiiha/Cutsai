@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { MonitorPlay } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle from "../../components/PageTitle.jsx";
 import { useManuscript } from "./ManuscriptContext.jsx";
 
 // AI작성: 브라우저에 선택된 이미지를 모바일 폭에서 간격 없이 표시한다.

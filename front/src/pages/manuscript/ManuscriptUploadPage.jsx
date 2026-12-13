@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { GripVertical, ImagePlus, MonitorPlay } from "lucide-react";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle from "../../components/PageTitle.jsx";
 import { useManuscript } from "./ManuscriptContext.jsx";
 
 // AI작성: 원고를 추가하고 읽는 순서를 정리하는 화면이다.
