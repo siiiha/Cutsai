@@ -5,13 +5,8 @@ import { Link, useNavigate } from "react-router-dom";
 import EmailVerification from "../components/EmailVerification.jsx";
 import { register } from "../api/authApi.js";
 import { validatePassword } from "./passwordValidation.js";
+import { validateNickname } from "./nicknameValidation.js";
 
-
-// AI작성: 닉네임의 길이와 허용된 문자 사용 여부를 확인한다.
-function validateNickname(value) {
-  return /^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z0-9_]{2,12}$/.test(value.trim())
-    ? "" : "닉네임은 한글, 영문, 숫자, 밑줄만 사용하여 2~12자로 입력해 주세요.";
-}
 
 // AI작성: 인증된 이메일과 계정 정보를 입력받아 회원가입을 요청한다.
 export default function Signup() {
@@ -92,7 +87,7 @@ export default function Signup() {
           <EmailVerification purpose="SIGNUP" onChange={setVerification} />
           <label className="field">
             닉네임
-            <input placeholder="한글, 영문, 숫자, 밑줄만 사용하여 2~12자로 입력" value={nickname} onChange={(event) => setNickname(event.target.value)}
+            <input placeholder="한글, 영문, 숫자만 사용하여 2~12자로 입력" value={nickname} onChange={(event) => setNickname(event.target.value)}
               onBlur={() => setNicknameTouched(true)} aria-invalid={Boolean(nicknameError)} required />
           </label>
           {/* AI작성: 안내문은 이메일 안내와 같은 작은 글자 크기로 표시한다. */}

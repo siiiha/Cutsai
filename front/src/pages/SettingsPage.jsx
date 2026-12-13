@@ -7,6 +7,7 @@ import ImagePicker from "./SettingsImagePicker.jsx";
 import SceneEditor from "./SceneEditor.jsx";
 import { useAuthStore } from "../stores/useAuthStore.js";
 import PasswordModal from "./SettingsPasswordModal.jsx";
+import { validateNickname } from "./nicknameValidation.js";
 import { WithdrawalModal } from "./WithdrawalPage.jsx";
 
 // AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
@@ -45,6 +46,9 @@ function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) 
   async function save(event) {
     event.preventDefault();
     if (busy || !hasChanges || avatarError || characterError) return;
+    // AI작성: 프로필 저장 API도 기존 닉네임을 포함해 서버와 같은 규칙으로 검증한다.
+    const nicknameError = validateNickname(nickname);
+    if (nicknameError) { setError(nicknameError); return; }
     // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
     if (message !== (profile.statusMessage || "") && message.length > 22) {
       setError("한 줄 메시지는 22자 이내로 입력해 주세요.");
