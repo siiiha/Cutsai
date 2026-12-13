@@ -1,9 +1,9 @@
 import { useState } from "react";
-import PasswordInput from "../components/PasswordInput.jsx";
-import Brand from "../components/Brand.jsx";
+import PasswordInput from "../../components/PasswordInput.jsx";
+import Brand from "../../components/Brand.jsx";
 import { Link, useNavigate } from "react-router-dom";
-import EmailVerification from "../components/EmailVerification.jsx";
-import { register } from "../api/authApi.js";
+import EmailVerification from "../../components/EmailVerification.jsx";
+import { register } from "../../api/authApi.js";
 import { validatePassword } from "./passwordValidation.js";
 import { validateNickname } from "./nicknameValidation.js";
 

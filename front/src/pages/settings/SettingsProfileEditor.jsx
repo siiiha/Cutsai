@@ -4,7 +4,7 @@ import { saveStudioProfile } from "../../api/studioProfileApi.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 import SceneEditor from "./SceneEditor.jsx";
-import { validateNickname } from "../nicknameValidation.js";
+import { validateNickname } from "../auth/nicknameValidation.js";
 
 // AI작성: 한 줄 메시지 입력과 저장 검증에서 같은 길이 제한을 사용한다.
 const STATUS_MESSAGE_MAX_LENGTH = 22;

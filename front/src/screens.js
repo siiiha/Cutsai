@@ -2,12 +2,12 @@ import { lazy } from "react";
 import Landing from "./pages/LandingPage.jsx";
 
 // AI작성: 랜딩 이외의 화면 코드는 해당 경로에 진입할 때 불러온다.
-const Signup = lazy(() => import("./pages/SignupPage.jsx"));
-const SignupComplete = lazy(() => import("./pages/SignupCompletePage.jsx"));
-const Login = lazy(() => import("./pages/LoginPage.jsx"));
+const Signup = lazy(() => import("./pages/auth/SignupPage.jsx"));
+const SignupComplete = lazy(() => import("./pages/auth/SignupCompletePage.jsx"));
+const Login = lazy(() => import("./pages/auth/LoginPage.jsx"));
 const Dashboard = lazy(() => import("./pages/DashboardPage.jsx"));
-const PasswordReset = lazy(() => import("./pages/PasswordResetPage.jsx"));
-const PasswordChanged = lazy(() => import("./pages/PasswordChangedPage.jsx"));
+const PasswordReset = lazy(() => import("./pages/auth/PasswordResetPage.jsx"));
+const PasswordChanged = lazy(() => import("./pages/auth/PasswordChangedPage.jsx"));
 const DashboardAgain = lazy(() => import("./pages/DashboardAgainPage.jsx"));
 const Settings = lazy(() => import("./pages/settings/SettingsPage.jsx"));
 const Withdrawal = lazy(() => import("./pages/settings/WithdrawalPage.jsx"));

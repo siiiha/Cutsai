@@ -1,8 +1,8 @@
 import { useState } from "react";
-import PasswordInput from "../components/PasswordInput.jsx";
+import PasswordInput from "../../components/PasswordInput.jsx";
 import { Link, useNavigate } from "react-router-dom";
-import EmailVerification from "../components/EmailVerification.jsx";
-import { resetPassword } from "../api/authApi.js";
+import EmailVerification from "../../components/EmailVerification.jsx";
+import { resetPassword } from "../../api/authApi.js";
 import { validatePassword } from "./passwordValidation.js";
 
 
