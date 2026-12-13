@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { BookOpenText, Search, X } from "lucide-react";
-import { useDictionary } from "./DictionaryPage.jsx";
+import { useDictionary } from "./useDictionary.js";
 import dictionaryBat from "./dictionary-bat.webp";
 
 // AI작성: 소재 검색과 독립된 표현 사전 상태를 유지하며 결과를 표시한다.
