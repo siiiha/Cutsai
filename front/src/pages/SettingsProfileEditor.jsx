@@ -6,6 +6,9 @@ import ImagePicker from "./SettingsImagePicker.jsx";
 import SceneEditor from "./SceneEditor.jsx";
 import { validateNickname } from "./nicknameValidation.js";
 
+// AI작성: 한 줄 메시지 입력과 저장 검증에서 같은 길이 제한을 사용한다.
+const STATUS_MESSAGE_MAX_LENGTH = 22;
+
 // AI작성: 프로필과 캐릭터의 편집 상태를 비밀번호 모달과 독립적으로 유지한다.
 export default function ProfileEditor({ profile, account, onSaved, onPassword, onWithdrawal }) {
   const [nickname, setNickname] = useState(profile.nickname || "");
@@ -46,8 +49,8 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     const nicknameError = validateNickname(nickname);
     if (nicknameError) { setError(nicknameError); return; }
     // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
-    if (message !== (profile.statusMessage || "") && message.length > 22) {
-      setError("한 줄 메시지는 22자 이내로 입력해 주세요.");
+    if (message !== (profile.statusMessage || "") && message.length > STATUS_MESSAGE_MAX_LENGTH) {
+      setError(`한 줄 메시지는 ${STATUS_MESSAGE_MAX_LENGTH}자 이내로 입력해 주세요.`);
       return;
     }
     setBusy(true); setError("");
@@ -78,7 +81,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
             {/* AI작성: 제목을 비우면 닉네임을 사용한 기본 작업실 제목으로 돌아간다. */}
             <label><span>작업실 제목</span><input value={studioTitle} maxLength={20} onChange={event => setStudioTitle(event.target.value)} placeholder="비워 두면 기본 제목 사용" /></label>
             {/* AI작성: 한 줄 메시지 입력을 22자로 제한한다. */}
-            <label><span>한 줄 메시지</span><input value={message} maxLength={22} onChange={event => setMessage(event.target.value)} /></label>
+            <label><span>한 줄 메시지</span><input value={message} maxLength={STATUS_MESSAGE_MAX_LENGTH} onChange={event => setMessage(event.target.value)} /></label>
             {/* AI작성: 계정 정보를 프로필 입력 아래에 이어서 표시한다. */}
             <div className="settings-account-row"><label htmlFor="settings-email">이메일</label><input id="settings-email" value={account.email || ""} readOnly /></div>
             {/* AI작성: 계정 항목 이름에 같은 글자 굵기를 적용한다. */}
