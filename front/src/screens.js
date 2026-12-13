@@ -1,5 +1,5 @@
 import { lazy } from "react";
-import Landing from "./pages/LandingPage.jsx";
+import Landing from "./pages/landing/LandingPage.jsx";
 
 // AI작성: 랜딩 이외의 화면 코드는 해당 경로에 진입할 때 불러온다.
 const Signup = lazy(() => import("./pages/auth/SignupPage.jsx"));
@@ -15,7 +15,7 @@ const Episodes = lazy(() => import("./pages/episodes/EpisodesPage.jsx"));
 // AI작성: 독립 회차 경로를 모달과 분리해 상위 화면의 순환 참조를 막는다.
 const EpisodeCreate = lazy(() => import("./pages/episodes/EpisodeRoutes.jsx").then(({ EpisodeCreateRoute }) => ({ default: EpisodeCreateRoute })));
 const EpisodeDelete = lazy(() => import("./pages/episodes/EpisodeRoutes.jsx").then(({ EpisodeDeleteRoute }) => ({ default: EpisodeDeleteRoute })));
-const LandingAgain = lazy(() => import("./pages/LandingAgainPage.jsx"));
+const LandingAgain = lazy(() => import("./pages/landing/LandingAgainPage.jsx"));
 const Dialogue = lazy(() => import("./pages/dialogue/DialoguePage.jsx"));
 const DialogueConsent = lazy(() => import("./pages/dialogue/DialogueConsentPage.jsx"));
 const ManuscriptUpload = lazy(() => import("./pages/manuscript/ManuscriptUploadPage.jsx"));

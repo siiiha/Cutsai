@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { AudioLines, MessageCircleMore, MonitorPlay } from "lucide-react";
-import WorkLayout from "../components/WorkLayout.jsx";
+import WorkLayout from "../../components/WorkLayout.jsx";
 import heroImage from "./landing-hero.webp";
 import jumpBat from "./landing-jump-bat.webp";
 import titleBrush from "./landing-brush.webp";
