@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, X } from "lucide-react";
 import { SOUND_IMAGE_MAX_MB, SOUND_IMAGE_MAX_BYTES } from "./useSoundEffectAdmin.js";
-export { useSoundEffectAdmin } from "./useSoundEffectAdmin.js";
 
 // AI작성: 소재 등록과 수정에서 동일한 입력 길이 제한을 사용한다.
 const SOUND_NAME_MAX_LENGTH = 12;
