@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, GripVertical, X } from "lucide-react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
@@ -13,13 +13,18 @@ const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
 
 // AI작성: 저장된 이미지와 선택한 파일을 기존 이미지 훅으로 목록에 표시한다.
-function SceneListItem({ scene, index, active, activePreview, disabled, onSelect }) {
+function SceneListItem({ scene, index, active, activePreview, disabled, canReorder, dragging, dropTarget, onSelect, onRemove, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown }) {
   const preview = useStudioImage(`SCENE:${scene.imageId || "new"}`, !active && Boolean(scene.imageId), active ? null : scene.file);
   const image = active ? activePreview : preview;
-  return <button type="button" className={active ? "is-active" : ""} aria-pressed={active} disabled={disabled} onClick={onSelect}>
-    <span className="studio-scene-thumbnail">{image?.url ? <img src={image.url} alt="" /> : <span aria-hidden="true">+</span>}</span>
-    <span>장면 {index + 1}</span>
-  </button>;
+  return <div className={`studio-scene-item${active ? " is-active" : ""}${dragging ? " is-dragging" : ""}${dropTarget ? " is-drop-target" : ""}`} draggable={canReorder}
+    onDragStart={onDragStart} onDragOver={onDragOver} onDrop={onDrop} onDragEnd={onDragEnd}>
+    <GripVertical className="studio-scene-grip" size={15} aria-hidden="true" />
+    <button type="button" className="studio-scene-select" aria-pressed={active} aria-label={`장면 ${index + 1} 선택. Alt와 위 또는 아래 방향키로 순서 변경`} disabled={disabled} onClick={onSelect} onKeyDown={onKeyDown}>
+      <span className="studio-scene-thumbnail">{image?.url ? <img src={image.url} alt="" draggable="false" /> : <span aria-hidden="true">+</span>}</span>
+      <span>장면 {index + 1}</span>
+    </button>
+    <button type="button" className="studio-scene-remove" aria-label={`장면 ${index + 1} 삭제`} disabled={disabled} onClick={onRemove}><X size={15} aria-hidden="true" /></button>
+  </div>;
 }
 
 // AI작성: 장면 편집과 미리보기를 연결하고 전체 저장·취소 상태를 제공한다.
@@ -33,6 +38,8 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const [reload, setReload] = useState(0);
   const [imageRevision, setImageRevision] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [draggedKey, setDraggedKey] = useState(null);
+  const [dropKey, setDropKey] = useState(null);
   const [scenesOpen, setScenesOpen] = useState(true);
   const [scenePreview, setScenePreview] = useState(null);
   const [backgroundFile, setBackgroundFile] = useState(null);
@@ -83,21 +90,24 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
     setDrafts(current => [...current, { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
   }
 
-  // AI작성: 선택한 장면의 순서와 선택 위치를 함께 변경한다.
-  function move(direction) {
-    const target = selectedIndex + direction;
-    if (target < 0 || target >= drafts.length) return;
+  // AI작성: 이동 후에도 같은 장면을 선택한 상태로 유지한다.
+  function move(from, target) {
+    if (from < 0 || target < 0 || from >= drafts.length || target >= drafts.length || from === target) return;
     const next = [...drafts];
-    [next[selectedIndex], next[target]] = [next[target], next[selectedIndex]];
-    setDrafts(next); setSelectedIndex(target); setError("");
+    const selectedKey = selected?.key;
+    next.splice(target, 0, next.splice(from, 1)[0]);
+    setDrafts(next); setSelectedIndex(next.findIndex(scene => scene.key === selectedKey)); setError("");
   }
 
-  // AI작성: 선택한 장면을 제거하고 남은 장면을 선택한다.
-  function remove() {
-    setDrafts(current => current.filter((_, index) => index !== selectedIndex));
-    setSelectedIndex(index => Math.max(0, Math.min(index, drafts.length - 2)));
+  // AI작성: 삭제한 위치에 따라 기존 선택을 유지하거나 인접 장면을 선택한다.
+  function remove(index) {
+    setDrafts(current => current.filter((_, currentIndex) => currentIndex !== index));
+    setSelectedIndex(current => index < current ? current - 1 : index === current ? Math.max(0, Math.min(current, drafts.length - 2)) : current);
     setError("");
   }
+
+  // AI작성: 드래그 표시를 취소와 완료 모두에서 초기화한다.
+  function endDrag() { setDraggedKey(null); setDropKey(null); }
 
   // AI작성: 전체 취소 시 장면과 임시 배경을 마지막 저장 상태로 되돌린다.
   function cancel() {
@@ -135,8 +145,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   return <div className="studio-workspace">
     {/* AI작성: 미리보기를 편집 영역 위에 넓게 표시한다. */}
-    <aside className="studio-preview" aria-labelledby="studio-preview-title">
-      <h3 id="studio-preview-title">작업실 미리보기</h3>
+    <aside className="studio-preview" aria-label="작업실 미리보기">
       <div className="studio-preview-banner" style={{ backgroundImage: `url(${backgroundPreview?.url || defaultBackground})` }}>
         <img src={scenePreview?.url || defaultCharacter} alt="" />
         <div className="studio-preview-dialogue"><span>{character.trim() || "사이"}</span><p>{selected?.dialogue || "한 줄 대사를 입력해 주세요."}</p></div>
@@ -156,14 +165,18 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
           {/* AI작성: 장면 목록과 선택한 장면의 편집 폼을 나란히 배치한다. */}
           <div className="studio-scene-list" aria-label="캐릭터 장면 목록">
             <h4>장면 목록</h4>
-            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled || Boolean(selected?.error)} onSelect={() => setSelectedIndex(index)} />)}
+            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
+              onSelect={() => { if (!selected?.error) setSelectedIndex(index); }} onRemove={() => remove(index)}
+              onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", scene.key); setDraggedKey(scene.key); }}
+              onDragOver={event => { if (draggedKey) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; setDropKey(scene.key); } }}
+              onDrop={event => { event.preventDefault(); move(drafts.findIndex(item => item.key === draggedKey), index); endDrag(); }} onDragEnd={endDrag}
+              onKeyDown={event => { if (event.altKey && !selected?.error && (event.key === "ArrowUp" || event.key === "ArrowDown")) { event.preventDefault(); move(index, index + (event.key === "ArrowUp" ? -1 : 1)); } }} />)}
             <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error) || drafts.length >= SCENE_MAX_COUNT} onClick={add}>+ 장면 추가</button>
           </div>
           <div className="studio-scene-edit"><h4>장면 편집</h4>
           {selected && <div className="studio-scene-fields">
-            <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} changeLabel="이미지 변경" disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
+            <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
             <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small>{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
-            <div className="studio-scene-actions"><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === 0} onClick={() => move(-1)}>위로</button><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === drafts.length - 1} onClick={() => move(1)}>아래로</button><button type="button" disabled={busy || disabled} onClick={remove}>장면 삭제</button></div>
           </div>}
           </div>
         </div>}
