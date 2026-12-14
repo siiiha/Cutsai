@@ -103,7 +103,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     {/* AI작성: 캐릭터 정보와 장면 편집을 하나의 카드에 표시한다. */}
     <section className="card settings-card">
       <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
-      <div className="settings-layout">
+      <div className="settings-layout settings-character-layout">
         <div className="settings-fields">
           <label><span>캐릭터 이름</span><input form="settings-profile-form" disabled={busy} value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
         </div>

@@ -66,7 +66,7 @@ export default function Settings() {
       /* AI작성: 장면별 편집 영역을 기존 카드 간격과 좁은 화면에 맞춘다. */
       .settings-scene-row{display:grid;gap:16px;padding:18px 0;border-top:1px solid #dfe5e1}.settings-scene-row>.row{flex-wrap:wrap;gap:8px}.settings-scene-row>.row strong{margin-right:auto}.settings-scene-editor>p{line-height:1.6}
       /* AI작성: 캐릭터 장면 제목을 프로필 항목과 같은 크기로 표시하고 이름 입력란을 카드 너비로 늘린다. */
-      .settings-scene-editor h3{font-size:14px;font-weight:700}.settings-form + .settings-card > .settings-layout{grid-template-columns:minmax(0,1fr)}
+      .settings-scene-editor h3{font-size:14px;font-weight:700}.settings-character-layout{grid-template-columns:minmax(0,1fr)}
       /* AI작성: 장면 편집 모달은 화면 중앙에서 내용이 길면 내부 스크롤한다. */
       .settings-scene-modal{margin:auto;max-height:calc(100dvh - 40px);overflow:auto}.settings-scene-modal::backdrop{background:rgba(0,0,0,.45)}.settings-scene-modal form>p{line-height:1.6}
       /* AI작성: 캐릭터 이미지 영역을 프로필 사진과 같은 정사각형으로 표시한다. */
