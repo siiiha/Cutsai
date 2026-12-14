@@ -9,6 +9,7 @@ import { useStudioImage } from "./studioProfileImages.js";
 // AI작성: 장면 입력과 업로드의 기존 제한을 화면과 저장 검증에 적용한다.
 const SCENE_MAX_COUNT = 10;
 const SCENE_DIALOGUE_MAX_LENGTH = 100;
+const SCENE_NAME_MAX_LENGTH = 30;
 const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
 
@@ -21,7 +22,7 @@ function SceneListItem({ scene, index, active, activePreview, disabled, canReord
     <GripVertical className="studio-scene-grip" size={15} aria-hidden="true" />
     <button type="button" className="studio-scene-select" aria-pressed={active} aria-label={`장면 ${index + 1} 선택. Alt와 위 또는 아래 방향키로 순서 변경`} disabled={disabled} onClick={onSelect} onKeyDown={onKeyDown}>
       <span className="studio-scene-thumbnail">{image?.url ? <img src={image.url} alt="" draggable="false" /> : <span aria-hidden="true">+</span>}</span>
-      <span>장면 {index + 1}</span>
+      <span className="studio-scene-name">{scene.sceneName?.trim() || `장면 ${index + 1}`}</span>
     </button>
     <button type="button" className="studio-scene-remove" aria-label={`장면 ${index + 1} 삭제`} disabled={disabled} onClick={onRemove}><X size={15} aria-hidden="true" /></button>
   </div>;
@@ -50,7 +51,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const selected = drafts[selectedIndex];
   const dirty = drafts.length !== saved.length || drafts.some((scene, index) =>
     scene.key !== saved[index]?.key || scene.imageId !== saved[index]?.imageId
-    || scene.dialogue !== saved[index]?.dialogue || Boolean(scene.file));
+    || scene.dialogue !== saved[index]?.dialogue || scene.sceneName !== saved[index]?.sceneName || Boolean(scene.file));
   const invalidImage = drafts.some(scene => scene.error);
 
   // AI작성: 하단 저장 버튼에 장면 변경과 이미지 검증 상태를 전달한다.
@@ -58,7 +59,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   // AI작성: 조회·저장 응답을 새 편집 기준으로 반영한다.
   function accept(scenes) {
-    const next = scenes.map(scene => ({ ...scene, key: `saved-${scene.sceneId}`, dialogue: scene.dialogue || "", file: null, error: "" }));
+    const next = scenes.map(scene => ({ ...scene, key: `saved-${scene.sceneId}`, sceneName: scene.sceneName || "", dialogue: scene.dialogue || "", file: null, error: "" }));
     setLoaded(true); setSaved(next); setDrafts(next); setImageRevision(value => value + 1);
     setSelectedIndex(index => Math.min(index, Math.max(0, next.length - 1)));
   }
@@ -87,7 +88,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
     if (drafts.length >= SCENE_MAX_COUNT) return;
     setError("");
     setSelectedIndex(drafts.length);
-    setDrafts(current => [...current, { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
+    setDrafts(current => [...current, { key: `new-${nextKey.current++}`, imageId: null, sceneName: "", dialogue: "", file: null, error: "" }]);
   }
 
   // AI작성: 이동 후에도 같은 장면을 선택한 상태로 유지한다.
@@ -176,7 +177,11 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
           <div className="studio-scene-edit"><h4>장면 편집</h4>
           {selected && <div className="studio-scene-fields">
             <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
+            {/* AI작성: 장면 이름과 대사는 선택한 장면에 함께 저장한다. */}
+            <div className="studio-scene-text-fields">
+            <label className="studio-field"><span>장면 이름</span><input value={selected.sceneName} maxLength={SCENE_NAME_MAX_LENGTH} placeholder={`장면 ${selectedIndex + 1}`} disabled={busy || disabled} onChange={event => update(selected.key, { sceneName: event.target.value })} /></label>
             <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small>{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
+            </div>
           </div>}
           </div>
         </div>}

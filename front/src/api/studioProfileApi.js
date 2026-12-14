@@ -33,7 +33,7 @@ export async function saveStudioScenes(drafts) {
   const body = new FormData();
   let fileIndex = 0;
   const scenes = drafts.map(scene => {
-    const input = { dialogue: scene.dialogue };
+    const input = { dialogue: scene.dialogue, sceneName: scene.sceneName?.trim() || null };
     if (scene.file) {
       input.fileIndex = fileIndex++;
       body.append("images", scene.file);

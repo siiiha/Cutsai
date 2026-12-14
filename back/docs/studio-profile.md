@@ -5,7 +5,8 @@
 
 기존 단일 캐릭터 프로필 API는 유지하며, 아래 API는 별도 장면 저장소를 사용한다. 두 저장소는 자동으로 동기화되지 않는다.
 기존 DB는 `studio-character-scene-migration.sql`을 배포 전에 한 번 적용한다. 신규 DB는 `schema.sql` 적용 후 같은 마이그레이션을 한 번 적용한다.
-DB 모델은 해당 SQL의 `studio_character_image`(회원 소유 원본), `studio_character_scene`(이미지 참조·대사·순서)이며 복합 외래 키로 소유권을 제한한다.
+장면 테이블 생성 후 `studio-scene-name-migration.sql`을 배포 전에 한 번 적용한다. 기존 장면의 이름은 null로 유지된다.
+DB 모델은 해당 SQL의 `studio_character_image`(회원 소유 원본), `studio_character_scene`(이미지 참조·이름·대사·순서)이며 복합 외래 키로 소유권을 제한한다.
 
 모든 경로의 기준은 `/api/account/studio-profile/scenes`이며 Bearer 인증이 필요하다. 회원 번호는 인증 정보에서만 가져온다.
 
@@ -19,13 +20,13 @@ DB 모델은 해당 SQL의 `studio_character_image`(회원 소유 원본), `stud
 `settings` 예: `{"scenes":[{"fileIndex":0,"dialogue":"안녕!"},{"imageId":12,"dialogue":null},{"dialogue":"대사만 있는 장면"}]}`.
 `fileIndex`는 이번 요청의 `images` 배열에서 0부터 시작하는 위치다. 기존 이미지를 유지하거나 공유하려면 GET 응답의 `imageId`를 전달한다.
 한 장면에서 `imageId`와 `fileIndex`를 동시에 지정할 수 없다. 모든 업로드 파일은 장면에서 참조해야 한다.
-최대 10개, 각 장면은 이미지 또는 대사 중 하나가 필수다. 대사는 공백 제거 전 최대 100자이며 공백만 입력하면 미입력이다.
+최대 10개, 각 장면은 이미지 또는 대사 중 하나가 필수다. 선택 항목 `sceneName`은 공백 제거 전 최대 30자이며 공백만 입력하거나 생략하면 null로 저장한다. 대사는 공백 제거 전 최대 100자이며 공백만 입력하면 미입력이다.
 PNG/JPEG만 허용하고 파일당 5MiB, 1,600만 픽셀 이하로 제한한다. 기존 서버 요청 전체 제한 11MiB도 적용된다.
 큰 파일 여러 개는 기존 장면을 포함한 목록에 일부 이미지를 추가 저장한 뒤 반환된 imageId를 다음 요청에서 재사용한다.
 목록 순서가 `displayOrder`(0부터)가 된다. `{"scenes":[]}`는 전체 삭제다. 목록에 빠진 장면은 삭제되며 미사용 이미지는 정리된다.
 저장·삭제는 전체 교체 트랜잭션으로 처리하며 sceneId가 새로 발급되므로 클라이언트는 응답 목록으로 상태를 갱신해야 한다.
 동일 회원 저장은 회원 행 잠금으로 직렬화하며 마지막 성공 요청의 목록이 최종 상태다.
-응답 예: `{"sceneId":1,"imageId":12,"dialogue":"안녕!","displayOrder":0}`(공통 응답 data 배열의 원소).
+응답 예: `{"sceneId":1,"imageId":12,"dialogue":"안녕!","displayOrder":0,"sceneName":"기본"}`(공통 응답 data 배열의 원소).
 미인증은 401, 입력·파일 오류는 400, 없는 장면·이미지는 404다. 조회 응답은 no-store다.
 
 Postman 검증: 로그인 후 빈 목록 조회 → images와 settings로 저장 → imageId 바이너리 조회 → 기존 imageId 재사용·공유 → 목록 순서를 바꿔 재저장 → DELETE → 빈 목록 저장을 확인한다.

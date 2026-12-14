@@ -93,7 +93,7 @@ class StudioSceneIntegrationTest {
     void savesDialogue() throws Exception {
         mvc.perform(multipart(PATH).file(settings("{\"scenes\":[{\"dialogue\":\"안녕\"}]}"))
                         .header("Authorization", token)).andExpect(status().isOk());
-        verify(scenes).insertScene(1, null, "안녕", 0);
+        verify(scenes).insertScene(1, null, "안녕", 0, null);
     }
 
     /** AI작성: JSON 파트를 올바른 콘텐츠 유형으로 만든다. */

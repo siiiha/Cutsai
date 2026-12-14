@@ -7,7 +7,7 @@
     </select>
     <!-- AI작성: 기존 프로필과 분리된 장면 목록을 순서대로 반환한다. -->
     <select id="findAll" resultType="com.siha.cutsai.member.dto.StudioScene">
-        SELECT s.scene_id, s.image_id, s.dialogue, s.display_order
+        SELECT s.scene_id, s.image_id, s.dialogue, s.display_order, s.scene_name
         FROM studio_character_scene s JOIN member m ON m.member_id = s.member_id
         WHERE s.member_id = #{memberId} AND m.deleted_at IS NULL ORDER BY s.display_order
     </select>
@@ -31,8 +31,8 @@
     <delete id="deleteAll">DELETE FROM studio_character_scene WHERE member_id = #{memberId}</delete>
     <!-- AI작성: 이미지 공유는 소유권 복합 외래 키로도 보호한다. -->
     <insert id="insertScene">
-        INSERT INTO studio_character_scene(member_id, image_id, dialogue, display_order)
-        VALUES(#{memberId}, #{imageId}, #{dialogue}, #{position})
+        INSERT INTO studio_character_scene(member_id, image_id, dialogue, display_order, scene_name)
+        VALUES(#{memberId}, #{imageId}, #{dialogue}, #{position}, #{sceneName})
     </insert>
     <!-- AI작성: 공유 중인 이미지는 보존하고 미사용 이미지만 삭제한다. -->
     <delete id="deleteUnusedImages">

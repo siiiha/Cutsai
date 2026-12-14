@@ -26,7 +26,7 @@ public interface StudioSceneMapper {
     void deleteAll(@Param("memberId") long memberId);
     /** AI작성: 요청 목록의 순서를 장면에 저장한다. */
     void insertScene(@Param("memberId") long memberId, @Param("imageId") Long imageId,
-                     @Param("dialogue") String dialogue, @Param("position") int position);
+                     @Param("dialogue") String dialogue, @Param("position") int position, @Param("sceneName") String sceneName);
     /** AI작성: 어떤 장면에서도 참조하지 않는 본인 이미지만 정리한다. */
     void deleteUnusedImages(@Param("memberId") long memberId);
 }

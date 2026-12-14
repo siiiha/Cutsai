@@ -36,7 +36,8 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         List<MultipartFile> uploads = files == null ? List.of() : files;
         Set<Integer> used = new HashSet<>();
         for (StudioScene.Input input : request.scenes()) {
-            if (input == null || (input.dialogue() != null && input.dialogue().length() > 100)) throw invalid();
+            if (input == null || (input.dialogue() != null && input.dialogue().length() > 100)
+                    || (input.sceneName() != null && input.sceneName().length() > 30)) throw invalid();
             if (input.imageId() != null && input.fileIndex() != null) throw invalid();
             if (input.imageId() != null && (input.imageId() <= 0 || !scenes.ownsImage(memberId, input.imageId())))
                 throw missingImage();
@@ -56,7 +57,7 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         List<StudioScene> replacement = new ArrayList<>();
         for (StudioScene.Input input : request.scenes()) {
             Long imageId = input.fileIndex() == null ? input.imageId() : ids.get(input.fileIndex());
-            replacement.add(new StudioScene(0, imageId, text(input.dialogue()), replacement.size()));
+            replacement.add(new StudioScene(0, imageId, text(input.dialogue()), replacement.size(), text(input.sceneName())));
         }
         return replace(memberId, replacement);
     }
@@ -89,7 +90,7 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         scenes.deleteAll(memberId);
         for (int i = 0; i < replacement.size(); i++) {
             StudioScene scene = replacement.get(i);
-            scenes.insertScene(memberId, scene.imageId(), scene.dialogue(), i);
+            scenes.insertScene(memberId, scene.imageId(), scene.dialogue(), i, scene.sceneName());
         }
         scenes.deleteUnusedImages(memberId);
         return scenes.findAll(memberId);
