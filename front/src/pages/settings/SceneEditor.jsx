@@ -208,7 +208,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
           <div className="studio-scene-list" aria-label="캐릭터 장면 목록">
             <div className="studio-scene-list-heading"><h4>장면 목록</h4>
               {/* AI작성: 최대 개수에 도달하면 추가 아이콘을 숨기고 삭제 후 다시 표시한다. */}
-              {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={18} aria-hidden="true" /></button>}
+              {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={14} aria-hidden="true" /></button>}
             </div>
             <div ref={sceneList} className="studio-scene-scroll">
             {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
