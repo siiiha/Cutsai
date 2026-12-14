@@ -9,13 +9,16 @@ import { useStudioImage } from "../settings/studioProfileImages.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
 import defaultCharacter from "./dashboard-default-character.webp";
 
+// AI작성: 대사가 없는 장면과 대사창 크기 계산에 같은 안내를 사용한다.
+const DEFAULT_CHARACTER_DIALOGUE = "프로필 편집에서 메시지를 수정할 수 있어요!";
+
 // AI작성: 준비된 장면 이미지와 대사를 같은 시점에 표시한다.
-function DashboardSceneBanner({ scene, scenesLoaded, profile, view, active, onAdvance, dialogueKey, images }) {
+function DashboardSceneBanner({ scene, scenes, scenesLoaded, profile, view, active, onAdvance, dialogueKey, images }) {
   const characterName = profile?.characterName?.trim() || "사이";
-  const characterDialogue = scene?.dialogue?.trim() || "프로필 편집에서 메시지를 수정할 수 있어요!";
+  const characterDialogue = scene?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE;
 
   return <>
-    <DashboardBanner view={view} active={active} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} onAdvance={onAdvance} dialogueKey={dialogueKey} />
+    <DashboardBanner view={view} active={active} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} dialogueReserve={(scenes || []).map(item => item.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} onAdvance={onAdvance} dialogueKey={dialogueKey} />
   </>;
 }
 
@@ -121,7 +124,7 @@ export default function Dashboard() {
       <header className="card dashboard-profile"><div className="dashboard-profile-info">{avatar?.url ? <img className="dashboard-avatar" style={{ objectFit: "cover" }} src={avatar.url} alt="" /> : <span className="dashboard-avatar dashboard-default-avatar" role="img" aria-label="기본 프로필"><UserRound size={36} strokeWidth={1.8} aria-hidden="true" /></span>}<div className="dashboard-profile-text"><h1>{studioTitle}</h1>{profile?.statusMessage && <p className="dashboard-profile-message">{profile.statusMessage}</p>}</div></div><Link className="dashboard-outline" to="/settings">프로필 편집</Link>{!loading && !error && view && <section className="dashboard-summary" aria-label="회차 요약"><div><Pencil aria-hidden="true" size={21} strokeWidth={2} color="#087744" /> 작업 중 <b>{view.inProgress}</b></div><div><AlarmClock aria-hidden="true" size={21} strokeWidth={2} color="#b98125" /> 마감 임박 <b>{soon}</b></div><div><CalendarClock aria-hidden="true" size={21} strokeWidth={2} color="#c15470" /> 지연 <b>{view.late}</b></div><div><CircleCheck aria-hidden="true" size={21} strokeWidth={2} color="#7955a3" /> 완료 <b>{completed}</b></div></section>}</header>
       {/* AI작성: 캐릭터 화면에는 이름과 한마디만 표시한다. */}
       {/* AI작성: 캐릭터 사진이 없어도 같은 배너와 회차 현황을 표시한다. */}
-      {!loading && !error && view && <DashboardSceneBanner scene={selectedScene} scenesLoaded={Boolean(scenes) && sceneIndex !== null} profile={profile} view={view} active={active} onAdvance={advanceScene} dialogueKey={dialogueRevision} images={images} />}
+      {!loading && !error && view && <DashboardSceneBanner scene={selectedScene} scenes={scenes} scenesLoaded={Boolean(scenes) && sceneIndex !== null} profile={profile} view={view} active={active} onAdvance={advanceScene} dialogueKey={dialogueRevision} images={images} />}
     </div>
     {(profileError || sceneError || avatar?.error) && <p role="status">작업실 프로필 일부를 불러오지 못했습니다.</p>}
     {loading ? <p role="status">작업실을 불러오는 중입니다.</p> : error ? <p role="alert">{error} <button onClick={load}>다시 시도</button></p> : null}

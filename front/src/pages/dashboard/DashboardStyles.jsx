@@ -91,6 +91,8 @@ export default function DashboardStyles() {
       @media(prefers-reduced-motion:reduce){.dashboard-top .dashboard-character-area .hero-dialogue::after{animation:none}}
       .dashboard-top .dashboard-character-area .hero-name{position:absolute;left:14px;top:0;transform:translateY(-50%);padding:5px 14px;border:2px solid #79dea2;border-radius:8px;background:#173c29;color:#fff;font-size:18px;white-space:normal;overflow-wrap:anywhere}
       .dashboard-top .dashboard-character-area .hero-dialogue p{color:#fff;font-size:16px;line-height:1.5}
+      /* AI작성: 가장 긴 장면 대사 높이를 유지하면서 출력 중인 글자를 겹쳐 표시한다. */
+      .dashboard-dialogue-text{display:grid;min-width:0}.dashboard-dialogue-text>span{grid-area:1/1;overflow-wrap:anywhere}.dashboard-dialogue-measure{visibility:hidden}
       @media(max-width:600px){.dashboard-top .dashboard-profile{padding:12px}.dashboard-top .dashboard-avatar{width:60px;height:60px}.dashboard-top .dashboard-hero.has-character{grid-template-columns:minmax(0,1fr);min-height:0}.dashboard-character-area{min-height:260px;margin:0 -16px -16px}.dashboard-main .dashboard-summary div{gap:3px;font-size:11px}.dashboard-main .dashboard-summary svg{width:16px;height:16px}.dashboard-main .dashboard-summary b{padding:3px 5px;font-size:12px}.dashboard-banner-row{gap:6px;font-size:12px}}
       /* AI작성: 회차 현황 왼쪽과 캐릭터 영역 오른쪽에 배너 여백을 둔다. */
       .dashboard-top .dashboard-hero.has-character{padding-left:24px;padding-right:24px}.dashboard-character-area{margin-right:0}
