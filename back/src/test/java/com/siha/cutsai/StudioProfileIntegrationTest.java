@@ -59,8 +59,8 @@ class StudioProfileIntegrationTest {
         when(members.findAuthenticationState(2)).thenReturn(Optional.of(new MemberMapper.AuthenticationState(true, 0, false)));
         ownerToken = "Bearer " + jwt.createAccessToken(1, Instant.now());
         otherToken = "Bearer " + jwt.createAccessToken(2, Instant.now());
-        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, null, false, false)));
-        when(profiles.find(2)).thenReturn(Optional.of(new StudioProfile("다른작가", null, null, null, null, false, false)));
+        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, null, null, null, false, false, false)));
+        when(profiles.find(2)).thenReturn(Optional.of(new StudioProfile("다른작가", null, null, null, null, false, false, false)));
     }
 
     /** AI작성: 기본 상태와 이미지 요청이 로그인 회원에게만 귀속되는지 확인한다. */
@@ -119,6 +119,54 @@ class StudioProfileIntegrationTest {
                         .header("Authorization", ownerToken))
                 .andExpect(status().isBadRequest());
         verifyNoInteractions(accounts, profiles);
+    }
+
+    /** AI작성: 배경 저장과 삭제, 본인 이미지 조회와 잘못된 파일을 검증한다. */
+    @Test
+    void managesBackground() throws Exception {
+        byte[] png = png();
+        mvc.perform(multipart(PATH).file(settings(false, false))
+                        .file(new MockMultipartFile("background", "background.png", "image/png", png))
+                        .header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).saveImage(eq(1L), eq(ImageKind.BACKGROUND), argThat(image ->
+                "image/png".equals(image.mediaType()) && java.util.Arrays.equals(png, image.content())));
+        when(profiles.findImage(1, ImageKind.BACKGROUND)).thenReturn(Optional.of(new StudioProfile.Image("image/png", png)));
+        mvc.perform(get(PATH + "/images/BACKGROUND").header("Authorization", ownerToken))
+                .andExpect(status().isOk()).andExpect(content().bytes(png));
+        mvc.perform(get(PATH + "/images/BACKGROUND").header("Authorization", otherToken)).andExpect(status().isNotFound());
+        String reset = "{\"nickname\":\"작가\",\"resetAvatar\":false,\"resetCharacterImage\":false,\"resetBackground\":true}";
+        MockMultipartFile resetSettings = new MockMultipartFile("settings", "settings.json", "application/json", reset.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(resetSettings).header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).deleteImage(1, ImageKind.BACKGROUND);
+        mvc.perform(multipart(PATH).file(settings(false, false))
+                        .file(new MockMultipartFile("background", "fake.png", "image/png", new byte[] {1, 2}))
+                        .header("Authorization", ownerToken)).andExpect(status().isBadRequest());
+    }
+
+    /** AI작성: 기존 긴 소개는 유지하고 새로 입력한 22자 초과 소개는 거절한다. */
+    @Test
+    void keepsUnchangedLegacyStatusMessage() throws Exception {
+        String legacy = "가".repeat(23);
+        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, legacy, null, null, false, false, false)));
+        String json = "{\"nickname\":\"작가\",\"statusMessage\":\"" + legacy
+                + "\",\"resetAvatar\":false,\"resetCharacterImage\":false}";
+        var part = new MockMultipartFile("settings", "settings.json", "application/json", json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(part)
+                        .file(new MockMultipartFile("background", "background.png", "image/png", png()))
+                        .header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).save(1, false, null, legacy, null, null);
+        verify(profiles).saveImage(eq(1L), eq(ImageKind.BACKGROUND), any());
+
+        clearInvocations(profiles);
+        String changed = json.replace(legacy, "나".repeat(23));
+        var changedPart = new MockMultipartFile("settings", "settings.json", "application/json", changed.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(changedPart).header("Authorization", ownerToken)).andExpect(status().isBadRequest());
+        verify(profiles, never()).save(anyLong(), anyBoolean(), any(), any(), any(), any());
+
+        String valid = json.replace(legacy, "나".repeat(22));
+        var validPart = new MockMultipartFile("settings", "settings.json", "application/json", valid.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(validPart).header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).save(1, false, null, "나".repeat(22), null, null);
     }
 
     /** AI작성: JSON과 실제 PNG로 브라우저 업로드와 같은 요청을 구성한다. */

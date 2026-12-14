@@ -1,11 +1,10 @@
 package com.siha.cutsai.member.service;
 
-import com.siha.cutsai.common.ImageValidator;
 import com.siha.cutsai.common.exception.ApiException;
+import com.siha.cutsai.member.StudioImagePolicy;
 import com.siha.cutsai.member.dto.StudioProfile.Image;
 import com.siha.cutsai.member.dto.StudioScene;
 import com.siha.cutsai.member.mapper.StudioSceneMapper;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -36,7 +35,8 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         List<MultipartFile> uploads = files == null ? List.of() : files;
         Set<Integer> used = new HashSet<>();
         for (StudioScene.Input input : request.scenes()) {
-            if (input == null || (input.dialogue() != null && input.dialogue().length() > 100)) throw invalid();
+            if (input == null || (input.dialogue() != null && input.dialogue().length() > 100)
+                    || (input.sceneName() != null && input.sceneName().length() > 30)) throw invalid();
             if (input.imageId() != null && input.fileIndex() != null) throw invalid();
             if (input.imageId() != null && (input.imageId() <= 0 || !scenes.ownsImage(memberId, input.imageId())))
                 throw missingImage();
@@ -47,7 +47,7 @@ public class StudioSceneServiceImpl implements StudioSceneService {
             if (input.imageId() == null && input.fileIndex() == null && text(input.dialogue()) == null) throw invalid();
         }
         if (used.size() != uploads.size()) throw invalid();
-        List<Image> images = uploads.stream().map(this::validateImage).toList();
+        List<Image> images = uploads.stream().map(StudioImagePolicy::validate).toList();
         List<Long> ids = new ArrayList<>();
         for (Image image : images) {
             scenes.insertImage(memberId, image);
@@ -56,7 +56,7 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         List<StudioScene> replacement = new ArrayList<>();
         for (StudioScene.Input input : request.scenes()) {
             Long imageId = input.fileIndex() == null ? input.imageId() : ids.get(input.fileIndex());
-            replacement.add(new StudioScene(0, imageId, text(input.dialogue()), replacement.size()));
+            replacement.add(new StudioScene(0, imageId, text(input.dialogue()), replacement.size(), text(input.sceneName())));
         }
         return replace(memberId, replacement);
     }
@@ -89,22 +89,10 @@ public class StudioSceneServiceImpl implements StudioSceneService {
         scenes.deleteAll(memberId);
         for (int i = 0; i < replacement.size(); i++) {
             StudioScene scene = replacement.get(i);
-            scenes.insertScene(memberId, scene.imageId(), scene.dialogue(), i);
+            scenes.insertScene(memberId, scene.imageId(), scene.dialogue(), i, scene.sceneName());
         }
         scenes.deleteUnusedImages(memberId);
         return scenes.findAll(memberId);
-    }
-
-    /** AI작성: 기존 공통 검증기로 실제 PNG/JPEG 형식과 5MiB·1,600만 픽셀 제한을 확인한다. */
-    private Image validateImage(MultipartFile file) {
-        try {
-            ImageValidator.ValidatedImage image = ImageValidator.validate(file, 5L * 1024 * 1024,
-                    16_000_000, Set.of("png", "jpeg"), true);
-            return new Image(image.mediaType(), image.content());
-        } catch (IOException e) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "STUDIO_IMAGE_INVALID",
-                    "PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
-        }
     }
 
     /** AI작성: 공백만 있는 대사는 미입력으로 처리한다. */

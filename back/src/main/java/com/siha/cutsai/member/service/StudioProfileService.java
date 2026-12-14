@@ -12,7 +12,7 @@ public interface StudioProfileService {
     StudioProfile get(long memberId);
 
     /** AI작성: 화면의 변경 사항을 한 번에 적용한다. */
-    StudioProfile update(long memberId, Update update, MultipartFile avatar, MultipartFile character);
+    StudioProfile update(long memberId, Update update, MultipartFile avatar, MultipartFile character, MultipartFile background);
 
     /** AI작성: 로그인 회원의 지정된 이미지를 읽는다. */
     Image getImage(long memberId, ImageKind kind);

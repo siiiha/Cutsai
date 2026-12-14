@@ -2,16 +2,17 @@ import axios from "axios";
 import { backendUrl } from "./backendUrl.js";
 import { useAuthStore } from "../stores/useAuthStore.js";
 
-const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", refresh: "/auth/refresh", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
-const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
+// AI작성: 인증 요청과 인터셉터에서 같은 경로 및 쿠키 전송 설정을 사용한다.
+export const AUTH_ENDPOINTS = Object.freeze({ login: "/auth/login", refresh: "/auth/refresh", logout: "/auth/logout", accountRecovery: "/auth/account-recoveries" });
+export const REFRESH_OPTIONS = { headers: { "X-Refresh-Transport": "cookie" } };
 const client = axios.create({ baseURL: backendUrl("/api"), timeout: 10000, withCredentials: true });
 let refreshInFlight = null;
 
 // AI작성: 공통 API 응답 봉투에서 data 값을 꺼낸다.
-function tokenData(response) { return response.data?.data; }
+export function tokenData(response) { return response.data?.data; }
 
 // AI작성: 인증 토큰으로 내 정보를 조회한다.
-async function loadMember() { return tokenData(await client.get("/members/me")); }
+export async function loadMember() { return tokenData(await client.get("/members/me")); }
 
 // AI작성: refresh 쿠키로 access token을 재발급하고 동시에 들어온 요청은 하나의 Promise를 공유한다.
 export function refreshAccessToken() {

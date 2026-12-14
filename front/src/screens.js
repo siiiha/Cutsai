@@ -1,27 +1,28 @@
 import { lazy } from "react";
-import Landing from "./pages/LandingPage.jsx";
+import Landing from "./pages/landing/LandingPage.jsx";
 
 // AI작성: 랜딩 이외의 화면 코드는 해당 경로에 진입할 때 불러온다.
-const Signup = lazy(() => import("./pages/SignupPage.jsx"));
-const SignupComplete = lazy(() => import("./pages/SignupCompletePage.jsx"));
-const Login = lazy(() => import("./pages/LoginPage.jsx"));
-const Dashboard = lazy(() => import("./pages/DashboardPage.jsx"));
-const PasswordReset = lazy(() => import("./pages/PasswordResetPage.jsx"));
-const PasswordChanged = lazy(() => import("./pages/PasswordChangedPage.jsx"));
-const DashboardAgain = lazy(() => import("./pages/DashboardAgainPage.jsx"));
-const Settings = lazy(() => import("./pages/SettingsPage.jsx"));
-const Withdrawal = lazy(() => import("./pages/WithdrawalPage.jsx"));
-const Episodes = lazy(() => import("./pages/EpisodesPage.jsx"));
-const EpisodeCreate = lazy(() => import("./pages/EpisodeCreatePage.jsx"));
-const EpisodeDelete = lazy(() => import("./pages/EpisodeDeletePage.jsx"));
-const LandingAgain = lazy(() => import("./pages/LandingAgainPage.jsx"));
-const Dialogue = lazy(() => import("./pages/DialoguePage.jsx"));
-const DialogueConsent = lazy(() => import("./pages/DialogueConsentPage.jsx"));
-const ManuscriptUpload = lazy(() => import("./pages/ManuscriptUploadPage.jsx"));
-const ManuscriptPreview = lazy(() => import("./pages/ManuscriptPreviewPage.jsx"));
-const DialogueResults = lazy(() => import("./pages/DialogueResultsPage.jsx"));
-const SoundEffects = lazy(() => import("./pages/SoundEffectsPage.jsx"));
-const Dictionary = lazy(() => import("./pages/DictionaryPage.jsx"));
+const Signup = lazy(() => import("./pages/auth/SignupPage.jsx"));
+const SignupComplete = lazy(() => import("./pages/auth/SignupCompletePage.jsx"));
+const Login = lazy(() => import("./pages/auth/LoginPage.jsx"));
+const Dashboard = lazy(() => import("./pages/dashboard/DashboardPage.jsx"));
+const PasswordReset = lazy(() => import("./pages/auth/PasswordResetPage.jsx"));
+const PasswordChanged = lazy(() => import("./pages/auth/PasswordChangedPage.jsx"));
+const DashboardAgain = lazy(() => import("./pages/dashboard/DashboardAgainPage.jsx"));
+const Settings = lazy(() => import("./pages/settings/SettingsPage.jsx"));
+const Withdrawal = lazy(() => import("./pages/settings/WithdrawalPage.jsx"));
+const Episodes = lazy(() => import("./pages/episodes/EpisodesPage.jsx"));
+// AI작성: 독립 회차 경로를 모달과 분리해 상위 화면의 순환 참조를 막는다.
+const EpisodeCreate = lazy(() => import("./pages/episodes/EpisodeRoutes.jsx").then(({ EpisodeCreateRoute }) => ({ default: EpisodeCreateRoute })));
+const EpisodeDelete = lazy(() => import("./pages/episodes/EpisodeRoutes.jsx").then(({ EpisodeDeleteRoute }) => ({ default: EpisodeDeleteRoute })));
+const LandingAgain = lazy(() => import("./pages/landing/LandingAgainPage.jsx"));
+const Dialogue = lazy(() => import("./pages/dialogue/DialoguePage.jsx"));
+const DialogueConsent = lazy(() => import("./pages/dialogue/DialogueConsentPage.jsx"));
+const ManuscriptUpload = lazy(() => import("./pages/manuscript/ManuscriptUploadPage.jsx"));
+const ManuscriptPreview = lazy(() => import("./pages/manuscript/ManuscriptPreviewPage.jsx"));
+const DialogueResults = lazy(() => import("./pages/dialogue/DialogueResultsPage.jsx"));
+const SoundEffects = lazy(() => import("./pages/soundEffects/SoundEffectsPage.jsx"));
+const Dictionary = lazy(() => import("./pages/dictionary/DictionaryPage.jsx"));
 
 export const screens = [
   { id: "Landing", path: "/", label: "랜딩", Component: Landing },

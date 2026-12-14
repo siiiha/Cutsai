@@ -34,8 +34,9 @@ public class StudioProfileController {
     public ApiResponse<StudioProfile> update(@AuthenticationPrincipal Long memberId,
                                              @Valid @RequestPart("settings") Update update,
                                              @RequestPart(name = "avatar", required = false) MultipartFile avatar,
-                                             @RequestPart(name = "characterImage", required = false) MultipartFile characterImage) {
-        return ApiResponse.ok(service.update(memberId, update, avatar, characterImage));
+                                             @RequestPart(name = "characterImage", required = false) MultipartFile characterImage,
+                                             @RequestPart(name = "background", required = false) MultipartFile background) {
+        return ApiResponse.ok(service.update(memberId, update, avatar, characterImage, background));
     }
 
     /** AI작성: 인증된 본인의 이미지를 바이너리 응답으로 제공한다. */

@@ -36,7 +36,7 @@ class StudioSceneServiceTest {
     void validatesLimits() {
         StudioScene.Input input = new StudioScene.Input(null, null, "가".repeat(100));
         service.save(1, new StudioScene.Save(Collections.nCopies(10, input)), null);
-        verify(mapper, times(10)).insertScene(eq(1L), isNull(), anyString(), anyInt());
+        verify(mapper, times(10)).insertScene(eq(1L), isNull(), anyString(), anyInt(), isNull());
         clearInvocations(mapper);
         assertThrows(ApiException.class, () -> service.save(1, new StudioScene.Save(Collections.nCopies(11, input)), null));
         verify(mapper, never()).deleteAll(anyLong());
@@ -73,8 +73,8 @@ class StudioSceneServiceTest {
         service.save(1, new StudioScene.Save(List.of(new StudioScene.Input(null, 0, " 첫째 "),
                 new StudioScene.Input(null, 0, null))), List.of(file));
         verify(mapper, times(1)).insertImage(eq(1L), any());
-        verify(mapper).insertScene(1, 7L, "첫째", 0);
-        verify(mapper).insertScene(1, 7L, null, 1);
+        verify(mapper).insertScene(1, 7L, "첫째", 0, null);
+        verify(mapper).insertScene(1, 7L, null, 1, null);
         verify(mapper).deleteUnusedImages(1);
     }
 
@@ -95,7 +95,7 @@ class StudioSceneServiceTest {
         service.save(1, new StudioScene.Save(List.of()), null);
         verify(mapper).deleteAll(1);
         verify(mapper).deleteUnusedImages(1);
-        verify(mapper, never()).insertScene(anyLong(), any(), any(), anyInt());
+        verify(mapper, never()).insertScene(anyLong(), any(), any(), anyInt(), any());
     }
 
     /** AI작성: 삭제 후 남은 장면 순서를 0부터 다시 저장하고 공유 이미지를 참조한다. */
@@ -103,9 +103,19 @@ class StudioSceneServiceTest {
     void deletesOnlyOwnedScene() {
         when(mapper.findAll(1)).thenReturn(List.of(new StudioScene(10, 7L, null, 0), new StudioScene(11, 7L, "남음", 1)));
         service.delete(1, 10);
-        verify(mapper).insertScene(1, 7L, "남음", 0);
+        verify(mapper).insertScene(1, 7L, "남음", 0, null);
         clearInvocations(mapper);
         assertThrows(ApiException.class, () -> service.delete(1, 99));
+        verify(mapper, never()).deleteAll(anyLong());
+    }
+
+    /** AI작성: 장면 이름을 정리해 저장하고 길이 초과는 변경 전에 거절한다. */
+    @Test
+    void savesSceneName() {
+        service.save(1, new StudioScene.Save(List.of(new StudioScene.Input(null, null, "대사", "  웃음  "))), null);
+        verify(mapper).insertScene(1, null, "대사", 0, "웃음");
+        clearInvocations(mapper);
+        assertThrows(ApiException.class, () -> service.save(1, new StudioScene.Save(List.of(new StudioScene.Input(null, null, "대사", "가".repeat(31)))), null));
         verify(mapper, never()).deleteAll(anyLong());
     }
 
