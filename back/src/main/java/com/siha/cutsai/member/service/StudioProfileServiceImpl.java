@@ -1,7 +1,7 @@
 package com.siha.cutsai.member.service;
 
 import com.siha.cutsai.common.exception.ApiException;
-import com.siha.cutsai.common.ImageValidator;
+import com.siha.cutsai.member.StudioImagePolicy;
 import com.siha.cutsai.member.dto.StudioProfile;
 import com.siha.cutsai.member.dto.StudioProfile.Image;
 import com.siha.cutsai.member.dto.StudioProfile.ImageKind;
@@ -12,15 +12,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.Objects;
-import java.util.Set;
 
 @Service
 public class StudioProfileServiceImpl implements StudioProfileService {
-    private static final long MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-    private static final long MAX_IMAGE_PIXELS = 16_000_000;
-
     private final StudioProfileMapper profiles;
     private final AccountService accounts;
 
@@ -86,18 +81,7 @@ public class StudioProfileServiceImpl implements StudioProfileService {
     /** AI작성: 확장자 대신 실제 이미지 형식과 디코딩 가능 여부를 확인한다. */
     private Image validateImage(MultipartFile file, boolean reset) {
         if (file == null) return null;
-        if (reset) throw invalidImage();
-        try {
-            var image = ImageValidator.validate(file, MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, Set.of("png", "jpeg"), true);
-            return new Image(image.mediaType(), image.content());
-        } catch (IOException e) {
-            throw invalidImage();
-        }
-    }
-
-    /** AI작성: 업로드 실패의 공통 안내를 반환한다. */
-    private ApiException invalidImage() {
-        return new ApiException(HttpStatus.BAD_REQUEST, "STUDIO_IMAGE_INVALID",
-                "PNG 또는 JPEG 이미지(파일당 5MB, 1,600만 픽셀 이하)를 선택해 주세요.");
+        if (reset) throw StudioImagePolicy.invalidImage();
+        return StudioImagePolicy.validate(file);
     }
 }
