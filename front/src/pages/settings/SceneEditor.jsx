@@ -230,12 +230,12 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
           </div>}
           </div>
         </div>}
+        {/* AI작성: 배경 편집도 캐릭터 장면과 함께 접고 펼친다. */}
+        <section className="studio-section" aria-labelledby="studio-background-title">
+          <div className="studio-section-heading"><h3 id="studio-background-title">작업실 배경</h3></div>
+          <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={hasBackground} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={onBackgroundChange} onError={onBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
+        </section>
         </div>
-      </section>
-      {/* AI작성: 저장 전 선택한 배경을 미리 보여주고 전체 저장에 포함한다. */}
-      <section className="studio-section" aria-labelledby="studio-background-title">
-        <div className="studio-section-heading"><h3 id="studio-background-title">작업실 배경</h3></div>
-        <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={hasBackground} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={onBackgroundChange} onError={onBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
       </section>
     </div>
   </div>;
