@@ -17,6 +17,11 @@ const SCENE_NAME_MAX_LENGTH = 30;
 const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
 
+// AI작성: 저장된 장면이 없을 때만 화면에서 사용하는 빈 기본 장면을 만든다.
+function emptyDefaultScene() {
+  return { key: "default-placeholder", imageId: null, sceneName: "", dialogue: "", file: null, error: "", isPlaceholder: true };
+}
+
 // AI작성: 실제 배너의 가로·세로 비율을 유지하며 설정 카드 너비에 맞춘다.
 function ScaledDashboardPreview({ children }) {
   const frame = useRef(null);
@@ -45,7 +50,7 @@ function ScaledDashboardPreview({ children }) {
 }
 
 // AI작성: 저장된 이미지와 선택한 파일을 기존 이미지 훅으로 목록에 표시한다.
-function SceneListItem({ scene, index, active, activePreview, disabled, canReorder, dragging, dropTarget, onSelect, onRemove, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown }) {
+function SceneListItem({ scene, index, active, activePreview, disabled, canRemove, canReorder, dragging, dropTarget, onSelect, onRemove, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown }) {
   const preview = useStudioImage(`SCENE:${scene.imageId || "new"}`, !active && Boolean(scene.imageId), active ? null : scene.file);
   const image = active ? activePreview : preview;
   return <div className={`studio-scene-item${active ? " is-active" : ""}${dragging ? " is-dragging" : ""}${dropTarget ? " is-drop-target" : ""}`} draggable={canReorder}
@@ -55,7 +60,7 @@ function SceneListItem({ scene, index, active, activePreview, disabled, canReord
       <span className="studio-scene-thumbnail">{image?.url ? <img src={image.url} alt="" draggable="false" /> : <span aria-hidden="true">+</span>}</span>
       <span className="studio-scene-name">{scene.sceneName?.trim() || `장면 ${index + 1}`}</span>
     </button>
-    <button type="button" className="studio-scene-remove" aria-label={`장면 ${index + 1} 삭제`} disabled={disabled} onClick={onRemove}><X size={15} aria-hidden="true" /></button>
+    <button type="button" className="studio-scene-remove" aria-label={`장면 ${index + 1} 삭제`} disabled={disabled || !canRemove} onClick={onRemove}><X size={15} aria-hidden="true" /></button>
   </div>;
 }
 
@@ -80,7 +85,9 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const nextKey = useRef(0);
   const sceneList = useRef(null);
   const selected = drafts[selectedIndex];
-  const dirty = drafts.length !== saved.length || drafts.some((scene, index) =>
+  // AI작성: 빈 기본 장면은 화면에서만 유지하고 실제 저장 목록에서 제외한다.
+  const persistableDrafts = drafts.filter(scene => !scene.isPlaceholder || scene.imageId || scene.file || scene.dialogue.trim());
+  const dirty = persistableDrafts.length !== saved.length || persistableDrafts.some((scene, index) =>
     scene.key !== saved[index]?.key || scene.imageId !== saved[index]?.imageId
     || scene.dialogue !== saved[index]?.dialogue || scene.sceneName !== saved[index]?.sceneName || Boolean(scene.file));
   const invalidImage = drafts.some(scene => scene.error);
@@ -102,7 +109,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   // AI작성: 조회·저장 응답을 새 편집 기준으로 반영한다.
   function accept(scenes) {
     const next = scenes.map(scene => ({ ...scene, key: `saved-${scene.sceneId}`, sceneName: scene.sceneName || "", dialogue: scene.dialogue || "", file: null, error: "" }));
-    setLoaded(true); setSaved(next); setDrafts(next); setImageRevision(value => value + 1);
+    setLoaded(true); setSaved(next); setDrafts(next.length ? next : [emptyDefaultScene()]); setImageRevision(value => value + 1);
     setSelectedIndex(index => Math.min(index, Math.max(0, next.length - 1)));
   }
 
@@ -144,7 +151,10 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   // AI작성: 삭제한 위치에 따라 기존 선택을 유지하거나 인접 장면을 선택한다.
   function remove(index) {
-    setDrafts(current => current.filter((_, currentIndex) => currentIndex !== index));
+    setDrafts(current => {
+      const remaining = current.filter((_, currentIndex) => currentIndex !== index);
+      return remaining.length ? remaining : [emptyDefaultScene()];
+    });
     setSelectedIndex(current => index < current ? current - 1 : index === current ? Math.max(0, Math.min(current, drafts.length - 2)) : current);
     setError("");
   }
@@ -154,15 +164,15 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   // AI작성: 전체 취소 시 장면을 마지막 저장 상태로 되돌린다.
   function cancel() {
-    setDrafts(saved); setError(""); setImageRevision(value => value + 1);
+    setDrafts(saved.length ? saved : [emptyDefaultScene()]); setError(""); setImageRevision(value => value + 1);
     setSelectedIndex(index => Math.min(index, Math.max(0, saved.length - 1)));
   }
 
   // AI작성: 프로필 저장보다 먼저 장면의 빈 항목과 전체 업로드 크기를 검사한다.
   function validate() {
-    if (!loaded || invalidImage || drafts.some(scene => !scene.imageId && !scene.file && !scene.dialogue.trim())) setScenesOpen(true);
+    if (!loaded || invalidImage || persistableDrafts.some(scene => !scene.imageId && !scene.file && !scene.dialogue.trim())) setScenesOpen(true);
     if (dirty && (!loaded || loading || busy || invalidImage)) return "장면을 저장할 수 없습니다. 장면을 다시 확인해 주세요.";
-    if (drafts.length > SCENE_MAX_COUNT || drafts.some(scene => scene.dialogue.length > SCENE_DIALOGUE_MAX_LENGTH
+    if (drafts.length > SCENE_MAX_COUNT || persistableDrafts.some(scene => scene.dialogue.length > SCENE_DIALOGUE_MAX_LENGTH
       || (!scene.imageId && !scene.file && !scene.dialogue.trim()))) return `장면은 최대 ${SCENE_MAX_COUNT}개이며, 각 장면에 이미지 또는 ${SCENE_DIALOGUE_MAX_LENGTH}자 이하 대사가 필요합니다.`;
     if (drafts.reduce((sum, scene) => sum + (scene.file?.size || 0), 0) > SCENE_UPLOAD_MAX_BYTES) return `한 번에 업로드하는 이미지 합계는 ${SCENE_UPLOAD_MAX_MB}MB 이하여야 합니다. 일부 장면을 먼저 저장한 뒤 나머지를 추가해 주세요.`;
     return "";
@@ -175,7 +185,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
     if (validationError) throw new Error(validationError);
     setBusy(true); setError("");
     try {
-      const result = await saveStudioScenes(drafts);
+      const result = await saveStudioScenes(persistableDrafts);
       if (alive.current) accept(result);
     } catch (requestError) {
       throw new Error(requestError.response?.data?.error?.message || "장면을 저장하지 못했습니다. 입력을 유지했으니 다시 시도해 주세요.");
@@ -211,7 +221,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
               {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={14} aria-hidden="true" /></button>}
             </div>
             <div ref={sceneList} className="studio-scene-scroll">
-            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
+            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canRemove={!(drafts.length === 1 && scene.isPlaceholder && !scene.imageId && !scene.file && !scene.dialogue.trim() && !scene.sceneName.trim() && !scene.error)} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
               onSelect={() => { if (!selected?.error) setSelectedIndex(index); }} onRemove={() => remove(index)}
               onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", scene.key); setDraggedKey(scene.key); }}
               onDragOver={event => { if (draggedKey) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; setDropKey(scene.key); } }}
