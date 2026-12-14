@@ -10,13 +10,16 @@ import { useStudioImage } from "../settings/studioProfileImages.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
 import defaultCharacter from "./dashboard-default-character.webp";
 
+// AI작성: 이미지 전환과 이전 이미지 정리에 같은 시간을 사용한다.
+const CHARACTER_TRANSITION_MS = 350;
+
 // AI작성: 준비된 장면 이미지와 대사를 같은 시점에 표시한다.
 function DashboardSceneBanner({ scene, scenes, scenesLoaded, profile, view, active, onAdvance, dialogueKey, images, backgroundUrl }) {
   const characterName = profile?.characterName?.trim() || "사이";
   const characterDialogue = scene?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE;
 
   return <>
-    <DashboardBanner view={view} active={active} backgroundUrl={backgroundUrl} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} dialogueReserve={(scenes || []).map(item => item.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} onAdvance={onAdvance} dialogueKey={dialogueKey} />
+    <DashboardBanner view={view} active={active} backgroundUrl={backgroundUrl} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} characterTransitionMs={CHARACTER_TRANSITION_MS} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} dialogueReserve={(scenes || []).map(item => item.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} onAdvance={onAdvance} dialogueKey={dialogueKey} />
   </>;
 }
 
@@ -44,7 +47,7 @@ export default function Dashboard() {
   // AI작성: 전환이 끝나면 이전 이미지를 제거해 투명한 새 이미지 뒤에 남지 않게 한다.
   useEffect(() => {
     if (!images.previous) return undefined;
-    const timer = window.setTimeout(() => setImages(current => ({ ...current, previous: null })), 350);
+    const timer = window.setTimeout(() => setImages(current => ({ ...current, previous: null })), CHARACTER_TRANSITION_MS);
     return () => window.clearTimeout(timer);
   }, [images.previous, images.current]);
 
