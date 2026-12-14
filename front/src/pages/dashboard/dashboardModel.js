@@ -1,3 +1,6 @@
+// AI작성: 대시보드와 미리보기에서 대사가 없는 장면에 같은 안내를 사용한다.
+export const DEFAULT_CHARACTER_DIALOGUE = "프로필 편집에서 메시지를 수정할 수 있어요!";
+
 // AI작성: 서울 기준 오늘 날짜와 마감일의 날짜 차이를 구한다.
 export function daysUntil(dueDate, now = new Date()) {
   if (!dueDate) return null;

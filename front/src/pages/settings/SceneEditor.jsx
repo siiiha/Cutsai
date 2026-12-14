@@ -5,6 +5,7 @@ import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
 import DashboardBanner from "../dashboard/DashboardBanner.jsx";
 import DashboardStyles from "../dashboard/DashboardStyles.jsx";
+import { DEFAULT_CHARACTER_DIALOGUE } from "../dashboard/dashboardModel.js";
 import { useDashboardData } from "../dashboard/useDashboardData.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -59,7 +60,7 @@ function SceneListItem({ scene, index, active, activePreview, disabled, canReord
 }
 
 // AI작성: 장면 편집과 미리보기를 연결하고 전체 저장·취소 상태를 제공한다.
-const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange }, ref) {
+const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange, hasBackground, backgroundFile, onBackgroundChange, backgroundError, onBackgroundError }, ref) {
   const [drafts, setDrafts] = useState([]);
   const [saved, setSaved] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -73,8 +74,6 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const [dropKey, setDropKey] = useState(null);
   const [scenesOpen, setScenesOpen] = useState(true);
   const [scenePreview, setScenePreview] = useState(null);
-  const [backgroundFile, setBackgroundFile] = useState(null);
-  const [backgroundError, setBackgroundError] = useState("");
   const [backgroundPreview, setBackgroundPreview] = useState(null);
   const dashboard = useDashboardData();
   const alive = useRef(false);
@@ -141,11 +140,10 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   // AI작성: 드래그 표시를 취소와 완료 모두에서 초기화한다.
   function endDrag() { setDraggedKey(null); setDropKey(null); }
 
-  // AI작성: 전체 취소 시 장면과 임시 배경을 마지막 저장 상태로 되돌린다.
+  // AI작성: 전체 취소 시 장면을 마지막 저장 상태로 되돌린다.
   function cancel() {
     setDrafts(saved); setError(""); setImageRevision(value => value + 1);
     setSelectedIndex(index => Math.min(index, Math.max(0, saved.length - 1)));
-    setBackgroundFile(null); setBackgroundError("");
   }
 
   // AI작성: 프로필 저장보다 먼저 장면의 빈 항목과 전체 업로드 크기를 검사한다.
@@ -181,7 +179,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
       <DashboardStyles />
       {dashboard.loading && <p role="status">작업 현황을 불러오는 중입니다.</p>}
       {dashboard.error && <p role="alert">{dashboard.error} <button type="button" onClick={dashboard.load}>다시 시도</button></p>}
-      {!dashboard.loading && !dashboard.error && dashboard.view && <ScaledDashboardPreview><DashboardBanner view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || "사이"} characterDialogue={selected?.dialogue || "한 줄 대사를 입력해 주세요."} /></ScaledDashboardPreview>}
+      {!dashboard.loading && !dashboard.error && dashboard.view && <ScaledDashboardPreview><DashboardBanner view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || "사이"} characterDialogue={selected?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE} dialogueReserve={drafts.map(scene => scene.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} /></ScaledDashboardPreview>}
     </aside>
     <div className="studio-editor">
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
@@ -219,11 +217,10 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         </div>}
         </div>
       </section>
-      {/* AI작성: 배경 저장 API가 없어 선택한 배경은 이 화면의 미리보기에만 사용한다. */}
+      {/* AI작성: 저장 전 선택한 배경을 미리 보여주고 전체 저장에 포함한다. */}
       <section className="studio-section" aria-labelledby="studio-background-title">
         <div className="studio-section-heading"><h3 id="studio-background-title">작업실 배경</h3></div>
-        <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={false} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={setBackgroundFile} onError={setBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
-        <small>배경은 미리보기 전용이며 저장되지 않습니다.</small>
+        <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={hasBackground} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={onBackgroundChange} onError={onBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
       </section>
     </div>
   </div>;

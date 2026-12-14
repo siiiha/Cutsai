@@ -22,11 +22,11 @@ function DialogueText({ text, animated, reserveTexts }) {
     return () => window.clearInterval(timer);
   }, [text, animated]);
 
-  if (!animated) return <span>{text}</span>;
-  return <span className="dashboard-dialogue-text" aria-hidden="true">
+  if (!animated && !reserveTexts.length) return <span>{text}</span>;
+  return <span className="dashboard-dialogue-text" aria-hidden={animated ? true : undefined}>
     {/* AI작성: 모든 장면 대사의 높이를 미리 확보해 출력과 장면 전환 중 크기를 유지한다. */}
     {[text, ...reserveTexts].map((line, index) => <span className="dashboard-dialogue-measure" key={index}>{line}</span>)}
-    <span>{characters.slice(0, length).join("")}</span>
+    <span>{animated ? characters.slice(0, length).join("") : text}</span>
   </span>;
 }
 

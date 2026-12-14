@@ -39,14 +39,18 @@ public class StudioProfileServiceImpl implements StudioProfileService {
     /** AI작성: 회원 행을 잠그는 닉네임 변경과 이미지 교체를 동일 트랜잭션에 묶는다. */
     @Override
     @Transactional
-    public StudioProfile update(long memberId, Update update, MultipartFile avatar, MultipartFile character) {
+    public StudioProfile update(long memberId, Update update, MultipartFile avatar, MultipartFile character, MultipartFile background) {
         Image avatarImage = validateImage(avatar, update.resetAvatar());
         Image characterImage = validateImage(character, update.resetCharacterImage());
+        // AI작성: 기존 요청에 없는 배경 복원값은 변경 없음으로 취급한다.
+        boolean resetBackground = Boolean.TRUE.equals(update.resetBackground());
+        Image backgroundImage = validateImage(background, resetBackground);
         accounts.changeNickname(memberId, update.nickname());
     // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
         profiles.save(memberId, update.studioTitle() != null, text(update.studioTitle()), text(update.statusMessage()), text(update.characterName()), text(update.characterDialogue()));
         applyImage(memberId, ImageKind.AVATAR, avatarImage, update.resetAvatar());
         applyImage(memberId, ImageKind.CHARACTER, characterImage, update.resetCharacterImage());
+        applyImage(memberId, ImageKind.BACKGROUND, backgroundImage, resetBackground);
         return get(memberId);
     }
 

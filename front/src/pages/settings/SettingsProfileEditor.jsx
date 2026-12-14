@@ -18,6 +18,8 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
   const [character, setCharacter] = useState(profile.characterName || "");
   const [avatarFile, setAvatarFile] = useState(null);
   const [avatarError, setAvatarError] = useState("");
+  const [backgroundFile, setBackgroundFile] = useState(null);
+  const [backgroundError, setBackgroundError] = useState("");
   const [imageRevision, setImageRevision] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -29,13 +31,14 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     || studioTitle !== (profile.studioTitle || "")
     || message !== (profile.statusMessage || "")
     || character !== (profile.characterName || "")
-    || Boolean(avatarFile) || (avatarFile === false && profile.hasAvatar);
+    || Boolean(avatarFile) || (avatarFile === false && profile.hasAvatar)
+    || Boolean(backgroundFile) || (backgroundFile === false && profile.hasBackground);
 
   // AI작성: 취소 시 마지막으로 조회하거나 저장한 값과 이미지를 복원한다.
   function cancel() {
     setNickname(profile.nickname || ""); setStudioTitle(profile.studioTitle || ""); setMessage(profile.statusMessage || "");
     setCharacter(profile.characterName || "");
-    setAvatarFile(null); setAvatarError(""); setError("");
+    setAvatarFile(null); setAvatarError(""); setBackgroundFile(null); setBackgroundError(""); setError("");
     setImageRevision(value => value + 1);
     sceneEditor.current?.cancel();
   }
@@ -43,7 +46,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
   // AI작성: 변경하지 않은 이미지는 생략하고 제거는 별도 플래그로 전송한다.
   async function save(event) {
     event.preventDefault();
-    if (busy || (!hasChanges && !sceneState.dirty) || avatarError || sceneState.invalid) return;
+    if (busy || (!hasChanges && !sceneState.dirty) || avatarError || backgroundError || sceneState.invalid) return;
     // AI작성: 프로필 저장 API도 기존 닉네임을 포함해 서버와 같은 규칙으로 검증한다.
     const nicknameError = hasChanges ? validateNickname(nickname) : "";
     if (nicknameError) { setActiveTab("profile"); setError(nicknameError); return; }
@@ -62,7 +65,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     try {
       if (hasChanges) {
         // AI작성: 현재 화면에서 편집하지 않는 기존 캐릭터 대사와 이미지는 보존한다.
-        const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: (profile.characterDialogue || "").trim(), resetAvatar: avatarFile === false, resetCharacterImage: false }, avatarFile);
+        const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: (profile.characterDialogue || "").trim(), resetAvatar: avatarFile === false, resetCharacterImage: false, resetBackground: backgroundFile === false }, avatarFile, null, backgroundFile);
         savedProfile = response.data.data;
         profileSaved = true;
         const auth = useAuthStore.getState();
@@ -70,7 +73,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
         // AI작성: 프로필만 먼저 저장됐어도 재시도 시 저장된 값을 기준으로 유지한다.
         setNickname(savedProfile.nickname || ""); setStudioTitle(savedProfile.studioTitle || ""); setMessage(savedProfile.statusMessage || "");
         setCharacter(savedProfile.characterName || "");
-        setAvatarFile(null); setImageRevision(value => value + 1);
+        setAvatarFile(null); setBackgroundFile(null); setImageRevision(value => value + 1);
         onSaved(savedProfile, false);
       }
       if (sceneState.dirty) await sceneEditor.current.save();
@@ -125,11 +128,11 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     <div id="settings-panel-studio" className="settings-fieldset" role="tabpanel" aria-labelledby="settings-tab-studio" hidden={activeTab !== "studio"}>
       {/* AI작성: 프로필 제목과 동일한 크기와 아이콘 스타일을 적용한다. */}
       <h2><Palette aria-hidden="true" size={25} />작업실 설정</h2>
-      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} />
+      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} hasBackground={profile.hasBackground} backgroundFile={backgroundFile} onBackgroundChange={setBackgroundFile} backgroundError={backgroundError} onBackgroundError={setBackgroundError} />
     </div>
     {error && <p role="alert" className="settings-error">{error}</p>}
     {/* AI작성: 프로필과 장면을 설정 화면 하단에서 함께 저장하거나 취소한다. */}
-    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || backgroundError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>
     </section>
   </div>;
 }

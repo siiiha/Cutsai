@@ -3,11 +3,12 @@ import client from "./client.js";
 const path = "/account/studio-profile";
 
 // AI작성: 텍스트와 이미지 변경을 하나의 저장 요청으로 보낸다.
-export function saveStudioProfile(settings, avatar, characterImage) {
+export function saveStudioProfile(settings, avatar, characterImage, background) {
   const body = new FormData();
   body.append("settings", new Blob([JSON.stringify(settings)], { type: "application/json" }));
   if (avatar) body.append("avatar", avatar);
   if (characterImage) body.append("characterImage", characterImage);
+  if (background) body.append("background", background);
   return client.post(path, body);
 }
 
