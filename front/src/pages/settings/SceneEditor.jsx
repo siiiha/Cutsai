@@ -4,12 +4,23 @@ import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js
 import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
 import ImagePicker from "./SettingsImagePicker.jsx";
+import { useStudioImage } from "./studioProfileImages.js";
 
 // AI작성: 장면 입력과 업로드의 기존 제한을 화면과 저장 검증에 적용한다.
 const SCENE_MAX_COUNT = 10;
 const SCENE_DIALOGUE_MAX_LENGTH = 100;
 const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
+
+// AI작성: 저장된 이미지와 선택한 파일을 기존 이미지 훅으로 목록에 표시한다.
+function SceneListItem({ scene, index, active, activePreview, disabled, onSelect }) {
+  const preview = useStudioImage(`SCENE:${scene.imageId || "new"}`, !active && Boolean(scene.imageId), active ? null : scene.file);
+  const image = active ? activePreview : preview;
+  return <button type="button" className={active ? "is-active" : ""} aria-pressed={active} disabled={disabled} onClick={onSelect}>
+    <span className="studio-scene-thumbnail">{image?.url ? <img src={image.url} alt="" /> : <span aria-hidden="true">+</span>}</span>
+    <span>장면 {index + 1}</span>
+  </button>;
+}
 
 // AI작성: 장면 편집과 미리보기를 연결하고 전체 저장·취소 상태를 제공한다.
 const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange }, ref) {
@@ -123,6 +134,14 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   useImperativeHandle(ref, () => ({ save, cancel, validate }), [drafts, saved, busy, loading, loaded, dirty, invalidImage]);
 
   return <div className="studio-workspace">
+    {/* AI작성: 미리보기를 편집 영역 위에 넓게 표시한다. */}
+    <aside className="studio-preview" aria-labelledby="studio-preview-title">
+      <h3 id="studio-preview-title">작업실 미리보기</h3>
+      <div className="studio-preview-banner" style={{ backgroundImage: `url(${backgroundPreview?.url || defaultBackground})` }}>
+        <img src={scenePreview?.url || defaultCharacter} alt="" />
+        <div className="studio-preview-dialogue"><span>{character.trim() || "사이"}</span><p>{selected?.dialogue || "한 줄 대사를 입력해 주세요."}</p></div>
+      </div>
+    </aside>
     <div className="studio-editor">
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
       <label className="studio-field"><span>캐릭터 이름</span><input form="settings-profile-form" disabled={disabled} value={character} maxLength={30} onChange={event => onCharacterChange(event.target.value)} /></label>
@@ -133,18 +152,21 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         {loading && <p role="status">장면을 불러오는 중입니다.</p>}
         {!loading && error && <p className="settings-error" role="alert">{error}</p>}
         {!loading && !loaded && error && <button type="button" disabled={busy || disabled} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
-        {loaded && <>
-          {/* AI작성: 장면 하나만 선택해 편집하고 나머지는 작은 탭으로 표시한다. */}
-          <div className="studio-scene-tabs" aria-label="캐릭터 장면 선택">
-            {drafts.map((scene, index) => <button key={scene.key} type="button" className={index === selectedIndex ? "is-active" : ""} aria-pressed={index === selectedIndex} disabled={busy || disabled || Boolean(selected?.error)} onClick={() => setSelectedIndex(index)}>장면 {index + 1}</button>)}
+        {loaded && <div className="studio-scene-layout">
+          {/* AI작성: 장면 목록과 선택한 장면의 편집 폼을 나란히 배치한다. */}
+          <div className="studio-scene-list" aria-label="캐릭터 장면 목록">
+            <h4>장면 목록</h4>
+            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled || Boolean(selected?.error)} onSelect={() => setSelectedIndex(index)} />)}
             <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error) || drafts.length >= SCENE_MAX_COUNT} onClick={add}>+ 장면 추가</button>
           </div>
-          {selected ? <div className="studio-scene-fields">
+          <div className="studio-scene-edit"><h4>장면 편집</h4>
+          {selected && <div className="studio-scene-fields">
             <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} changeLabel="이미지 변경" disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
             <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small>{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
             <div className="studio-scene-actions"><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === 0} onClick={() => move(-1)}>위로</button><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === drafts.length - 1} onClick={() => move(1)}>아래로</button><button type="button" disabled={busy || disabled} onClick={remove}>장면 삭제</button></div>
-          </div> : <p>등록된 장면이 없습니다. 장면을 추가해 주세요.</p>}
-        </>}
+          </div>}
+          </div>
+        </div>}
         </div>
       </section>
       {/* AI작성: 배경 저장 API가 없어 선택한 배경은 이 화면의 미리보기에만 사용한다. */}
@@ -154,14 +176,6 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         <small>배경은 미리보기 전용이며 저장되지 않습니다.</small>
       </section>
     </div>
-    {/* AI작성: 실제 작업실 배너와 같은 가로 비율로 선택한 배경·장면을 미리 보여준다. */}
-    <aside className="studio-preview" aria-labelledby="studio-preview-title">
-      <h3 id="studio-preview-title">작업실 미리보기</h3>
-      <div className="studio-preview-banner" style={{ backgroundImage: `url(${backgroundPreview?.url || defaultBackground})` }}>
-        <img src={scenePreview?.url || defaultCharacter} alt="" />
-        <div className="studio-preview-dialogue"><span>{character.trim() || "사이"}</span><p>{selected?.dialogue || "한 줄 대사를 입력해 주세요."}</p></div>
-      </div>
-    </aside>
   </div>;
 });
 
