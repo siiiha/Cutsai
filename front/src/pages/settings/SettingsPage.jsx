@@ -67,13 +67,15 @@ export default function Settings() {
       .settings-scene-row{display:grid;gap:16px;padding:18px 0;border-top:1px solid #dfe5e1}.settings-scene-row>.row{flex-wrap:wrap;gap:8px}.settings-scene-row>.row strong{margin-right:auto}.settings-scene-editor>p{line-height:1.6}
       /* AI작성: 캐릭터 장면 제목을 프로필 항목과 같은 크기로 표시하고 이름 입력란을 카드 너비로 늘린다. */
       .settings-scene-editor h3{font-size:14px;font-weight:700}.settings-character-layout{grid-template-columns:minmax(0,1fr)}
+      /* AI작성: 텍스트 버튼 높이를 입력창과 맞추고 장면 항목을 다른 설정 행과 정렬한다. */
+      .settings-page button:not(.settings-image-select):not(.settings-image-remove){height:38px}.settings-scene-editor{margin-top:12px}.settings-scene-editor>.row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px}.settings-scene-editor>.row button{justify-self:start}
       /* AI작성: 장면 편집 모달은 화면 중앙에서 내용이 길면 내부 스크롤한다. */
       .settings-scene-modal{margin:auto;max-height:calc(100dvh - 40px);overflow:auto}.settings-scene-modal::backdrop{background:rgba(0,0,0,.45)}.settings-scene-modal form>p{line-height:1.6}
       /* AI작성: 캐릭터 이미지 영역을 프로필 사진과 같은 정사각형으로 표시한다. */
       .settings-character-image{width:120px;height:120px}
       /* AI작성: 이미지 추가 표시와 투명 이미지 뒤 배경을 기본 프로필 색상과 맞춘다. */
       .settings-image-select{background:#eee8fa;color:#6c538e}
-      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
+      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row,.settings-scene-editor>.row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
     `}</style>
     {/* AI작성: 페이지 설정과 프로필 카드를 서로 다른 아이콘으로 구분한다. */}
     <PageTitle icon={Settings2} title="내 정보 설정" />
