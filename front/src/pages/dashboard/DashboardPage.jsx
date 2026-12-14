@@ -4,7 +4,7 @@ import { AlarmClock, CalendarClock, CircleCheck, Pencil, UserRound } from "lucid
 import { useDashboardData } from "./useDashboardData.js";
 import DashboardStyles from "./DashboardStyles.jsx";
 import DashboardBanner from "./DashboardBanner.jsx";
-import { DEFAULT_CHARACTER_DIALOGUE, DEFAULT_CHARACTER_NAME } from "./dashboardModel.js";
+import { DEFAULT_CHARACTER_NAME, getSceneDialogue } from "./dashboardModel.js";
 import { getStudioProfile, getStudioSceneImage, getStudioScenes } from "../../api/studioProfileApi.js";
 import { useStudioImage } from "../settings/studioProfileImages.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
@@ -16,10 +16,10 @@ const CHARACTER_TRANSITION_MS = 350;
 // AI작성: 준비된 장면 이미지와 대사를 같은 시점에 표시한다.
 function DashboardSceneBanner({ scene, scenes, scenesLoaded, profile, view, active, onAdvance, dialogueKey, images, backgroundUrl }) {
   const characterName = profile?.characterName?.trim() || DEFAULT_CHARACTER_NAME;
-  const characterDialogue = scene?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE;
+  const characterDialogue = getSceneDialogue(scene);
 
   return <>
-    <DashboardBanner view={view} active={active} backgroundUrl={backgroundUrl} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} characterTransitionMs={CHARACTER_TRANSITION_MS} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} dialogueReserve={(scenes || []).map(item => item.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} onAdvance={onAdvance} dialogueKey={dialogueKey} />
+    <DashboardBanner view={view} active={active} backgroundUrl={backgroundUrl} characterUrl={images.current} previousCharacterUrl={images.previous} characterTransitionKey={dialogueKey} characterTransitionMs={CHARACTER_TRANSITION_MS} isDefaultCharacter={!scene?.imageId} showCharacter={Boolean(profile) && scenesLoaded} characterName={characterName} characterDialogue={characterDialogue} dialogueReserve={(scenes || []).map(getSceneDialogue)} onAdvance={onAdvance} dialogueKey={dialogueKey} />
   </>;
 }
 

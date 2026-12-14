@@ -1,6 +1,11 @@
 // AI작성: 대시보드와 미리보기에서 같은 기본 캐릭터 이름과 대사를 사용한다.
 export const DEFAULT_CHARACTER_NAME = "사이";
-export const DEFAULT_CHARACTER_DIALOGUE = "프로필 편집에서 메시지를 수정할 수 있어요!";
+const DEFAULT_CHARACTER_DIALOGUE = "프로필 편집에서 메시지를 수정할 수 있어요!";
+
+// AI작성: 이미지 전용 장면과 빈 대사에 같은 기본 안내를 표시한다.
+export function getSceneDialogue(scene) {
+  return scene?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE;
+}
 
 // AI작성: 서울 기준 오늘 날짜와 마감일의 날짜 차이를 구한다.
 export function daysUntil(dueDate, now = new Date()) {

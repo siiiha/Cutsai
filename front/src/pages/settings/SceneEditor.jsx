@@ -5,7 +5,7 @@ import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
 import DashboardBanner from "../dashboard/DashboardBanner.jsx";
 import DashboardStyles from "../dashboard/DashboardStyles.jsx";
-import { DEFAULT_CHARACTER_DIALOGUE, DEFAULT_CHARACTER_NAME } from "../dashboard/dashboardModel.js";
+import { DEFAULT_CHARACTER_NAME, getSceneDialogue } from "../dashboard/dashboardModel.js";
 import { useDashboardData } from "../dashboard/useDashboardData.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 import { useStudioImage } from "./studioProfileImages.js";
@@ -207,7 +207,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
       <DashboardStyles />
       {dashboard.loading && <p role="status">작업 현황을 불러오는 중입니다.</p>}
       {dashboard.error && <p role="alert">{dashboard.error} <button type="button" onClick={dashboard.load}>다시 시도</button></p>}
-      {!dashboard.loading && !dashboard.error && dashboard.view && <ScaledDashboardPreview><DashboardBanner preview view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || DEFAULT_CHARACTER_NAME} characterDialogue={selected?.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE} dialogueReserve={drafts.map(scene => scene.dialogue?.trim() || DEFAULT_CHARACTER_DIALOGUE)} /></ScaledDashboardPreview>}
+      {!dashboard.loading && !dashboard.error && dashboard.view && <ScaledDashboardPreview><DashboardBanner preview view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || DEFAULT_CHARACTER_NAME} characterDialogue={getSceneDialogue(selected)} dialogueReserve={drafts.map(getSceneDialogue)} /></ScaledDashboardPreview>}
     </aside>
     <div className="studio-editor">
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
