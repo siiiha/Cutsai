@@ -58,7 +58,7 @@ export default function ImagePicker({ kind, exists, selection, onChange, error, 
   }
 
   return <div className="settings-image-column">
-    <div className={`settings-image ${kind === "CHARACTER" ? "settings-character-image" : ""} ${kind === "BACKGROUND" ? "settings-background-image" : ""}`}>
+    <div className={`settings-image ${kind === "BACKGROUND" ? "settings-background-image" : ""}`}>
       <button type="button" className="settings-image-select" disabled={disabled} onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
         {/* AI작성: 프로필 기본 이미지는 헤더와 같은 보라색 사람 아이콘으로 표시한다. */}
         {image?.url || fallbackSrc ? <img src={image?.url || fallbackSrc} alt="" /> : kind === "AVATAR" ? <span className="settings-default-avatar" aria-hidden="true"><UserRound size={64} strokeWidth={1.8} /></span> : <span aria-hidden="true">+</span>}

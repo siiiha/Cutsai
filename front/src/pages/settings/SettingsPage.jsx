@@ -75,11 +75,9 @@ export default function Settings() {
       .studio-background-row{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px}.studio-background-row>.settings-image-column{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.studio-background-row .settings-actions{margin:0 0 0 auto}
       /* AI작성: 좁은 화면에서는 책갈피를 유지하고 장면 편집을 세로로 표시한다. */
       @media(max-width:700px){.settings-page{width:100%}.settings-tab-shell{padding-right:96px}.settings-bookmarks{left:auto;right:0;width:97px}.settings-page .settings-bookmarks button{padding:0 5px;font-size:11px;white-space:normal;line-height:1.2}.studio-scene-layout{grid-template-columns:minmax(125px,35%) minmax(0,1fr);gap:10px;padding:10px}.studio-scene-fields{grid-template-columns:1fr}.settings-tab-card{padding:18px}}
-      /* AI작성: 캐릭터 이미지 영역을 프로필 사진과 같은 정사각형으로 표시한다. */
-      .settings-character-image{width:120px;height:120px}
       /* AI작성: 이미지 추가 표시와 투명 이미지 뒤 배경을 기본 프로필 색상과 맞춘다. */
       .settings-image-select{background:#eee8fa;color:#6c538e}
-      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image,.settings-character-image{width:100px;height:100px}}
+      @media(hover:none){.settings-image-remove{opacity:1}}@media(max-width:600px){.settings-layout{grid-template-columns:1fr;gap:14px}.settings-fields label,.settings-account-row{grid-template-columns:1fr;gap:6px}.settings-account-row div{text-align:left}.settings-image{width:100px;height:100px}}
     `}</style>
     {/* AI작성: 페이지 설정과 프로필 카드를 서로 다른 아이콘으로 구분한다. */}
     <PageTitle icon={Settings2} title="내 정보 설정" />
