@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
@@ -21,6 +22,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const [reload, setReload] = useState(0);
   const [imageRevision, setImageRevision] = useState(0);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scenesOpen, setScenesOpen] = useState(true);
   const [scenePreview, setScenePreview] = useState(null);
   const [backgroundFile, setBackgroundFile] = useState(null);
   const [backgroundError, setBackgroundError] = useState("");
@@ -95,6 +97,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   // AI작성: 프로필 저장보다 먼저 장면의 빈 항목과 전체 업로드 크기를 검사한다.
   function validate() {
+    if (!loaded || invalidImage || drafts.some(scene => !scene.imageId && !scene.file && !scene.dialogue.trim())) setScenesOpen(true);
     if (dirty && (!loaded || loading || busy || invalidImage)) return "장면을 저장할 수 없습니다. 장면을 다시 확인해 주세요.";
     if (drafts.length > SCENE_MAX_COUNT || drafts.some(scene => scene.dialogue.length > SCENE_DIALOGUE_MAX_LENGTH
       || (!scene.imageId && !scene.file && !scene.dialogue.trim()))) return `장면은 최대 ${SCENE_MAX_COUNT}개이며, 각 장면에 이미지 또는 ${SCENE_DIALOGUE_MAX_LENGTH}자 이하 대사가 필요합니다.`;
@@ -124,7 +127,9 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
       <label className="studio-field"><span>캐릭터 이름</span><input form="settings-profile-form" disabled={disabled} value={character} maxLength={30} onChange={event => onCharacterChange(event.target.value)} /></label>
       <section className="studio-section" aria-labelledby="studio-scenes-title">
-        <div className="studio-section-heading"><h3 id="studio-scenes-title">캐릭터 장면</h3><small>최대 {SCENE_MAX_COUNT}개</small></div>
+        {/* AI작성: 장면 편집을 접어도 입력과 이미지 미리보기 상태는 유지한다. */}
+        <div className="studio-section-heading"><h3 id="studio-scenes-title"><button type="button" className="studio-scene-toggle" aria-expanded={scenesOpen} aria-controls="studio-scenes-content" onClick={() => setScenesOpen(open => !open)}>캐릭터 장면 <ChevronDown size={17} aria-hidden="true" /></button></h3><small>최대 {SCENE_MAX_COUNT}개</small></div>
+        <div id="studio-scenes-content" className="studio-scene-content" hidden={!scenesOpen}>
         {loading && <p role="status">장면을 불러오는 중입니다.</p>}
         {!loading && error && <p className="settings-error" role="alert">{error}</p>}
         {!loading && !loaded && error && <button type="button" disabled={busy || disabled} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
@@ -140,6 +145,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
             <div className="studio-scene-actions"><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === 0} onClick={() => move(-1)}>위로</button><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === drafts.length - 1} onClick={() => move(1)}>아래로</button><button type="button" disabled={busy || disabled} onClick={remove}>장면 삭제</button></div>
           </div> : <p>등록된 장면이 없습니다. 장면을 추가해 주세요.</p>}
         </>}
+        </div>
       </section>
       {/* AI작성: 배경 저장 API가 없어 선택한 배경은 이 화면의 미리보기에만 사용한다. */}
       <section className="studio-section" aria-labelledby="studio-background-title">
