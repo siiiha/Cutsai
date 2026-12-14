@@ -93,6 +93,9 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     document.getElementById(`settings-tab-${next}`)?.focus();
   }
 
+  // AI작성: 두 탭에서 같은 저장·취소 동작을 각 화면의 하단에 표시한다.
+  const actions = <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || backgroundError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>;
+
   return <div className="settings-tab-shell">
     {/* AI작성: 카드 오른쪽의 책갈피에서 설정 영역을 전환한다. */}
     <div className="settings-bookmarks" role="tablist" aria-label="내 정보 설정 구분" aria-orientation="vertical" onKeyDown={changeTab}>
@@ -128,11 +131,11 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     <div id="settings-panel-studio" className="settings-fieldset" role="tabpanel" aria-labelledby="settings-tab-studio" hidden={activeTab !== "studio"}>
       {/* AI작성: 프로필 제목과 동일한 크기와 아이콘 스타일을 적용한다. */}
       <h2><Palette aria-hidden="true" size={25} />작업실 설정</h2>
-      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} hasBackground={profile.hasBackground} backgroundFile={backgroundFile} onBackgroundChange={setBackgroundFile} backgroundError={backgroundError} onBackgroundError={setBackgroundError} />
+      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} hasBackground={profile.hasBackground} backgroundFile={backgroundFile} onBackgroundChange={setBackgroundFile} backgroundError={backgroundError} onBackgroundError={setBackgroundError} actions={activeTab === "studio" ? actions : null} />
     </div>
     {error && <p role="alert" className="settings-error">{error}</p>}
-    {/* AI작성: 프로필과 장면을 설정 화면 하단에서 함께 저장하거나 취소한다. */}
-    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || backgroundError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>
+    {/* AI작성: 프로필 탭에서는 기존 카드 하단 위치를 유지한다. */}
+    {activeTab === "profile" && actions}
     </section>
   </div>;
 }

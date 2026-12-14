@@ -65,7 +65,7 @@ function SceneListItem({ scene, index, active, activePreview, disabled, canRemov
 }
 
 // AI작성: 장면 편집과 미리보기를 연결하고 전체 저장·취소 상태를 제공한다.
-const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange, hasBackground, backgroundFile, onBackgroundChange, backgroundError, onBackgroundError }, ref) {
+const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange, hasBackground, backgroundFile, onBackgroundChange, backgroundError, onBackgroundError, actions }, ref) {
   const [drafts, setDrafts] = useState([]);
   const [saved, setSaved] = useState([]);
   const [loaded, setLoaded] = useState(false);
@@ -243,10 +243,15 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         {/* AI작성: 배경 편집도 캐릭터 장면과 함께 접고 펼친다. */}
         <section className="studio-section" aria-labelledby="studio-background-title">
           <div className="studio-section-heading"><h3 id="studio-background-title">작업실 배경</h3></div>
+          <div className="studio-background-row">
           <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={hasBackground} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={onBackgroundChange} onError={onBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
+          {actions}
+          </div>
         </section>
         </div>
       </section>
+      {/* AI작성: 장면 편집을 접어도 전체 저장과 취소는 사용할 수 있다. */}
+      {!scenesOpen && actions}
     </div>
   </div>;
 });
