@@ -10,11 +10,18 @@ const IMAGE_MAX_MEGAPIXELS = 16;
 const IMAGE_MAX_PIXELS = IMAGE_MAX_MEGAPIXELS * 1_000_000;
 
 // AI작성: 이미지 선택과 제거를 구분하여 저장 전 미리보기를 표시한다.
-export default function ImagePicker({ kind, exists, selection, onChange, error, onError, label }) {
+export default function ImagePicker({ kind, exists, selection, onChange, error, onError, label, changeLabel, onPreviewChange, fallbackSrc, disabled = false }) {
   const input = useRef(null);
   const selectionVersion = useRef(0);
   const image = useStudioImage(kind, exists, selection);
   const hasImage = selection !== false && (Boolean(selection) || exists);
+
+  // AI작성: 선택한 이미지의 미리보기 주소를 사용하는 화면과 공유한다.
+  useEffect(() => {
+    if (!onPreviewChange) return undefined;
+    onPreviewChange(image);
+    return () => onPreviewChange(null);
+  }, [image, onPreviewChange]);
 
   // AI작성: 취소나 화면 이동 후에는 진행 중인 이미지 검증 결과를 무시한다.
   useEffect(() => () => { selectionVersion.current++; }, []);
@@ -51,16 +58,18 @@ export default function ImagePicker({ kind, exists, selection, onChange, error, 
   }
 
   return <div className="settings-image-column">
-    <div className={`settings-image ${kind === "CHARACTER" ? "settings-character-image" : ""}`}>
-      <button type="button" className="settings-image-select" onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
+    <div className={`settings-image ${kind === "CHARACTER" ? "settings-character-image" : ""} ${kind === "BACKGROUND" ? "settings-background-image" : ""}`}>
+      <button type="button" className="settings-image-select" disabled={disabled} onClick={() => input.current?.click()} aria-label={`${label} 선택`}>
         {/* AI작성: 프로필 기본 이미지는 헤더와 같은 보라색 사람 아이콘으로 표시한다. */}
-        {image?.url ? <img src={image.url} alt="" /> : kind === "AVATAR" ? <span className="settings-default-avatar" aria-hidden="true"><UserRound size={64} strokeWidth={1.8} /></span> : <span aria-hidden="true">+</span>}
+        {image?.url || fallbackSrc ? <img src={image?.url || fallbackSrc} alt="" /> : kind === "AVATAR" ? <span className="settings-default-avatar" aria-hidden="true"><UserRound size={64} strokeWidth={1.8} /></span> : <span aria-hidden="true">+</span>}
       </button>
       {/* AI작성: 썸네일을 눌러 이미지를 수정할 수 있음을 표시한다. */}
-      <span className="settings-image-edit" aria-hidden="true"><Pencil size={18} /></span>
-      <input ref={input} className="settings-file" type="file" accept={IMAGE_TYPES.join(",")} onChange={choose} tabIndex={-1} />
-      {hasImage && <button type="button" className="settings-image-remove" aria-label={`${label} 제거`} onClick={() => { selectionVersion.current++; onChange(false); onError(""); }}>×</button>}
+      {!changeLabel && <span className="settings-image-edit" aria-hidden="true"><Pencil size={18} /></span>}
+      <input ref={input} className="settings-file" type="file" accept={IMAGE_TYPES.join(",")} onChange={choose} disabled={disabled} tabIndex={-1} />
+      {hasImage && <button type="button" className="settings-image-remove" disabled={disabled} aria-label={`${label} 제거`} onClick={() => { selectionVersion.current++; onChange(false); onError(""); }}>×</button>}
     </div>
+    {/* AI작성: 장면과 배경은 썸네일 옆에 명시적인 이미지 변경 버튼을 표시한다. */}
+    {changeLabel && <button type="button" disabled={disabled} onClick={() => input.current?.click()}>{changeLabel}</button>}
     {(error || image?.error) && <small className="settings-error" role="alert">{error || "저장된 이미지를 불러오지 못했습니다."}</small>}
   </div>;
 }

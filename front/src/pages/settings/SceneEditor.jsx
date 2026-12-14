@@ -1,53 +1,49 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
+import defaultBackground from "../dashboard/dashboard-background.webp";
+import defaultCharacter from "../dashboard/dashboard-default-character.webp";
 import ImagePicker from "./SettingsImagePicker.jsx";
 
-// AI작성: 장면과 대사 제한을 입력 검증 및 안내에서 함께 사용한다.
+// AI작성: 장면 입력과 업로드의 기존 제한을 화면과 저장 검증에 적용한다.
 const SCENE_MAX_COUNT = 10;
 const SCENE_DIALOGUE_MAX_LENGTH = 100;
-// AI작성: 장면 이미지 합계 제한을 저장 검증과 안내에 함께 사용한다.
 const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
 
-// AI작성: 장면 저장소는 프로필과 별도이므로 독립된 저장·취소 상태를 사용한다.
-const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled }, ref) {
+// AI작성: 장면 편집과 미리보기를 연결하고 전체 저장·취소 상태를 제공한다.
+const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, character, onCharacterChange }, ref) {
   const [drafts, setDrafts] = useState([]);
   const [saved, setSaved] = useState([]);
-  // AI작성: 조회 성공 전에는 빈 목록으로 기존 장면을 덮어쓰지 못하게 한다.
   const [loaded, setLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
   const [imageRevision, setImageRevision] = useState(0);
-  const [open, setOpen] = useState(false);
-  const dialog = useRef(null);
-  const snapshot = useRef([]);
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scenePreview, setScenePreview] = useState(null);
+  const [backgroundFile, setBackgroundFile] = useState(null);
+  const [backgroundError, setBackgroundError] = useState("");
+  const [backgroundPreview, setBackgroundPreview] = useState(null);
   const alive = useRef(false);
   const nextKey = useRef(0);
+  const selected = drafts[selectedIndex];
   const dirty = drafts.length !== saved.length || drafts.some((scene, index) =>
     scene.key !== saved[index]?.key || scene.imageId !== saved[index]?.imageId
     || scene.dialogue !== saved[index]?.dialogue || Boolean(scene.file));
   const invalidImage = drafts.some(scene => scene.error);
 
-  // AI작성: 전체 저장 버튼이 장면 변경 여부와 이미지 검증 상태를 함께 확인한다.
+  // AI작성: 하단 저장 버튼에 장면 변경과 이미지 검증 상태를 전달한다.
   useEffect(() => { onDirtyChange({ dirty, invalid: Boolean(invalidImage) }); }, [dirty, invalidImage, onDirtyChange]);
 
-  // AI작성: 장면 편집을 브라우저 모달로 열고 닫는다.
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (open && !element.open) element.showModal();
-    if (!open && element.open) element.close();
-  }, [open]);
-
-  // AI작성: 저장 응답의 새 장면 번호로 편집 기준을 교체한다.
+  // AI작성: 조회·저장 응답을 새 편집 기준으로 반영한다.
   function accept(scenes) {
     const next = scenes.map(scene => ({ ...scene, key: `saved-${scene.sceneId}`, dialogue: scene.dialogue || "", file: null, error: "" }));
     setLoaded(true); setSaved(next); setDrafts(next); setImageRevision(value => value + 1);
+    setSelectedIndex(index => Math.min(index, Math.max(0, next.length - 1)));
   }
 
-  // AI작성: 조회 실패 시 저장을 막고 재시도하며 화면 이탈 시 요청을 취소한다.
+  // AI작성: 조회에 실패하면 기존 장면이 빈 목록으로 덮어써지지 않도록 저장을 막는다.
   useEffect(() => {
     alive.current = true;
     const controller = new AbortController();
@@ -60,65 +56,57 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
     return () => { alive.current = false; controller.abort(); };
   }, [reload]);
 
-  // AI작성: 안정적인 편집 키로 비동기 이미지 검증 결과를 해당 장면에만 반영한다.
+  // AI작성: 안정적인 장면 키로 이미지 검증과 입력값을 반영한다.
   function update(key, patch) {
+    setError("");
     setDrafts(current => current.map(scene => scene.key === key ? { ...scene, ...patch } : scene));
   }
 
-  // AI작성: 아직 저장하지 않은 장면도 최대 열 개까지만 추가한다.
+  // AI작성: 새 장면을 추가한 즉시 선택한다.
   function add() {
-    setDrafts(current => current.length >= SCENE_MAX_COUNT ? current : [...current,
-      { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
+    if (drafts.length >= SCENE_MAX_COUNT) return;
+    setError("");
+    setSelectedIndex(drafts.length);
+    setDrafts(current => [...current, { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
   }
 
-  // AI작성: 이동 버튼으로 요청 배열의 순서를 바꾼다.
-  function move(index, direction) {
-    setDrafts(current => {
-      const next = [...current];
-      const target = index + direction;
-      if (target < 0 || target >= next.length) return current;
-      [next[index], next[target]] = [next[target], next[index]];
-      return next;
-    });
+  // AI작성: 선택한 장면의 순서와 선택 위치를 함께 변경한다.
+  function move(direction) {
+    const target = selectedIndex + direction;
+    if (target < 0 || target >= drafts.length) return;
+    const next = [...drafts];
+    [next[selectedIndex], next[target]] = [next[target], next[selectedIndex]];
+    setDrafts(next); setSelectedIndex(target); setError("");
   }
 
-  // AI작성: 취소 시 원본 목록과 이미지 검증 상태를 복원한다.
+  // AI작성: 선택한 장면을 제거하고 남은 장면을 선택한다.
+  function remove() {
+    setDrafts(current => current.filter((_, index) => index !== selectedIndex));
+    setSelectedIndex(index => Math.max(0, Math.min(index, drafts.length - 2)));
+    setError("");
+  }
+
+  // AI작성: 전체 취소 시 장면과 임시 배경을 마지막 저장 상태로 되돌린다.
   function cancel() {
     setDrafts(saved); setError(""); setImageRevision(value => value + 1);
+    setSelectedIndex(index => Math.min(index, Math.max(0, saved.length - 1)));
+    setBackgroundFile(null); setBackgroundError("");
   }
 
-  // AI작성: 모달을 열 때 현재 임시 반영 상태를 보관한다.
-  function openEditor() {
-    snapshot.current = drafts.map(scene => ({ ...scene }));
-    setError(""); setOpen(true);
-  }
-
-  // AI작성: 모달 취소 시 열기 전의 임시 상태로 되돌린다.
-  function closeEditor() {
-    setDrafts(snapshot.current); setError(""); setImageRevision(value => value + 1); setOpen(false);
-  }
-
-  // AI작성: 장면 입력을 확인한 뒤 전체 저장 전의 임시 상태로 유지한다.
-  function confirm(event) {
-    event.preventDefault();
+  // AI작성: 프로필 저장보다 먼저 장면의 빈 항목과 전체 업로드 크기를 검사한다.
+  function validate() {
+    if (dirty && (!loaded || loading || busy || invalidImage)) return "장면을 저장할 수 없습니다. 장면을 다시 확인해 주세요.";
     if (drafts.length > SCENE_MAX_COUNT || drafts.some(scene => scene.dialogue.length > SCENE_DIALOGUE_MAX_LENGTH
-      || (!scene.imageId && !scene.file && !scene.dialogue.trim()))) {
-      setError(`장면은 최대 ${SCENE_MAX_COUNT}개이며, 각 장면에 이미지 또는 ${SCENE_DIALOGUE_MAX_LENGTH}자 이하 대사가 필요합니다.`);
-      return;
-    }
-    // AI작성: 서버의 요청 전체 제한을 넘기기 전에 파일을 나누어 저장하도록 안내한다.
-    if (drafts.reduce((sum, scene) => sum + (scene.file?.size || 0), 0) > SCENE_UPLOAD_MAX_BYTES) {
-      setError(`한 번에 업로드하는 이미지 합계는 ${SCENE_UPLOAD_MAX_MB}MB 이하로 선택해 주세요. 일부 장면을 먼저 저장한 뒤 나머지를 추가할 수 있습니다.`);
-      return;
-    }
-    if (invalidImage) return;
-    setError(""); setOpen(false);
+      || (!scene.imageId && !scene.file && !scene.dialogue.trim()))) return `장면은 최대 ${SCENE_MAX_COUNT}개이며, 각 장면에 이미지 또는 ${SCENE_DIALOGUE_MAX_LENGTH}자 이하 대사가 필요합니다.`;
+    if (drafts.reduce((sum, scene) => sum + (scene.file?.size || 0), 0) > SCENE_UPLOAD_MAX_BYTES) return `한 번에 업로드하는 이미지 합계는 ${SCENE_UPLOAD_MAX_MB}MB 이하여야 합니다. 일부 장면을 먼저 저장한 뒤 나머지를 추가해 주세요.`;
+    return "";
   }
 
-  // AI작성: 하단 전체 저장에서 장면을 저장하고 실패 원인을 호출 화면에 전달한다.
+  // AI작성: 하단 저장에서 변경된 장면만 서버에 저장하고 실패를 상위 화면에 전달한다.
   async function save() {
     if (!dirty) return;
-    if (busy || loading || !loaded || invalidImage) throw new Error("장면을 저장할 수 없습니다. 장면을 다시 확인해 주세요.");
+    const validationError = validate();
+    if (validationError) throw new Error(validationError);
     setBusy(true); setError("");
     try {
       const result = await saveStudioScenes(drafts);
@@ -128,53 +116,47 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
     } finally { if (alive.current) setBusy(false); }
   }
 
-  // AI작성: 프로필 화면의 전체 저장·취소에서 장면 상태를 조작한다.
-  useImperativeHandle(ref, () => ({ save, cancel }), [drafts, saved, busy, loading, loaded, dirty, invalidImage]);
+  // AI작성: 설정 화면의 전체 저장과 취소가 장면 상태를 사용한다.
+  useImperativeHandle(ref, () => ({ save, cancel, validate }), [drafts, saved, busy, loading, loaded, dirty, invalidImage]);
 
-  return <div className="settings-scene-editor">
-    {/* AI작성: 장면 편집 버튼을 항목 제목 옆에 배치한다. */}
-    <div className="row"><h3>캐릭터 장면</h3>
-      {loaded && <button type="button" disabled={busy || disabled} onClick={openEditor}>장면 추가 / 편집</button>}
+  return <div className="studio-workspace">
+    <div className="studio-editor">
+      {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
+      <label className="studio-field"><span>캐릭터 이름</span><input form="settings-profile-form" disabled={disabled} value={character} maxLength={30} onChange={event => onCharacterChange(event.target.value)} /></label>
+      <section className="studio-section" aria-labelledby="studio-scenes-title">
+        <div className="studio-section-heading"><h3 id="studio-scenes-title">캐릭터 장면</h3><small>최대 {SCENE_MAX_COUNT}개</small></div>
+        {loading && <p role="status">장면을 불러오는 중입니다.</p>}
+        {!loading && error && <p className="settings-error" role="alert">{error}</p>}
+        {!loading && !loaded && error && <button type="button" disabled={busy || disabled} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
+        {loaded && <>
+          {/* AI작성: 장면 하나만 선택해 편집하고 나머지는 작은 탭으로 표시한다. */}
+          <div className="studio-scene-tabs" aria-label="캐릭터 장면 선택">
+            {drafts.map((scene, index) => <button key={scene.key} type="button" className={index === selectedIndex ? "is-active" : ""} aria-pressed={index === selectedIndex} disabled={busy || disabled || Boolean(selected?.error)} onClick={() => setSelectedIndex(index)}>장면 {index + 1}</button>)}
+            <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error) || drafts.length >= SCENE_MAX_COUNT} onClick={add}>+ 장면 추가</button>
+          </div>
+          {selected ? <div className="studio-scene-fields">
+            <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} changeLabel="이미지 변경" disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
+            <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small>{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
+            <div className="studio-scene-actions"><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === 0} onClick={() => move(-1)}>위로</button><button type="button" disabled={busy || disabled || Boolean(selected.error) || selectedIndex === drafts.length - 1} onClick={() => move(1)}>아래로</button><button type="button" disabled={busy || disabled} onClick={remove}>장면 삭제</button></div>
+          </div> : <p>등록된 장면이 없습니다. 장면을 추가해 주세요.</p>}
+        </>}
+      </section>
+      {/* AI작성: 배경 저장 API가 없어 선택한 배경은 이 화면의 미리보기에만 사용한다. */}
+      <section className="studio-section" aria-labelledby="studio-background-title">
+        <div className="studio-section-heading"><h3 id="studio-background-title">작업실 배경</h3></div>
+        <ImagePicker key={`background-${imageRevision}`} kind="BACKGROUND" exists={false} label="작업실 배경" changeLabel="배경 변경" disabled={busy || disabled} selection={backgroundFile} error={backgroundError} onChange={setBackgroundFile} onError={setBackgroundError} onPreviewChange={setBackgroundPreview} fallbackSrc={defaultBackground} />
+        <small>배경은 미리보기 전용이며 저장되지 않습니다.</small>
+      </section>
     </div>
-    {loading ? <p role="status">장면을 불러오는 중입니다.</p> : <>
-      {error && <p className="settings-error" role="alert">{error}</p>}
-      {!loaded && error && <button type="button" disabled={busy} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
-    </>}
-    {/* AI작성: 장면 편집 모달의 확인은 임시 반영이며 하단 저장에서 서버에 적용한다. */}
-    <dialog ref={dialog} className="card settings-modal settings-scene-modal" aria-labelledby="settings-scene-title" onCancel={event => { event.preventDefault(); if (!busy) closeEditor(); }}>
-      <form onSubmit={confirm}>
-      <h2 id="settings-scene-title">캐릭터 장면</h2>
-      {/* AI작성: 장면 개수와 작성 안내는 편집 모달 안에서 표시한다. */}
-      <p>이미지 또는 대사로 최대 {SCENE_MAX_COUNT}개의 장면을 만들 수 있어요.</p>
-      {drafts.length > 0 && <p>장면 {drafts.length}개</p>}
-      <p>장면을 확인한 뒤 아래 저장 버튼을 눌러 적용해 주세요.</p>
-      {error && <p className="settings-error" role="alert">{error}</p>}
-      <fieldset className="settings-fieldset" disabled={busy || !loaded}>
-        {!drafts.length && <p>등록된 장면이 없습니다. 장면 추가로 시작해 주세요.</p>}
-        {drafts.map((scene, index) => <section key={scene.key} className="settings-scene-row">
-          <div className="row"><strong>장면 {index + 1}</strong>
-            <button type="button" disabled={index === 0} aria-label={`장면 ${index + 1} 위로 이동`} onClick={() => move(index, -1)}>위로</button>
-            <button type="button" disabled={index === drafts.length - 1} aria-label={`장면 ${index + 1} 아래로 이동`} onClick={() => move(index, 1)}>아래로</button>
-            <button type="button" onClick={() => setDrafts(current => current.filter(item => item.key !== scene.key))}>장면 삭제</button>
-          </div>
-          <div className="settings-layout">
-            <ImagePicker key={`${scene.key}-${imageRevision}`} kind={`SCENE:${scene.imageId || "new"}`} exists={Boolean(scene.imageId)}
-              label={`장면 ${index + 1} 이미지`} selection={scene.file} error={scene.error}
-              onError={value => update(scene.key, { error: value })}
-              onChange={file => update(scene.key, file === false ? { imageId: null, file: null } : { file })} />
-            <div className="settings-fields"><label><span>장면 대사</span><input value={scene.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH}
-              onChange={event => update(scene.key, { dialogue: event.target.value })} /></label>
-              <small>{scene.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></div>
-          </div>
-        </section>)}
-        <button type="button" disabled={drafts.length >= SCENE_MAX_COUNT} onClick={add}>장면 추가 ({drafts.length}/{SCENE_MAX_COUNT})</button>
-        <div className="row settings-actions"><button type="button" onClick={closeEditor}>취소</button>
-          <button type="submit" className="primary" disabled={Boolean(invalidImage)}>확인</button></div>
-      </fieldset>
-      </form>
-    </dialog>
+    {/* AI작성: 실제 작업실 배너와 같은 가로 비율로 선택한 배경·장면을 미리 보여준다. */}
+    <aside className="studio-preview" aria-labelledby="studio-preview-title">
+      <h3 id="studio-preview-title">작업실 미리보기</h3>
+      <div className="studio-preview-banner" style={{ backgroundImage: `url(${backgroundPreview?.url || defaultBackground})` }}>
+        <img src={scenePreview?.url || defaultCharacter} alt="" />
+        <div className="studio-preview-dialogue"><span>{character.trim() || "사이"}</span><p>{selected?.dialogue || "한 줄 대사를 입력해 주세요."}</p></div>
+      </div>
+    </aside>
   </div>;
 });
 
 export default SceneEditor;
-

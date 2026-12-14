@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Heart, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { saveStudioProfile } from "../../api/studioProfileApi.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
@@ -21,6 +21,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
   const [imageRevision, setImageRevision] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [activeTab, setActiveTab] = useState("profile");
   const sceneEditor = useRef(null);
   const [sceneState, setSceneState] = useState({ dirty: false, invalid: false });
   // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
@@ -45,9 +46,13 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     if (busy || (!hasChanges && !sceneState.dirty) || avatarError || sceneState.invalid) return;
     // AI작성: 프로필 저장 API도 기존 닉네임을 포함해 서버와 같은 규칙으로 검증한다.
     const nicknameError = hasChanges ? validateNickname(nickname) : "";
-    if (nicknameError) { setError(nicknameError); return; }
+    if (nicknameError) { setActiveTab("profile"); setError(nicknameError); return; }
+    // AI작성: 장면 입력 오류를 프로필 저장 요청 전에 확인한다.
+    const sceneError = sceneState.dirty ? sceneEditor.current?.validate() : "";
+    if (sceneError) { setActiveTab("studio"); setError(sceneError); return; }
     // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
     if (message !== (profile.statusMessage || "") && message.length > STATUS_MESSAGE_MAX_LENGTH) {
+      setActiveTab("profile");
       setError(`한 줄 메시지는 ${STATUS_MESSAGE_MAX_LENGTH}자 이내로 입력해 주세요.`);
       return;
     }
@@ -76,9 +81,25 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     } finally { setBusy(false); }
   }
 
-  return <><form id="settings-profile-form" onSubmit={save} className="settings-form">
-    <fieldset disabled={busy} className="settings-fieldset">
-      <section className="card settings-card">
+  // AI작성: 방향키로 책갈피 탭 사이를 이동한다.
+  function changeTab(event) {
+    if (event.key !== "ArrowUp" && event.key !== "ArrowDown") return;
+    event.preventDefault();
+    const next = activeTab === "profile" ? "studio" : "profile";
+    setActiveTab(next);
+    document.getElementById(`settings-tab-${next}`)?.focus();
+  }
+
+  return <div className="settings-tab-shell">
+    {/* AI작성: 카드 오른쪽의 책갈피에서 설정 영역을 전환한다. */}
+    <div className="settings-bookmarks" role="tablist" aria-label="내 정보 설정 구분" aria-orientation="vertical" onKeyDown={changeTab}>
+      <button id="settings-tab-profile" type="button" role="tab" aria-selected={activeTab === "profile"} aria-controls="settings-panel-profile" tabIndex={activeTab === "profile" ? 0 : -1} onClick={() => setActiveTab("profile")}>프로필 및 계정</button>
+      <button id="settings-tab-studio" type="button" role="tab" aria-selected={activeTab === "studio"} aria-controls="settings-panel-studio" tabIndex={activeTab === "studio" ? 0 : -1} onClick={() => setActiveTab("studio")}>작업실 설정</button>
+    </div>
+    <section className="card settings-card settings-tab-card">
+    <div id="settings-panel-profile" role="tabpanel" aria-labelledby="settings-tab-profile" hidden={activeTab !== "profile"}>
+      <form id="settings-profile-form" onSubmit={save} className="settings-form" noValidate>
+      <fieldset disabled={busy} className="settings-fieldset">
         {/* AI작성: 카드의 목적을 공통 아이콘으로 구분한다. */}
         <h2><UserRound aria-hidden="true" size={25} />프로필 및 계정</h2>
         <div className="settings-layout">
@@ -97,22 +118,18 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
             <div className="settings-account-row"><span>회원 탈퇴</span><div><button type="button" className="settings-withdrawal-button danger" onClick={onWithdrawal}>탈퇴</button></div></div>
           </div>
         </div>
-      </section>
-    </fieldset>
-  </form>
-    {/* AI작성: 캐릭터 정보와 장면 편집을 하나의 카드에 표시한다. */}
-    <section className="card settings-card">
-      <h2><Heart aria-hidden="true" size={25} />작업실 캐릭터</h2>
-      <div className="settings-layout settings-character-layout">
-        <div className="settings-fields">
-          <label><span>캐릭터 이름</span><input form="settings-profile-form" disabled={busy} value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
-        </div>
-      </div>
-      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} />
-    </section>
+      </fieldset>
+      </form>
+    </div>
+    {/* AI작성: 다른 탭의 입력 상태를 유지하면서 작업실 설정만 전환해 보여준다. */}
+    <div id="settings-panel-studio" role="tabpanel" aria-labelledby="settings-tab-studio" hidden={activeTab !== "studio"}>
+      <h2>작업실 설정</h2>
+      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} />
+    </div>
     {error && <p role="alert" className="settings-error">{error}</p>}
     {/* AI작성: 프로필과 장면을 설정 화면 하단에서 함께 저장하거나 취소한다. */}
     <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>
-  </>;
+    </section>
+  </div>;
 }
 
