@@ -3,6 +3,9 @@ import { ChevronDown, GripVertical, X } from "lucide-react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
+import DashboardBanner from "../dashboard/DashboardBanner.jsx";
+import DashboardStyles from "../dashboard/DashboardStyles.jsx";
+import { useDashboardData } from "../dashboard/useDashboardData.js";
 import ImagePicker from "./SettingsImagePicker.jsx";
 import { useStudioImage } from "./studioProfileImages.js";
 
@@ -46,6 +49,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const [backgroundFile, setBackgroundFile] = useState(null);
   const [backgroundError, setBackgroundError] = useState("");
   const [backgroundPreview, setBackgroundPreview] = useState(null);
+  const dashboard = useDashboardData();
   const alive = useRef(false);
   const nextKey = useRef(0);
   const selected = drafts[selectedIndex];
@@ -145,12 +149,12 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   useImperativeHandle(ref, () => ({ save, cancel, validate }), [drafts, saved, busy, loading, loaded, dirty, invalidImage]);
 
   return <div className="studio-workspace">
-    {/* AI작성: 미리보기를 편집 영역 위에 넓게 표시한다. */}
+    {/* AI작성: 대시보드의 실제 배너에 저장 전 편집값을 전달한다. */}
     <aside className="studio-preview" aria-label="작업실 미리보기">
-      <div className="studio-preview-banner" style={{ backgroundImage: `url(${backgroundPreview?.url || defaultBackground})` }}>
-        <img src={scenePreview?.url || defaultCharacter} alt="" />
-        <div className="studio-preview-dialogue"><span>{character.trim() || "사이"}</span><p>{selected?.dialogue || "한 줄 대사를 입력해 주세요."}</p></div>
-      </div>
+      <DashboardStyles />
+      {dashboard.loading && <p role="status">작업 현황을 불러오는 중입니다.</p>}
+      {dashboard.error && <p role="alert">{dashboard.error} <button type="button" onClick={dashboard.load}>다시 시도</button></p>}
+      {!dashboard.loading && !dashboard.error && dashboard.view && <div className="dashboard-top"><DashboardBanner view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || "사이"} characterDialogue={selected?.dialogue || "한 줄 대사를 입력해 주세요."} /></div>}
     </aside>
     <div className="studio-editor">
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}

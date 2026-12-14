@@ -122,7 +122,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
       </form>
     </div>
     {/* AI작성: 다른 탭의 입력 상태를 유지하면서 작업실 설정만 전환해 보여준다. */}
-    <div id="settings-panel-studio" role="tabpanel" aria-labelledby="settings-tab-studio" hidden={activeTab !== "studio"}>
+    <div id="settings-panel-studio" className="settings-fieldset" role="tabpanel" aria-labelledby="settings-tab-studio" hidden={activeTab !== "studio"}>
       {/* AI작성: 프로필 제목과 동일한 크기와 아이콘 스타일을 적용한다. */}
       <h2><Palette aria-hidden="true" size={25} />작업실 설정</h2>
       <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} character={character} onCharacterChange={setCharacter} />
