@@ -216,7 +216,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         {loaded && <div className="studio-scene-layout">
           {/* AI작성: 장면 목록과 선택한 장면의 편집 폼을 나란히 배치한다. */}
           <div className="studio-scene-list" aria-label="캐릭터 장면 목록">
-            <div className="studio-scene-list-heading"><h4>장면 목록</h4>
+            <div className="studio-scene-heading"><h4>장면 목록</h4>
               {/* AI작성: 최대 개수에 도달하면 추가 아이콘을 숨기고 삭제 후 다시 표시한다. */}
               {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={14} aria-hidden="true" /></button>}
             </div>
@@ -231,7 +231,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
             {/* AI작성: 장면 개수 제한은 목록 아래 오른쪽에 안내한다. */}
             <small className="studio-scene-limit">최대 {SCENE_MAX_COUNT}개</small>
           </div>
-          <div className="studio-scene-edit"><h4>장면 편집</h4>
+          <div className="studio-scene-edit"><div className="studio-scene-heading"><h4>장면 편집</h4></div>
           {selected && <div className="studio-scene-fields">
             <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
             {/* AI작성: 장면 이름과 대사는 선택한 장면에 함께 저장한다. */}
