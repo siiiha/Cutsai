@@ -5,7 +5,8 @@
     <select id="find" resultType="com.siha.cutsai.member.dto.StudioProfile">
         SELECT m.nickname, p.studio_title, p.status_message, p.character_name, p.character_dialogue,
                EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'AVATAR') AS has_avatar,
-               EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'CHARACTER') AS has_character_image
+               EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'CHARACTER') AS has_character_image,
+               EXISTS(SELECT 1 FROM studio_profile_image WHERE member_id = m.member_id AND image_kind = 'BACKGROUND') AS has_background
         FROM member m LEFT JOIN studio_profile p ON p.member_id = m.member_id
         WHERE m.member_id = #{memberId} AND m.deleted_at IS NULL
     </select>

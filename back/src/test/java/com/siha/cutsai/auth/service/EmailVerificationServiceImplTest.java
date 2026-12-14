@@ -19,6 +19,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.SimpleTransactionStatus;
 
 /** AI작성: 인증 코드 검증과 재발송 제한의 서비스 규칙을 확인한다. */
 class EmailVerificationServiceImplTest {
@@ -72,7 +74,9 @@ class EmailVerificationServiceImplTest {
                     old.resendWindowStartedAt(), old.resendCount()));
             return 1;
         });
-        service = new EmailVerificationServiceImpl(mapper, members, encoder, provider);
+        PlatformTransactionManager transactions = mock(PlatformTransactionManager.class);
+        when(transactions.getTransaction(any())).thenAnswer(call -> new SimpleTransactionStatus());
+        service = new EmailVerificationServiceImpl(mapper, members, encoder, provider, transactions);
     }
 
     /** AI작성: 발송한 코드를 검증하면 성공 시각을 기록한다. */
@@ -206,8 +210,42 @@ class EmailVerificationServiceImplTest {
         ApiException error = assertThrows(ApiException.class,
                 () -> service.consumeVerified("test@example.com", Purpose.SIGNUP, wrong));
         assertEquals("AUTH-005", error.getCode());
+        assertEquals(1, state(Purpose.SIGNUP).failedAttempts());
         assertNotNull(state(Purpose.SIGNUP).verifiedAt());
         assertDoesNotThrow(() -> service.consumeVerified("test@example.com", Purpose.SIGNUP, correct));
+    }
+
+    /** AI작성: 가입과 재설정 모두 최종 확인을 다섯 번 틀리면 정상 코드도 차단한다. */
+    @Test
+    void locksFinalVerificationForBothPurposes() {
+        for (Purpose purpose : Purpose.values()) {
+            service.send("test@example.com", purpose);
+            String correct = delivered.get(purpose);
+            String wrong = correct.equals("000000") ? "000001" : "000000";
+            service.verify("test@example.com", purpose, correct);
+            for (int attempt = 1; attempt <= 5; attempt++) {
+                assertThrows(ApiException.class, () -> service.consumeVerified("test@example.com", purpose, wrong));
+                assertEquals(attempt, state(purpose).failedAttempts());
+            }
+            assertThrows(ApiException.class, () -> service.consumeVerified("test@example.com", purpose, correct));
+            assertEquals(5, state(purpose).failedAttempts());
+        }
+        verify(mapper, never()).consume(anyString(), anyString(), any());
+    }
+
+    /** AI작성: 별도 검증 직후 코드가 교체되면 이전 검증 결과로 사용 완료하지 못한다. */
+    @Test
+    void rejectsCodeReplacedBetweenValidationAndConsumption() {
+        service.send("test@example.com", Purpose.SIGNUP);
+        String code = delivered.get(Purpose.SIGNUP);
+        service.verify("test@example.com", Purpose.SIGNUP, code);
+        Verification checked = state(Purpose.SIGNUP);
+        Verification replaced = new Verification(encoder.encode("123456"), checked.expiresAt(), now(),
+                0, checked.resendWindowStartedAt(), 1);
+        when(mapper.findForUpdate("test@example.com", "SIGNUP"))
+                .thenReturn(Optional.of(checked), Optional.of(replaced));
+        assertThrows(ApiException.class, () -> service.consumeVerified("test@example.com", Purpose.SIGNUP, code));
+        verify(mapper, never()).consume(anyString(), anyString(), any());
     }
 
     /** AI작성: 목적에 해당하는 테스트 인증 상태를 조회한다. */

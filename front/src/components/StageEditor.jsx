@@ -1,12 +1,6 @@
 import { X } from "lucide-react";
 import { useRef } from "react";
-
-// AI작성: 방과 회차에서 재사용할 단계 입력 검증과 편집 UI를 제공한다.
-export function validateStages(stages) {
-  if (!stages.length) return "작업 단계는 최소 1개가 필요해요.";
-  if (stages.some(stage => !stage.name.trim() || stage.name.length > 8)) return "단계 이름은 앞뒤 공백을 포함해 8자 이하로 입력하고, 공백만 입력하지 마세요.";
-  return "";
-}
+import { STAGE_NAME_MAX_LENGTH } from "./stageValidation.js";
 
 // AI작성: 기존 ID를 유지하면서 단계 이름과 순서를 변경한다.
 export default function StageEditor({ stages, onChange, disabled, workspaceCreate = false, listLayout = false, maxStages, description }) {
@@ -38,7 +32,7 @@ export default function StageEditor({ stages, onChange, disabled, workspaceCreat
   // AI작성: 각 화면에서 입력과 이동·삭제 동작을 공유한다.
   const rows = stages.map((stage, index) => <div key={stage.key} className={useListLayout ? "stage-editor-row" : undefined} style={useListLayout ? undefined : { display: "flex", gap: 4, marginTop: 6 }}>
     {useListLayout && <span className="stage-editor-number" aria-hidden="true">{index + 1}</span>}
-    <input ref={element => focusAddedStage(element, stage.key)} style={useListLayout ? undefined : { minWidth: 0, flex: 1 }} aria-label={`${index + 1}번째 단계 이름`} value={stage.name} maxLength={8} onChange={event => onChange(stages.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} />
+    <input ref={element => focusAddedStage(element, stage.key)} style={useListLayout ? undefined : { minWidth: 0, flex: 1 }} aria-label={`${index + 1}번째 단계 이름`} value={stage.name} maxLength={STAGE_NAME_MAX_LENGTH} onChange={event => onChange(stages.map((item, i) => i === index ? { ...item, name: event.target.value } : item))} />
     <button type="button" aria-label={`${index + 1}번째 단계 위로 이동`} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
     <button type="button" aria-label={`${index + 1}번째 단계 아래로 이동`} disabled={index === stages.length - 1} onClick={() => move(index, 1)}>↓</button>
     <button type="button" aria-label={`${index + 1}번째 단계 삭제`} disabled={stages.length === 1} onClick={() => onChange(stages.filter((_, i) => i !== index))}>{useListLayout ? <X size={17} aria-hidden="true" /> : "삭제"}</button>
