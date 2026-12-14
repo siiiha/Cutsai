@@ -198,7 +198,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
       <label className="studio-field"><span>캐릭터 이름</span><input form="settings-profile-form" disabled={disabled} value={character} maxLength={30} onChange={event => onCharacterChange(event.target.value)} /></label>
       <section className="studio-section" aria-labelledby="studio-scenes-title">
         {/* AI작성: 장면 편집을 접어도 입력과 이미지 미리보기 상태는 유지한다. */}
-        <div className="studio-section-heading"><h3 id="studio-scenes-title"><button type="button" className="studio-scene-toggle" aria-expanded={scenesOpen} aria-controls="studio-scenes-content" onClick={() => setScenesOpen(open => !open)}>캐릭터 장면 <ChevronDown size={17} aria-hidden="true" /></button></h3><small>최대 {SCENE_MAX_COUNT}개</small></div>
+        <div className="studio-section-heading"><h3 id="studio-scenes-title"><button type="button" className="studio-scene-toggle" aria-expanded={scenesOpen} aria-controls="studio-scenes-content" onClick={() => setScenesOpen(open => !open)}>캐릭터 장면 <ChevronDown size={17} aria-hidden="true" /></button></h3></div>
         <div id="studio-scenes-content" className="studio-scene-content" hidden={!scenesOpen}>
         {loading && <p role="status">장면을 불러오는 중입니다.</p>}
         {!loading && error && <p className="settings-error" role="alert">{error}</p>}
@@ -218,6 +218,8 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
               onDrop={event => { event.preventDefault(); move(drafts.findIndex(item => item.key === draggedKey), index); endDrag(); }} onDragEnd={endDrag}
               onKeyDown={event => { if (event.altKey && !selected?.error && (event.key === "ArrowUp" || event.key === "ArrowDown")) { event.preventDefault(); move(index, index + (event.key === "ArrowUp" ? -1 : 1)); } }} />)}
             </div>
+            {/* AI작성: 장면 개수 제한은 목록 아래 오른쪽에 안내한다. */}
+            <small className="studio-scene-limit">최대 {SCENE_MAX_COUNT}개</small>
           </div>
           <div className="studio-scene-edit"><h4>장면 편집</h4>
           {selected && <div className="studio-scene-fields">
