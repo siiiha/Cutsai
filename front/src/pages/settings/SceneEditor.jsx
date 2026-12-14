@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, GripVertical, X } from "lucide-react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import defaultBackground from "../dashboard/dashboard-background.webp";
@@ -15,6 +15,33 @@ const SCENE_DIALOGUE_MAX_LENGTH = 100;
 const SCENE_NAME_MAX_LENGTH = 30;
 const SCENE_UPLOAD_MAX_MB = 10;
 const SCENE_UPLOAD_MAX_BYTES = SCENE_UPLOAD_MAX_MB * 1024 * 1024;
+
+// AI작성: 실제 배너의 가로·세로 비율을 유지하며 설정 카드 너비에 맞춘다.
+function ScaledDashboardPreview({ children }) {
+  const frame = useRef(null);
+  const content = useRef(null);
+  const [size, setSize] = useState({ scale: 1, height: 0 });
+
+  // AI작성: 카드 너비와 배너 내용이 바뀌어도 축소 비율과 높이를 함께 갱신한다.
+  useLayoutEffect(() => {
+    const resize = () => {
+      const width = content.current?.offsetWidth;
+      if (!width) return;
+      const scale = Math.min(1, frame.current.clientWidth / width);
+      const height = content.current.offsetHeight * scale;
+      setSize(current => current.scale === scale && current.height === height ? current : { scale, height });
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(frame.current);
+    observer.observe(content.current);
+    resize();
+    return () => observer.disconnect();
+  }, []);
+
+  return <div className="studio-preview-frame" ref={frame} style={{ height: size.height }}>
+    <div ref={content} className="studio-preview-content dashboard-top" style={{ transform: `scale(${size.scale})` }}>{children}</div>
+  </div>;
+}
 
 // AI작성: 저장된 이미지와 선택한 파일을 기존 이미지 훅으로 목록에 표시한다.
 function SceneListItem({ scene, index, active, activePreview, disabled, canReorder, dragging, dropTarget, onSelect, onRemove, onDragStart, onDragOver, onDrop, onDragEnd, onKeyDown }) {
@@ -154,7 +181,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
       <DashboardStyles />
       {dashboard.loading && <p role="status">작업 현황을 불러오는 중입니다.</p>}
       {dashboard.error && <p role="alert">{dashboard.error} <button type="button" onClick={dashboard.load}>다시 시도</button></p>}
-      {!dashboard.loading && !dashboard.error && dashboard.view && <div className="dashboard-top"><DashboardBanner view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || "사이"} characterDialogue={selected?.dialogue || "한 줄 대사를 입력해 주세요."} /></div>}
+      {!dashboard.loading && !dashboard.error && dashboard.view && <ScaledDashboardPreview><DashboardBanner view={dashboard.view} active={dashboard.active} backgroundUrl={backgroundPreview?.url || defaultBackground} characterUrl={scenePreview?.url || defaultCharacter} isDefaultCharacter={!scenePreview?.url} showCharacter characterName={character.trim() || "사이"} characterDialogue={selected?.dialogue || "한 줄 대사를 입력해 주세요."} /></ScaledDashboardPreview>}
     </aside>
     <div className="studio-editor">
       {/* AI작성: 기존 캐릭터 이름 입력을 장면 편집 영역에 유지한다. */}
