@@ -67,6 +67,8 @@ export default function Settings() {
       .settings-scene-row{display:grid;gap:16px;padding:18px 0;border-top:1px solid #dfe5e1}.settings-scene-row>.row{flex-wrap:wrap;gap:8px}.settings-scene-row>.row strong{margin-right:auto}.settings-scene-editor>p{line-height:1.6}
       /* AI작성: 캐릭터 장면 제목을 프로필 항목과 같은 크기로 표시하고 이름 입력란을 카드 너비로 늘린다. */
       .settings-scene-editor h3{font-size:14px;font-weight:700}.settings-form + .settings-card > .settings-layout{grid-template-columns:minmax(0,1fr)}
+      /* AI작성: 장면 편집 모달은 화면 중앙에서 내용이 길면 내부 스크롤한다. */
+      .settings-scene-modal{margin:auto;max-height:calc(100dvh - 40px);overflow:auto}.settings-scene-modal::backdrop{background:rgba(0,0,0,.45)}.settings-scene-modal form>p{line-height:1.6}
       /* AI작성: 캐릭터 이미지 영역을 프로필 사진과 같은 정사각형으로 표시한다. */
       .settings-character-image{width:120px;height:120px}
       /* AI작성: 이미지 추가 표시와 투명 이미지 뒤 배경을 기본 프로필 색상과 맞춘다. */
@@ -77,7 +79,7 @@ export default function Settings() {
     <PageTitle icon={Settings2} title="내 정보 설정" />
     {loading && <p role="status">계정 정보를 불러오는 중입니다.</p>}
     {error && <p role="alert">{error} <button type="button" onClick={() => setReload(value => value + 1)}>다시 시도</button></p>}
-    {!loading && account && profile && <ProfileEditor profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={saved => { setProfile(saved); setSavedModal(true); }} />}
+    {!loading && account && profile && <ProfileEditor profile={profile} account={account} onPassword={() => setModal(true)} onWithdrawal={() => setWithdrawalOpen(true)} onSaved={(saved, showModal) => { setProfile(saved); if (showModal) setSavedModal(true); }} />}
     {/* AI작성: 설정 화면을 다시 불러오지 않고 탈퇴 모달을 표시한다. */}
     {withdrawalOpen && <WithdrawalModal onClose={() => setWithdrawalOpen(false)} />}
     {modal && <PasswordModal onClose={() => setModal(false)} />}

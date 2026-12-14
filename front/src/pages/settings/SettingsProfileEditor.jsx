@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Heart, UserRound } from "lucide-react";
 import { saveStudioProfile } from "../../api/studioProfileApi.js";
 import { useAuthStore } from "../../stores/useAuthStore.js";
@@ -24,6 +24,8 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
   const [imageRevision, setImageRevision] = useState(0);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const sceneEditor = useRef(null);
+  const [sceneState, setSceneState] = useState({ dirty: false, invalid: false });
   // AI작성: 마지막 저장값과 입력값 또는 이미지 변경 여부를 비교한다.
   const hasChanges = nickname !== (profile.nickname || "")
     || studioTitle !== (profile.studioTitle || "")
@@ -39,14 +41,15 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     setCharacter(profile.characterName || ""); setDialogue(profile.characterDialogue || "");
     setAvatarFile(null); setCharacterFile(null); setAvatarError(""); setCharacterError(""); setError("");
     setImageRevision(value => value + 1);
+    sceneEditor.current?.cancel();
   }
 
   // AI작성: 변경하지 않은 이미지는 생략하고 제거는 별도 플래그로 전송한다.
   async function save(event) {
     event.preventDefault();
-    if (busy || !hasChanges || avatarError || characterError) return;
+    if (busy || (!hasChanges && !sceneState.dirty) || avatarError || characterError || sceneState.invalid) return;
     // AI작성: 프로필 저장 API도 기존 닉네임을 포함해 서버와 같은 규칙으로 검증한다.
-    const nicknameError = validateNickname(nickname);
+    const nicknameError = hasChanges ? validateNickname(nickname) : "";
     if (nicknameError) { setError(nicknameError); return; }
     // AI작성: 기존 긴 메시지는 유지하되 새로 변경하는 메시지는 22자 이내로 검증한다.
     if (message !== (profile.statusMessage || "") && message.length > STATUS_MESSAGE_MAX_LENGTH) {
@@ -54,18 +57,26 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
       return;
     }
     setBusy(true); setError("");
+    let savedProfile = profile;
+    let profileSaved = false;
     try {
-      const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
-      const saved = response.data.data;
-      const auth = useAuthStore.getState();
-      if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: saved.nickname } });
-      // AI작성: 프로필 저장 후 이미지 선택을 초기화하면서 장면 편집 내용은 유지한다.
-      setNickname(saved.nickname || ""); setStudioTitle(saved.studioTitle || ""); setMessage(saved.statusMessage || "");
-      setCharacter(saved.characterName || ""); setDialogue(saved.characterDialogue || "");
-      setAvatarFile(null); setCharacterFile(null); setImageRevision(value => value + 1);
-      onSaved(saved);
+      if (hasChanges) {
+        const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: dialogue.trim(), resetAvatar: avatarFile === false, resetCharacterImage: characterFile === false }, avatarFile, characterFile);
+        savedProfile = response.data.data;
+        profileSaved = true;
+        const auth = useAuthStore.getState();
+        if (auth.member) auth.setAuth({ accessToken: auth.accessToken, member: { ...auth.member, nickname: savedProfile.nickname } });
+        // AI작성: 프로필만 먼저 저장됐어도 재시도 시 저장된 값을 기준으로 유지한다.
+        setNickname(savedProfile.nickname || ""); setStudioTitle(savedProfile.studioTitle || ""); setMessage(savedProfile.statusMessage || "");
+        setCharacter(savedProfile.characterName || ""); setDialogue(savedProfile.characterDialogue || "");
+        setAvatarFile(null); setCharacterFile(null); setImageRevision(value => value + 1);
+        onSaved(savedProfile, false);
+      }
+      if (sceneState.dirty) await sceneEditor.current.save();
+      onSaved(savedProfile, true);
     } catch (requestError) {
-      setError(requestError.response?.data?.error?.message || "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
+      const detail = requestError.response?.data?.error?.message || (profileSaved || !hasChanges ? requestError.message : "프로필을 저장하지 못했습니다. 다시 시도해 주세요.");
+      setError(profileSaved ? `프로필은 저장됐지만 장면은 저장하지 못했습니다. ${detail}` : detail);
     } finally { setBusy(false); }
   }
 
@@ -92,8 +103,6 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
         </div>
       </section>
     </fieldset>
-    {error && <p role="alert" className="settings-error">{error}</p>}
-    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button className="primary" type="submit" disabled={busy || !hasChanges || Boolean(avatarError || characterError)}>{busy ? "저장 중" : "저장"}</button></div>
   </form>
     {/* AI작성: 캐릭터 정보와 장면 편집을 하나의 카드에 표시한다. */}
     <section className="card settings-card">
@@ -103,8 +112,11 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
           <label><span>캐릭터 이름</span><input form="settings-profile-form" disabled={busy} value={character} maxLength={30} onChange={event => setCharacter(event.target.value)} /></label>
         </div>
       </div>
-      <SceneEditor />
+      <SceneEditor ref={sceneEditor} onDirtyChange={setSceneState} disabled={busy} />
     </section>
+    {error && <p role="alert" className="settings-error">{error}</p>}
+    {/* AI작성: 프로필과 장면을 설정 화면 하단에서 함께 저장하거나 취소한다. */}
+    <div className="row settings-actions"><button type="button" disabled={busy} onClick={cancel}>취소</button><button form="settings-profile-form" className="primary" type="submit" disabled={busy || (!hasChanges && !sceneState.dirty) || Boolean(avatarError || characterError || sceneState.invalid)}>{busy ? "저장 중" : "저장"}</button></div>
   </>;
 }
 
