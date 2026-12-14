@@ -203,7 +203,8 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
               onDragOver={event => { if (draggedKey) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; setDropKey(scene.key); } }}
               onDrop={event => { event.preventDefault(); move(drafts.findIndex(item => item.key === draggedKey), index); endDrag(); }} onDragEnd={endDrag}
               onKeyDown={event => { if (event.altKey && !selected?.error && (event.key === "ArrowUp" || event.key === "ArrowDown")) { event.preventDefault(); move(index, index + (event.key === "ArrowUp" ? -1 : 1)); } }} />)}
-            <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error) || drafts.length >= SCENE_MAX_COUNT} onClick={add}>+ 장면 추가</button>
+            {/* AI작성: 최대 개수에 도달하면 추가 버튼을 숨기고 삭제 후 다시 표시한다. */}
+            {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}>+ 장면 추가</button>}
           </div>
           <div className="studio-scene-edit"><h4>장면 편집</h4>
           {selected && <div className="studio-scene-fields">
@@ -211,7 +212,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
             {/* AI작성: 장면 이름과 대사는 선택한 장면에 함께 저장한다. */}
             <div className="studio-scene-text-fields">
             <label className="studio-field"><span>장면 이름</span><input value={selected.sceneName} maxLength={SCENE_NAME_MAX_LENGTH} placeholder={`장면 ${selectedIndex + 1}`} disabled={busy || disabled} onChange={event => update(selected.key, { sceneName: event.target.value })} /></label>
-            <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small>{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
+            <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small className="studio-field-count">{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
             </div>
           </div>}
           </div>
