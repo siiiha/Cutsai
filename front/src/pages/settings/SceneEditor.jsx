@@ -132,18 +132,21 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
   useImperativeHandle(ref, () => ({ save, cancel }), [drafts, saved, busy, loading, loaded, dirty, invalidImage]);
 
   return <div className="settings-scene-editor">
-    {/* AI작성: 장면 목록은 카드에 요약하고 편집은 별도 모달에서 진행한다. */}
-    <h3>캐릭터 장면</h3>
-    <p>이미지 또는 대사로 최대 {SCENE_MAX_COUNT}개의 장면을 만들 수 있어요.</p>
+    {/* AI작성: 장면 편집 버튼을 항목 제목 옆에 배치한다. */}
+    <div className="row"><h3>캐릭터 장면</h3>
+      {loaded && <button type="button" disabled={busy || disabled} onClick={openEditor}>장면 추가 / 편집</button>}
+    </div>
     {loading ? <p role="status">장면을 불러오는 중입니다.</p> : <>
       {error && <p className="settings-error" role="alert">{error}</p>}
       {!loaded && error && <button type="button" disabled={busy} onClick={() => setReload(value => value + 1)}>다시 불러오기</button>}
-      {loaded && <><p>{drafts.length ? `장면 ${drafts.length}개` : "등록된 장면이 없습니다."}</p><button type="button" disabled={busy || disabled} onClick={openEditor}>장면 추가 / 편집</button></>}
     </>}
     {/* AI작성: 장면 편집 모달의 확인은 임시 반영이며 하단 저장에서 서버에 적용한다. */}
     <dialog ref={dialog} className="card settings-modal settings-scene-modal" aria-labelledby="settings-scene-title" onCancel={event => { event.preventDefault(); if (!busy) closeEditor(); }}>
       <form onSubmit={confirm}>
       <h2 id="settings-scene-title">캐릭터 장면</h2>
+      {/* AI작성: 장면 개수와 작성 안내는 편집 모달 안에서 표시한다. */}
+      <p>이미지 또는 대사로 최대 {SCENE_MAX_COUNT}개의 장면을 만들 수 있어요.</p>
+      {drafts.length > 0 && <p>장면 {drafts.length}개</p>}
       <p>장면을 확인한 뒤 아래 저장 버튼을 눌러 적용해 주세요.</p>
       {error && <p className="settings-error" role="alert">{error}</p>}
       <fieldset className="settings-fieldset" disabled={busy || !loaded}>
