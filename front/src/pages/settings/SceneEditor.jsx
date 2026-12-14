@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
-import { ChevronDown, GripVertical, X } from "lucide-react";
+import { ChevronDown, GripVertical, Plus, X } from "lucide-react";
 import { getStudioScenes, saveStudioScenes } from "../../api/studioProfileApi.js";
 import defaultBackground from "../dashboard/dashboard-background.webp";
 import defaultCharacter from "../dashboard/dashboard-default-character.webp";
@@ -78,6 +78,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const dashboard = useDashboardData();
   const alive = useRef(false);
   const nextKey = useRef(0);
+  const sceneList = useRef(null);
   const selected = drafts[selectedIndex];
   const dirty = drafts.length !== saved.length || drafts.some((scene, index) =>
     scene.key !== saved[index]?.key || scene.imageId !== saved[index]?.imageId
@@ -86,6 +87,17 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
 
   // AI작성: 하단 저장 버튼에 장면 변경과 이미지 검증 상태를 전달한다.
   useEffect(() => { onDirtyChange({ dirty, invalid: Boolean(invalidImage) }); }, [dirty, invalidImage, onDirtyChange]);
+
+  // AI작성: 장면을 추가하거나 선택을 옮기면 목록 안에서 선택한 항목이 보이도록 한다.
+  useEffect(() => {
+    const list = sceneList.current;
+    const active = list?.querySelector('[aria-pressed="true"]');
+    if (!list || !active) return;
+    const bounds = list.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    if (item.bottom > bounds.bottom) list.scrollTop += item.bottom - bounds.bottom;
+    else if (item.top < bounds.top) list.scrollTop -= bounds.top - item.top;
+  }, [selectedIndex, drafts.length]);
 
   // AI작성: 조회·저장 응답을 새 편집 기준으로 반영한다.
   function accept(scenes) {
@@ -194,15 +206,18 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
         {loaded && <div className="studio-scene-layout">
           {/* AI작성: 장면 목록과 선택한 장면의 편집 폼을 나란히 배치한다. */}
           <div className="studio-scene-list" aria-label="캐릭터 장면 목록">
-            <h4>장면 목록</h4>
+            <div className="studio-scene-list-heading"><h4>장면 목록</h4>
+              {/* AI작성: 최대 개수에 도달하면 추가 아이콘을 숨기고 삭제 후 다시 표시한다. */}
+              {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={18} aria-hidden="true" /></button>}
+            </div>
+            <div ref={sceneList} className="studio-scene-scroll">
             {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
               onSelect={() => { if (!selected?.error) setSelectedIndex(index); }} onRemove={() => remove(index)}
               onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", scene.key); setDraggedKey(scene.key); }}
               onDragOver={event => { if (draggedKey) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; setDropKey(scene.key); } }}
               onDrop={event => { event.preventDefault(); move(drafts.findIndex(item => item.key === draggedKey), index); endDrag(); }} onDragEnd={endDrag}
               onKeyDown={event => { if (event.altKey && !selected?.error && (event.key === "ArrowUp" || event.key === "ArrowDown")) { event.preventDefault(); move(index, index + (event.key === "ArrowUp" ? -1 : 1)); } }} />)}
-            {/* AI작성: 최대 개수에 도달하면 추가 버튼을 숨기고 삭제 후 다시 표시한다. */}
-            {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}>+ 장면 추가</button>}
+            </div>
           </div>
           <div className="studio-scene-edit"><h4>장면 편집</h4>
           {selected && <div className="studio-scene-fields">
