@@ -10,10 +10,12 @@ const IMAGE_MAX_MEGAPIXELS = 16;
 const IMAGE_MAX_PIXELS = IMAGE_MAX_MEGAPIXELS * 1_000_000;
 
 // AI작성: 이미지 선택과 제거를 구분하여 저장 전 미리보기를 표시한다.
-export default function ImagePicker({ kind, exists, selection, onChange, error, onError, label, changeLabel, onPreviewChange, fallbackSrc, disabled = false }) {
+export default function ImagePicker({ kind, exists, selection, onChange, error, onError, label, changeLabel, onPreviewChange, fallbackSrc, storedImage, onImageRetry, disabled = false }) {
   const input = useRef(null);
   const selectionVersion = useRef(0);
-  const image = useStudioImage(kind, exists, selection);
+  // AI작성: 저장된 장면은 공유 이미지를 사용하고 새 파일은 기존 미리보기 훅을 사용한다.
+  const localImage = useStudioImage(kind, storedImage === undefined ? exists : false, selection);
+  const image = selection === false ? null : selection ? localImage : storedImage === undefined ? localImage : storedImage;
   const hasImage = selection !== false && (Boolean(selection) || exists);
 
   // AI작성: 선택한 이미지의 미리보기 주소를 사용하는 화면과 공유한다.
@@ -71,6 +73,8 @@ export default function ImagePicker({ kind, exists, selection, onChange, error, 
     {/* AI작성: 장면과 배경은 썸네일 옆에 명시적인 이미지 변경 버튼을 표시한다. */}
     {changeLabel && <button type="button" disabled={disabled} onClick={() => input.current?.click()}>{changeLabel}</button>}
     {(error || image?.error) && <small className="settings-error" role="alert">{error || "저장된 이미지를 불러오지 못했습니다."}</small>}
+    {/* AI작성: 공유 장면 이미지의 조회 실패는 화면을 떠나지 않고 다시 시도한다. */}
+    {!selection && image?.error && onImageRetry && <button type="button" disabled={disabled} onClick={onImageRetry}>이미지 다시 불러오기</button>}
   </div>;
 }
 
