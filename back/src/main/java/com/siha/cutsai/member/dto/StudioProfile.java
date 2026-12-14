@@ -16,7 +16,7 @@ public record StudioProfile(String nickname, String studioTitle, String statusMe
                          @NotBlank @Size(min = NicknamePolicy.MIN_LENGTH, max = NicknamePolicy.MAX_LENGTH) String nickname,
     // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
                          @Size(max = 20) String studioTitle,
-                         @Size(max = 22) String statusMessage,
+                         String statusMessage,
                          @Size(max = 30) String characterName,
                          @Size(max = 100) String characterDialogue,
                          boolean resetAvatar, boolean resetCharacterImage, Boolean resetBackground) {}

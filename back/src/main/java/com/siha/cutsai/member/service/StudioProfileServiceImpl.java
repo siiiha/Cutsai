@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.Objects;
 import java.util.Set;
 
 @Service
@@ -46,8 +47,17 @@ public class StudioProfileServiceImpl implements StudioProfileService {
         boolean resetBackground = Boolean.TRUE.equals(update.resetBackground());
         Image backgroundImage = validateImage(background, resetBackground);
         accounts.changeNickname(memberId, update.nickname());
-    // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
-        profiles.save(memberId, update.studioTitle() != null, text(update.studioTitle()), text(update.statusMessage()), text(update.characterName()), text(update.characterDialogue()));
+        // AI작성: 회원 잠금 이후 기존 22자 초과 소개가 변경되지 않았을 때만 그대로 보존한다.
+        String statusMessage = text(update.statusMessage());
+        if (update.statusMessage() != null && update.statusMessage().length() > 22) {
+            String previousStatus = get(memberId).statusMessage();
+            if (!Objects.equals(statusMessage, text(previousStatus))) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "STUDIO_MESSAGE_INVALID", "한 줄 메시지는 22자 이내로 입력해 주세요.");
+            }
+            statusMessage = previousStatus;
+        }
+        // AI작성: 제목의 미설정 상태와 기존 요청 호환성을 처리한다.
+        profiles.save(memberId, update.studioTitle() != null, text(update.studioTitle()), statusMessage, text(update.characterName()), text(update.characterDialogue()));
         applyImage(memberId, ImageKind.AVATAR, avatarImage, update.resetAvatar());
         applyImage(memberId, ImageKind.CHARACTER, characterImage, update.resetCharacterImage());
         applyImage(memberId, ImageKind.BACKGROUND, backgroundImage, resetBackground);

@@ -65,7 +65,7 @@ export default function ProfileEditor({ profile, account, onSaved, onPassword, o
     try {
       if (hasChanges) {
         // AI작성: 현재 화면에서 편집하지 않는 기존 캐릭터 대사와 이미지는 보존한다.
-        const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message.trim(), characterName: character.trim(), characterDialogue: (profile.characterDialogue || "").trim(), resetAvatar: avatarFile === false, resetCharacterImage: false, resetBackground: backgroundFile === false }, avatarFile, null, backgroundFile);
+        const response = await saveStudioProfile({ nickname: nickname.trim(), studioTitle: studioTitle.trim(), statusMessage: message === (profile.statusMessage || "") ? profile.statusMessage : message.trim(), characterName: character.trim(), characterDialogue: (profile.characterDialogue || "").trim(), resetAvatar: avatarFile === false, resetCharacterImage: false, resetBackground: backgroundFile === false }, avatarFile, null, backgroundFile);
         savedProfile = response.data.data;
         profileSaved = true;
         const auth = useAuthStore.getState();

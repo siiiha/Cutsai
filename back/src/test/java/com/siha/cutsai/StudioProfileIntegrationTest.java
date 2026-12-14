@@ -143,6 +143,32 @@ class StudioProfileIntegrationTest {
                         .header("Authorization", ownerToken)).andExpect(status().isBadRequest());
     }
 
+    /** AI작성: 기존 긴 소개는 유지하고 새로 입력한 22자 초과 소개는 거절한다. */
+    @Test
+    void keepsUnchangedLegacyStatusMessage() throws Exception {
+        String legacy = "가".repeat(23);
+        when(profiles.find(1)).thenReturn(Optional.of(new StudioProfile("작가", null, legacy, null, null, false, false, false)));
+        String json = "{\"nickname\":\"작가\",\"statusMessage\":\"" + legacy
+                + "\",\"resetAvatar\":false,\"resetCharacterImage\":false}";
+        var part = new MockMultipartFile("settings", "settings.json", "application/json", json.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(part)
+                        .file(new MockMultipartFile("background", "background.png", "image/png", png()))
+                        .header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).save(1, false, null, legacy, null, null);
+        verify(profiles).saveImage(eq(1L), eq(ImageKind.BACKGROUND), any());
+
+        clearInvocations(profiles);
+        String changed = json.replace(legacy, "나".repeat(23));
+        var changedPart = new MockMultipartFile("settings", "settings.json", "application/json", changed.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(changedPart).header("Authorization", ownerToken)).andExpect(status().isBadRequest());
+        verify(profiles, never()).save(anyLong(), anyBoolean(), any(), any(), any(), any());
+
+        String valid = json.replace(legacy, "나".repeat(22));
+        var validPart = new MockMultipartFile("settings", "settings.json", "application/json", valid.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        mvc.perform(multipart(PATH).file(validPart).header("Authorization", ownerToken)).andExpect(status().isOk());
+        verify(profiles).save(1, false, null, "나".repeat(22), null, null);
+    }
+
     /** AI작성: JSON과 실제 PNG로 브라우저 업로드와 같은 요청을 구성한다. */
     private MockMultipartFile settings(boolean resetAvatar, boolean resetCharacter) {
         String json = """
