@@ -22,6 +22,11 @@ function emptyDefaultScene() {
   return { key: "default-placeholder", imageId: null, sceneName: "", dialogue: "", file: null, error: "", isPlaceholder: true };
 }
 
+// AI작성: 이미지와 대사가 없는 기본 장면은 저장 대상이 아니다.
+function isUnfilledDefaultScene(scene) {
+  return scene.isPlaceholder && !scene.imageId && !scene.file && !scene.dialogue.trim();
+}
+
 // AI작성: 실제 배너의 가로·세로 비율을 유지하며 설정 카드 너비에 맞춘다.
 function ScaledDashboardPreview({ children }) {
   const frame = useRef(null);
@@ -86,7 +91,8 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
   const sceneList = useRef(null);
   const selected = drafts[selectedIndex];
   // AI작성: 빈 기본 장면은 화면에서만 유지하고 실제 저장 목록에서 제외한다.
-  const persistableDrafts = drafts.filter(scene => !scene.isPlaceholder || scene.imageId || scene.file || scene.dialogue.trim());
+  const persistableDrafts = drafts.filter(scene => !isUnfilledDefaultScene(scene));
+  const showNameNotice = selected && isUnfilledDefaultScene(selected) && Boolean(selected.sceneName.trim());
   const dirty = persistableDrafts.length !== saved.length || persistableDrafts.some((scene, index) =>
     scene.key !== saved[index]?.key || scene.imageId !== saved[index]?.imageId
     || scene.dialogue !== saved[index]?.dialogue || scene.sceneName !== saved[index]?.sceneName || Boolean(scene.file));
@@ -221,7 +227,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
               {drafts.length < SCENE_MAX_COUNT && <button type="button" className="studio-add-scene" aria-label="장면 추가" title="장면 추가" disabled={busy || disabled || Boolean(selected?.error)} onClick={add}><Plus size={14} aria-hidden="true" /></button>}
             </div>
             <div ref={sceneList} className="studio-scene-scroll">
-            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canRemove={!(drafts.length === 1 && scene.isPlaceholder && !scene.imageId && !scene.file && !scene.dialogue.trim() && !scene.sceneName.trim() && !scene.error)} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
+            {drafts.map((scene, index) => <SceneListItem key={scene.key} scene={scene} index={index} active={index === selectedIndex} activePreview={scenePreview} disabled={busy || disabled} canRemove={!(drafts.length === 1 && isUnfilledDefaultScene(scene) && !scene.sceneName.trim() && !scene.error)} canReorder={!busy && !disabled && !selected?.error} dragging={draggedKey === scene.key} dropTarget={dropKey === scene.key && draggedKey !== scene.key}
               onSelect={() => { if (!selected?.error) setSelectedIndex(index); }} onRemove={() => remove(index)}
               onDragStart={event => { event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", scene.key); setDraggedKey(scene.key); }}
               onDragOver={event => { if (draggedKey) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; setDropKey(scene.key); } }}
@@ -234,7 +240,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
             <ImagePicker key={`${selected.key}-${imageRevision}`} kind={`SCENE:${selected.imageId || "new"}`} exists={Boolean(selected.imageId)} label={`장면 ${selectedIndex + 1} 이미지`} disabled={busy || disabled} onPreviewChange={setScenePreview} selection={selected.file} error={selected.error} onError={value => update(selected.key, { error: value })} onChange={file => update(selected.key, file === false ? { imageId: null, file: null } : { file })} />
             {/* AI작성: 장면 이름과 대사는 선택한 장면에 함께 저장한다. */}
             <div className="studio-scene-text-fields">
-            <label className="studio-field"><span>장면 이름</span><input value={selected.sceneName} maxLength={SCENE_NAME_MAX_LENGTH} placeholder={`장면 ${selectedIndex + 1}`} disabled={busy || disabled} onChange={event => update(selected.key, { sceneName: event.target.value })} /></label>
+            <label className="studio-field"><span>장면 이름</span><input value={selected.sceneName} maxLength={SCENE_NAME_MAX_LENGTH} placeholder={`장면 ${selectedIndex + 1}`} disabled={busy || disabled} aria-describedby={showNameNotice ? "studio-scene-name-notice" : undefined} onChange={event => update(selected.key, { sceneName: event.target.value })} />{showNameNotice && <small id="studio-scene-name-notice">이미지 또는 대사를 입력하면 장면 이름도 함께 저장돼요.</small>}</label>
             <label className="studio-field"><span>한 줄 대사</span><input value={selected.dialogue} maxLength={SCENE_DIALOGUE_MAX_LENGTH} disabled={busy || disabled} onChange={event => update(selected.key, { dialogue: event.target.value })} /><small className="studio-field-count">{selected.dialogue.length}/{SCENE_DIALOGUE_MAX_LENGTH}자</small></label>
             </div>
           </div>}
