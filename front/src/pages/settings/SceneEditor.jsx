@@ -18,7 +18,6 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
   const [reload, setReload] = useState(0);
   const [imageRevision, setImageRevision] = useState(0);
   const [open, setOpen] = useState(false);
@@ -63,20 +62,17 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
 
   // AI작성: 안정적인 편집 키로 비동기 이미지 검증 결과를 해당 장면에만 반영한다.
   function update(key, patch) {
-    setNotice("");
     setDrafts(current => current.map(scene => scene.key === key ? { ...scene, ...patch } : scene));
   }
 
   // AI작성: 아직 저장하지 않은 장면도 최대 열 개까지만 추가한다.
   function add() {
-    setNotice("");
     setDrafts(current => current.length >= SCENE_MAX_COUNT ? current : [...current,
       { key: `new-${nextKey.current++}`, imageId: null, dialogue: "", file: null, error: "" }]);
   }
 
   // AI작성: 이동 버튼으로 요청 배열의 순서를 바꾼다.
   function move(index, direction) {
-    setNotice("");
     setDrafts(current => {
       const next = [...current];
       const target = index + direction;
@@ -88,13 +84,13 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
 
   // AI작성: 취소 시 원본 목록과 이미지 검증 상태를 복원한다.
   function cancel() {
-    setDrafts(saved); setError(""); setNotice(""); setImageRevision(value => value + 1);
+    setDrafts(saved); setError(""); setImageRevision(value => value + 1);
   }
 
   // AI작성: 모달을 열 때 현재 임시 반영 상태를 보관한다.
   function openEditor() {
     snapshot.current = drafts.map(scene => ({ ...scene }));
-    setError(""); setNotice(""); setOpen(true);
+    setError(""); setOpen(true);
   }
 
   // AI작성: 모달 취소 시 열기 전의 임시 상태로 되돌린다.
@@ -123,7 +119,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
   async function save() {
     if (!dirty) return;
     if (busy || loading || !loaded || invalidImage) throw new Error("장면을 저장할 수 없습니다. 장면을 다시 확인해 주세요.");
-    setBusy(true); setError(""); setNotice("");
+    setBusy(true); setError("");
     try {
       const result = await saveStudioScenes(drafts);
       if (alive.current) accept(result);
@@ -156,7 +152,7 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
           <div className="row"><strong>장면 {index + 1}</strong>
             <button type="button" disabled={index === 0} aria-label={`장면 ${index + 1} 위로 이동`} onClick={() => move(index, -1)}>위로</button>
             <button type="button" disabled={index === drafts.length - 1} aria-label={`장면 ${index + 1} 아래로 이동`} onClick={() => move(index, 1)}>아래로</button>
-            <button type="button" onClick={() => { setDrafts(current => current.filter(item => item.key !== scene.key)); setNotice(""); }}>장면 삭제</button>
+            <button type="button" onClick={() => setDrafts(current => current.filter(item => item.key !== scene.key))}>장면 삭제</button>
           </div>
           <div className="settings-layout">
             <ImagePicker key={`${scene.key}-${imageRevision}`} kind={`SCENE:${scene.imageId || "new"}`} exists={Boolean(scene.imageId)}
@@ -174,7 +170,6 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled },
       </fieldset>
       </form>
     </dialog>
-    {notice && <p role="status">{notice}</p>}
   </div>;
 });
 
