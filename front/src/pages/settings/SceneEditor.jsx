@@ -228,8 +228,6 @@ const SceneEditor = forwardRef(function SceneEditor({ onDirtyChange, disabled, c
               onDrop={event => { event.preventDefault(); move(drafts.findIndex(item => item.key === draggedKey), index); endDrag(); }} onDragEnd={endDrag}
               onKeyDown={event => { if (event.altKey && !selected?.error && (event.key === "ArrowUp" || event.key === "ArrowDown")) { event.preventDefault(); move(index, index + (event.key === "ArrowUp" ? -1 : 1)); } }} />)}
             </div>
-            {/* AI작성: 장면 개수 제한은 목록 아래 오른쪽에 안내한다. */}
-            <small className="studio-scene-limit">최대 {SCENE_MAX_COUNT}개</small>
           </div>
           <div className="studio-scene-edit"><div className="studio-scene-heading"><h4>장면 편집</h4></div>
           {selected && <div className="studio-scene-fields">
